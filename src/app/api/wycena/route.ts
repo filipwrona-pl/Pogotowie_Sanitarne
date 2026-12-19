@@ -31,6 +31,12 @@ function przekroczonyLimit(ip: string) {
   return false;
 }
 
+// Tylko nagłówki, które hosting sam nadpisuje. X-Forwarded-For i X-Real-IP
+// poza Vercelem może podać nadawca, więc nie są brane pod uwagę.
+function adresIp(request: Request) {
+  return request.headers.get(process.env.VERCEL ? "x-vercel-forwarded-for" : "cf-connecting-ip");
+}
+
 export async function POST(request: Request) {
   if (request.headers.get("sec-fetch-site") === "cross-site") {
     return Response.json({ ok: false }, { status: 403 });
@@ -68,11 +74,8 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, bledne }, { status: 400 });
   }
 
-  const ip =
-    request.headers.get("x-real-ip") ??
-    request.headers.get("x-forwarded-for")?.split(",")[0].trim() ??
-    "nieznany";
-  if (przekroczonyLimit(ip)) {
+  const ip = adresIp(request);
+  if (ip && przekroczonyLimit(ip)) {
     return Response.json({ ok: false }, { status: 429 });
   }
 
