@@ -9,11 +9,13 @@ import pickup from "@/zdjecia/auto-firmowe-pickup.jpg";
 import { seria } from "@/lib/seria";
 
 // Pas zdjęć pod hero.
-// 1) Raz po wczytaniu w środkowej ramce szybko przeskakuje kilka zdjęć (każde wjeżdża
+// 1) Na komputerze raz po wczytaniu w środkowej ramce szybko przeskakuje kilka zdjęć (każde wjeżdża
 //    od dolnego lewego rogu), kończąc na sprzęcie na zleceniu (zdjęcie 2048 px, ostre na całej szerokości). Reszta strony działa od początku.
 // 2) Na komputerze przy przewijaniu środkowe zdjęcie rozrasta się na całą szerokość, a boczne
 //    odjeżdżają na boki. Na telefonie, tablecie
 //    i przy ograniczonym ruchu zdjęcia stoją.
+// Telefon i tablet dostają tylko jedno zdjęcie. Reszta serii jest wczytywana leniwie,
+// więc w ukrytym układzie komputera przeglądarka jej nie pobiera.
 
 type Zdjecie = { src: StaticImageData; alt: string };
 
@@ -50,6 +52,8 @@ const SZER = 23;
 const ODST = 1.2;
 const lewo = (slot: number) => 50 - SZER / 2 + (slot - 2) * (SZER + ODST);
 
+const sprzet = seria[seria.length - 1];
+
 function Seria({ sizes }: { sizes: string }) {
   return (
     <>
@@ -65,7 +69,7 @@ function Seria({ sizes }: { sizes: string }) {
             alt={i === seria.length - 1 ? z.alt : ""}
             fill
             preload={i === seria.length - 1}
-            loading="eager"
+            loading={i === seria.length - 1 ? "eager" : "lazy"}
             quality={85}
             sizes={sizes}
             placeholder="blur"
@@ -132,14 +136,19 @@ export function PasZdjec() {
 
   return (
     <>
-      {/* Telefon i tablet: tylko środkowa ramka z szybką serią zdjęć. */}
+      {/* Telefon i tablet: tylko środkowe zdjęcie. */}
       <div className="wrap mt-10 lg:hidden">
-        <div
-          data-cel-wstepu="telefon"
-          className="relative aspect-[4/3] animate-opadanie-zdjecie overflow-hidden rounded-xl"
-          style={{ animationDelay: "200ms" }}
-        >
-          <Seria sizes="100vw" />
+        <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+          <Image
+            src={sprzet.src}
+            alt={sprzet.alt}
+            fill
+            preload
+            quality={85}
+            sizes="100vw"
+            placeholder="blur"
+            className="object-cover"
+          />
         </div>
       </div>
 

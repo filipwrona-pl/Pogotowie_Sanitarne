@@ -11,7 +11,7 @@ import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
 // powtórzona trzy razy, po pierwszej kopii pasek wraca niezauważalnie o jej szerokość).
 // Stają, gdy kursor jest na opiniach albo fokus w sekcji, gdy pasek jest poza ekranem,
 // i przy ograniczonym ruchu. Myszką można je złapać i przesuwać,
-// palcem przewija się je normalnie.
+// palcem przewija się je normalnie. Po dotknięciu palcem karuzela już sama nie rusza.
 const SZYBKOSC = 38; // px na sekundę
 const bezZmian = () => () => {};
 
@@ -22,6 +22,7 @@ export function OpinieKaruzela() {
   const wPrzegladarce = useSyncExternalStore(bezZmian, () => true, () => false);
   const lista = wPrzegladarce ? [...opinie, ...opinie, ...opinie] : opinie;
   const [wstrzymane, setWstrzymane] = useState(false);
+  const [dotknieta, setDotknieta] = useState(false);
   const [widoczny, setWidoczny] = useState(false);
   const [ograniczonyRuch, setOgraniczonyRuch] = useState(false);
 
@@ -78,7 +79,7 @@ export function OpinieKaruzela() {
     };
   }, []);
 
-  const jedzie = !wstrzymane && widoczny && !ograniczonyRuch;
+  const jedzie = !dotknieta && !wstrzymane && widoczny && !ograniczonyRuch;
   const poz = useRef(0);
   const [lapie, setLapie] = useState(false);
   const chwyt = useRef<{ x: number; start: number; id: number } | null>(null);
@@ -130,8 +131,16 @@ export function OpinieKaruzela() {
       poz.current = el.scrollLeft;
     };
     ustaw();
+    // Po przewinięciu palcem wraca do środkowej kopii listy, więc pasek nie ma końca.
+    const poPrzewinieciu = () => {
+      if (Math.abs(zawin(el.scrollLeft) - el.scrollLeft) > 1) ustaw();
+    };
     window.addEventListener("resize", ustaw);
-    return () => window.removeEventListener("resize", ustaw);
+    el.addEventListener("scrollend", poPrzewinieciu);
+    return () => {
+      window.removeEventListener("resize", ustaw);
+      el.removeEventListener("scrollend", poPrzewinieciu);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wPrzegladarce]);
 
@@ -209,8 +218,7 @@ export function OpinieKaruzela() {
             e.clientY <= r.bottom;
           if (!nad) setWstrzymane(false);
         }}
-        onTouchStart={() => setWstrzymane(true)}
-        onTouchEnd={() => window.setTimeout(() => setWstrzymane(false), 2500)}
+        onTouchStart={() => setDotknieta(true)}
         className={`relative left-1/2 mt-10 flex w-screen -translate-x-1/2 gap-5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:px-[max(32px,calc((100vw-1240px)/2+32px))] [&::-webkit-scrollbar]:hidden ${lapie ? "cursor-grabbing select-none" : "cursor-grab"}`}
       >
         {lista.map((o, i) => (
@@ -293,7 +301,7 @@ export function OpinieKaruzela() {
               href={firma.fixlyUrl}
               target="_blank"
               rel="noopener"
-              className="group inline-flex items-center gap-1 text-lg font-semibold text-zielony-ciemny"
+              className="group -my-2 inline-flex min-h-11 items-center gap-1 text-lg font-semibold text-zielony-ciemny"
             >
               <span className="podkreslenie">
                 Zobacz wszystkie opinie na Fixly

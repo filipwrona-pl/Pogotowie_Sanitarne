@@ -1,6 +1,5 @@
 import { ArrowRight, Phone, Star } from "lucide-react";
-import { firma } from "@/lib/dane";
-import { OpinieHero } from "./OpinieHero";
+import { firma, opiniaGlowna } from "@/lib/dane";
 import { BentoSytuacji } from "./BentoSytuacji";
 import { PasZdjec } from "./PasZdjec";
 
@@ -8,7 +7,7 @@ const opoznienie = (ms: number) => ({ animationDelay: `${ms}ms` });
 
 // Pierwszy ekran: jasne tło, czerń tylko jako wyspa
 // z wyborem sytuacji. Po lewej usługa, miasta, telefon i dowody (Fixly, od 2009, oddziały),
-// po prawej liczby i opinie z Fixly; pod spodem pas zdjęć (PasZdjec.tsx).
+// po prawej liczby i jedna opinia z Fixly; pod spodem pas zdjęć (PasZdjec.tsx).
 export function Hero() {
   return (
     <section aria-labelledby="h1" data-bez-pojaw className="pt-6 lg:pt-10">
@@ -128,7 +127,14 @@ export function Hero() {
               </dd>
             </div>
           </dl>
-          <OpinieHero />
+          <figure className="mt-6">
+            <blockquote className="text-[17px] leading-snug text-pretty">
+              „{opiniaGlowna.tresc}”
+            </blockquote>
+            <figcaption className="mt-1.5 text-sm text-tekst-2">
+              {opiniaGlowna.autor}, {opiniaGlowna.miasto}, opinia z Fixly
+            </figcaption>
+          </figure>
         </div>
       </div>
 

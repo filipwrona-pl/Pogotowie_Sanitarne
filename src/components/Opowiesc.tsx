@@ -8,7 +8,7 @@ import { Fragment, useEffect, useRef } from "react";
 // Raz odczytane słowo zostaje czarne, także po cofnięciu strony. Tekst jest w HTML od razu
 // w pełnym kolorze, więc bez skryptu i przy ograniczonym ruchu po prostu go widać.
 // Część w **gwiazdkach** jest pogrubiona.
-const BLADY = 0.16;
+const BLADY = 0.58; // kontrast z tłem co najmniej 4,5:1
 const MIEKKOSC = 4; // ile liter naraz jest w trakcie ciemnienia
 
 // Jednoliterowe „i”, „z”, „w” trzymają się następnego słowa, żeby nie wisiały na końcu linijki.

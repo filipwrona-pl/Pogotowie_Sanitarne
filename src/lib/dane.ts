@@ -168,6 +168,10 @@ export const opinie = [
   { tresc: "Polecam serdecznie. Miło, rzeczowo, konkretnie.", autor: "Agnieszka", miasto: "Jastrzębie-Zdrój", usluga: "Dezynsekcja", data: "luty 2026" },
 ];
 
+// Opinia na pierwszym ekranie: o sprzątaniu, z jednego z czterech głównych miast.
+export const opiniaGlowna =
+  opinie.find((o) => o.usluga === "Sprzątanie" && o.miasto === "Katowice") ?? opinie[0];
+
 export const miasta = [
   { nazwa: "Gliwice", slug: "gliwice", opis: "Oddział firmy" },
   { nazwa: "Katowice", slug: "katowice", opis: "Dojeżdżamy na zlecenia" },

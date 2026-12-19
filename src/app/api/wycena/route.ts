@@ -11,30 +11,36 @@ function wiersz(dane: FormData, pole: string, max: number) {
   return tekst(dane, pole, max).replace(/\s+/g, " ");
 }
 
-// Limit zgłoszeń z jednego adresu IP. Licznik jest w pamięci pojedynczej instancji serwera,
+// Limity zgłoszeń: z jednego adresu IP, wspólny dla zgłoszeń bez znanego adresu
+// i łączny dla wszystkich. Licznik jest w pamięci pojedynczej instancji serwera,
 // więc limit dla całej domeny trzeba ustawić także po stronie hostingu.
-const LIMIT = 5;
+const LIMIT_IP = 5;
+const LIMIT_BEZ_IP = 10;
+const LIMIT_LACZNY = 30;
 const OKNO_MS = 10 * 60 * 1000;
 const MAX_BAJTOW = 20_000;
-const zgloszeniaZIp = new Map<string, number[]>();
+const zgloszenia = new Map<string, number[]>();
 
-function przekroczonyLimit(ip: string) {
+function przekroczonyLimit(klucz: string, limit: number) {
   const teraz = Date.now();
-  if (zgloszeniaZIp.size > 1000) {
-    for (const [klucz, czasy] of zgloszeniaZIp) {
-      if (czasy.every((t) => teraz - t >= OKNO_MS)) zgloszeniaZIp.delete(klucz);
+  if (zgloszenia.size > 1000) {
+    for (const [k, czasy] of zgloszenia) {
+      if (czasy.every((t) => teraz - t >= OKNO_MS)) zgloszenia.delete(k);
     }
   }
-  const ostatnie = (zgloszeniaZIp.get(ip) ?? []).filter((t) => teraz - t < OKNO_MS);
-  if (ostatnie.length >= LIMIT) return true;
-  zgloszeniaZIp.set(ip, [...ostatnie, teraz]);
+  const ostatnie = (zgloszenia.get(klucz) ?? []).filter((t) => teraz - t < OKNO_MS);
+  if (ostatnie.length >= limit) return true;
+  zgloszenia.set(klucz, [...ostatnie, teraz]);
   return false;
 }
 
 // Tylko nagłówki, które hosting sam nadpisuje. X-Forwarded-For i X-Real-IP
-// poza Vercelem może podać nadawca, więc nie są brane pod uwagę.
+// poza Vercelem może podać nadawca, więc nie są brane pod uwagę. CF-Connecting-IP liczy się
+// tylko po włączeniu ZA_CLOUDFLARE, gdy cały ruch przechodzi przez Cloudflare.
 function adresIp(request: Request) {
-  return request.headers.get(process.env.VERCEL ? "x-vercel-forwarded-for" : "cf-connecting-ip");
+  if (process.env.VERCEL) return request.headers.get("x-vercel-forwarded-for");
+  if (process.env.ZA_CLOUDFLARE === "1") return request.headers.get("cf-connecting-ip");
+  return null;
 }
 
 export async function POST(request: Request) {
@@ -75,7 +81,10 @@ export async function POST(request: Request) {
   }
 
   const ip = adresIp(request);
-  if (ip && przekroczonyLimit(ip)) {
+  const zaDuzo = ip
+    ? przekroczonyLimit(`ip:${ip}`, LIMIT_IP)
+    : przekroczonyLimit("bez-ip", LIMIT_BEZ_IP);
+  if (zaDuzo || przekroczonyLimit("razem", LIMIT_LACZNY)) {
     return Response.json({ ok: false }, { status: 429 });
   }
 

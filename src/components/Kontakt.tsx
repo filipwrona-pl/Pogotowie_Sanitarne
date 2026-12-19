@@ -49,9 +49,9 @@ export function Kontakt() {
                   <span key={n} className="flex min-h-11 items-center gap-1.5">
                     <a
                       href={`tel:+48${n.replace(/\s/g, "")}`}
-                      className="liczby podkreslenie font-semibold whitespace-nowrap text-tlo"
+                      className="liczby group inline-flex min-h-11 items-center font-semibold whitespace-nowrap text-tlo"
                     >
-                      {n}
+                      <span className="podkreslenie">{n}</span>
                     </a>
                     <Kopiuj wartosc={n} podpowiedz="Kopiuj numer" />
                   </span>
@@ -67,9 +67,9 @@ export function Kontakt() {
                   <span key={e} className="flex min-h-11 items-center gap-1.5">
                     <a
                       href={`mailto:${e}`}
-                      className="podkreslenie font-semibold whitespace-nowrap text-tlo"
+                      className="group inline-flex min-h-11 items-center font-semibold whitespace-nowrap text-tlo"
                     >
-                      {e}
+                      <span className="podkreslenie">{e}</span>
                     </a>
                     <Kopiuj wartosc={e} podpowiedz="Kopiuj e-mail" />
                   </span>

@@ -19,7 +19,7 @@ export function Uslugi() {
           </h2>
           <a
             href={firma.telefonHref}
-            className="group inline-flex items-center gap-2 font-semibold text-zielony-ciemny"
+            className="group -my-2 inline-flex min-h-11 items-center gap-2 font-semibold text-zielony-ciemny"
           >
             <span className="podkreslenie">
               Nie widzisz swojej sytuacji? Zadzwoń

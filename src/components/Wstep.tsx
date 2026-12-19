@@ -1,20 +1,35 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { seria } from "@/lib/seria";
 import { WstepRuch } from "./WstepRuch";
 import { Logo } from "./Logo";
 
 // Preloader. Tylko przy pierwszym wejściu w sesji
-// i nie przy ograniczonym ruchu. Na czarnym tle (nagłówek schowany, na środku u góry samo
+// na komputerze, nie na telefonie i tablecie ani przy ograniczonym ruchu. Na czarnym tle (nagłówek schowany, na środku u góry samo
 // logo) w ramce o kształcie środkowego zdjęcia pasa przeskakuje 5 zdjęć, ramka rośnie, potem
 // płynnie leci na swoje miejsce w pasie pod hero, a boczne zdjęcia rozsuwają się spod niej.
 // Ruch kółkiem, dotyk, klik albo klawisz od razu go kończą. Treść strony jest w HTML od
 // początku. Podgląd przy każdym odświeżeniu: adres z ?wstep.
 
-const skrypt = `try{var h=document.documentElement;if(!/[?&]wstep(=|&|$)/.test(location.search)&&sessionStorage.getItem("wstep")||matchMedia("(prefers-reduced-motion: reduce)").matches){}else{h.setAttribute("data-wstep","")}}catch(e){}`;
+const skrypt = `try{var h=document.documentElement;if(!/[?&]wstep(=|&|$)/.test(location.search)&&sessionStorage.getItem("wstep")||matchMedia("(max-width: 1023px), (prefers-reduced-motion: reduce)").matches){}else{h.setAttribute("data-wstep","")}}catch(e){}`;
+
+// Serię pobiera z wyprzedzeniem tylko komputer.
+const zestawy = seria.slice(0, -1).map(
+  (z) => getImageProps({ src: z.src, alt: "", fill: true, sizes: "100vw", quality: 85 }).props.srcSet,
+);
 
 export function Wstep() {
   return (
     <>
+      {zestawy.map((zestaw) => (
+        <link
+          key={zestaw}
+          rel="preload"
+          as="image"
+          media="(min-width: 1024px)"
+          imageSrcSet={zestaw}
+          imageSizes="100vw"
+        />
+      ))}
       <script dangerouslySetInnerHTML={{ __html: skrypt }} />
       <div
         id="wstep"
@@ -49,7 +64,7 @@ export function Wstep() {
                   src={z.src}
                   alt=""
                   fill
-                  loading="eager"
+                  loading="lazy"
                   quality={85}
                   sizes="100vw"
                   placeholder="blur"

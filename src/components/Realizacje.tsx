@@ -84,7 +84,7 @@ const kadry = realizacje.flatMap((r, nr) => [
 
 // Przewijanie sceny w % wysokości ekranu: odcinek na każde zdjęcie i postój na ostatnim,
 // żeby było je widać w całości, zanim strona pojedzie dalej.
-const NA_ZDJECIE = 50;
+const NA_ZDJECIE = 30;
 const POSTOJ = 30;
 // Ile zdjęć odsłona może być najwyżej za przewijaniem.
 const MAX_OPOZNIENIE = 0.6;
@@ -209,7 +209,7 @@ function Wybor() {
         <Naglowek podpis="Zdjęcia z naszych zleceń. Przewiń, żeby zobaczyć każde miejsce przed i po naszej pracy." />
       </div>
 
-      {/* Tor: przy 5 realizacjach razem ok. 4,8 ekranu przewijania. */}
+      {/* Tor: przy 5 realizacjach razem ok. 3 ekrany przewijania. */}
       <div
         ref={tor}
         style={{ height: `calc(100svh + ${(kadry.length - 1) * NA_ZDJECIE + POSTOJ}svh)` }}

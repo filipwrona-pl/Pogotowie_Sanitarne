@@ -30,6 +30,7 @@ Formularz wysyła zgłoszenia przez Resend. Lokalnie zmienne wpisuje się w plik
 |---|---|
 | `RESEND_API_KEY` | klucz API, wymagany na produkcji |
 | `WYCENA_OD` | nadawca, domyślnie `Strona <formularz@pogotowiesanitarne.pl>` |
+| `ZA_CLOUDFLARE` | `1`, gdy strona działa za Cloudflare (limit zgłoszeń liczony wtedy z adresu IP) |
 | `WYCENA_DO` | odbiorca, domyślnie `biuro@pogotowiesanitarne.pl` |
 
 Bez klucza zgłoszenie trafia lokalnie do logu serwera, a na produkcji formularz zwraca błąd 503.
