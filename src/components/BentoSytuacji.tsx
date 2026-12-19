@@ -113,7 +113,7 @@ export function BentoSytuacji() {
                   Sprzątanie z&nbsp;ubezpieczenia po&nbsp;zgonie, zalaniu i&nbsp;pożarze
                 </h3>
                 <span className="mt-1 block text-base text-white/85">
-                  Zadzwoń, a&nbsp;ustalimy, czego potrzebuje Twój ubezpieczyciel.
+                  Zadzwoń i&nbsp;powiedz, co się stało i&nbsp;gdzie masz polisę.
                 </span>
               </div>
               <Strzalka className="border-white/40" />
@@ -129,16 +129,12 @@ export function BentoSytuacji() {
             <li key={s.slug} className="border-b border-linia-czarna last:border-b-0 lg:border-b-0">
               <Link
                 href={`/${s.slug}`}
-                className="group flex min-h-16 items-center justify-between gap-4 rounded-lg px-1 py-2 lg:px-4 lg:transition-colors lg:duration-500 lg:hover:bg-white/[0.07]"
+                className="flex min-h-16 items-center rounded-lg px-1 py-2 lg:px-4 lg:transition-colors lg:duration-500 lg:hover:bg-white/[0.07]"
               >
                 <span>
                   <span className="block font-semibold text-white">{s.tytul}</span>
                   <span className="block text-sm text-na-czarnym">{pozostale[s.ikona]}</span>
                 </span>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="size-5 shrink-0 text-na-czarnym transition-[transform,color] duration-500 ease-[var(--ease-miekki)] group-hover:rotate-45 group-hover:text-white"
-                />
               </Link>
             </li>
           ))}

@@ -47,6 +47,13 @@ const daneStrukturalne = {
       foundingDate: String(firma.odRoku),
       logo: `${ADRES}/icon.png`,
       image: `${ADRES}/opengraph-image.jpg`,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "ul. Tarnogórska 10",
+        postalCode: "44-102",
+        addressLocality: "Gliwice",
+        addressCountry: "PL",
+      },
       areaServed: obszar,
       openingHoursSpecification: {
         "@type": "OpeningHoursSpecification",

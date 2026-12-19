@@ -38,9 +38,8 @@ export function Hero() {
             className="mt-5 max-w-[560px] animate-opadanie text-lg text-tekst-2"
             style={opoznienie(300)}
           >
-            Robimy też sprzątanie z&nbsp;ubezpieczenia. Na zlecenia
-            przyjeżdżamy do tych czterech miast i&nbsp;do innych miejsc
-            w&nbsp;Polsce. Firmę prowadzi krajowy konsultant do spraw
+            Robimy też sprzątanie z&nbsp;ubezpieczenia. Poza tymi miastami
+            przyjmujemy zlecenia z&nbsp;całej Polski. Firmę prowadzi krajowy konsultant do spraw
             dezynfekcji funeralnej.
           </p>
 

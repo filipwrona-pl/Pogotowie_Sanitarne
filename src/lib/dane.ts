@@ -137,7 +137,7 @@ export const realizacje = [
   {
     tytul: "Zaniedbana toaleta",
     usluga: "oproznianie-mieszkan-i-pustostanow",
-    opis: "Stare mieszkanie: zebraliśmy śmieci, umyliśmy płytki i muszlę.",
+    opis: "W starym mieszkaniu zebraliśmy śmieci, umyliśmy płytki i muszlę.",
     przed: toaletaPrzed,
     po: toaletaPo,
     altPrzed: "Toaleta w starym mieszkaniu, muszla i płytki pokryte grubą warstwą brudu",
@@ -189,7 +189,7 @@ export const grupyPytan: { nazwa: string; pytania: Pytanie[] }[] = [
       {
         pytanie: "Ile kosztuje sprzątanie po zgonie?",
         odpowiedz:
-          "Cena zależy od tego, ile czasu minęło, od powierzchni i od stanu pomieszczenia. Zadzwoń albo zostaw numer w formularzu, a po krótkiej rozmowie podamy wycenę.",
+          "To zależy, ile czasu minęło od śmierci, jak duże jest mieszkanie i w jakim jest stanie. Zadzwoń albo zostaw numer w formularzu. Wycenę podamy po krótkiej rozmowie.",
         usluga: "sprzatanie-po-zgonie",
       },
       {
@@ -217,7 +217,7 @@ export const grupyPytan: { nazwa: string; pytania: Pytanie[] }[] = [
       {
         pytanie: "Do jakich miast przyjeżdżacie?",
         odpowiedz:
-          "Przyjeżdżamy do Gliwic, Katowic, Wrocławia i Zakopanego, a zlecenia przyjmujemy też z innych miast w Polsce. Opisz, gdzie i co trzeba zrobić, a powiemy, kiedy możemy być na miejscu.",
+          "Przyjeżdżamy do Gliwic, Katowic, Wrocławia i Zakopanego, a zlecenia przyjmujemy też z innych miast w Polsce. Termin przyjazdu ustalimy przez telefon.",
         usluga: "cala-polska",
       },
       {
@@ -241,13 +241,13 @@ export const grupyPytan: { nazwa: string; pytania: Pytanie[] }[] = [
       {
         pytanie: "Co obejmuje sprzątanie po zalaniu?",
         odpowiedz:
-          "Usuwamy wodę z mieszkania albo piwnicy i osuszamy ściany. Jeśli pojawił się grzyb albo pleśń, zajmiemy się też odgrzybianiem.",
+          "Usuwamy wodę z mieszkania albo piwnicy i osuszamy ściany. Jeśli pojawił się grzyb albo pleśń, też je usuniemy.",
         usluga: "sprzatanie-po-zalaniu",
       },
       {
         pytanie: "Co obejmuje sprzątanie po pożarze?",
         odpowiedz:
-          "Sprzątamy sadzę i usuwamy zapach spalenizny. Przy uporczywych zapachach robimy ozonowanie.",
+          "Sprzątamy sadzę i usuwamy zapach spalenizny. Jeśli zapach nie schodzi, ozonujemy pomieszczenie.",
         usluga: "sprzatanie-po-pozarze",
       },
       { pytanie: "Czy po sprzątaniu zostaje zapach?", odpowiedz: DO_POTWIERDZENIA, szkic: true },

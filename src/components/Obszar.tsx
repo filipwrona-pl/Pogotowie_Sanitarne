@@ -3,7 +3,6 @@
 import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
 import { useState, type PointerEvent } from "react";
 import Image, { type StaticImageData } from "next/image";
-import { ArrowUpRight } from "lucide-react";
 import { firma, miasta } from "@/lib/dane";
 import autoBus from "@/zdjecia/auto-bus-firmowy.jpg";
 import autoDostawcze from "@/zdjecia/auto-dostawcze.jpg";
@@ -87,7 +86,7 @@ export function Obszar() {
                   onPointerEnter={(e) => wejscie(e, m.nazwa)}
                   onFocus={() => setAktywne(m.nazwa)}
                   onBlur={() => setAktywne(null)}
-                  className={`group relative flex h-28 items-end justify-between gap-2 overflow-hidden rounded-xl border border-white/10 bg-white/[0.09] p-4 backdrop-blur-md lg:h-[220px] lg:p-5 ${
+                  className={`group relative flex h-28 items-end overflow-hidden rounded-xl border border-white/10 bg-white/[0.09] p-4 backdrop-blur-md lg:h-[220px] lg:p-5 ${
                     polska ? "max-lg:h-24" : ""
                   }`}
                 >
@@ -108,16 +107,6 @@ export function Obszar() {
                   <h3 className="relative font-display text-[22px] leading-none font-extrabold tracking-tight whitespace-nowrap xl:text-[30px]">
                     {m.nazwa}
                   </h3>
-                  <span
-                    className={`relative grid size-9 shrink-0 place-items-center rounded-full transition-colors duration-500 xl:size-10 ${
-                      ten ? "bg-white text-zielony-ciemny" : "bg-white/15"
-                    }`}
-                  >
-                    <ArrowUpRight
-                      aria-hidden="true"
-                      className="strzalka strzalka-ukos size-5"
-                    />
-                  </span>
                 </a>
               </li>
             );

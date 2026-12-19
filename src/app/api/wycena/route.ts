@@ -11,8 +11,41 @@ function wiersz(dane: FormData, pole: string, max: number) {
   return tekst(dane, pole, max).replace(/\s+/g, " ");
 }
 
+// Limit zgłoszeń z jednego adresu IP. Licznik jest w pamięci pojedynczej instancji serwera,
+// więc limit dla całej domeny trzeba ustawić także po stronie hostingu.
+const LIMIT = 5;
+const OKNO_MS = 10 * 60 * 1000;
+const MAX_BAJTOW = 20_000;
+const zgloszeniaZIp = new Map<string, number[]>();
+
+function przekroczonyLimit(ip: string) {
+  const teraz = Date.now();
+  if (zgloszeniaZIp.size > 1000) {
+    for (const [klucz, czasy] of zgloszeniaZIp) {
+      if (czasy.every((t) => teraz - t >= OKNO_MS)) zgloszeniaZIp.delete(klucz);
+    }
+  }
+  const ostatnie = (zgloszeniaZIp.get(ip) ?? []).filter((t) => teraz - t < OKNO_MS);
+  if (ostatnie.length >= LIMIT) return true;
+  zgloszeniaZIp.set(ip, [...ostatnie, teraz]);
+  return false;
+}
+
 export async function POST(request: Request) {
-  const dane = await request.formData();
+  if (request.headers.get("sec-fetch-site") === "cross-site") {
+    return Response.json({ ok: false }, { status: 403 });
+  }
+  const rozmiar = Number(request.headers.get("content-length"));
+  if (!rozmiar || rozmiar > MAX_BAJTOW) {
+    return Response.json({ ok: false }, { status: 413 });
+  }
+
+  let dane: FormData;
+  try {
+    dane = await request.formData();
+  } catch {
+    return Response.json({ ok: false }, { status: 400 });
+  }
 
   if (tekst(dane, "firma_www", 200)) return Response.json({ ok: true });
 
@@ -35,6 +68,14 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, bledne }, { status: 400 });
   }
 
+  const ip =
+    request.headers.get("x-real-ip") ??
+    request.headers.get("x-forwarded-for")?.split(",")[0].trim() ??
+    "nieznany";
+  if (przekroczonyLimit(ip)) {
+    return Response.json({ ok: false }, { status: 429 });
+  }
+
   const klucz = process.env.RESEND_API_KEY;
   if (!klucz) {
     if (process.env.NODE_ENV === "development") {
@@ -46,6 +87,7 @@ export async function POST(request: Request) {
 
   const odp = await fetch("https://api.resend.com/emails", {
     method: "POST",
+    signal: AbortSignal.timeout(10_000),
     headers: { Authorization: `Bearer ${klucz}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: process.env.WYCENA_OD ?? "Strona <formularz@pogotowiesanitarne.pl>",
@@ -62,7 +104,11 @@ export async function POST(request: Request) {
         zgloszenie.opis || "Bez dodatkowego opisu.",
       ].join("\n"),
     }),
-  });
+  }).catch(() => null);
 
-  return Response.json({ ok: odp.ok }, { status: odp.ok ? 200 : 502 });
+  if (!odp?.ok) {
+    console.error("[wycena] wysyłka nieudana:", odp?.status ?? "brak odpowiedzi");
+    return Response.json({ ok: false }, { status: 502 });
+  }
+  return Response.json({ ok: true });
 }

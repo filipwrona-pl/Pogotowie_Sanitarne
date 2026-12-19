@@ -54,7 +54,7 @@ function kiedyOddzwonimy() {
   );
   if (godzina < 8) return "Oddzwonimy dziś po 8:00.";
   if (godzina >= 20) return "Oddzwonimy jutro po 8:00.";
-  return "Oddzwonimy najszybciej, jak to możliwe.";
+  return "Oddzwonimy na podany numer.";
 }
 
 function Ekran({ nr, krok, children }: { nr: number; krok: number; children: ReactNode }) {

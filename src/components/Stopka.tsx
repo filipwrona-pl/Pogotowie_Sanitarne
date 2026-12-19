@@ -97,7 +97,7 @@ export function Stopka() {
             />
             <p className="max-w-[420px] text-[15px] leading-relaxed text-na-czarnym max-md:col-span-2 lg:col-start-1 lg:row-start-2">
               Sprzątanie po zgonach, zalaniach i&nbsp;pożarach, dezynfekcja, dezynsekcja i&nbsp;prace przy
-              budynkach od&nbsp;{firma.odRoku}&nbsp;roku.
+              budynkach. Działamy od&nbsp;{firma.odRoku}&nbsp;roku.
             </p>
             <nav aria-label="Stopka" className="contents">
               {grupyUslug.map((g, i) => (
@@ -120,9 +120,12 @@ export function Stopka() {
 
         <div className="wrap mt-auto pt-12 niski:pt-7">
           <div className="flex flex-col gap-2 border-t border-linia-czarna pt-5 text-sm text-na-czarnym md:flex-row md:items-center md:justify-between">
-            {/* Pełna nazwa firmy i adres. */}
-            <p>
-              © 2027 {firma.nazwa} · <span className="whitespace-nowrap">NIP {firma.nip}</span>
+            <p className="flex flex-wrap gap-x-6 gap-y-1">
+              <span>© 2027 {firma.nazwa}</span>
+              <span>
+                {firma.biura[0].ulica}, {firma.biura[0].miasto}
+              </span>
+              <span className="whitespace-nowrap">NIP {firma.nip}</span>
             </p>
             <p className="flex flex-wrap gap-x-6">
               <Link href="/polityka-prywatnosci">Polityka prywatności</Link>

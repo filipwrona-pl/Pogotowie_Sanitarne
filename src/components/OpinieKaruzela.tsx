@@ -254,7 +254,7 @@ export function OpinieKaruzela() {
                   {o.autor}, {o.miasto}
                 </span>
                 <span className="block text-sm text-tekst-2">
-                  {o.usluga} · {o.data}
+                  {o.usluga}, {o.data}
                 </span>
               </span>
             </p>
