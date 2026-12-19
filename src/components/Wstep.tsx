@@ -1,9 +1,5 @@
 import Image from "next/image";
-import pustostan from "@/zdjecia/pustostan-po.jpg";
-import osuszacz from "@/zdjecia/osuszacz-w-piwnicy.jpg";
-import ladowisko from "@/zdjecia/odsniezanie-ladowiska-po.jpg";
-import worki from "@/zdjecia/worki-do-wywozu.jpg";
-import sprzet from "@/zdjecia/sprzet-na-zleceniu.jpg";
+import { seria } from "@/lib/seria";
 import { WstepRuch } from "./WstepRuch";
 import { Logo } from "./Logo";
 
@@ -13,7 +9,6 @@ import { Logo } from "./Logo";
 // płynnie leci na swoje miejsce w pasie pod hero, a boczne zdjęcia rozsuwają się spod niej.
 // Ruch kółkiem, dotyk, klik albo klawisz od razu go kończą. Treść strony jest w HTML od
 // początku. Podgląd przy każdym odświeżeniu: adres z ?wstep.
-const seria = [pustostan, osuszacz, ladowisko, worki, sprzet];
 
 const skrypt = `try{var h=document.documentElement;if(!/[?&]wstep(=|&|$)/.test(location.search)&&sessionStorage.getItem("wstep")||matchMedia("(prefers-reduced-motion: reduce)").matches){}else{h.setAttribute("data-wstep","")}}catch(e){}`;
 
@@ -40,7 +35,7 @@ export function Wstep() {
           <div id="wstep-scena" className="absolute inset-0">
             {seria.map((z, i) => (
               <div
-                key={z.src}
+                key={z.alt}
                 className={`absolute inset-0 ${i ? "wstep-klatka" : ""}`}
                 style={
                   {
@@ -51,7 +46,7 @@ export function Wstep() {
               >
                 {/* Te same pliki i rozmiary co w pasie zdjęć, więc przeglądarka pobiera je raz. */}
                 <Image
-                  src={z}
+                  src={z.src}
                   alt=""
                   fill
                   loading="eager"

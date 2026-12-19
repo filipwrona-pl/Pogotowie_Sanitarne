@@ -2,15 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import Image, { type StaticImageData } from "next/image";
-import pracownik from "@/zdjecia/hero-pracownik-korytarz.jpg";
-import szkolenie from "@/zdjecia/hero-szkolenie.jpg";
-import sprzet from "@/zdjecia/sprzet-na-zleceniu.jpg";
+import dach from "@/zdjecia/odsniezanie-dachu-katowice.jpg";
+import rynna from "@/zdjecia/czyszczenie-rynny.jpg";
 import siatka from "@/zdjecia/montaz-siatki-na-balkonie.jpg";
-import pustostan from "@/zdjecia/pustostan-po.jpg";
-import osuszacz from "@/zdjecia/osuszacz-w-piwnicy.jpg";
-import ladowisko from "@/zdjecia/odsniezanie-ladowiska-po.jpg";
-import worki from "@/zdjecia/worki-do-wywozu.jpg";
 import pickup from "@/zdjecia/auto-firmowe-pickup.jpg";
+import { seria } from "@/lib/seria";
 
 // Pas zdjęć pod hero.
 // 1) Raz po wczytaniu w środkowej ramce szybko przeskakuje kilka zdjęć (każde wjeżdża
@@ -21,35 +17,18 @@ import pickup from "@/zdjecia/auto-firmowe-pickup.jpg";
 
 type Zdjecie = { src: StaticImageData; alt: string };
 
-const seria: Zdjecie[] = [
-  {
-    src: pustostan,
-    alt: "Wysprzątany pokój w pustostanie po zakończonych pracach",
-  },
-  { src: osuszacz, alt: "Osuszacz powietrza pracujący w zalanej piwnicy" },
-  {
-    src: ladowisko,
-    alt: "Odśnieżone lądowisko dla helikopterów na dachu budynku",
-  },
-  { src: worki, alt: "Worki z odpadami przygotowane do wywozu" },
-  {
-    src: sprzet,
-    alt: "Sprzęt do sprzątania i dezynfekcji rozstawiony na zleceniu w budynku",
-  },
-];
-
 const boczne: { z: Zdjecie; slot: number }[] = [
   {
     z: {
-      src: pracownik,
-      alt: "Pracownik z opryskiwaczem idzie korytarzem podczas dezynfekcji",
+      src: dach,
+      alt: "Pracownik w kasku i uprzęży odśnieża dach budynku w Katowicach",
     },
     slot: 0,
   },
   {
     z: {
-      src: szkolenie,
-      alt: "Szkolenie z dezynfekcji: pracownik w kombinezonie obsługuje zamgławiacz",
+      src: rynna,
+      alt: "Czyszczenie zapchanej rynny na dachu kamienicy",
     },
     slot: 1,
   },

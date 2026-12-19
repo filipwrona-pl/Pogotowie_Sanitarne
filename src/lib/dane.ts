@@ -1,6 +1,6 @@
 import type { StaticImageData } from "next/image";
-import dezynsekcjaKorytarz from "@/zdjecia/dezynsekcja-korytarz.jpg";
-import osuszacz from "@/zdjecia/osuszacz-w-piwnicy.jpg";
+import karmnik from "@/zdjecia/karmnik-deratyzacja.jpg";
+import korytarzPoZalaniu from "@/zdjecia/korytarz-po-zalaniu.jpg";
 import workiDoWywozu from "@/zdjecia/worki-do-wywozu.jpg";
 import siatkaNaBalkonie from "@/zdjecia/siatka-na-balkonie.jpg";
 import pustostanPrzed from "@/zdjecia/pustostan-przed.jpg";
@@ -49,8 +49,8 @@ export const grupyUslug: Grupa[] = [
   {
     nazwa: "Sprzątanie specjalistyczne",
     krotko: "Po zgonie, zalaniu i pożarze",
-    zdjecie: osuszacz,
-    alt: "Osuszacz pracujący w zalanej piwnicy",
+    zdjecie: korytarzPoZalaniu,
+    alt: "Korytarz w mieszkaniu po sprzątaniu po zalaniu",
     uslugi: [
       { nazwa: "Sprzątanie po zgonie", slug: "sprzatanie-po-zgonie", opis: "Sprzątanie, dezynfekcja i usunięcie zapachu" },
       { nazwa: "Sprzątanie po zalaniu", slug: "sprzatanie-po-zalaniu", opis: "Usunięcie wody i osuszanie ścian" },
@@ -62,8 +62,8 @@ export const grupyUslug: Grupa[] = [
   {
     nazwa: "Dezynfekcja, dezynsekcja, deratyzacja",
     krotko: "Owady, gryzonie, grzyb",
-    zdjecie: dezynsekcjaKorytarz,
-    alt: "Pracownik z opryskiwaczem na korytarzu budynku",
+    zdjecie: karmnik,
+    alt: "Karmnik deratyzacyjny przy ścianie w piwnicy",
     uslugi: [
       { nazwa: "Dezynfekcja", slug: "dezynfekcja", opis: "Mieszkania, biura i części wspólne" },
       { nazwa: "Dezynsekcja", slug: "dezynsekcja", opis: "Pluskwy, karaluchy, mrówki i inne owady" },

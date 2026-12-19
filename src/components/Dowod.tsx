@@ -2,7 +2,7 @@ import Image from "next/image";
 import { OpinieKaruzela } from "./OpinieKaruzela";
 import { Opowiesc } from "./Opowiesc";
 import { ZdjecieNagle } from "./ZdjecieNagle";
-import mieszkanie from "@/zdjecia/dezynfekcja-mieszkania.jpg";
+import szkolenie from "@/zdjecia/hero-szkolenie.jpg";
 import ekipa from "@/zdjecia/ekipa-przy-aucie.jpg";
 
 export function Dowod() {
@@ -32,8 +32,8 @@ export function Dowod() {
           </div>
           <ZdjecieNagle>
             <Image
-              src={mieszkanie}
-              alt="Pracownik w kombinezonie ochronnym dezynfekuje kanapę w mieszkaniu"
+              src={szkolenie}
+              alt="Szkolenie z dezynfekcji: pracownik w kombinezonie obsługuje zamgławiacz"
               sizes="(min-width: 1280px) 380px, (min-width: 1024px) 320px, 100vw"
               className="aspect-[4/3] h-auto w-full rounded-xl object-cover lg:aspect-[4/5]"
               placeholder="blur"

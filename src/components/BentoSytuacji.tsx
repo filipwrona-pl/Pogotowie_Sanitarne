@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { sytuacje } from "@/lib/dane";
 import zgon from "@/zdjecia/dezynfekcja-korytarza-opryskiwacz.jpg";
 import zalanie from "@/zdjecia/osuszacz-w-piwnicy.jpg";
-import pozar from "@/zdjecia/sprzet-na-zleceniu.jpg";
+import pozar from "@/zdjecia/dezynfekcja-mieszkania.jpg";
 
 // Bento z czterema głównymi usługami (po zgonie, po zalaniu,
 // po pożarze, z ubezpieczenia). Pozostałe sytuacje są w pasku pod spodem.
@@ -29,7 +29,7 @@ const glowne: Record<string, { usluga: string; opis: string; zdjecie: StaticImag
     usluga: "Sprzątanie po\u00a0pożarze",
     opis: "Sprzątamy sadzę i\u00a0usuwamy zapach spalenizny.",
     zdjecie: pozar,
-    kadr: "object-center",
+    kadr: "object-[24%_50%]",
     sizes: "(min-width: 1280px) 304px, (min-width: 1024px) 25vw, 50vw",
     miejsce: "min-h-[230px] lg:min-h-[270px]",
   },
