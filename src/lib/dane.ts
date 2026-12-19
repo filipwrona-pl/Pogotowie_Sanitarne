@@ -215,9 +215,9 @@ export const grupyPytan: { nazwa: string; pytania: Pytanie[] }[] = [
           "Telefon 508 924 141 odbieramy codziennie od 8 do 20, także w weekendy. Do biura dzwoń pod 32 230 92 34 albo 505 847 831. Poza tymi godzinami zostaw numer w formularzu, a oddzwonimy.",
       },
       {
-        pytanie: "Czy przyjeżdżacie poza Śląsk?",
+        pytanie: "Do jakich miast przyjeżdżacie?",
         odpowiedz:
-          "Tak. Przyjeżdżamy do Gliwic, Katowic, Wrocławia i Zakopanego, a zlecenia przyjmujemy też z innych miast w Polsce. Opisz, gdzie i co trzeba zrobić, a powiemy, kiedy możemy być na miejscu.",
+          "Przyjeżdżamy do Gliwic, Katowic, Wrocławia i Zakopanego, a zlecenia przyjmujemy też z innych miast w Polsce. Opisz, gdzie i co trzeba zrobić, a powiemy, kiedy możemy być na miejscu.",
         usluga: "cala-polska",
       },
       {
@@ -239,15 +239,15 @@ export const grupyPytan: { nazwa: string; pytania: Pytanie[] }[] = [
         usluga: "sprzatanie-po-zgonie",
       },
       {
-        pytanie: "Co robicie po zalaniu mieszkania lub piwnicy?",
+        pytanie: "Co obejmuje sprzątanie po zalaniu?",
         odpowiedz:
-          "Usuwamy wodę i osuszamy ściany. Jeśli pojawił się grzyb albo pleśń, zajmiemy się też odgrzybianiem.",
+          "Usuwamy wodę z mieszkania albo piwnicy i osuszamy ściany. Jeśli pojawił się grzyb albo pleśń, zajmiemy się też odgrzybianiem.",
         usluga: "sprzatanie-po-zalaniu",
       },
       {
-        pytanie: "Czy po pożarze usuwacie też zapach spalenizny?",
+        pytanie: "Co obejmuje sprzątanie po pożarze?",
         odpowiedz:
-          "Tak. Sprzątamy sadzę i usuwamy zapach spalenizny. Przy uporczywych zapachach robimy ozonowanie.",
+          "Sprzątamy sadzę i usuwamy zapach spalenizny. Przy uporczywych zapachach robimy ozonowanie.",
         usluga: "sprzatanie-po-pozarze",
       },
       { pytanie: "Czy po sprzątaniu zostaje zapach?", odpowiedz: DO_POTWIERDZENIA, szkic: true },

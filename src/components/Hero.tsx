@@ -30,7 +30,7 @@ export function Hero() {
             </span>{" "}
             <span className="mt-4 block text-[19px] leading-snug tracking-normal text-czern/80 sm:text-[22px]">
               <span className="block animate-opadanie" style={opoznienie(220)}>
-                Gliwice, Katowice, Wrocław, Zakopane i&nbsp;cała Polska
+                Gliwice, Katowice, Wrocław i&nbsp;Zakopane
               </span>
             </span>
           </h1>
@@ -38,9 +38,10 @@ export function Hero() {
             className="mt-5 max-w-[560px] animate-opadanie text-lg text-tekst-2"
             style={opoznienie(300)}
           >
-            Sprzątamy też z ubezpieczenia. Poza tym zajmujemy się dezynfekcją,
-            dezynsekcją, wywozem odpadów i pracami przy budynkach. Firmę
-            prowadzi krajowy konsultant do spraw dezynfekcji funeralnej.
+            Robimy też sprzątanie z&nbsp;ubezpieczenia. Na zlecenia
+            przyjeżdżamy do tych czterech miast i&nbsp;do innych miejsc
+            w&nbsp;Polsce. Firmę prowadzi krajowy konsultant do spraw
+            dezynfekcji funeralnej.
           </p>
 
           <div

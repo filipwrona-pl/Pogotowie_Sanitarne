@@ -52,9 +52,10 @@ export function Obszar() {
               Gdzie działamy
             </h2>
             <p className="mt-5 max-w-[460px] text-lg text-mieta-tekst">
-              Przyjeżdżamy na zlecenia w Gliwicach, Katowicach, Wrocławiu
-              i&nbsp;Zakopanem, a&nbsp;także w&nbsp;pozostałych miastach
-              w&nbsp;Polsce. Szczegóły ustalisz przez telefon.
+              W&nbsp;Gliwicach, Katowicach, Wrocławiu i&nbsp;Zakopanem
+              sprzątamy po zgonach, zalaniach i&nbsp;pożarach, także
+              z&nbsp;ubezpieczenia. Przyjeżdżamy też do innych miast
+              w&nbsp;Polsce.
             </p>
             <PrzyciskOdslon
               href={firma.telefonHref}
@@ -104,9 +105,9 @@ export function Obszar() {
                     />
                     <span className="absolute inset-0 bg-linear-to-t from-czern/85 via-czern/25 to-transparent" />
                   </span>
-                  <span className="relative font-display text-[22px] leading-none font-extrabold tracking-tight whitespace-nowrap xl:text-[30px]">
+                  <h3 className="relative font-display text-[22px] leading-none font-extrabold tracking-tight whitespace-nowrap xl:text-[30px]">
                     {m.nazwa}
-                  </span>
+                  </h3>
                   <span
                     className={`relative grid size-9 shrink-0 place-items-center rounded-full transition-colors duration-500 xl:size-10 ${
                       ten ? "bg-white text-zielony-ciemny" : "bg-white/15"

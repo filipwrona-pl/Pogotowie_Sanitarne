@@ -8,9 +8,10 @@ import pozar from "@/zdjecia/sprzet-na-zleceniu.jpg";
 
 // Bento z czterema głównymi usługami (po zgonie, po zalaniu,
 // po pożarze, z ubezpieczenia). Pozostałe sytuacje są w pasku pod spodem.
-const glowne: Record<string, { usluga: string; zdjecie: StaticImageData; kadr: string; sizes: string; miejsce: string }> = {
+const glowne: Record<string, { usluga: string; opis: string; zdjecie: StaticImageData; kadr: string; sizes: string; miejsce: string }> = {
   zgon: {
     usluga: "Sprzątanie po\u00a0zgonie",
+    opis: "Sprzątamy i\u00a0dezynfekujemy pomieszczenie, a\u00a0potem usuwamy zapach.",
     zdjecie: zgon,
     kadr: "object-[50%_38%]",
     sizes: "(min-width: 1280px) 616px, (min-width: 1024px) 50vw, 100vw",
@@ -18,6 +19,7 @@ const glowne: Record<string, { usluga: string; zdjecie: StaticImageData; kadr: s
   },
   woda: {
     usluga: "Sprzątanie po\u00a0zalaniu",
+    opis: "Usuwamy wodę i\u00a0osuszamy ściany.",
     zdjecie: zalanie,
     kadr: "object-center",
     sizes: "(min-width: 1280px) 304px, (min-width: 1024px) 25vw, 50vw",
@@ -25,6 +27,7 @@ const glowne: Record<string, { usluga: string; zdjecie: StaticImageData; kadr: s
   },
   ogien: {
     usluga: "Sprzątanie po\u00a0pożarze",
+    opis: "Sprzątamy sadzę i\u00a0usuwamy zapach spalenizny.",
     zdjecie: pozar,
     kadr: "object-center",
     sizes: "(min-width: 1280px) 304px, (min-width: 1024px) 25vw, 50vw",
@@ -44,6 +47,7 @@ const KAFEL =
   "group relative flex h-full flex-col justify-end overflow-hidden rounded-xl p-4 sm:p-5";
 const TYTUL =
   "block font-display leading-[1.12] font-extrabold tracking-tight text-balance text-white";
+const USLUGA = "font-sans leading-snug font-semibold tracking-normal text-white";
 
 function Strzalka({ className = "" }: { className?: string }) {
   return (
@@ -79,17 +83,20 @@ export function BentoSytuacji() {
                   {/* przyciemnienie tylko pod napisem */}
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-3/4 bg-linear-to-t from-czern/85 via-czern/70 to-transparent"
+                    className={`absolute inset-x-0 bottom-0 bg-linear-to-t from-czern/85 via-czern/70 to-transparent ${duzy ? "h-3/4" : "h-full sm:h-4/5"}`}
                   />
                   <Strzalka className="absolute top-4 right-4 border-white/40 bg-czern/60" />
-                  <span className="relative">
+                  <div className="relative">
                     <span className={`${TYTUL} ${duzy ? "text-[28px] lg:text-[36px]" : "text-[19px] sm:text-[22px]"}`}>
                       {s.tytul}
                     </span>
-                    <span className={`mt-2 block text-white ${duzy ? "text-base lg:text-lg" : "text-sm sm:text-base"}`}>
+                    <h3 className={`mt-2 ${USLUGA} ${duzy ? "text-base lg:text-lg" : "text-sm sm:text-base"}`}>
                       {g.usluga}
+                    </h3>
+                    <span className={`mt-1 block text-white/85 ${duzy ? "max-w-[420px] text-base" : "text-sm"}`}>
+                      {g.opis}
                     </span>
-                  </span>
+                  </div>
                 </Link>
               </li>
             );
@@ -99,15 +106,18 @@ export function BentoSytuacji() {
             href="/sprzatanie-z-ubezpieczenia"
             className={`${KAFEL} bg-zielony-ciemny transition-colors duration-500 hover:bg-[#005a25]`}
           >
-            <span className="flex items-end justify-between gap-4">
-              <span>
+            <div className="flex items-end justify-between gap-4">
+              <div>
                 <span className={`${TYTUL} text-[24px] lg:text-[28px]`}>Masz ubezpieczenie?</span>
-                <span className="mt-2 block text-base text-white">
-                  Sprzątanie z ubezpieczenia po&nbsp;zgonie, zalaniu i&nbsp;pożarze
+                <h3 className={`mt-2 ${USLUGA} text-base`}>
+                  Sprzątanie z&nbsp;ubezpieczenia po&nbsp;zgonie, zalaniu i&nbsp;pożarze
+                </h3>
+                <span className="mt-1 block text-base text-white/85">
+                  Zadzwoń, a&nbsp;ustalimy, czego potrzebuje Twój ubezpieczyciel.
                 </span>
-              </span>
+              </div>
               <Strzalka className="border-white/40" />
-            </span>
+            </div>
           </Link>
         </li>
       </ul>

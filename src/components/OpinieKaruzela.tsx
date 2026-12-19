@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowUpRight, Star } from "lucide-react";
 import { firma, opinie } from "@/lib/dane";
 import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
@@ -13,10 +13,14 @@ import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
 // i przy ograniczonym ruchu. Myszką można je złapać i przesuwać,
 // palcem przewija się je normalnie.
 const SZYBKOSC = 38; // px na sekundę
+const bezZmian = () => () => {};
 
 export function OpinieKaruzela() {
   const pasek = useRef<HTMLUListElement>(null);
   const napis = useRef<HTMLDivElement>(null);
+  // Kopie listy dochodzą dopiero w przeglądarce; w HTML z serwera każda opinia jest raz.
+  const wPrzegladarce = useSyncExternalStore(bezZmian, () => true, () => false);
+  const lista = wPrzegladarce ? [...opinie, ...opinie, ...opinie] : opinie;
   const [wstrzymane, setWstrzymane] = useState(false);
   const [widoczny, setWidoczny] = useState(false);
   const [ograniczonyRuch, setOgraniczonyRuch] = useState(false);
@@ -129,7 +133,7 @@ export function OpinieKaruzela() {
     window.addEventListener("resize", ustaw);
     return () => window.removeEventListener("resize", ustaw);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [wPrzegladarce]);
 
   // Łapanie myszką: przeciąganie przesuwa pasek w prawo i w lewo.
   const naChwyt = (e: React.PointerEvent<HTMLUListElement>) => {
@@ -172,9 +176,10 @@ export function OpinieKaruzela() {
             <span key={kopia} className="flex shrink-0 items-center">
               {[0, 1, 2].map((i) => (
                 <span key={i} className="flex items-center">
-                  <span className="font-display text-[56px] leading-[1.15] tracking-[-0.02em] whitespace-nowrap sm:text-[88px] lg:text-[120px]">
-                    Opinie klientów z Fixly
-                  </span>
+                  <span
+                    data-napis="Opinie klientów z Fixly"
+                    className="font-display text-[56px] leading-[1.15] tracking-[-0.02em] whitespace-nowrap before:content-[attr(data-napis)] sm:text-[88px] lg:text-[120px]"
+                  />
                   <Star className="mx-6 size-8 shrink-0 fill-zielony text-zielony sm:mx-10 sm:size-12" />
                 </span>
               ))}
@@ -208,11 +213,13 @@ export function OpinieKaruzela() {
         onTouchEnd={() => window.setTimeout(() => setWstrzymane(false), 2500)}
         className={`relative left-1/2 mt-10 flex w-screen -translate-x-1/2 gap-5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:px-[max(32px,calc((100vw-1240px)/2+32px))] [&::-webkit-scrollbar]:hidden ${lapie ? "cursor-grabbing select-none" : "cursor-grab"}`}
       >
-        {[...opinie, ...opinie, ...opinie].map((o, i) => (
+        {lista.map((o, i) => (
           <li
             key={`${i}-${o.autor}-${o.miasto}`}
             aria-hidden={
-              i < opinie.length || i >= 2 * opinie.length || undefined
+              (wPrzegladarce &&
+                (i < opinie.length || i >= 2 * opinie.length)) ||
+              undefined
             }
             className="flex w-[82vw] max-w-[380px] shrink-0 flex-col rounded-xl border border-linia bg-karta p-6 sm:w-[360px] lg:w-[380px]"
           >
