@@ -1,0 +1,1388 @@
+@import "tailwindcss" source(none);
+/* klasy szukamy tylko w kodzie strony */
+@source "../";
+
+/* niskie ekrany komputerów: stopka się zagęszcza, żeby zmieścić się w całości */
+@custom-variant niski (@media (min-width: 64rem) and (max-height: 939px));
+
+@theme {
+  --color-tlo: #fafaf7;
+  --color-tlo-2: #f0f1ec;
+  --color-karta: #ffffff;
+  --color-czern: #0d100e;
+  --color-tekst-2: #4a524d;
+  --color-tekst-3: #6b726d;
+  /* ramki półprzezroczyste: dobrze leżą na każdym tle */
+  --color-linia: rgb(13 16 14 / 0.09);
+  --color-linia-2: rgb(13 16 14 / 0.16);
+  --color-ramka-pola: #8a918c;
+  --color-zielony: #00872f;
+  --color-zielony-hover: #006f26;
+  --color-zielony-ciemny: #004d20;
+  --color-zielony-glebia: #003d19;
+  --color-mieta: #e6f3ea;
+  --color-mieta-hover: #d5eadc;
+  --color-mieta-tlo: #eef6f0;
+  --color-mieta-tekst: #bfe3cb;
+  --color-czerwony: #e30613;
+  --color-czerwony-hover: #c1050f;
+  --color-blad: #a8150e;
+  --color-na-czarnym: #b4bbb6;
+  --color-linia-czarna: rgb(255 255 255 / 0.12);
+  --color-zielony-na-czarnym: #3dcb6e;
+
+  --font-display: var(--font-rh-display), system-ui, sans-serif;
+  --font-sans: var(--font-rh-text), system-ui, sans-serif;
+
+  --shadow-miekki: 0 1px 2px rgb(13 16 14 / 0.04), 0 4px 10px rgb(13 16 14 / 0.04), 0 16px 36px rgb(13 16 14 / 0.07);
+  --shadow-panel: 0 1px 2px rgb(13 16 14 / 0.04), 0 12px 24px rgb(13 16 14 / 0.06), 0 32px 64px rgb(13 16 14 / 0.08);
+  --ease-miekki: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ruch: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-wejscie: wejscie 700ms var(--ease-miekki) both;
+  --animate-maska: maska 900ms var(--ease-miekki) both;
+  --animate-zdjecie: zdjecie 1100ms var(--ease-miekki) both;
+  --animate-opadanie: opadanie 850ms ease-out both;
+  --animate-wjazd-rog: wjazd-rog 520ms var(--ease-miekki) both;
+  --animate-opadanie-zdjecie: opadanie-zdjecie 1000ms ease-out both;
+  --animate-puls: puls 600ms var(--ease-miekki) both;
+  --animate-potrzasniecie: potrzasniecie 360ms var(--ease-miekki);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--color-tlo);
+    color: var(--color-czern);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-mieta-hover);
+    color: var(--color-zielony-glebia);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-zielony);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  [id] {
+    scroll-margin-top: 88px;
+  }
+  .liczby {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 32px;
+    }
+  }
+
+  /* Przyciski: miękkie uniesienie przy najechaniu, wciśnięcie przy kliknięciu */
+  .przycisk {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+    transition:
+      background-color 250ms var(--ease-miekki),
+      box-shadow 300ms var(--ease-miekki),
+      transform 250ms var(--ease-miekki);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .przycisk svg {
+    transition: transform 400ms var(--ease-miekki);
+  }
+  @media (hover: hover) {
+    .przycisk:hover {
+      transform: translateY(-1px);
+    }
+  }
+  .przycisk:active {
+    transform: scale(0.97);
+    transition-duration: 100ms;
+  }
+  .przycisk-alarm {
+    background: var(--color-czerwony);
+    color: #fff;
+    box-shadow: 0 1px 2px rgb(227 6 19 / 0.2), 0 4px 12px rgb(227 6 19 / 0.12);
+  }
+  @media (hover: hover) {
+    .przycisk-alarm:hover {
+      background: var(--color-czerwony-hover);
+      box-shadow: 0 2px 4px rgb(227 6 19 / 0.2), 0 10px 24px rgb(227 6 19 / 0.22);
+    }
+    .przycisk-alarm:hover svg {
+      transform: rotate(-12deg) scale(1.08);
+    }
+  }
+  .przycisk-mieta {
+    background: var(--color-mieta);
+    color: var(--color-zielony-ciemny);
+    box-shadow: inset 0 0 0 1px rgb(0 77 32 / 0.08);
+  }
+  @media (hover: hover) {
+    .przycisk-mieta:hover {
+      background: var(--color-mieta-hover);
+      box-shadow: inset 0 0 0 1px rgb(0 77 32 / 0.14), 0 8px 20px rgb(0 77 32 / 0.1);
+    }
+    .przycisk-mieta:hover svg {
+      transform: translateX(3px);
+    }
+  }
+  /* Drugi przycisk obok czerwonego telefonu: neutralny obrys, bez koloru */
+  .przycisk-obrys {
+    background: transparent;
+    color: var(--color-czern);
+    box-shadow: inset 0 0 0 1.5px rgb(13 16 14 / 0.22);
+  }
+  @media (hover: hover) {
+    .przycisk-obrys:hover {
+      background: #fff;
+      box-shadow: inset 0 0 0 1.5px var(--color-czern), 0 8px 20px rgb(13 16 14 / 0.08);
+    }
+    .przycisk-obrys:hover svg {
+      transform: translateX(3px);
+    }
+  }
+  .przycisk-zielony {
+    background: var(--color-zielony);
+    color: #fff;
+    box-shadow: 0 1px 2px rgb(0 135 47 / 0.2), 0 4px 12px rgb(0 135 47 / 0.14);
+  }
+  @media (hover: hover) {
+    .przycisk-zielony:hover {
+      background: var(--color-zielony-hover);
+      box-shadow: 0 2px 4px rgb(0 135 47 / 0.2), 0 10px 24px rgb(0 135 47 / 0.22);
+    }
+  }
+  .przycisk-jasny {
+    background: #fff;
+    color: var(--color-zielony-ciemny);
+  }
+  @media (hover: hover) {
+    .przycisk-jasny:hover {
+      background: var(--color-mieta);
+      box-shadow: 0 10px 24px rgb(0 0 0 / 0.18);
+    }
+    .przycisk-jasny:hover svg {
+      transform: translateX(3px);
+    }
+  }
+
+  /* Klikalne karty */
+  .karta-link {
+    transition:
+      transform 400ms var(--ease-miekki),
+      box-shadow 400ms var(--ease-miekki),
+      border-color 400ms var(--ease-miekki),
+      background-color 400ms var(--ease-miekki);
+  }
+  @media (hover: hover) {
+    .karta-link:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-miekki);
+      border-color: var(--color-linia-2);
+    }
+  }
+  .karta-link:active {
+    transform: translateY(-1px) scale(0.99);
+    transition-duration: 120ms;
+  }
+
+  .zdjecie-zoom img {
+    transition: transform 900ms var(--ease-miekki);
+  }
+  @media (hover: hover) {
+    .zdjecie-zoom:hover img,
+    .group:hover .zdjecie-zoom img {
+      transform: scale(1.04);
+    }
+  }
+
+  /* Podkreślenie rysowane od lewej, chowane w prawo */
+  .podkreslenie {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1.5px;
+    background-position: 100% 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 1px;
+    transition: background-size 450ms var(--ease-miekki);
+  }
+  .podkreslenie:hover,
+  .group:hover .podkreslenie,
+  a:focus-visible .podkreslenie {
+    background-size: 100% 1.5px;
+    background-position: 0 100%;
+  }
+
+  /* Strzałka idąca za kursorem */
+  .strzalka {
+    transition: transform 400ms var(--ease-miekki);
+  }
+  @media (hover: hover) {
+    .group:hover .strzalka {
+      transform: translateX(4px);
+    }
+    .group:hover .strzalka-ukos {
+      transform: translate(3px, -3px);
+    }
+  }
+
+  /* Jedna wielkość nagłówka (h2) we wszystkich sekcjach. Nie nadpisywać w komponentach. */
+  .naglowek-sekcji {
+    font-size: 36px;
+    line-height: 1.06;
+  }
+  @media (min-width: 640px) {
+    .naglowek-sekcji {
+      font-size: 46px;
+    }
+  }
+  @media (min-width: 1280px) {
+    .naglowek-sekcji {
+      font-size: 56px;
+    }
+  }
+
+  /* Stopka: duża nazwa firmy na szerokość treści (na telefonie w dwóch linijkach).
+     Wielkość liczona od szerokości kolumny, żeby napis kończył się równo z prawą krawędzią. */
+  .stopka-nazwa {
+    container-type: inline-size;
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .stopka-nazwa > span {
+    display: block;
+    font-size: 20cqw;
+    line-height: 0.98;
+    margin-left: -0.047em;
+  }
+  @media (min-width: 768px) {
+    .stopka-nazwa > span {
+      font-size: 10.23cqw;
+    }
+  }
+
+  /* „Gdzie działamy”: plan mapy Polski, wyśrodkowany w punkcie left/top.
+     --s, --tx i --ty ustawia MapaRozciagnieta.tsx przy wskazanym mieście. */
+  .mapa-plan {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 330px;
+    aspect-ratio: 105 / 100;
+    transform-origin: 0 0;
+    transform: translate(var(--tx), var(--ty)) scale(var(--s));
+    transition: transform 1200ms var(--ease-miekki);
+  }
+  /* Napisy i kropki zachowują wielkość przy przybliżeniu */
+  .mapa-stale {
+    position: absolute;
+    transform-origin: 0 0;
+    transform: scale(calc(1 / var(--s)));
+    transition: transform 1200ms var(--ease-miekki);
+  }
+  /* „Cała Polska”: miękka poświata wokół granicy, która wolno oddycha, i biegnące po niej światło */
+  .granica {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 900ms var(--ease-miekki);
+  }
+  .granica-swieci {
+    opacity: 1;
+  }
+  .granica svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .granica-poswiata {
+    stroke: #6ff0a0;
+    stroke-width: 2.2;
+    filter: blur(9px);
+  }
+  .granica-linia {
+    stroke: #c9f5d8;
+    stroke-opacity: 0.75;
+    stroke-width: 0.26;
+  }
+  .granica-swiatlo {
+    stroke: #fff;
+    stroke-width: 0.6;
+    stroke-dasharray: 9 41;
+    filter: blur(1.5px);
+  }
+  .granica-swieci .granica-poswiata {
+    animation: granica-oddech 3.6s ease-in-out infinite alternate;
+  }
+  .granica-swieci .granica-swiatlo {
+    animation: granica-bieg 9s linear infinite;
+  }
+  @keyframes granica-oddech {
+    from {
+      opacity: 0.55;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes granica-bieg {
+    to {
+      stroke-dashoffset: -50;
+    }
+  }
+  @media (min-width: 640px) {
+    .mapa-plan {
+      width: 420px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .mapa-plan {
+      left: 72%;
+      width: 480px;
+    }
+  }
+  @media (min-width: 1280px) {
+    .mapa-plan {
+      left: 60%;
+      width: 520px;
+    }
+  }
+  /* Ta sama mapa w menu „Miasta”: na środku ramki */
+  .mapa-plan.mapa-plan-menu {
+    left: 50%;
+    width: 365px;
+  }
+  /* Zdjęcie auta na karcie: otwiera się kołem od kursora */
+  .karta-auto {
+    position: absolute;
+    inset: 0;
+    clip-path: circle(0 at var(--kx, 50%) var(--ky, 50%));
+    transition: clip-path 700ms var(--ease-miekki);
+  }
+  .karta-auto-widac {
+    clip-path: circle(150% at var(--kx, 50%) var(--ky, 50%));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .karta-auto,
+    .mapa-plan,
+    .mapa-stale {
+      transition: none;
+    }
+    .granica-swieci .granica-poswiata {
+      animation: none;
+    }
+    .granica-swiatlo {
+      display: none;
+    }
+  }
+
+  /* Pole formularza */
+  .pole {
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    border-radius: 8px;
+    border: 1px solid var(--color-ramka-pola);
+    background: #fff;
+    padding: 12px 16px;
+    font-size: 17px;
+    outline: none;
+    transition:
+      border-color 250ms var(--ease-miekki),
+      box-shadow 250ms var(--ease-miekki);
+  }
+  @media (hover: hover) {
+    .pole:hover {
+      border-color: var(--color-tekst-2);
+    }
+  }
+  .pole:focus {
+    border-color: var(--color-zielony);
+    box-shadow: 0 0 0 4px rgb(0 135 47 / 0.14);
+  }
+  .pole[aria-invalid="true"] {
+    border-color: var(--color-blad);
+    box-shadow: 0 0 0 4px rgb(168 21 14 / 0.1);
+  }
+}
+
+/* Wejście pierwszego ekranu: raz, po wczytaniu */
+@keyframes pojaw-status {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes wejscie {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+/* Wejście hero: elementy pierwszego ekranu spadają z góry z miękkim odbiciem.
+   Treść jest od razu w kodzie strony, telefon działa od pierwszej chwili. */
+/* Szybka seria zdjęć w pasie pod hero: każde wjeżdża od dolnego lewego rogu. */
+@keyframes wjazd-rog {
+  from {
+    clip-path: inset(100% 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes opadanie {
+  0% {
+    opacity: 0;
+    transform: translateY(-48px);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(6px);
+  }
+  78% {
+    transform: translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes opadanie-zdjecie {
+  0% {
+    opacity: 0;
+    transform: translateY(-72px) scale(0.97);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(8px) scale(1);
+  }
+  78% {
+    transform: translateY(-3px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes maska {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes zdjecie {
+  from {
+    clip-path: inset(12% 0 0 0 round 12px);
+    transform: scale(1.06);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 12px);
+    transform: none;
+  }
+}
+@keyframes puls {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes potrzasniecie {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-2px);
+  }
+}
+@keyframes kreska {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Pojawianie przy przewijaniu (Pojawianie.tsx). Poza warstwami, żeby wygrywało z klasami Tailwinda. */
+.pojaw-start {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.pojaw-wejscie {
+  transition:
+    opacity 600ms var(--ease-miekki),
+    transform 700ms var(--ease-miekki) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+
+/* Preloader: widoczny tylko przy pierwszym wejściu w sesji (atrybut ustawia
+   skrypt w Wstep.tsx przed pierwszym malowaniem). Pod nim animacje hero czekają. */
+.wstep {
+  display: none;
+}
+html[data-wstep] .wstep,
+html[data-wstep-trwa] .wstep {
+  display: block;
+}
+.wstep-ramka {
+  opacity: 0;
+}
+/* Zdjęcia w ramce przeskakują dopiero, gdy skrypt ustawi ramkę (klasa .gra). */
+.wstep.gra .wstep-klatka {
+  animation: wjazd-rog 440ms var(--ease-miekki) both;
+  animation-delay: var(--d);
+}
+html[data-wstep] main .animate-opadanie,
+html[data-wstep] main .animate-opadanie-zdjecie {
+  animation-play-state: paused;
+}
+html[data-wstep] main .animate-wjazd-rog,
+html[data-wstep-byl] main .animate-wjazd-rog {
+  animation: none;
+}
+/* Po preloaderze środkowe zdjęcie pasa nie spada (ląduje w nim ramka), a boczne
+   rozsuwają się spod niego na swoje miejsca. */
+html[data-wstep-byl] main [data-srodek] {
+  animation: none;
+}
+html[data-wstep-trwa] main [data-srodek] {
+  visibility: hidden;
+}
+html[data-wstep] main [data-bok] {
+  opacity: 0;
+}
+html[data-wstep-byl] main [data-bok] {
+  animation: rozsun 1100ms var(--ease-miekki) backwards;
+  animation-delay: var(--dl);
+}
+@keyframes rozsun {
+  from {
+    opacity: 0;
+    transform: translateX(var(--od)) scale(0.94);
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Podczas preloadera nagłówka nie ma, na środku jest tylko logo i zdjęcia.
+   Logo z preloadera leci na swoje miejsce, a nagłówek pojawia się pod nim (przenikanie). */
+html [data-naglowek] {
+  transition:
+    opacity 600ms var(--ease-miekki),
+    transform 800ms var(--ease-miekki),
+    box-shadow 500ms var(--ease-miekki);
+}
+html[data-wstep] [data-naglowek],
+html[data-wstep-trwa] [data-naglowek] {
+  opacity: 0;
+  pointer-events: none;
+}
+/* Przy stopce nagłówek odjeżdża do góry; wraca, gdy ktoś wejdzie do niego klawiaturą. */
+html [data-naglowek][data-schowany]:not(:has(:focus-visible)) {
+  opacity: 0;
+  transform: translateY(calc(-100% - 16px));
+  pointer-events: none;
+}
+.wstep-logo {
+  animation: wstep-logo 700ms var(--ease-miekki) 80ms both;
+}
+@keyframes wstep-logo {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+/* Nagłówek: przydymione szkło. Strona prześwituje
+   przez rozmycie, delikatne ziarno i jasna krawędź u góry dają fakturę. */
+.wyspa-szklo {
+  background-color: rgb(13 16 14 / 0.95);
+  background-image: linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.035),
+    rgb(255 255 255 / 0) 36px
+  );
+  border: 1px solid rgb(255 255 255 / 0.06);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+}
+.wyspa-szklo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* Mega menu: elementy panelu wchodzą kolejno przy otwarciu. */
+@keyframes menu-wejscie {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.menu-wejscie {
+  animation: menu-wejscie 520ms var(--ease-miekki) both;
+  animation-delay: var(--d, 0ms);
+}
+/* Ukryty panel nie gra; po wskazaniu animacja startuje od nowa. */
+#panel-uslugi:not([data-aktywny]) .menu-wejscie,
+#panel-miasta:not([data-aktywny]) .menu-wejscie {
+  animation: none;
+}
+
+/* Przycisk z wysuwaną ikoną.
+   Zwykle sam napis na środku; po najechaniu napis odsuwa się w lewo, a z prawej wyrasta
+   kafelek z ikoną. Szerokość się nie zmienia, więc nic obok nie skacze. Na telefonie
+   (bez najechania) ikona widać od razu. */
+.odslon {
+  --o-h: 56px;
+  --o-ik: 44px;
+  --o-pad: 22px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--o-h);
+  padding-inline: calc(var(--o-pad) + var(--o-ik) / 2 + 3px);
+  border-radius: 8px;
+  overflow: hidden;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition:
+    transform 250ms var(--ease-miekki),
+    background-color 300ms var(--ease-miekki),
+    box-shadow 300ms var(--ease-miekki);
+  -webkit-tap-highlight-color: transparent;
+}
+.odslon-maly {
+  --o-h: 46px;
+  --o-ik: 34px;
+  --o-pad: 18px;
+  font-size: 16px;
+}
+.odslon-tekst {
+  transition: transform 550ms var(--ease-miekki);
+}
+.odslon-ikona {
+  position: absolute;
+  top: 50%;
+  right: calc((var(--o-h) - var(--o-ik)) / 2);
+  width: var(--o-ik);
+  height: var(--o-ik);
+  margin-top: calc(var(--o-ik) / -2);
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  opacity: 0;
+  transform: translateX(10px) scale(0.4);
+  transition:
+    transform 550ms var(--ease-miekki),
+    opacity 300ms var(--ease-miekki);
+}
+.odslon-ikona svg {
+  width: 18px;
+  height: 18px;
+}
+.odslon:hover .odslon-tekst,
+.odslon:focus-visible .odslon-tekst {
+  transform: translateX(calc(var(--o-ik) / -2 - 3px));
+}
+.odslon:hover .odslon-ikona,
+.odslon:focus-visible .odslon-ikona {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: none) {
+  .odslon .odslon-tekst {
+    transform: translateX(calc(var(--o-ik) / -2 - 3px));
+  }
+  .odslon .odslon-ikona {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (hover: hover) {
+  .odslon:hover {
+    transform: translateY(-1px);
+  }
+}
+.odslon:active {
+  transform: scale(0.97);
+  transition-duration: 100ms;
+}
+.odslon:focus-visible {
+  outline: 2px solid var(--color-zielony);
+  outline-offset: 3px;
+}
+
+/* Telefon: zawsze czerwony, w kafelku biała słuchawka na ciemniejszej czerwieni. */
+.odslon-alarm {
+  background: var(--color-czerwony);
+  color: #fff;
+  box-shadow: 0 1px 2px rgb(227 6 19 / 0.2), 0 4px 12px rgb(227 6 19 / 0.12);
+}
+.odslon-alarm .odslon-ikona {
+  background: #fff;
+  color: var(--color-czerwony);
+}
+@media (hover: hover) {
+  .odslon-alarm:hover {
+    background: var(--color-czerwony-hover);
+    box-shadow: 0 2px 4px rgb(227 6 19 / 0.2), 0 10px 24px rgb(227 6 19 / 0.22);
+  }
+}
+
+/* Drugi przycisk: neutralny obrys, kafelek czarny ze strzałką. */
+.odslon-obrys {
+  color: var(--color-czern);
+  box-shadow: inset 0 0 0 1.5px rgb(13 16 14 / 0.22);
+}
+.odslon-obrys .odslon-ikona {
+  background: var(--color-czern);
+  color: #fff;
+}
+@media (hover: hover) {
+  .odslon-obrys:hover {
+    background: #fff;
+    box-shadow: inset 0 0 0 1.5px var(--color-czern), 0 8px 20px rgb(13 16 14 / 0.08);
+  }
+}
+
+/* Wysłanie formularza: zielony, biały kafelek z zieloną strzałką. */
+.odslon-zielony {
+  --o-ik-kolor-cel: var(--color-zielony);
+  --o-ik-ruch: none;
+  background: var(--color-zielony);
+  color: #fff;
+}
+@media (hover: hover) {
+  .odslon-zielony:hover {
+    background: var(--color-zielony-hover);
+    box-shadow: 0 10px 24px rgb(0 135 47 / 0.2);
+  }
+}
+
+/* Wariant z ikoną na starcie: ikona widoczna od początku po lewej napisu,
+   bez kafelka. Po najechaniu ucieka w lewo za krawędź przycisku, a z prawej wjeżdża jej
+   kopia i ląduje w kafelku; napis odsuwa się w lewo. Po zjechaniu kursorem odwrotnie.
+   Szerokość przycisku się nie zmienia. */
+.odslon-lewo {
+  --o-sv: 18px;
+  --o-brzeg: calc((var(--o-h) - var(--o-ik)) / 2);
+  --o-pl: calc(var(--o-pad) + var(--o-sv) + 10px);
+  --o-pp: calc(var(--o-brzeg) + var(--o-ik) + 12px - (var(--o-pl) - var(--o-pad)));
+  justify-content: flex-start;
+  padding-left: var(--o-pl);
+  padding-right: var(--o-pp);
+}
+.odslon-lewo.odslon-maly {
+  --o-sv: 16px;
+}
+.odslon-ikona-start {
+  position: absolute;
+  top: 50%;
+  left: var(--o-pad);
+  width: var(--o-sv);
+  height: var(--o-sv);
+  margin-top: calc(var(--o-sv) / -2);
+  color: var(--o-ik-kolor, #fff);
+  transition:
+    transform 420ms cubic-bezier(0.55, 0, 0.75, 0.2),
+    opacity 300ms var(--ease-miekki) 80ms;
+}
+.odslon-ikona-start svg {
+  width: 100%;
+  height: 100%;
+}
+.odslon-lewo:hover .odslon-ikona-start,
+.odslon-lewo:focus-visible .odslon-ikona-start {
+  transform: translateX(calc(-1 * (var(--o-pad) + var(--o-sv) + 6px)));
+  opacity: 0;
+}
+/* Kopia ikony w kafelku z prawej: czeka za prawą krawędzią. */
+.odslon-lewo .odslon-ikona {
+  opacity: 1;
+  transform: none;
+  background: transparent;
+  color: var(--o-ik-kolor-cel, var(--color-czerwony));
+  isolation: isolate;
+  transition: none;
+}
+.odslon-lewo .odslon-ikona::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 6px;
+  background: var(--o-kafel, #fff);
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    transform 300ms var(--ease-miekki),
+    opacity 200ms var(--ease-miekki);
+}
+.odslon-lewo .odslon-ikona svg {
+  width: var(--o-sv);
+  height: var(--o-sv);
+  transform: translateX(calc(var(--o-ik) + var(--o-brzeg) + 8px));
+  transition: transform 300ms cubic-bezier(0.55, 0, 0.75, 0.2);
+}
+.odslon-lewo:hover .odslon-ikona::before,
+.odslon-lewo:focus-visible .odslon-ikona::before {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 500ms var(--ease-miekki) 180ms,
+    opacity 250ms var(--ease-miekki) 180ms;
+}
+.odslon-lewo:hover .odslon-ikona svg,
+.odslon-lewo:focus-visible .odslon-ikona svg {
+  transform: var(--o-ik-ruch, rotate(-12deg));
+  transition: transform 600ms var(--ease-miekki) 220ms;
+}
+.odslon-lewo:hover .odslon-tekst,
+.odslon-lewo:focus-visible .odslon-tekst {
+  transform: translateX(calc(var(--o-pad) - var(--o-pl)));
+}
+/* Telefon (bez najechania): od razu stan końcowy, jak po najechaniu. */
+@media (hover: none) {
+  .odslon-lewo {
+    justify-content: center;
+    padding-inline: calc(var(--o-pad) + var(--o-ik) / 2 + 3px);
+  }
+  .odslon-lewo .odslon-tekst {
+    transform: translateX(calc(var(--o-ik) / -2 - 3px));
+  }
+  .odslon-lewo .odslon-ikona-start {
+    display: none;
+  }
+  .odslon-lewo .odslon-ikona::before {
+    opacity: 1;
+    transform: none;
+  }
+  .odslon-lewo .odslon-ikona svg {
+    transform: none;
+  }
+}
+
+/* Strzałka w „Poproś o wycenę”: ten sam ruch, czarna strzałka, czarny kafelek. */
+.odslon-obrys.odslon-lewo {
+  --o-ik-kolor: var(--color-czern);
+  --o-kafel: var(--color-czern);
+  --o-ik-kolor-cel: #fff;
+  --o-ik-ruch: none;
+}
+
+/* Na czarnym tle: biały, z czarnym kafelkiem. */
+.odslon-jasny {
+  --o-ik-kolor: var(--color-czern);
+  --o-kafel: var(--color-czern);
+  --o-ik-kolor-cel: #fff;
+  --o-ik-ruch: none;
+  background: var(--color-tlo);
+  color: var(--color-czern);
+}
+
+/* Ekrany formularza: stary odpływa i lekko się rozmywa, nowy w tym czasie już wpływa. */
+.ekran {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition:
+    opacity 600ms var(--ease-miekki) 140ms,
+    transform 800ms var(--ease-miekki) 80ms,
+    filter 600ms var(--ease-miekki) 100ms;
+}
+.ekran-przed,
+.ekran-po {
+  visibility: hidden;
+  opacity: 0;
+  filter: blur(6px);
+  transform: translate3d(28px, 0, 0);
+  transition:
+    opacity 320ms ease-out,
+    transform 600ms var(--ease-miekki),
+    filter 320ms ease-out,
+    visibility 0s 600ms;
+}
+.ekran-przed {
+  transform: translate3d(-28px, 0, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ekran,
+  .ekran-przed,
+  .ekran-po {
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
+
+/* Kopiowanie (Kopiuj.tsx): dymek wypływa z przycisku i odrywa się jak kropla. */
+.plyn {
+  --p: 36px;
+  --p-tlo: #262b28;
+  --p-odstep: 10px;
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+}
+.plyn-duzy {
+  --p: 48px;
+  width: 56px;
+  height: 56px;
+}
+.plyn:hover,
+.plyn:focus-within {
+  z-index: 10;
+}
+.plyn > button {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border-radius: 999px;
+  color: var(--color-na-czarnym);
+  transition:
+    color 300ms var(--ease-miekki),
+    transform 300ms var(--ease-miekki);
+}
+.plyn > button:active {
+  transform: scale(0.9);
+}
+.plyn > button svg {
+  grid-area: 1 / 1;
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+  filter: blur(3px);
+  transform: scale(0.4);
+  transition:
+    opacity 300ms var(--ease-miekki),
+    filter 300ms var(--ease-miekki),
+    transform 450ms var(--ease-miekki);
+}
+.plyn-duzy > button svg {
+  width: 19px;
+  height: 19px;
+}
+.plyn > button svg[data-widoczny="true"] {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+.plyn > button svg:last-child {
+  color: var(--color-zielony-na-czarnym);
+}
+/* Małe przyciski przy numerach i mailach: w spoczynku sama cicha ikona, kółko i dymek dopiero
+   pod kursorem. */
+.plyn:not(.plyn-duzy) > .plyn-ksztalt {
+  opacity: 0;
+  transition: opacity 250ms var(--ease-miekki);
+}
+.plyn:is(:hover, [data-stan="skopiowano"], [data-stan="blad"], :has(button:focus-visible))
+  > .plyn-ksztalt {
+  opacity: 1;
+}
+/* Obszar filtra musi objąć także dymek nad przyciskiem. */
+.plyn-ksztalt {
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  width: 200px;
+  height: 130px;
+  margin-left: -100px;
+  pointer-events: none;
+  filter: url(#plyn);
+}
+.plyn-kolo,
+.plyn-dymek {
+  position: absolute;
+  left: 50%;
+  background: var(--p-tlo);
+}
+.plyn-kolo {
+  bottom: calc(12px + (44px - var(--p)) / 2);
+  width: var(--p);
+  height: var(--p);
+  margin-left: calc(var(--p) / -2);
+  border-radius: 999px;
+  transition: transform 600ms var(--ease-miekki);
+}
+.plyn-duzy .plyn-kolo {
+  bottom: calc(12px + (56px - var(--p)) / 2);
+}
+.plyn-dymek,
+.plyn-napis {
+  display: grid;
+  height: 36px;
+  padding-inline: 14px;
+  place-items: center;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.plyn-dymek > span,
+.plyn-napis > span {
+  grid-area: 1 / 1;
+}
+.plyn-dymek {
+  bottom: calc(12px + 44px + var(--p-odstep) - 4px);
+  color: transparent;
+  transform: translate(-50%, 46px) scale(0.3, 0.7);
+  transition: transform 450ms var(--ease-miekki);
+}
+.plyn-napis {
+  position: absolute;
+  bottom: calc(44px + var(--p-odstep) - 4px);
+  left: 50%;
+  color: #fff;
+  pointer-events: none;
+  opacity: 0;
+  filter: blur(6px);
+  transform: translate(-50%, 24px) scale(0.8);
+  transition:
+    opacity 160ms ease-out,
+    filter 200ms ease-out,
+    transform 450ms var(--ease-miekki);
+}
+.plyn-duzy .plyn-dymek {
+  bottom: calc(12px + 56px + var(--p-odstep) - 4px);
+}
+.plyn-duzy .plyn-napis {
+  bottom: calc(56px + var(--p-odstep) - 4px);
+}
+.plyn-napis > span {
+  opacity: 0;
+  filter: blur(4px);
+  transition:
+    opacity 250ms ease-out,
+    filter 250ms ease-out;
+}
+.plyn-napis > span[data-widoczny="true"] {
+  opacity: 1;
+  filter: none;
+}
+/* Otwarty: kursor, klawiatura albo chwila po skopiowaniu (także na telefonie). */
+.plyn:is([data-stan="skopiowano"], [data-stan="blad"], :has(button:focus-visible)) .plyn-dymek {
+  transform: translate(-50%, 0);
+  transition: transform 750ms cubic-bezier(0.3, 1.45, 0.5, 1);
+}
+.plyn:is([data-stan="skopiowano"], [data-stan="blad"], :has(button:focus-visible)) .plyn-napis {
+  opacity: 1;
+  filter: none;
+  transform: translate(-50%, 0);
+  transition:
+    opacity 300ms ease-out 140ms,
+    filter 350ms ease-out 140ms,
+    transform 750ms cubic-bezier(0.3, 1.45, 0.5, 1);
+}
+@media (hover: hover) {
+  .plyn:hover > button {
+    color: #fff;
+  }
+  .plyn:hover .plyn-kolo {
+    transform: scale(1.06);
+  }
+  .plyn:hover .plyn-dymek {
+    transform: translate(-50%, 0);
+    transition: transform 750ms cubic-bezier(0.3, 1.45, 0.5, 1);
+  }
+  .plyn:hover .plyn-napis {
+    opacity: 1;
+    filter: none;
+    transform: translate(-50%, 0);
+    transition:
+      opacity 300ms ease-out 140ms,
+      filter 350ms ease-out 140ms,
+      transform 750ms cubic-bezier(0.3, 1.45, 0.5, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plyn *,
+  .plyn:hover .plyn-dymek,
+  .plyn:hover .plyn-napis {
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* Boczne zdjęcia pasa: animacja wejścia nie może po końcu trzymać pełnej widoczności,
+   bo wtedy przy przewijaniu odjeżdżają, ale nie gasną (zostają ich brzegi po bokach). */
+main [data-bok].animate-opadanie-zdjecie {
+  animation-fill-mode: backwards;
+}
+
+/* Opinie: duży napis; przesuwa go przewijanie (OpinieKaruzela.tsx). */
+.napis-przesuw {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+/* Tła sekcji Realizacje (czarne) i Usługi (miętowe). */
+.tlo-realizacje {
+  background: var(--color-czern);
+}
+.tlo-uslugi {
+  background: var(--color-mieta-tlo);
+}
+/* Nad czarną sekcją nagłówek dostaje wyraźniejszą jasną obwódkę, żeby się nie zlewał. */
+.wyspa-szklo {
+  transition: border-color 400ms var(--ease-miekki);
+}
+html[data-tlo-ciemne] .wyspa-szklo {
+  border-color: rgb(255 255 255 / 0.16);
+}
+
+/* Nachodzenie Realizacji na opinie (Nachodzenie.tsx), tylko na komputerze. Wokół
+   cofających się opinii widać czarne tło opakowania. */
+[data-nachodzenie] {
+  background: var(--color-czern);
+}
+[data-nachodzenie] > #o-firmie {
+  position: sticky;
+  top: var(--n-gora, 0px);
+  background: var(--color-tlo);
+  overflow: clip;
+}
+[data-nachodzenie] > #o-firmie::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-czern);
+  opacity: var(--n-ciemno, 0);
+  pointer-events: none;
+}
+[data-nachodzenie] > #realizacje {
+  position: relative;
+  z-index: 1;
+  /* Dłuższa sekcja: treść zaczyna się niżej, żeby wjechała dopiero po zakryciu opinii. */
+  padding-top: 8vh;
+  border-radius: 28px 28px 0 0;
+}
+
+/* Usługi (WierszeUslug.tsx): aktywny wiersz ma białe tło, a w środku zdjęcie odsłonięte od dołu.
+   Tylko komputer z kursorem; na dotyku zdjęcia widać zawsze. */
+@media (min-width: 1280px) and (hover: hover) {
+  .wiersz-zdjecie {
+    clip-path: inset(100% 0 0 0 round 12px);
+    transition: clip-path 350ms var(--ease-miekki);
+  }
+  .wiersz-zdjecie img {
+    transform: scale(1.14);
+    transition: transform 350ms var(--ease-miekki);
+  }
+  .wiersz-uslug[data-aktywny="true"] {
+    z-index: 1;
+  }
+  .wiersz-uslug[data-aktywny="true"] .wiersz-tlo {
+    opacity: 1;
+  }
+  .wiersz-uslug[data-aktywny="true"] .wiersz-nazwa {
+    transform: translateX(6px);
+  }
+  .wiersz-uslug[data-aktywny="true"] .wiersz-zdjecie {
+    clip-path: inset(0 0 0 0 round 12px);
+    transition-duration: 600ms;
+  }
+  .wiersz-uslug[data-aktywny="true"] .wiersz-zdjecie img {
+    transform: none;
+    transition-duration: 900ms;
+  }
+}
+
+/* Pytania (Pytania.tsx): po najechaniu czerń wjeżdża od góry wiersza, a po zjechaniu ucieka
+   dołem; napis i strzałka odsuwają się od krawędzi. Na dotyku tylko błysk przy
+   naciśnięciu, żeby czarny wiersz nie zostawał po stuknięciu. */
+.pytanie {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: 100%;
+  min-height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: color 300ms var(--ease-miekki);
+  -webkit-tap-highlight-color: transparent;
+}
+.pytanie::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 0;
+  z-index: -1;
+  background: var(--color-czern);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 380ms var(--ease-miekki);
+}
+.pytanie-tekst {
+  transition: transform 380ms var(--ease-miekki);
+}
+.pytanie-ikona {
+  color: var(--color-zielony);
+  transition:
+    transform 380ms var(--ease-miekki),
+    color 300ms var(--ease-miekki);
+}
+.pytanie[aria-expanded="true"] .pytanie-ikona {
+  transform: rotate(180deg);
+}
+@media (hover: hover) {
+  .pytanie:hover {
+    color: #fff;
+  }
+  .pytanie:hover::before {
+    transform: none;
+    transform-origin: 50% 0;
+  }
+  .pytanie:hover .pytanie-tekst {
+    transform: translateX(18px);
+  }
+  .pytanie:hover .pytanie-ikona {
+    color: #fff;
+    transform: translateX(-18px);
+  }
+  .pytanie[aria-expanded="true"]:hover .pytanie-ikona {
+    transform: translateX(-18px) rotate(180deg);
+  }
+}
+@media (hover: none) {
+  .pytanie:active {
+    color: var(--color-zielony-ciemny);
+  }
+}
+
+/* „Kto przyjedzie”: zdjęcie wyskakuje nagle obok tekstu.
+   Leży lekko przechylone, pod kursorem się prostuje. Na telefonie stoi prosto. */
+.zdjecie-nagle > img {
+  transition:
+    transform 620ms cubic-bezier(0.34, 1.5, 0.64, 1),
+    opacity 160ms linear;
+}
+.zdjecie-nagle[data-nagle="czeka"] > img {
+  opacity: 0;
+  transform: translateY(48px) rotate(calc(var(--kat) * -3)) scale(0.55);
+  transition: none;
+}
+@media (min-width: 64rem) {
+  .zdjecie-nagle:not([data-nagle="czeka"]) > img {
+    transform: rotate(var(--kat));
+  }
+  .zdjecie-nagle:not([data-nagle="czeka"]):hover > img {
+    transform: rotate(0deg) scale(1.02);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zdjecie-nagle > img {
+    transition: none;
+  }
+}
