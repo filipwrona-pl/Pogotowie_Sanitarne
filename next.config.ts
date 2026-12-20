@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
-// Poza Vercelem zdjęcia są zmniejszane przy budowaniu (scripts/warianty-zdjec.mjs).
-const gotoweZdjecia = process.env.NODE_ENV === "production" && !process.env.VERCEL;
+// Na produkcji zdjęcia są zmniejszane przy budowaniu (scripts/warianty-zdjec.mjs).
+const gotoweZdjecia = process.env.NODE_ENV === "production";
 
 const nextConfig: NextConfig = {
   reactCompiler: true,

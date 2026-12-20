@@ -1,11 +1,9 @@
 // Zapisuje zdjęcia z .next/static/media w WebP we wszystkich szerokościach z next.config.ts,
-// żeby hosting podawał je jako zwykłe pliki. Na Vercelu zdjęcia zmniejsza sam hosting.
+// żeby hosting podawał je jako zwykłe pliki.
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { availableParallelism } from "node:os";
 import path from "node:path";
 import sharp from "sharp";
-
-if (process.env.VERCEL) process.exit(0);
 
 const katalog = path.join(".next", "static", "media");
 const { images } = JSON.parse(await readFile(path.join(".next", "images-manifest.json"), "utf8"));

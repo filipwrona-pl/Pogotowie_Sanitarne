@@ -48,6 +48,7 @@ Klucz `RESEND_API_KEY` dodaje się w panelu jako sekret Workera, a lokalnie w pl
 
 | Ścieżka | Zawartość |
 |---|---|
+| `cloudflare/worker.mjs` | wejście Workera i licznik zgłoszeń z formularza |
 | `src/app` | strona główna, style globalne, API formularza |
 | `src/components` | sekcje i elementy strony |
 | `src/lib/dane.ts` | dane firmy, usługi, miasta, realizacje, opinie, FAQ |

@@ -14,8 +14,8 @@ function wiersz(dane: FormData, pole: string, max: number) {
 }
 
 // Limity zgłoszeń: z jednego adresu IP, wspólny dla zgłoszeń bez znanego adresu
-// i łączny dla wszystkich. Licznik jest w pamięci pojedynczej instancji serwera,
-// dlatego na Cloudflare działają też limity wspólne dla instancji (wrangler.jsonc).
+// i łączny dla wszystkich. Na Cloudflare liczy je wspólny licznik (cloudflare/worker.mjs),
+// a lokalnie i w razie jego awarii licznik w pamięci serwera.
 const LIMIT_IP = 5;
 const LIMIT_BEZ_IP = 10;
 const LIMIT_LACZNY = 30;
@@ -36,25 +36,43 @@ function przekroczonyLimit(klucz: string, limit: number) {
   return false;
 }
 
-// Tylko nagłówki, które hosting sam nadpisuje. X-Forwarded-For i X-Real-IP
-// poza Vercelem może podać nadawca, więc nie są brane pod uwagę. CF-Connecting-IP liczy się
-// tylko po włączeniu ZA_CLOUDFLARE, gdy cały ruch przechodzi przez Cloudflare.
+// Tylko CF-Connecting-IP i tylko za Cloudflare, który sam ustawia ten nagłówek.
+// X-Forwarded-For i X-Real-IP może podać nadawca, więc nie są brane pod uwagę.
 function adresIp(request: Request) {
-  if (process.env.VERCEL) return request.headers.get("x-vercel-forwarded-for");
   if (process.env.ZA_CLOUDFLARE === "1") return request.headers.get("cf-connecting-ip");
   return null;
 }
 
-type Limit = { limit(opcje: { key: string }): Promise<{ success: boolean }> };
+type Licznik = {
+  getByName(nazwa: string): {
+    przekroczony(dane: {
+      ip: string;
+      limit: number;
+      limitLaczny: number;
+      okno: number;
+    }): Promise<boolean>;
+  };
+};
 
-async function przekroczonyLimitCloudflare(ip: string | null) {
-  if (process.env.ZA_CLOUDFLARE !== "1") return false;
-  const { LIMIT_IP, LIMIT_LACZNY } = getCloudflareContext().env as unknown as Record<
-    "LIMIT_IP" | "LIMIT_LACZNY",
-    Limit
-  >;
-  if (!(await LIMIT_IP.limit({ key: ip ?? "bez-ip" })).success) return true;
-  return !(await LIMIT_LACZNY.limit({ key: "razem" })).success;
+async function zaDuzoZgloszen(ip: string | null) {
+  const klucz = ip ? `ip:${ip}` : "bez-ip";
+  const limit = ip ? LIMIT_IP : LIMIT_BEZ_IP;
+  if (process.env.ZA_CLOUDFLARE === "1") {
+    try {
+      const { LICZNIK_ZGLOSZEN } = getCloudflareContext().env as unknown as {
+        LICZNIK_ZGLOSZEN: Licznik;
+      };
+      return await LICZNIK_ZGLOSZEN.getByName("formularz").przekroczony({
+        ip: klucz,
+        limit,
+        limitLaczny: LIMIT_LACZNY,
+        okno: OKNO_MS,
+      });
+    } catch (blad) {
+      console.error("[wycena] licznik niedostępny:", blad);
+    }
+  }
+  return przekroczonyLimit(klucz, limit) || przekroczonyLimit("razem", LIMIT_LACZNY);
 }
 
 export async function POST(request: Request) {
@@ -94,15 +112,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, bledne }, { status: 400 });
   }
 
-  const ip = adresIp(request);
-  const zaDuzo = ip
-    ? przekroczonyLimit(`ip:${ip}`, LIMIT_IP)
-    : przekroczonyLimit("bez-ip", LIMIT_BEZ_IP);
-  if (
-    zaDuzo ||
-    przekroczonyLimit("razem", LIMIT_LACZNY) ||
-    (await przekroczonyLimitCloudflare(ip))
-  ) {
+  if (await zaDuzoZgloszen(adresIp(request))) {
     return Response.json({ ok: false }, { status: 429 });
   }
 
