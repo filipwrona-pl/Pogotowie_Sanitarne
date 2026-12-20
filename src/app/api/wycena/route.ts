@@ -137,7 +137,7 @@ export async function POST(request: Request) {
       text: [
         `Sprawa: ${zgloszenie.sytuacja}`,
         `Miejscowość: ${zgloszenie.miejscowosc}`,
-        `Imię i nazwisko: ${zgloszenie.imie}`,
+        `Imię: ${zgloszenie.imie}`,
         `Telefon: ${zgloszenie.telefon}`,
         `E-mail: ${zgloszenie.email || "nie podano"}`,
         "",

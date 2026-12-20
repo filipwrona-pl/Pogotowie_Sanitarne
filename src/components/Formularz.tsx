@@ -38,7 +38,7 @@ function bladPola(pole: Pole, d: Dane): string {
     case "opis":
       return d.sytuacja === INNE && w.length < 3 ? "Napisz krótko, co się stało." : "";
     case "imie":
-      return w.split(/\s+/).filter(Boolean).length < 2 ? "Wpisz imię i nazwisko." : "";
+      return w.length < 2 ? "Wpisz imię." : "";
     case "telefon":
       return w.replace(/\D/g, "").length < 9 ? "Wpisz cały numer telefonu, 9 cyfr." : "";
     case "email":
@@ -395,7 +395,7 @@ export function Formularz() {
               Do kogo oddzwonić?
             </h3>
             <div className="mt-5 space-y-4">
-              <PoleTekstowe {...pole("imie")} etykieta="Imię i nazwisko" type="text" maxLength={120} autoComplete="name" />
+              <PoleTekstowe {...pole("imie")} etykieta="Imię" type="text" maxLength={120} autoComplete="given-name" />
               <PoleTekstowe
                 {...pole("telefon")}
                 etykieta="Numer telefonu"

@@ -13,7 +13,7 @@ export function Realizacje() {
   return (
     <section
       id="realizacje"
-      aria-labelledby="realizacje-h2"
+      aria-label="Realizacje: przed i po"
       className="tlo-realizacje text-tlo"
     >
       <div>
@@ -32,12 +32,7 @@ export function Realizacje() {
 function Naglowek({ podpis }: { podpis: string }) {
   return (
     <div>
-      <h2
-        id="realizacje-h2"
-        className="naglowek-sekcji"
-      >
-        Realizacje: przed i po
-      </h2>
+      <h2 className="naglowek-sekcji">Realizacje: przed i po</h2>
       <p className="mt-4 max-w-[480px] text-lg text-na-czarnym">{podpis}</p>
     </div>
   );
