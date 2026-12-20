@@ -106,6 +106,7 @@ export async function POST(request: Request) {
     !zgloszenie.sytuacja && "sytuacja",
     !zgloszenie.miejscowosc && "miejscowosc",
     !zgloszenie.imie && "imie",
+    !zgloszenie.nazwisko && "nazwisko",
     zgloszenie.telefon.replace(/\D/g, "").length < 9 && "telefon",
     zgloszenie.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(zgloszenie.email) && "email",
   ].filter(Boolean);
@@ -139,7 +140,7 @@ export async function POST(request: Request) {
         `Sprawa: ${zgloszenie.sytuacja}`,
         `Miejscowość: ${zgloszenie.miejscowosc}`,
         `Imię: ${zgloszenie.imie}`,
-        `Nazwisko: ${zgloszenie.nazwisko || "nie podano"}`,
+        `Nazwisko: ${zgloszenie.nazwisko}`,
         `Telefon: ${zgloszenie.telefon}`,
         `E-mail: ${zgloszenie.email || "nie podano"}`,
         "",

@@ -40,6 +40,8 @@ function bladPola(pole: Pole, d: Dane): string {
       return d.sytuacja === INNE && w.length < 3 ? "Napisz krótko, co się stało." : "";
     case "imie":
       return w.length < 2 ? "Wpisz imię." : "";
+    case "nazwisko":
+      return w.length < 2 ? "Wpisz nazwisko." : "";
     case "telefon":
       return w.replace(/\D/g, "").length < 9 ? "Wpisz cały numer telefonu, 9 cyfr." : "";
     case "email":
@@ -223,7 +225,7 @@ export function Formularz() {
       if (sprawdz(["miejscowosc"])) idz(OSOBA);
       return;
     }
-    if (!sprawdz(["imie", "telefon", "email"])) return;
+    if (!sprawdz(["imie", "nazwisko", "telefon", "email"])) return;
 
     setStan("wysylanie");
     try {
@@ -401,7 +403,6 @@ export function Formularz() {
                 <PoleTekstowe
                   {...pole("nazwisko")}
                   etykieta="Nazwisko"
-                  required={false}
                   type="text"
                   maxLength={80}
                   autoComplete="family-name"
