@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
 
+// Poza Vercelem zdjęcia są zmniejszane przy budowaniu (scripts/warianty-zdjec.mjs).
+const gotoweZdjecia = process.env.NODE_ENV === "production" && !process.env.VERCEL;
+
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
   reactCompiler: true,
   poweredByHeader: false,
   async headers() {
@@ -25,6 +26,9 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 85],
+    ...(gotoweZdjecia
+      ? { loader: "custom" as const, loaderFile: "./src/lib/adresZdjecia.ts" }
+      : {}),
   },
   turbopack: {
     rules: {

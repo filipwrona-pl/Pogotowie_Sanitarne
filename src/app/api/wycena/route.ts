@@ -1,3 +1,5 @@
+import { getCloudflareContext } from "@opennextjs/cloudflare";
+
 // Zgłoszenia z formularza kontaktowego. Wysyłka przez Resend wymaga klucza
 // RESEND_API_KEY w zmiennych środowiska. Bez niego w trybie deweloperskim zgłoszenie
 // trafia tylko do logu serwera, a na produkcji formularz zwraca błąd i odsyła do telefonu.
@@ -13,7 +15,7 @@ function wiersz(dane: FormData, pole: string, max: number) {
 
 // Limity zgłoszeń: z jednego adresu IP, wspólny dla zgłoszeń bez znanego adresu
 // i łączny dla wszystkich. Licznik jest w pamięci pojedynczej instancji serwera,
-// więc limit dla całej domeny trzeba ustawić także po stronie hostingu.
+// dlatego na Cloudflare działają też limity wspólne dla instancji (wrangler.jsonc).
 const LIMIT_IP = 5;
 const LIMIT_BEZ_IP = 10;
 const LIMIT_LACZNY = 30;
@@ -41,6 +43,18 @@ function adresIp(request: Request) {
   if (process.env.VERCEL) return request.headers.get("x-vercel-forwarded-for");
   if (process.env.ZA_CLOUDFLARE === "1") return request.headers.get("cf-connecting-ip");
   return null;
+}
+
+type Limit = { limit(opcje: { key: string }): Promise<{ success: boolean }> };
+
+async function przekroczonyLimitCloudflare(ip: string | null) {
+  if (process.env.ZA_CLOUDFLARE !== "1") return false;
+  const { LIMIT_IP, LIMIT_LACZNY } = getCloudflareContext().env as unknown as Record<
+    "LIMIT_IP" | "LIMIT_LACZNY",
+    Limit
+  >;
+  if (!(await LIMIT_IP.limit({ key: ip ?? "bez-ip" })).success) return true;
+  return !(await LIMIT_LACZNY.limit({ key: "razem" })).success;
 }
 
 export async function POST(request: Request) {
@@ -84,7 +98,11 @@ export async function POST(request: Request) {
   const zaDuzo = ip
     ? przekroczonyLimit(`ip:${ip}`, LIMIT_IP)
     : przekroczonyLimit("bez-ip", LIMIT_BEZ_IP);
-  if (zaDuzo || przekroczonyLimit("razem", LIMIT_LACZNY)) {
+  if (
+    zaDuzo ||
+    przekroczonyLimit("razem", LIMIT_LACZNY) ||
+    (await przekroczonyLimitCloudflare(ip))
+  ) {
     return Response.json({ ok: false }, { status: 429 });
   }
 

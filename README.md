@@ -6,7 +6,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4.
 
 ## Uruchomienie
 
-Wymagany Node.js 20.9.0 lub nowszy.
+Wymagany Node.js 22.19 lub nowszy.
 
 ```bash
 npm install
@@ -18,9 +18,12 @@ Strona działa pod adresem http://localhost:3000.
 | Polecenie | Działanie |
 |---|---|
 | `npm run dev` | serwer deweloperski |
-| `npm run build` | wersja produkcyjna |
+| `npm run build` | wersja produkcyjna i zmniejszone zdjęcia |
 | `npm start` | uruchomienie wersji produkcyjnej |
 | `npm run lint` | kontrola kodu |
+| `npm run cf:build` | wersja na Cloudflare Workers |
+| `npm run cf:preview` | podgląd tej wersji na http://localhost:8787 |
+| `npm run cf:deploy` | wdrożenie na Cloudflare |
 
 ## Zmienne środowiskowe
 
@@ -30,10 +33,16 @@ Formularz wysyła zgłoszenia przez Resend. Lokalnie zmienne wpisuje się w plik
 |---|---|
 | `RESEND_API_KEY` | klucz API, wymagany na produkcji |
 | `WYCENA_OD` | nadawca, domyślnie `Strona <formularz@pogotowiesanitarne.pl>` |
-| `ZA_CLOUDFLARE` | `1`, gdy strona działa za Cloudflare (limit zgłoszeń liczony wtedy z adresu IP) |
+| `ZA_CLOUDFLARE` | `1`, gdy strona działa za Cloudflare (limity zgłoszeń); ustawiona w `wrangler.jsonc` |
 | `WYCENA_DO` | odbiorca, domyślnie `biuro@pogotowiesanitarne.pl` |
 
 Bez klucza zgłoszenie trafia lokalnie do logu serwera, a na produkcji formularz zwraca błąd 503.
+
+## Cloudflare
+
+Strona działa na Cloudflare Workers przez adapter OpenNext. Ustawienia są w `wrangler.jsonc`.
+W Workers Builds: polecenie budowania `npm run cf:build`, wdrożenia `npm run cf:deploy`.
+Klucz `RESEND_API_KEY` dodaje się w panelu jako sekret Workera, a lokalnie w pliku `.dev.vars`.
 
 ## Struktura
 
