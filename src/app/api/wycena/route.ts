@@ -97,7 +97,8 @@ export async function POST(request: Request) {
     sytuacja: wiersz(dane, "sytuacja", 120),
     miejscowosc: wiersz(dane, "miejscowosc", 120),
     opis: tekst(dane, "opis", 2000),
-    imie: wiersz(dane, "imie", 120),
+    imie: wiersz(dane, "imie", 60),
+    nazwisko: wiersz(dane, "nazwisko", 80),
     telefon: wiersz(dane, "telefon", 40),
     email: wiersz(dane, "email", 200),
   };
@@ -138,6 +139,7 @@ export async function POST(request: Request) {
         `Sprawa: ${zgloszenie.sytuacja}`,
         `Miejscowość: ${zgloszenie.miejscowosc}`,
         `Imię: ${zgloszenie.imie}`,
+        `Nazwisko: ${zgloszenie.nazwisko || "nie podano"}`,
         `Telefon: ${zgloszenie.telefon}`,
         `E-mail: ${zgloszenie.email || "nie podano"}`,
         "",

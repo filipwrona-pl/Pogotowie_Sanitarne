@@ -11,6 +11,7 @@ type Dane = {
   miejscowosc: string;
   opis: string;
   imie: string;
+  nazwisko: string;
   telefon: string;
   email: string;
 };
@@ -18,7 +19,7 @@ type Pole = keyof Dane;
 type Bledy = Partial<Record<Pole, string>>;
 
 const INNE = "Coś innego";
-const PUSTE: Dane = { sytuacja: "", miejscowosc: "", opis: "", imie: "", telefon: "", email: "" };
+const PUSTE: Dane = { sytuacja: "", miejscowosc: "", opis: "", imie: "", nazwisko: "", telefon: "", email: "" };
 const GLOWNE_MIASTA = miasta.map((m) => m.nazwa).filter((n) => n !== "Cała Polska");
 
 // Ekrany leżą jeden na drugim w tej samej komórce siatki, więc karta ma stałą wysokość.
@@ -395,7 +396,17 @@ export function Formularz() {
               Do kogo oddzwonić?
             </h3>
             <div className="mt-5 space-y-4">
-              <PoleTekstowe {...pole("imie")} etykieta="Imię" type="text" maxLength={120} autoComplete="given-name" />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <PoleTekstowe {...pole("imie")} etykieta="Imię" type="text" maxLength={60} autoComplete="given-name" />
+                <PoleTekstowe
+                  {...pole("nazwisko")}
+                  etykieta="Nazwisko"
+                  required={false}
+                  type="text"
+                  maxLength={80}
+                  autoComplete="family-name"
+                />
+              </div>
               <PoleTekstowe
                 {...pole("telefon")}
                 etykieta="Numer telefonu"
