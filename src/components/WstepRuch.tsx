@@ -85,7 +85,8 @@ export function WstepRuch() {
     // Hero rusza (z własnymi opóźnieniami), boczne zdjęcia czekają na lądowanie ramki.
     const logo = document.getElementById("wstep-logo");
     // Logo z preloadera leci na swoje miejsce w nagłówku (ten sam rozmiar, więc tylko
-    // przesunięcie). Nagłówek pojawia się pod nim, gdy logo już tam jest.
+    // przesunięcie). Wywołać przed pusc(), bo potem wyspa nagłówka wjeżdża z góry i pomiar
+    // miejsca byłby przesunięty.
     const lecLogo = (ms: number) => {
       const cel = document.querySelector("[data-naglowek] a[href='/'] > span");
       if (!logo || !cel) return;
@@ -102,7 +103,7 @@ export function WstepRuch() {
         { duration: ms, easing: EASE_LOT },
       );
     };
-    const pokazNaglowek = () => html.removeAttribute("data-wstep-trwa");
+    const odslonDocelowe = () => html.removeAttribute("data-wstep-trwa");
     const pusc = (opoznienieBokow: number) => {
       document.querySelectorAll<HTMLElement>("main [data-bok]").forEach((b) => {
         const baza = parseFloat(b.dataset.bok || "0");
@@ -116,14 +117,14 @@ export function WstepRuch() {
     };
     const zamknij = () => {
       tlo.style.display = "none";
-      pokazNaglowek();
+      odslonDocelowe();
       odepnij();
     };
-    // Nagłówek przenika się z logo i ramką, które leżą dokładnie na swoich odpowiednikach.
+    // Logo nagłówka i środkowe zdjęcie zastępują logo i ramkę, które leżą dokładnie na nich.
     const wyladuj = () => {
       if (koniec) return;
       koniec = true;
-      pokazNaglowek();
+      odslonDocelowe();
       po(640, zamknij);
     };
 
@@ -190,6 +191,7 @@ export function WstepRuch() {
         });
         po(LOT + 20, wyladuj);
       } else {
+        lecLogo(900);
         pusc(0);
         anim(
           ramka,
@@ -207,7 +209,6 @@ export function WstepRuch() {
           ],
           { duration: 700, easing: EASE },
         );
-        lecLogo(900);
         po(920, wyladuj);
       }
     });
