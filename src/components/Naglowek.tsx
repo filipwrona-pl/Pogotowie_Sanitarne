@@ -14,7 +14,7 @@ type Panel = "uslugi" | "miasta" | null;
 const linkiProste = [
   ["O nas", "/o-nas"],
   ["Blog", "/blog"],
-  ["Kontakt", "#kontakt"],
+  ["Kontakt", "/#kontakt"],
 ] as const;
 
 // Grupa z najdłuższą listą usług wyznacza wysokość panelu mega menu.

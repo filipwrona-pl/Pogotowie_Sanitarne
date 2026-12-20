@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef, useState, type InputHTMLAttributes, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
-import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
 import { firma, miasta, sytuacje } from "@/lib/dane";
+import { zapamietajZgloszenie } from "@/lib/zgloszenie";
 
 type Stan = "gotowy" | "wysylanie" | "blad";
 type Dane = {
@@ -28,7 +29,6 @@ const WYBOR = 1;
 const OPIS = 2;
 const MIEJSCE = 3;
 const OSOBA = 4;
-const KONIEC = 5;
 const numerKroku = (ekran: number) => (ekran <= OPIS ? 1 : ekran === MIEJSCE ? 2 : 3);
 
 function bladPola(pole: Pole, d: Dane): string {
@@ -55,9 +55,9 @@ function kiedyOddzwonimy() {
   const godzina = Number(
     new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Warsaw", hour: "2-digit", hourCycle: "h23" }).format(new Date()),
   );
-  if (godzina < 8) return "Oddzwonimy dziś po 8:00.";
-  if (godzina >= 20) return "Oddzwonimy jutro po 8:00.";
-  return "Oddzwonimy na podany numer.";
+  if (godzina < 8) return "Oddzwonimy dziś po 8:00. Telefon odbieramy codziennie od 8 do 20.";
+  if (godzina >= 20) return "Oddzwonimy jutro po 8:00. Telefon odbieramy codziennie od 8 do 20.";
+  return "Oddzwonimy na podany numer. Jeśli sprawa jest pilna, zadzwoń od razu.";
 }
 
 function Ekran({ nr, krok, children }: { nr: number; krok: number; children: ReactNode }) {
@@ -166,7 +166,7 @@ export function Formularz() {
   const [dane, setDane] = useState<Dane>(PUSTE);
   const [bledy, setBledy] = useState<Bledy>({});
   const [stan, setStan] = useState<Stan>("gotowy");
-  const [oddzwonimy, setOddzwonimy] = useState("");
+  const router = useRouter();
   const pulapka = useRef<HTMLInputElement>(null);
   const formularz = useRef<HTMLFormElement>(null);
 
@@ -216,13 +216,16 @@ export function Formularz() {
 
   async function wyslij(e: React.SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (stan === "wysylanie" || krok === WYBOR || krok === KONIEC) return;
+    if (stan === "wysylanie" || krok === WYBOR) return;
     if (krok === OPIS) {
       if (sprawdz(["opis"])) idz(MIEJSCE);
       return;
     }
     if (krok === MIEJSCE) {
-      if (sprawdz(["miejscowosc"])) idz(OSOBA);
+      if (sprawdz(["miejscowosc"])) {
+        idz(OSOBA);
+        router.prefetch("/dziekujemy");
+      }
       return;
     }
     if (!sprawdz(["imie", "nazwisko", "telefon", "email"])) return;
@@ -234,9 +237,14 @@ export function Formularz() {
       tresc.set("firma_www", pulapka.current?.value ?? "");
       const odp = await fetch("/api/wycena", { method: "POST", body: tresc });
       if (!odp.ok) throw new Error(`Formularz: ${odp.status}`);
-      setOddzwonimy(kiedyOddzwonimy());
-      setStan("gotowy");
-      idz(KONIEC);
+      zapamietajZgloszenie({
+        sprawa: inne ? dane.opis.trim() : dane.sytuacja,
+        miejscowosc: dane.miejscowosc.trim(),
+        telefon: dane.telefon.trim(),
+        oddzwonimy: kiedyOddzwonimy(),
+      });
+      // Przycisk zostaje zajęty do przejścia, więc zgłoszenia nie da się wysłać dwa razy.
+      router.push("/dziekujemy");
     } catch {
       setStan("blad");
     }
@@ -282,7 +290,7 @@ export function Formularz() {
   return (
     <div data-bez-pojaw className="rounded-2xl bg-zielony p-2 text-czern">
       <p className="px-4 pt-3 pb-4 font-display text-[22px] leading-tight font-extrabold text-white sm:px-6 sm:pt-4 sm:pb-5 sm:text-2xl">
-        {krok === KONIEC ? "Zgłoszenie wysłane" : "Zostaw zgłoszenie, oddzwonimy"}
+        Zostaw zgłoszenie, oddzwonimy
       </p>
       <form
         ref={formularz}
@@ -291,7 +299,7 @@ export function Formularz() {
         aria-label="Zgłoszenie"
         className="scroll-mt-28 rounded-xl bg-karta p-5 sm:p-7"
       >
-        <div className={`transition-[opacity,visibility] duration-300 ${krok === KONIEC ? "invisible opacity-0" : ""}`}>
+        <div>
           <p className="liczby text-sm text-tekst-2">Krok {numerKroku(krok)} z 3</p>
           <div aria-hidden="true" className="mt-2 grid grid-cols-3 gap-1.5">
             {[1, 2, 3].map((n) => (
@@ -450,34 +458,6 @@ export function Formularz() {
               </a>
               .
             </p>
-          </Ekran>
-
-          <Ekran nr={KONIEC} krok={krok}>
-            <span className="-mt-14 grid size-14 place-items-center rounded-full bg-zielony text-white">
-              <Check aria-hidden="true" className="size-7" strokeWidth={2.6} />
-            </span>
-            <h3 tabIndex={-1} className={`mt-5 ${tytulKroku}`}>
-              Dziękujemy, mamy Twoje zgłoszenie
-            </h3>
-            <p className="mt-2 text-tekst-2">{oddzwonimy}</p>
-            <dl className="mt-6 divide-y divide-linia border-y border-linia">
-              {[
-                ["Sprawa", inne ? dane.opis : dane.sytuacja],
-                ["Miejscowość", dane.miejscowosc],
-                ["Telefon", dane.telefon],
-              ].map(([etykieta, wartosc]) => (
-                <div key={etykieta} className="flex justify-between gap-6 py-3">
-                  <dt className="text-tekst-2">{etykieta}</dt>
-                  <dd className="liczby line-clamp-2 min-w-0 text-right font-semibold break-words">{wartosc}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-auto pt-6">
-              <p className="mb-3 text-tekst-2">Jeśli sprawa jest pilna, zadzwoń od razu.</p>
-              <PrzyciskOdslon href={firma.telefonHref} className="w-full sm:w-auto">
-                Zadzwoń: <span className="liczby">{firma.telefon}</span>
-              </PrzyciskOdslon>
-            </div>
           </Ekran>
         </div>
         <input ref={pulapka} type="text" name="firma_www" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />

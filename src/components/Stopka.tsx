@@ -18,7 +18,7 @@ const polozenieGrup = [
 const linkiFirmy = [
   { nazwa: "O nas", href: "/o-nas" },
   { nazwa: "Blog", href: "/blog" },
-  { nazwa: "Kontakt", href: "#kontakt" },
+  { nazwa: "Kontakt", href: "/#kontakt" },
   { nazwa: "Opinie na Fixly", href: firma.fixlyUrl },
 ];
 

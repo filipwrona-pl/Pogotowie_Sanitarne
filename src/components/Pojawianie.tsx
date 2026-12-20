@@ -98,7 +98,7 @@ export function Pojawianie() {
       koniec();
     };
     const naKlik = (e: MouseEvent) => {
-      const a = (e.target as HTMLElement).closest('a[href^="#"]');
+      const a = (e.target as HTMLElement).closest('a[href^="#"], a[href^="/#"]');
       if (a) naKotwice();
     };
     document.addEventListener("click", naKlik);
