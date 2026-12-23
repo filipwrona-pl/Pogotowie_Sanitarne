@@ -315,14 +315,14 @@
     aspect-ratio: 105 / 100;
     transform-origin: 0 0;
     transform: translate(var(--tx), var(--ty)) scale(var(--s));
-    transition: transform 1200ms var(--ease-miekki);
+    transition: transform 700ms var(--ease-miekki);
   }
   /* Napisy i kropki zachowują wielkość przy przybliżeniu */
   .mapa-stale {
     position: absolute;
     transform-origin: 0 0;
     transform: scale(calc(1 / var(--s)));
-    transition: transform 1200ms var(--ease-miekki);
+    transition: transform 700ms var(--ease-miekki);
   }
   /* „Cała Polska”: miękka poświata wokół granicy, która wolno oddycha, i biegnące po niej światło */
   .granica {
@@ -401,14 +401,27 @@
     left: 50%;
     width: 365px;
   }
-  /* Zdjęcie auta na karcie: otwiera się kołem od kursora */
+  /* Zdjęcie auta na karcie: otwiera się kołem od kursora, a po zjechaniu szybko gaśnie w całości.
+     Koło wraca do zera dopiero po zgaśnięciu, więc przy szybkim ruchu nie widać kilku otwartych kart. */
   .karta-auto {
     position: absolute;
     inset: 0;
+    opacity: 0;
     clip-path: circle(0 at var(--kx, 50%) var(--ky, 50%));
-    transition: clip-path 700ms var(--ease-miekki);
+    transition:
+      opacity 180ms ease-out,
+      clip-path 0s 180ms;
+  }
+  @media (hover: hover) {
+    .karta-auto {
+      will-change: opacity;
+    }
   }
   .karta-auto-widac {
+    opacity: 1;
+    transition:
+      opacity 60ms linear,
+      clip-path 420ms var(--ease-miekki);
     clip-path: circle(150% at var(--kx, 50%) var(--ky, 50%));
   }
   @media (prefers-reduced-motion: reduce) {

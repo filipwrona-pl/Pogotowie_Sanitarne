@@ -1,7 +1,7 @@
 "use client";
 
 import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
-import { useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Image, { type StaticImageData } from "next/image";
 import { firma, miasta } from "@/lib/dane";
 import autoBus from "@/zdjecia/auto-bus-firmowy.jpg";
@@ -23,10 +23,40 @@ const auta: Record<string, { zdjecie: StaticImageData; kadr: string }> = {
   "cala-polska": { zdjecie: autoWywrotka, kadr: "50% 32%" },
 };
 
+// Mapa rusza dopiero, gdy kursor zatrzyma się na karcie. Przy szybkim przejeździe przez rząd stoi.
+const POSTOJ_MAPY = 90;
+
 export function Obszar() {
   // Mapa przybliża się do miasta wskazanego na karcie. Wraca dopiero po zjechaniu z całego rzędu,
   // żeby w przerwach między kartami nie skakała.
   const [aktywne, setAktywne] = useState<string | null>(null);
+  const [naMapie, setNaMapie] = useState<string | null>(null);
+  const lista = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    const t = setTimeout(() => setNaMapie(aktywne), POSTOJ_MAPY);
+    return () => clearTimeout(t);
+  }, [aktywne]);
+
+  // Zamknięte zdjęcie jest przycięte do zera, więc leniwe wczytywanie ruszałoby dopiero po najechaniu.
+  // Pobieramy je, gdy sekcja się zbliża, i tylko tam, gdzie jest kursor.
+  useEffect(() => {
+    const ul = lista.current;
+    if (!ul || !window.matchMedia("(hover: hover)").matches) return;
+    const obserwator = new IntersectionObserver(
+      ([wpis]) => {
+        if (!wpis.isIntersecting) return;
+        obserwator.disconnect();
+        ul.querySelectorAll("img").forEach((img) => {
+          img.loading = "eager";
+          img.decode().catch(() => {});
+        });
+      },
+      { rootMargin: "1000px 0px" },
+    );
+    obserwator.observe(ul);
+    return () => obserwator.disconnect();
+  }, []);
 
   // Zdjęcie otwiera się kołem od miejsca, w którym kursor wszedł na kartę.
   const wejscie = (e: PointerEvent<HTMLAnchorElement>, nazwa: string) => {
@@ -68,10 +98,11 @@ export function Obszar() {
         </div>
 
         <div className="relative h-[350px] sm:h-[440px] max-lg:overflow-hidden max-lg:[mask-image:linear-gradient(to_bottom,transparent,black_56px)] lg:absolute lg:inset-x-0 lg:top-0 lg:h-[540px]">
-          <MapaRozciagnieta aktywne={aktywne} />
+          <MapaRozciagnieta aktywne={naMapie} />
         </div>
 
         <ul
+          ref={lista}
           onPointerLeave={() => setAktywne(null)}
           className="relative z-10 grid grid-cols-2 gap-2 p-2 sm:p-3 lg:grid-cols-5"
         >
@@ -86,7 +117,7 @@ export function Obszar() {
                   onPointerEnter={(e) => wejscie(e, m.nazwa)}
                   onFocus={() => setAktywne(m.nazwa)}
                   onBlur={() => setAktywne(null)}
-                  className={`group relative flex h-28 items-end overflow-hidden rounded-xl border border-white/10 bg-white/[0.09] p-4 backdrop-blur-md lg:h-[220px] lg:p-5 ${
+                  className={`group relative flex h-28 items-end overflow-hidden rounded-xl border border-white/10 bg-[#175d34] p-4 lg:h-[220px] lg:p-5 ${
                     polska ? "max-lg:h-24" : ""
                   }`}
                 >
