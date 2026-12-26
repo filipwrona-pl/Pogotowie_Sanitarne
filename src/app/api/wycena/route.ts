@@ -1,4 +1,5 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { pelnyNumer } from "@/lib/telefon";
 
 // Zgłoszenia z formularza kontaktowego. Wysyłka przez Resend wymaga klucza
 // RESEND_API_KEY w zmiennych środowiska. Bez niego w trybie deweloperskim zgłoszenie
@@ -43,6 +44,20 @@ function adresIp(request: Request) {
   return null;
 }
 
+// Jedno łącze IPv6 ma całą sieć /64, więc limit liczy się dla sieci, a nie dla pojedynczego adresu.
+function siec(ip: string) {
+  if (!ip.includes(":") || ip.includes(".")) return ip;
+  const [lewa, prawa] = ip.toLowerCase().split("::");
+  const grupy = (czesc?: string) => (czesc ? czesc.split(":") : []);
+  const poczatek = grupy(lewa);
+  const koniec = grupy(prawa);
+  const zera = Array<string>(Math.max(0, 8 - poczatek.length - koniec.length)).fill("0");
+  return [...poczatek, ...(prawa === undefined ? [] : zera), ...koniec]
+    .slice(0, 4)
+    .map((g) => g.replace(/^0+(?=.)/, ""))
+    .join(":");
+}
+
 type Licznik = {
   getByName(nazwa: string): {
     przekroczony(dane: {
@@ -55,7 +70,7 @@ type Licznik = {
 };
 
 async function zaDuzoZgloszen(ip: string | null) {
-  const klucz = ip ? `ip:${ip}` : "bez-ip";
+  const klucz = ip ? `ip:${siec(ip)}` : "bez-ip";
   const limit = ip ? LIMIT_IP : LIMIT_BEZ_IP;
   if (process.env.ZA_CLOUDFLARE === "1") {
     try {
@@ -107,7 +122,7 @@ export async function POST(request: Request) {
     !zgloszenie.miejscowosc && "miejscowosc",
     !zgloszenie.imie && "imie",
     !zgloszenie.nazwisko && "nazwisko",
-    zgloszenie.telefon.replace(/\D/g, "").length < 9 && "telefon",
+    !pelnyNumer(zgloszenie.telefon) && "telefon",
     zgloszenie.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(zgloszenie.email) && "email",
   ].filter(Boolean);
   if (bledne.length) {
@@ -118,10 +133,13 @@ export async function POST(request: Request) {
     return Response.json({ ok: false }, { status: 429 });
   }
 
+  const strona = wiersz(dane, "strona", 120);
+  const skad = /^\/[a-z0-9/-]*$/.test(strona) ? strona : "nieznana";
+
   const klucz = process.env.RESEND_API_KEY;
   if (!klucz) {
     if (process.env.NODE_ENV === "development") {
-      console.log("[wycena] zgłoszenie (bez wysyłki):", zgloszenie);
+      console.log("[wycena] zgłoszenie (bez wysyłki):", zgloszenie, skad);
       return Response.json({ ok: true, tryb: "dev" });
     }
     return Response.json({ ok: false }, { status: 503 });
@@ -143,6 +161,7 @@ export async function POST(request: Request) {
         `Nazwisko: ${zgloszenie.nazwisko}`,
         `Telefon: ${zgloszenie.telefon}`,
         `E-mail: ${zgloszenie.email || "nie podano"}`,
+        `Strona z formularzem: ${skad === "/" ? "strona główna" : skad}`,
         "",
         zgloszenie.opis || "Bez dodatkowego opisu.",
       ].join("\n"),

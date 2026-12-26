@@ -1,0 +1,494 @@
+/* Pierwszy ekran: elewacja z polem na tekst */
+.wyspa {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.pole {
+  padding-top: 18px;
+  padding-bottom: 14px;
+}
+.tekst {
+  position: relative;
+  z-index: 1;
+}
+.elewacja {
+  container-type: size;
+}
+.elewacjaMala {
+  position: relative;
+  height: 230px;
+}
+.elewacjaDuza {
+  position: absolute;
+  inset: 0;
+}
+/* Linie siatki. Skrajne wychodzą poza wyspę, więc okna są ucięte jej krawędzią. */
+.siatka {
+  position: absolute;
+  inset: 0;
+  --g: 10px;
+  --p0: -20px;
+  --p1: 17cqw;
+  --p2: 56cqw;
+  --p3: 78cqw;
+  --p4: calc(100cqw + 20px);
+  --q0: 0px;
+  --q1: 38cqh;
+  --q2: 60cqh;
+  --q3: calc(100cqh + 20px);
+}
+.elewacjaDuza .siatka {
+  --g: 14px;
+  --m: max(32px, calc((100cqw - 1240px) / 2 + 32px));
+  --k0: -24px;
+  --k1: calc(var(--m) - 26px);
+  --k2: calc(var(--m) + 560px);
+  --kr: calc(100cqw - var(--k2));
+  --k3: calc(var(--k2) + var(--kr) * 0.37);
+  --k4: calc(var(--k2) + var(--kr) * 0.57);
+  --k5: calc(var(--k2) + var(--kr) * 0.86);
+  --k6: calc(100cqw + 24px);
+  --a1: calc(var(--m) + 150px);
+  --a2: calc(var(--m) + 400px);
+  --b1: calc(var(--m) + 70px);
+  --b2: calc(var(--m) + 330px);
+  --r0: -24px;
+  --r1: 84px;
+  --r5: calc(100cqh - 88px);
+  --rr: calc(var(--r5) - var(--r1));
+  --r2: calc(var(--r1) + var(--rr) * 0.27);
+  --r3: calc(var(--r1) + var(--rr) * 0.55);
+  --r4: calc(var(--r1) + var(--rr) * 0.78);
+  --r6: calc(100cqh + 24px);
+}
+.okno {
+  position: absolute;
+  overflow: hidden;
+  left: calc(var(--x) + var(--g) / 2);
+  top: calc(var(--y) + var(--g) / 2);
+  width: calc(var(--x2) - var(--x) - var(--g));
+  height: calc(var(--y2) - var(--y) - var(--g));
+  border-radius: 3px;
+  background-image: url("./niebo.webp");
+  background-size: max(100cqw, 178cqh) max(100cqh, 56.25cqw);
+  background-position: calc(var(--x) * -1) calc(var(--y) * -1);
+  touch-action: pan-y;
+}
+.brud {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.035) 0 3px, transparent 3px 11px, rgb(0 40 16 / 0.09) 11px 13px, transparent 13px 29px),
+    repeating-linear-gradient(90deg, transparent 0 41px, rgb(255 255 255 / 0.04) 41px 47px, transparent 47px 71px),
+    linear-gradient(to bottom, rgb(45 104 70 / 0.95), rgb(62 121 87 / 0.9));
+}
+.okno[data-czyste] .brud {
+  animation: zmyj 500ms var(--ease-ruch) var(--d) both;
+}
+/* Ściągaczka jedzie po granicy między brudem a czystą szybą. */
+.sciagaczka {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  border-bottom: 6px solid #0d100e;
+}
+.sciagaczka::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: #fff;
+}
+.okno[data-czyste] .sciagaczka {
+  animation: zjazd 500ms var(--ease-ruch) var(--d) both;
+}
+@keyframes zmyj {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+@keyframes zjazd {
+  from {
+    opacity: 1;
+    transform: translateY(-100%);
+  }
+  99% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: none;
+  }
+}
+/* Podziały ram w kolorze ściany */
+.szprosy {
+  position: absolute;
+  inset: 0;
+  --f: var(--color-zielony-ciemny);
+}
+.pion {
+  background: linear-gradient(var(--f), var(--f)) 62% 0 / 7px 100% no-repeat;
+}
+.poziom {
+  background: linear-gradient(var(--f), var(--f)) 0 36% / 100% 7px no-repeat;
+}
+.skrzydlo {
+  background:
+    linear-gradient(var(--f), var(--f)) 0 68% / 100% 7px no-repeat,
+    linear-gradient(var(--f), var(--f)) 72% 100% / 7px 32% no-repeat;
+}
+.pietra {
+  background:
+    linear-gradient(var(--f), var(--f)) 0 24% / 100% 7px no-repeat,
+    linear-gradient(var(--f), var(--f)) 0 50% / 100% 7px no-repeat,
+    linear-gradient(var(--f), var(--f)) 0 76% / 100% 7px no-repeat;
+}
+@media (min-width: 640px) {
+  .pole {
+    padding-top: 32px;
+    padding-bottom: 24px;
+  }
+  .elewacjaMala {
+    height: 340px;
+  }
+}
+@media (min-width: 1024px) {
+  .wyspa {
+    display: grid;
+    align-items: center;
+    min-height: min(760px, calc(100svh - 116px));
+  }
+  /* Miejsce na rząd okien nad tekstem i pod nim */
+  .pole {
+    padding-block: 104px 108px;
+    pointer-events: none;
+  }
+  .tekst {
+    width: 530px;
+    pointer-events: auto;
+  }
+}
+
+/* Wybór okna */
+.rodzaj {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--color-linia-2);
+  background: var(--color-karta);
+  font-weight: 600;
+  line-height: 1.2;
+  transition:
+    background-color 250ms var(--ease-miekki),
+    color 250ms var(--ease-miekki),
+    transform 160ms var(--ease-miekki);
+}
+.rodzaj[aria-pressed="true"] {
+  border-color: var(--color-zielony-ciemny);
+  background: var(--color-zielony-ciemny);
+  color: #fff;
+}
+.rodzaj:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .rodzaj[aria-pressed="false"]:hover {
+    background: var(--color-mieta);
+  }
+}
+.scena {
+  position: relative;
+  overflow: hidden;
+  height: 390px;
+  border-radius: 12px;
+  background: var(--color-mieta-tlo);
+  container-type: size;
+}
+/* Rysunek ma wysokość sceny i przesuwa się w bok, żeby wybrane okno było na środku. */
+.plan {
+  --pw: calc(100cqh * 1300 / 740);
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: max(var(--pw), 100cqw);
+  transform: translateX(clamp(100cqw - var(--pw), 50cqw - var(--fx) * var(--pw), 0px));
+  transition: transform 500ms var(--ease-miekki);
+}
+.budynek {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.wybor {
+  cursor: pointer;
+}
+.czystaSzyba {
+  opacity: 0;
+  transition: opacity 350ms var(--ease-miekki);
+}
+.wybor[data-wybrane] .czystaSzyba {
+  opacity: 1;
+}
+.rama {
+  fill: none;
+  stroke: var(--color-czern);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  transition: stroke 300ms var(--ease-miekki);
+}
+.wybor[data-wybrane] .rama {
+  stroke: var(--color-zielony-ciemny);
+  stroke-width: 4;
+}
+@media (hover: hover) {
+  .wybor:hover .czystaSzyba {
+    opacity: 1;
+  }
+}
+.kadry,
+.podpis {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease-out;
+}
+.kadry[data-wybrane],
+.podpis[data-wybrane] {
+  opacity: 1;
+  transition: opacity 300ms var(--ease-miekki) 220ms;
+}
+.podpis {
+  position: absolute;
+  padding: 3px 9px;
+  border-radius: 4px;
+  background: var(--color-zielony-ciemny);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.podpis[data-napis="nad"] {
+  translate: 0 calc(-100% - 5px);
+}
+.podpis[data-napis="pod"] {
+  translate: 0 6px;
+}
+@media (min-width: 640px) {
+  .scena {
+    height: 520px;
+  }
+}
+@media (min-width: 1024px) {
+  .scena {
+    height: 590px;
+  }
+}
+.lista > div {
+  display: grid;
+  gap: 2px 32px;
+  padding-block: 13px;
+  border-top: 1px solid var(--color-linia-2);
+}
+.lista > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.lista dt {
+  color: var(--color-tekst-2);
+}
+.lista dd {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+@media (min-width: 640px) {
+  .lista > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    align-items: baseline;
+  }
+}
+
+/* Wysokie zdjęcie od lewej krawędzi ekranu */
+.zdjecieWysokie {
+  width: 100%;
+  height: 460px;
+  object-fit: cover;
+  object-position: 100% 45%;
+}
+.obok {
+  padding: 32px 20px 0;
+}
+@media (min-width: 640px) {
+  .zdjecieWysokie {
+    height: 720px;
+  }
+  .obok {
+    padding: 44px 32px 0;
+  }
+}
+@media (min-width: 1024px) {
+  .zZdjeciem {
+    display: grid;
+    grid-template-columns: 46fr 54fr;
+    align-items: center;
+  }
+  .zdjecieWysokie {
+    height: auto;
+    max-height: 820px;
+    border-radius: 0 12px 12px 0;
+  }
+  .obok {
+    padding: 0 max(32px, calc((100vw - 1240px) / 2 + 32px)) 0 80px;
+  }
+}
+
+/* Podnośnik przy ścianie: każdy wiersz to jedno piętro */
+.prace {
+  --a: 11deg;
+  position: relative;
+  margin-block: 36px 16px;
+}
+.podnosnik {
+  display: block;
+  width: 100%;
+  max-width: 330px;
+  margin: -80px auto -11px;
+  overflow: visible;
+}
+/* Na telefonie auto stoi na linii pierwszego wiersza, na komputerze na ziemi pod ścianą. */
+.dolne,
+.gorne,
+.kosz {
+  transform-origin: 0 0;
+  transition: transform 500ms var(--ease-ruch);
+}
+.dolne {
+  transform: rotate(calc(-180deg + var(--a)));
+}
+.gorne {
+  transform: rotate(calc(180deg - 2 * var(--a)));
+}
+.kosz {
+  transform: rotate(var(--a));
+}
+.pietra2 > li {
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+.pietra2 a,
+.pietra2 li > div {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  min-height: 104px;
+  padding-block: 14px;
+}
+.slowo {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.pietra2 li > div .slowo {
+  color: var(--color-zielony-na-czarnym);
+}
+.pietra2 a .slowo {
+  width: fit-content;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 3px no-repeat;
+}
+.opisPracy {
+  color: var(--color-na-czarnym);
+}
+@media (min-width: 1024px) {
+  .prace {
+    display: grid;
+    grid-template-columns: 480px minmax(0, 1fr);
+    margin-top: 64px;
+    padding-bottom: 57px;
+    margin-bottom: 56px;
+  }
+  .prace::after {
+    content: "";
+    position: absolute;
+    right: -50vw;
+    bottom: 0;
+    left: -50vw;
+    height: 2px;
+    background: #fff;
+  }
+  .podnosnik {
+    width: 480px;
+    max-width: none;
+    height: 560px;
+    margin: 70px 0 -70px;
+  }
+  .pietra2 a,
+  .pietra2 li > div {
+    gap: 6px;
+    height: 140px;
+    padding-left: 28px;
+  }
+  .slowo {
+    font-size: 80px;
+  }
+  .pietra2 a .slowo {
+    background-size: 0 4px;
+    transition: background-size 450ms var(--ease-miekki);
+  }
+  .pietra2 a:hover .slowo,
+  .pietra2 a:focus-visible .slowo {
+    background-size: 100% 4px;
+  }
+  .prace:has(li:nth-child(1):hover, li:nth-child(1) a:focus-visible) {
+    --a: 40.5deg;
+  }
+  .prace:has(li:nth-child(2):hover, li:nth-child(2) a:focus-visible) {
+    --a: 25.2deg;
+  }
+  .prace:has(li:nth-child(4):hover, li:nth-child(4) a:focus-visible) {
+    --a: 1.9deg;
+  }
+}
+@media (min-width: 1280px) {
+  .pietra2 a,
+  .pietra2 li > div {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+  }
+  .slowo {
+    font-size: 104px;
+  }
+}
+.prace[data-czeka] {
+  --a: 1.9deg;
+}
+
+/* Cena */
+.zLinkami a {
+  font-weight: 600;
+  color: var(--color-zielony-ciemny);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.zLinkami a:hover {
+  text-decoration-thickness: 2px;
+}
+.klatka {
+  max-width: 460px;
+  position: relative;
+}
+.znak {
+  position: absolute;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--color-czern);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}

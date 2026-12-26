@@ -1,0 +1,328 @@
+/* Załadunek auta */
+.uklad {
+  display: grid;
+  gap: 24px;
+  margin-top: 24px;
+}
+.miejsca {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.miejsce {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-linia-2);
+  border-radius: 8px;
+  background: var(--color-karta);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.2;
+  text-align: left;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    transform 160ms var(--ease-miekki);
+  -webkit-tap-highlight-color: transparent;
+}
+.miejsce:active {
+  transform: scale(0.97);
+}
+.miejsce[aria-pressed="true"] {
+  border-color: var(--color-zielony-ciemny);
+  background: var(--color-zielony-ciemny);
+  color: #fff;
+}
+.kratka {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--color-ramka-pola);
+  border-radius: 5px;
+}
+.kratka svg {
+  width: 15px;
+  height: 15px;
+  opacity: 0;
+}
+.miejsce[aria-pressed="true"] .kratka {
+  border-color: #fff;
+  background: #fff;
+  color: var(--color-zielony-ciemny);
+}
+.miejsce[aria-pressed="true"] .kratka svg {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .miejsce[aria-pressed="false"]:hover {
+    background: var(--color-mieta);
+  }
+}
+
+.scena {
+  position: relative;
+  margin-inline: -8px;
+}
+.auto {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.scena[data-dwa="false"] .drugie {
+  display: none;
+}
+.drugie {
+  margin-top: 12px;
+}
+.auto :is(path, rect, circle) {
+  stroke: var(--color-zielony-ciemny);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.auto .wnetrze {
+  fill: var(--color-karta);
+  stroke: none;
+}
+.auto .stelaz {
+  stroke-width: 1.5;
+  opacity: 0.16;
+}
+.auto .skrzynia {
+  stroke-width: 4;
+}
+.auto .podloga {
+  stroke-width: 7;
+}
+.auto .klapa {
+  stroke-width: 6;
+}
+.auto .kabina,
+.auto .felga,
+.auto .zbiornik {
+  fill: var(--color-karta);
+}
+.auto .kabina {
+  stroke-width: 3;
+}
+.auto .szyba {
+  fill: var(--color-mieta-hover);
+}
+.auto .opona,
+.auto .sruba {
+  fill: var(--color-zielony-ciemny);
+}
+.auto .nadkole {
+  fill: var(--color-tlo);
+}
+.auto .droga {
+  stroke-width: 2;
+}
+
+/* Rzeczy wjeżdżają od otwartego tyłu skrzyni */
+.rzecz {
+  transform: translate(var(--x), var(--y));
+  opacity: 0;
+  transition:
+    transform 200ms var(--ease-miekki),
+    opacity 140ms ease;
+}
+.rzecz[data-jest="true"] {
+  opacity: 1;
+  transition:
+    transform 500ms var(--ease-miekki) calc(var(--i) * 60ms),
+    opacity 160ms ease calc(var(--i) * 60ms);
+}
+.scena[data-pusta] .rzecz {
+  transform: translate(-160px, var(--y));
+  opacity: 0;
+  transition: none;
+}
+.auto .f0 {
+  fill: #fff;
+}
+.auto .f1 {
+  fill: var(--color-mieta);
+}
+.auto .f2 {
+  fill: var(--color-mieta-tekst);
+}
+.auto .f3 {
+  fill: var(--color-zielony);
+}
+.auto .f4 {
+  fill: var(--color-zielony-ciemny);
+}
+.auto .cienka,
+.auto .pustaCienka {
+  stroke-width: 1.2;
+}
+.auto .gruba {
+  stroke-width: 3.4;
+}
+.auto .rama {
+  stroke: var(--color-zielony);
+  stroke-width: 4;
+}
+.auto .jasna {
+  stroke: var(--color-mieta-tekst);
+  stroke-width: 1.8;
+}
+
+.opis {
+  padding: 24px 20px;
+  border-radius: 12px;
+  background: var(--color-mieta-tlo);
+}
+.zdanie {
+  margin-top: 12px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.uwaga {
+  font-size: 14px;
+  color: var(--color-tekst-2);
+}
+
+@media (min-width: 640px) {
+  .miejsca {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .opis {
+    padding: 32px;
+  }
+}
+@media (min-width: 1024px) {
+  .uklad {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto 1fr;
+    gap: 24px 64px;
+    margin-top: 32px;
+  }
+  .scena {
+    grid-column: 1 / -1;
+    order: -1;
+    margin-inline: 0;
+    aspect-ratio: 780 / 330;
+  }
+  /* Dwa auta mieszczą się na tej samej wysokości co jedno, więc nic pod nimi się nie przesuwa */
+  .pierwsze,
+  .drugie,
+  .scena[data-dwa="false"] .drugie {
+    display: block;
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    transform-origin: 0 0;
+    transition:
+      transform 500ms var(--ease-miekki),
+      opacity 250ms ease;
+  }
+  .scena[data-dwa="true"] .pierwsze {
+    transform: scale(0.53);
+  }
+  .drugie {
+    transform: translate(47%, 47%) scale(0.53);
+  }
+  .scena[data-dwa="false"] .drugie {
+    transform: translate(20%, 47%) scale(0.53);
+    opacity: 0;
+  }
+  .miejsca {
+    grid-template-columns: 1fr 1fr;
+    align-content: start;
+    gap: 10px;
+  }
+  .miejsce {
+    min-height: 64px;
+    padding: 8px 16px;
+    font-size: 18px;
+  }
+  .opis {
+    display: flex;
+    flex-direction: column;
+    grid-row: span 2;
+    min-height: 344px;
+  }
+  .zdanie {
+    font-size: 22px;
+    line-height: 1.5;
+  }
+}
+
+/* Zdanie z miejscami */
+.zdania {
+  display: grid;
+  gap: 32px;
+}
+.stale {
+  color: #fff;
+}
+.slowo {
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  color: #7d8580;
+  -webkit-tap-highlight-color: transparent;
+}
+.slowo[aria-pressed="true"] .nazwa {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--color-zielony-na-czarnym);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.16em;
+}
+.nazwa {
+  transition: color 200ms ease;
+}
+.szczegoly {
+  display: grid;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-linia-czarna);
+}
+.szczegol {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 120ms ease,
+    visibility 0s 120ms;
+}
+.szczegol[data-wybrane="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 250ms ease 100ms;
+}
+@media (max-width: 1023px) {
+  .zdania h2 {
+    line-height: 1.25;
+  }
+}
+@media (min-width: 1024px) {
+  .zdania {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    gap: 72px;
+  }
+  .szczegoly {
+    align-self: end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rzecz,
+  .rzecz[data-jest="true"],
+  .pierwsze,
+  .drugie,
+  .scena[data-dwa="false"] .drugie,
+  .miejsce,
+  .nazwa,
+  .szczegol,
+  .szczegol[data-wybrane="true"] {
+    transition: none;
+  }
+}

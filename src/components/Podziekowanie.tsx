@@ -54,7 +54,7 @@ export function Podziekowanie() {
             <div className="animate-opadanie" style={opoznienie(380)}>
               {zgloszenie ? (
                 <div className="rounded-2xl bg-zielony p-2 text-czern">
-                  <h2 className="px-4 pt-3 pb-4 text-[22px] leading-tight text-white sm:px-6 sm:pt-4 sm:pb-5 sm:text-2xl">
+                  <h2 className="px-4 pt-3 pb-4 text-[22px] leading-tight text-white sm:px-6 sm:pt-4 sm:pb-5 sm:text-[22px]">
                     Twoje zgłoszenie
                   </h2>
                   <div className="rounded-xl bg-karta p-5 sm:p-7">
@@ -104,7 +104,7 @@ export function Podziekowanie() {
             </ul>
             <p className="mt-5 text-lg text-tekst-2">Po tej rozmowie podamy wycenę.</p>
             <figure className="mt-10">
-              <blockquote className="text-[17px] leading-snug text-pretty">„{opiniaGlowna.tresc}”</blockquote>
+              <blockquote className="text-[16px] leading-snug text-pretty">„{opiniaGlowna.tresc}”</blockquote>
               <figcaption className="mt-1.5 text-sm text-tekst-2">
                 {opiniaGlowna.autor}, {opiniaGlowna.miasto}, opinia z Fixly
               </figcaption>

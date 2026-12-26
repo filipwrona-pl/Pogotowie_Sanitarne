@@ -1,0 +1,422 @@
+/* Panorama: na telefonie i tablecie środkowy kadr rysunku, od 1024 px cała szerokość wyspy. */
+.podhale {
+  --obwodka: #fff;
+  --stosunek: calc(1408 / 728);
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--color-zielony-ciemny);
+  color: #fff;
+}
+.widok {
+  --wys: 340px;
+  position: relative;
+  height: var(--wys);
+  margin-top: 44px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.5);
+}
+.scena {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--wys) * var(--stosunek) * 0.56);
+  width: calc(var(--wys) * var(--stosunek));
+  height: 100%;
+}
+.scena svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke: #fff;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.scena svg path {
+  vector-effect: non-scaling-stroke;
+}
+.masyw {
+  fill: var(--color-zielony-ciemny);
+  stroke: none;
+}
+.linia {
+  stroke-width: 2.4;
+}
+.krzyz {
+  stroke-width: 2;
+}
+.tyl {
+  stroke-width: 1;
+  opacity: 0.4;
+}
+.zbocza {
+  stroke: var(--color-mieta-tekst);
+  stroke-width: 1;
+}
+.zbocza path:last-child {
+  opacity: calc(0.35 + var(--i) * 0.1);
+}
+.domy {
+  stroke-width: 1.5;
+}
+.domy :global(.plaszczyzna) {
+  fill: var(--color-zielony-ciemny);
+  stroke: none;
+}
+.domy :global(.belki) {
+  stroke-width: 1;
+  opacity: 0.6;
+}
+.szlak,
+.dalszyDom {
+  display: none;
+}
+.grupa {
+  transform: translateX(-62px);
+}
+
+.szczyt {
+  display: none;
+  position: absolute;
+  translate: -50% calc(-100% - 10px);
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--color-mieta-tekst);
+}
+.szczyt span {
+  display: block;
+}
+.glowny {
+  display: block;
+  translate: -50% calc(-100% - 26px);
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Poziom wybranej miejscowości */
+.poziom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: transform 500ms var(--ease-miekki);
+}
+.poziom::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1.5px;
+  background: var(--color-zielony-na-czarnym);
+}
+.poziomNapis {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Lista miejscowości: na telefonie i tablecie od najwyższej do najniższej, sprawa rozwija się pod nazwą. */
+.lista {
+  display: flex;
+  flex-direction: column;
+  padding-block: 8px 32px;
+}
+.miejsce + .miejsce {
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+.przycisk {
+  display: flex;
+  width: 100%;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+.nazwa {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.metry {
+  color: var(--color-mieta-tekst);
+  transition: color 200ms ease;
+}
+.miejsce[data-wybrana] .metry {
+  font-weight: 600;
+  color: var(--color-zielony-na-czarnym);
+}
+.sprawa {
+  display: none;
+}
+.miejsce[data-wybrana] .sprawa {
+  display: block;
+  animation: sprawa 300ms var(--ease-miekki);
+}
+.sprawaUklad {
+  padding: 0 0 20px;
+  font-size: 18px;
+  color: var(--color-mieta-tekst);
+}
+.sprawaNazwa {
+  display: none;
+}
+.sprawa a {
+  font-weight: 600;
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.sprawa a:hover {
+  text-decoration-thickness: 2px;
+}
+@keyframes sprawa {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (min-width: 768px) {
+  .widok {
+    --wys: 440px;
+    margin-top: 56px;
+  }
+  .szczyt,
+  .dalszyDom {
+    display: block;
+  }
+  .grupa {
+    transform: none;
+  }
+  .poziomNapis {
+    left: 32px;
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* 100cqw = szerokość wyspy; przyciski liczą położenie z tej samej wysokości co rysunek */
+  .podhale {
+    --wys: calc(100cqw / var(--stosunek));
+    --dol: 212px;
+    padding-bottom: var(--dol);
+  }
+  .widok {
+    --wys: inherit;
+    height: auto;
+    aspect-ratio: 1408 / 728;
+    margin-top: 8px;
+  }
+  .scena {
+    left: 0;
+    width: 100%;
+  }
+  .szczyt {
+    font-size: 16px;
+  }
+  .szlak {
+    display: block;
+    stroke: var(--color-zielony-na-czarnym);
+    stroke-width: 1.5;
+    stroke-dasharray: 2 7;
+  }
+  .poziomNapis {
+    display: none;
+  }
+  /* między nazwami niższych miejscowości linia jest cichsza */
+  .poziom::before {
+    background: linear-gradient(to right, rgb(61 203 110 / 0.35) var(--x), var(--color-zielony-na-czarnym) var(--x));
+  }
+  .lista {
+    position: absolute;
+    inset: auto 0 var(--dol);
+    display: block;
+    max-width: none;
+    aspect-ratio: 1408 / 728;
+    padding: 0;
+    pointer-events: none;
+  }
+  .miejsce + .miejsce {
+    border: 0;
+  }
+  .przycisk {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    display: block;
+    width: auto;
+    min-height: 0;
+    padding: 6px 0 6px 6px;
+    translate: calc(-100% + 9px) calc(-100% - 10px);
+    text-align: right;
+    background: var(--color-zielony-ciemny);
+    pointer-events: auto;
+  }
+  .przycisk::after {
+    content: "";
+    position: absolute;
+    right: 3px;
+    bottom: -16px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #fff;
+    transition:
+      background-color 200ms ease,
+      scale 300ms var(--ease-miekki);
+  }
+  .miejsce[data-wybrana] .przycisk::after {
+    background: var(--color-zielony-na-czarnym);
+    scale: 1.5;
+  }
+  .nazwa {
+    display: block;
+    width: min-content;
+    margin-left: auto;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .metry {
+    font-size: 16px;
+  }
+  .sprawa {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    pointer-events: auto;
+  }
+  .sprawaUklad {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 64px;
+    align-items: start;
+    padding: 44px 32px 0;
+    font-size: 22px;
+    line-height: 1.45;
+  }
+  .sprawaNazwa {
+    display: block;
+    font-size: 44px;
+    line-height: 1.05;
+    color: #fff;
+  }
+  .sprawaNazwa span {
+    display: block;
+    margin-top: 12px;
+    font-family: var(--font-sans);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--color-zielony-na-czarnym);
+  }
+}
+@media (min-width: 1280px) {
+  .widok {
+    margin-top: -104px;
+  }
+  .szczyt {
+    background: var(--color-zielony-ciemny);
+  }
+  .szczyt span {
+    display: inline;
+  }
+  .nazwa,
+  .metry {
+    font-size: 18px;
+  }
+}
+
+/* Wejście: grań odsłania się od lewej do prawej, potem krzyż, grzbiety i nazwy szczytów. */
+.widok[data-gran="czeka"] .gran {
+  clip-path: inset(-40px 100% 0 0);
+}
+.widok[data-gran="czeka"] :is(.krzyz, .tyl, .szczyt) {
+  opacity: 0;
+}
+.widok[data-gran="graj"] .gran {
+  animation: gran 1700ms var(--ease-ruch) backwards;
+}
+.widok[data-gran="graj"] :is(.krzyz, .szczyt) {
+  animation: pojaw 500ms ease-out 1300ms backwards;
+}
+.widok[data-gran="graj"] .tyl {
+  animation: pojaw 700ms ease-out 1500ms backwards;
+}
+@keyframes gran {
+  from {
+    clip-path: inset(-40px 100% 0 0);
+  }
+  to {
+    clip-path: inset(-40px 0 0 0);
+  }
+}
+@keyframes pojaw {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poziom,
+  .przycisk::after {
+    transition: none;
+  }
+  .miejsce[data-wybrana] .sprawa {
+    animation: none;
+  }
+}
+
+/* Bez skryptu wszystkie sprawy są widoczne pod rysunkiem. */
+@media (scripting: none) {
+  .podhale {
+    padding-bottom: 0;
+  }
+  .poziom {
+    display: none;
+  }
+  .lista {
+    position: static;
+    display: flex;
+    max-width: 1240px;
+    aspect-ratio: auto;
+    padding-block: 8px 32px;
+  }
+  .miejsce .sprawa {
+    position: static;
+    display: block;
+  }
+  .przycisk {
+    position: static;
+    display: flex;
+    translate: none;
+  }
+  .przycisk::after,
+  .sprawaNazwa {
+    display: none;
+  }
+  .sprawaUklad {
+    display: block;
+    padding: 0 0 20px;
+    font-size: 18px;
+  }
+  .nazwa {
+    width: auto;
+    margin: 0;
+  }
+}
+@media (scripting: none) and (min-width: 1024px) {
+  .lista {
+    padding-inline: 32px;
+  }
+}

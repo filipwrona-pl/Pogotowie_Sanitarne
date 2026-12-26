@@ -1,0 +1,432 @@
+/* Pierwszy ekran: tekst w linii z resztą strony, zdjęcie do prawej krawędzi */
+.hero {
+  display: grid;
+  gap: 32px;
+  padding-bottom: 64px;
+}
+.heroTekst {
+  padding: 8px 20px 0;
+}
+.heroZdjecie {
+  width: calc(100% - 24px);
+  height: 380px;
+  margin-inline: 12px;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: 50% 28%;
+}
+@media (min-width: 768px) {
+  .heroTekst {
+    padding: 24px 32px 0;
+  }
+  .heroZdjecie {
+    width: calc(100% - 32px);
+    height: 560px;
+    margin-inline: 16px;
+  }
+}
+@media (min-width: 1024px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: 48px;
+    padding: 14px 16px 112px 0;
+  }
+  .heroTekst {
+    align-self: center;
+    padding: 0 0 0 max(32px, calc((100vw - 1240px) / 2 + 32px));
+  }
+  .heroZdjecie {
+    width: 100%;
+    height: clamp(560px, calc(100svh - 140px), 820px);
+    margin: 0;
+    border-radius: 16px;
+    object-position: 50% 30%;
+  }
+}
+
+/* Rok w budynku */
+.wyspa {
+  --obwodka: #fff;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--color-zielony-ciemny);
+  color: #fff;
+}
+.rok {
+  display: grid;
+  gap: 24px;
+  padding-block: 48px;
+}
+.miesiac {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.miesiac span {
+  display: block;
+  transition:
+    opacity 300ms var(--ease-miekki),
+    transform 300ms var(--ease-miekki);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(35%);
+  }
+}
+.scena {
+  position: relative;
+  margin-inline: -12px;
+}
+.scena svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* bryła */
+.ziemia { fill: var(--color-zielony-glebia); }
+.front { fill: #f4f7f2; }
+.bok { fill: #bfe3cb; }
+.cokol { fill: #8fb89c; }
+.cokolBok { fill: #6f9f7f; }
+.okno { fill: #0b3a1e; }
+.polac { fill: var(--color-czern); }
+.dachowki { fill: none; stroke: #fff; stroke-opacity: 0.14; stroke-width: 1; }
+.wiatrownica { fill: #2c342f; }
+.komin { fill: #dfe9e1; }
+.kominBok { fill: #8fb89c; }
+.kominGora { fill: #0b3a1e; }
+.plyta { fill: #dfe9e1; }
+.balustrada { fill: #d3e6d9; stroke: #6f9f7f; }
+.balustradaBok { fill: #8fb89c; stroke: #6f9f7f; }
+.bialy { fill: #fff; }
+.sopel { fill: #fff; stroke: #6f9f7f; stroke-width: 1.2; stroke-linejoin: round; }
+.cien { fill: #cfe3d5; }
+.sciezka { fill: #6f9f7f; }
+
+.szyby {
+  fill: #93a89a;
+  stroke: #f4f7f2;
+  transition: fill 400ms var(--ease-miekki);
+}
+.rynna {
+  fill: none;
+  stroke: #6f8a79;
+  stroke-width: 5;
+  stroke-linejoin: round;
+  transition: stroke 400ms var(--ease-miekki);
+}
+.rynnaPozioma { stroke-width: 7; stroke-linecap: round; }
+.napis {
+  fill: none;
+  stroke: var(--color-zielony);
+  stroke-width: 0.34;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gniazdo {
+  fill: none;
+  stroke: #bfe3cb;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke 400ms var(--ease-miekki);
+}
+.ptak { fill: #fff; stroke: #0b3a1e; stroke-width: 0.8; }
+.ptakSkrzydlo { fill: #8fb89c; }
+.ptakNogi { stroke: #fff; stroke-width: 1.4; }
+.siatka { fill: none; stroke: var(--color-zielony); stroke-width: 1.2; }
+.pien { fill: none; stroke: #8fb89c; stroke-linecap: round; }
+.korona { fill: var(--color-zielony); }
+.liscie,
+.lisciRynna { fill: #3dcb6e; }
+
+/* warstwy pór roku: domyślnie schowane, miesiące włączają je niżej */
+.sniegZiemia,
+.sniegDach,
+.sniegPlaty,
+.sople,
+.lisciRynna,
+.liscie,
+.korona,
+.ptaki,
+.siatka,
+.linka {
+  opacity: 0;
+  transition: opacity 400ms var(--ease-miekki);
+}
+.linka { fill: none; stroke: #fff; stroke-width: 1.4; }
+
+.scena:is([data-mies="12"], [data-mies="1"], [data-mies="2"]) :is(.sniegZiemia, .sniegDach),
+.scena[data-mies="3"] .sniegPlaty,
+.scena:is([data-mies="1"], [data-mies="2"], [data-mies="3"]) .sople,
+.scena:is([data-mies="10"], [data-mies="11"]) :is(.lisciRynna, .liscieZiemia),
+.scena:is([data-mies="4"], [data-mies="5"], [data-mies="6"], [data-mies="7"], [data-mies="8"], [data-mies="9"], [data-mies="10"]) .lisciePierwsze,
+.scena:is([data-mies="5"], [data-mies="6"], [data-mies="7"], [data-mies="8"], [data-mies="9"], [data-mies="10"]) .liscieReszta,
+.scena:is([data-mies="5"], [data-mies="6"], [data-mies="7"], [data-mies="8"], [data-mies="9"]) .korona,
+.scena:is([data-mies="3"], [data-mies="4"], [data-mies="5"], [data-mies="6"], [data-mies="7"], [data-mies="8"], [data-mies="9"]) .ptaki,
+.scena:is([data-mies="10"], [data-mies="11"], [data-mies="12"], [data-mies="1"], [data-mies="2"]) .siatka,
+.scena:is([data-mies="12"], [data-mies="1"], [data-mies="2"], [data-mies="3"]) .zSniegiem,
+.scena:is([data-mies="3"], [data-mies="4"], [data-mies="11"], [data-mies="12"]) .zRynnami,
+.scena:is([data-mies="4"], [data-mies="5"], [data-mies="6"], [data-mies="7"], [data-mies="8"], [data-mies="9"], [data-mies="10"]) .zOknami,
+.scena .zGniazdami,
+.scena .zNapisem {
+  opacity: 1;
+}
+.scena:is([data-mies="3"], [data-mies="4"], [data-mies="11"], [data-mies="12"]) .rynna {
+  stroke: #3dcb6e;
+}
+.scena:is([data-mies="4"], [data-mies="5"], [data-mies="6"], [data-mies="7"], [data-mies="8"], [data-mies="9"], [data-mies="10"]) .szyby {
+  fill: #3dcb6e;
+}
+.scena:is([data-mies="10"], [data-mies="11"], [data-mies="12"], [data-mies="1"], [data-mies="2"]) .gniazdo {
+  stroke: #3dcb6e;
+}
+
+/* podpisy na końcach linii */
+.podpis {
+  position: absolute;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 400ms var(--ease-miekki);
+}
+.podpis[data-widac] { opacity: 1; }
+.pSnieg { left: 75.1%; bottom: 87%; transform: translateX(-50%); }
+.pRynny { left: 12.4%; bottom: 82%; transform: translateX(-50%); }
+.pGniazda { left: 89.5%; bottom: 71%; transform: translateX(-50%); }
+.pOkna { left: 28.1%; top: 91.5%; transform: translateX(-50%); }
+.pNapis { left: 86.5%; top: 89.5%; transform: translateX(-50%); }
+
+/* suwak miesięcy: środek uchwytu trafia w środek kolumny */
+.suwak {
+  --uchwyt: 28px;
+  position: relative;
+  height: 64px;
+  margin-top: 8px;
+}
+.skala {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  padding-top: 38px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-mieta-tekst);
+}
+.skala [data-wybrany] { color: #fff; font-weight: 600; }
+.suwak input {
+  position: absolute;
+  inset: 0 auto auto calc(100% / 24 - var(--uchwyt) / 2);
+  width: calc(100% * 11 / 12 + var(--uchwyt));
+  height: 64px;
+  margin: 0;
+  padding-bottom: 24px;
+  appearance: none;
+  background: none;
+  cursor: grab;
+  touch-action: pan-y;
+  border-radius: 8px;
+}
+.suwak input:active { cursor: grabbing; }
+.suwak input::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.35);
+}
+.suwak input::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.35);
+}
+.suwak input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--uchwyt);
+  height: var(--uchwyt);
+  margin-top: -12px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+}
+.suwak input::-moz-range-thumb {
+  width: var(--uchwyt);
+  height: var(--uchwyt);
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* pięć usług z terminem */
+.terminy li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+  align-items: baseline;
+  padding-block: 12px;
+  border-top: 1px solid rgb(255 255 255 / 0.22);
+}
+.terminy h3 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+.terminy h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.kiedy {
+  max-width: 130px;
+  text-align: right;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-mieta-tekst);
+}
+.opis {
+  grid-column: 1 / -1;
+  min-height: 3em;
+  line-height: 1.5;
+  color: var(--color-mieta-tekst);
+}
+.terminy h3 { color: var(--color-mieta-tekst); transition: color 300ms var(--ease-miekki); }
+.terminy [data-teraz] h3 { color: #fff; }
+.terminy [data-teraz] .kiedy { color: #3dcb6e; }
+
+@media (min-width: 768px) {
+  .rok { padding-block: 64px; }
+  .miesiac { font-size: 88px; line-height: 1.1; }
+  .podpis { font-size: 16px; }
+  .scena { margin-inline: 0; }
+  .kiedy { max-width: none; }
+  .opis { min-height: 1.5em; }
+}
+@media (min-width: 1024px) {
+  .rok {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 56px;
+    row-gap: 28px;
+  }
+  .rysunek { display: flex; flex-direction: column; justify-content: space-between; grid-area: 1 / 1 / 3 / 2; }
+  .miesiac { font-size: 96px; }
+  .scena { margin-top: -28px; }
+  .opis { min-height: 3em; }
+}
+
+/* lista budynków */
+.tabela {
+  width: 100%;
+  margin-top: 32px;
+  border-collapse: collapse;
+  text-align: left;
+}
+.tabela thead th {
+  padding: 0 24px 12px 0;
+  font-weight: 600;
+  color: var(--color-zielony-ciemny);
+}
+.tabela tbody th,
+.tabela td {
+  padding: 22px 24px 22px 0;
+  border-top: 1px solid var(--color-linia-2);
+  vertical-align: baseline;
+  font-size: 18px;
+}
+.tabela tbody tr:last-child > * { border-bottom: 1px solid var(--color-linia-2); }
+.tabela tbody th {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.zapytanie { margin-top: 32px; }
+.mail {
+  display: inline-block;
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-zielony-ciemny);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.14em;
+}
+@media (hover: hover) {
+  .mail:hover { color: var(--color-zielony); }
+}
+@media (min-width: 768px) {
+  .mail { font-size: 44px; }
+}
+@media (min-width: 1024px) {
+  .tabela { margin-top: 56px; }
+  .zapytanie { margin-top: 48px; }
+  .mail { font-size: clamp(72px, 6.3vw, 86px); line-height: 1.1; letter-spacing: -0.035em; }
+}
+@media (max-width: 1023px) {
+  .tabela thead { display: none; }
+  .tabela,
+  .tabela tbody,
+  .tabela tr,
+  .tabela tbody th,
+  .tabela td { display: block; }
+  .tabela tr { padding-block: 16px; border-top: 1px solid var(--color-linia-2); }
+  .tabela tr:last-child { border-bottom: 1px solid var(--color-linia-2); }
+  .tabela tbody tr > * { padding: 0; border: 0 !important; }
+  .tabela tbody th { margin-bottom: 8px; font-size: 22px; }
+  .tabela td {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 12px;
+    padding-block: 2px;
+    font-size: 16px;
+  }
+  .tabela td::before { content: attr(data-nazwa); color: var(--color-tekst-2); }
+}
+@media (max-width: 767px) {
+  .tabela tr:nth-child(2) { display: none; }
+}
+
+/* budynki komunalne */
+.komunalne {
+  display: grid;
+  gap: 32px;
+  padding-bottom: 64px;
+}
+.komunalneZdjecie {
+  width: 100%;
+  height: 340px;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: 50% 62%;
+}
+.proza a {
+  font-weight: 600;
+  color: var(--color-zielony-ciemny);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (min-width: 768px) {
+  .komunalneZdjecie { height: 520px; }
+}
+@media (min-width: 1024px) {
+  .komunalne {
+    grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+    gap: 80px;
+    align-items: center;
+    padding-bottom: 112px;
+  }
+  .komunalneZdjecie { height: auto; aspect-ratio: 848 / 1190; object-position: 50% 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .miesiac span,
+  .scena *,
+  .podpis,
+  .terminy h3 { transition: none; }
+}

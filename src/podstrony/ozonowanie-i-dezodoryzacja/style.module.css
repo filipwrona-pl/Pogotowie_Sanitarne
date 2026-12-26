@@ -1,0 +1,299 @@
+/* Pierwszy ekran: zdjęcie wyrasta z dolnej krawędzi wyspy */
+.salon {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px 12px 0 0;
+  object-fit: cover;
+  object-position: 25% 50%;
+}
+@media (min-width: 1024px) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    column-gap: 48px;
+    min-height: min(760px, calc(100svh - 132px));
+  }
+  .salon {
+    height: calc(100% - 48px);
+    margin-top: 48px;
+    aspect-ratio: auto;
+    object-position: 24% 50%;
+  }
+}
+@media (min-width: 1280px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 510px;
+  }
+}
+
+/* Źródła zapachu: lista, a obok opis wybranego */
+.zrodla {
+  display: grid;
+  gap: 32px;
+  margin-top: 24px;
+}
+.lista {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.zrodlo {
+  min-height: 56px;
+  padding: 8px 14px;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 8px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 250ms var(--ease-miekki),
+    color 250ms var(--ease-miekki);
+}
+.zrodlo[aria-pressed="true"] {
+  background: #fff;
+  color: var(--color-zielony-ciemny);
+}
+.zrodlo:active {
+  transform: scale(0.98);
+}
+@media (min-width: 768px) {
+  .lista {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .zrodla {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 80px;
+    margin-top: 40px;
+  }
+  .lista {
+    align-content: start;
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-top: 1px solid rgb(255 255 255 / 0.2);
+  }
+  .zrodlo {
+    min-height: 64px;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid rgb(255 255 255 / 0.2);
+    border-radius: 0;
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-mieta-tekst);
+    opacity: 0.72;
+    transition: opacity 250ms var(--ease-miekki);
+  }
+  .zrodlo[aria-pressed="true"] {
+    background: none;
+    border-color: var(--color-zielony-na-czarnym);
+    box-shadow: 0 1px 0 var(--color-zielony-na-czarnym);
+    color: #fff;
+    opacity: 1;
+  }
+  .zrodlo:active {
+    transform: none;
+  }
+}
+@media (min-width: 1024px) and (hover: hover) {
+  .zrodlo:hover {
+    opacity: 1;
+  }
+}
+
+/* Opisy na sobie: widać jeden, miejsce zajmuje najdłuższy */
+.stos {
+  display: grid;
+}
+.panel {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 150ms ease-out,
+    visibility 0s 150ms;
+}
+.panel[data-widoczny="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 300ms ease-out 120ms;
+}
+.opis {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+@media (min-width: 1024px) {
+  .opis {
+    gap: 40px;
+    padding-top: 12px;
+  }
+}
+
+/* Duże hasło na szerokość treści */
+.haslo {
+  font-family: var(--font-display);
+  font-size: clamp(44px, 10.2vw, 124px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+.haslo span {
+  display: block;
+}
+.haslo span + span {
+  color: var(--color-zielony-ciemny);
+  text-align: right;
+}
+.tekst a {
+  font-weight: 600;
+  color: var(--color-zielony-ciemny);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.tekst a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Pokój w dniu zabiegu */
+.dzien {
+  display: grid;
+  gap: 24px;
+  margin-top: 24px;
+}
+.rama {
+  overflow: hidden;
+  aspect-ratio: 748 / 560;
+  border-radius: 12px;
+}
+.pokoj {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (min-width: 768px) {
+  .dzien {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
+    margin-top: 32px;
+  }
+}
+.pokoj :is(.skrzydlo, .drzwi, .zaslona) {
+  transform-box: fill-box;
+  transition: transform 500ms var(--ease-ruch);
+}
+.pokoj :is(.zabieg, .przeciag, .kartka, .wPokoju, .zaDrzwiami) {
+  opacity: 0;
+  transition: opacity 350ms ease-out;
+}
+.lewe {
+  transform-origin: 0 50%;
+}
+.prawe {
+  transform-origin: 100% 50%;
+}
+.drzwi {
+  transform-origin: 100% 50%;
+}
+.zaslona {
+  transform-origin: 50% 0;
+}
+.pokoj:not([data-stan="2"]) .drzwi {
+  transform: scaleX(0.2) skewY(-10deg);
+}
+.pokoj[data-stan="3"] .lewe {
+  transform: scaleX(0.24) skewY(10deg);
+}
+.pokoj[data-stan="3"] .prawe {
+  transform: scaleX(0.24) skewY(-10deg);
+}
+.pokoj[data-stan="3"] .zaslona {
+  transform: skewX(9deg);
+}
+.pokoj:is([data-stan="0"], [data-stan="3"]) .wPokoju,
+.pokoj:is([data-stan="1"], [data-stan="2"]) .zaDrzwiami,
+.pokoj[data-stan="2"] :is(.zabieg, .kartka),
+.pokoj[data-stan="3"] .przeciag {
+  opacity: 1;
+}
+.klamka {
+  transition: opacity 200ms ease-out;
+}
+.pokoj[data-stan="3"] .klamka {
+  opacity: 0;
+}
+.przeciag {
+  fill: none;
+  stroke: var(--color-zielony);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Oś dnia: jedna linia, ciemny odcinek przesuwa się do wybranej pory */
+.os {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 16px;
+  border-bottom: 1px solid var(--color-linia-2);
+}
+.pora {
+  min-height: 56px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--color-tekst-2);
+  -webkit-tap-highlight-color: transparent;
+  transition: color 250ms var(--ease-miekki);
+}
+.pora[aria-pressed="true"] {
+  color: var(--color-czern);
+}
+.suwak {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 25%;
+  height: 4px;
+  background: var(--color-zielony-ciemny);
+  transition: transform 450ms var(--ease-miekki);
+}
+@media (min-width: 640px) {
+  .pora {
+    min-height: 72px;
+    font-size: 22px;
+  }
+}
+@media (hover: hover) {
+  .pora:hover {
+    color: var(--color-czern);
+  }
+}
+
+@media (min-width: 1024px) {
+  .schodek:nth-child(1) {
+    margin-left: 25%;
+  }
+  .schodek:nth-child(2) {
+    margin-left: 37.5%;
+  }
+  .schodek:nth-child(3) {
+    margin-left: 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panel[data-widoczny="true"],
+  .suwak,
+  .zrodlo,
+  .pokoj * {
+    transition: none !important;
+  }
+}

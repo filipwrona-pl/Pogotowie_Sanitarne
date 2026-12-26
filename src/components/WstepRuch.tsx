@@ -19,9 +19,6 @@ export function WstepRuch() {
     const ramka = document.getElementById("wstep-ramka");
     const scena = document.getElementById("wstep-scena");
     if (!html.hasAttribute("data-wstep") || !tlo || !ramka || !scena) return;
-    try {
-      sessionStorage.setItem("wstep", "1");
-    } catch {}
 
     const timery: number[] = [];
     const animacje: Animation[] = [];

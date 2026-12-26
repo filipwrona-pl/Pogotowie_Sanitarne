@@ -1,36 +1,38 @@
 import Image, { getImageProps } from "next/image";
-import { seria } from "@/lib/seria";
+import { rozmiarSerii, seria } from "@/lib/seria";
 import { WstepRuch } from "./WstepRuch";
 import { Logo } from "./Logo";
+import { SkryptWstepny } from "./SkryptWstepny";
 
-// Preloader. Tylko przy pierwszym wejściu w sesji
+// Preloader. Tylko przy wejściu z zewnątrz, nie po odświeżeniu ani powrocie z innej podstrony,
+// rozpoznaje to po rodzaju wejścia i adresie poprzedniej strony, bez zapisu w przeglądarce. Tylko
 // na komputerze, nie na telefonie i tablecie ani przy ograniczonym ruchu. Na czarnym tle (nagłówek schowany, na środku u góry samo
 // logo) w ramce o kształcie środkowego zdjęcia pasa przeskakuje 5 zdjęć, ramka rośnie, potem
 // płynnie leci na swoje miejsce w pasie pod hero, a boczne zdjęcia rozsuwają się spod niej.
 // Ruch kółkiem, dotyk, klik albo klawisz od razu go kończą. Treść strony jest w HTML od
 // początku. Podgląd przy każdym odświeżeniu: adres z ?wstep.
 
-const skrypt = `try{var h=document.documentElement;if(!/[?&]wstep(=|&|$)/.test(location.search)&&sessionStorage.getItem("wstep")||matchMedia("(max-width: 1023px), (prefers-reduced-motion: reduce)").matches){}else{h.setAttribute("data-wstep","")}}catch(e){}`;
+const skrypt = `try{var h=document.documentElement;if(!/[?&]wstep(=|&|$)/.test(location.search)&&(((performance.getEntriesByType("navigation")[0]||{}).type||"navigate")!=="navigate"||document.referrer.indexOf(location.origin+"/")===0)||matchMedia("(max-width: 1023px), (prefers-reduced-motion: reduce)").matches){}else{h.setAttribute("data-wstep","")}}catch(e){}`;
 
 // Serię pobiera z wyprzedzeniem tylko komputer.
 const zestawy = seria.slice(0, -1).map(
-  (z) => getImageProps({ src: z.src, alt: "", fill: true, sizes: "100vw", quality: 85 }).props.srcSet,
+  (z, i) => getImageProps({ src: z.src, alt: "", fill: true, sizes: rozmiarSerii(i), quality: 85 }).props.srcSet,
 );
 
 export function Wstep() {
   return (
     <>
-      {zestawy.map((zestaw) => (
+      {zestawy.map((zestaw, i) => (
         <link
           key={zestaw}
           rel="preload"
           as="image"
           media="(min-width: 1024px)"
           imageSrcSet={zestaw}
-          imageSizes="100vw"
+          imageSizes={rozmiarSerii(i)}
         />
       ))}
-      <script dangerouslySetInnerHTML={{ __html: skrypt }} />
+      <SkryptWstepny kod={skrypt} />
       <div
         id="wstep"
         aria-hidden="true"
@@ -66,8 +68,7 @@ export function Wstep() {
                   fill
                   loading="lazy"
                   quality={85}
-                  sizes="100vw"
-                  placeholder="blur"
+                  sizes={rozmiarSerii(i)}
                   className="object-cover"
                 />
               </div>

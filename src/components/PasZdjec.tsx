@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image, { type StaticImageData } from "next/image";
-import dach from "@/zdjecia/odsniezanie-dachu-katowice.jpg";
-import rynna from "@/zdjecia/czyszczenie-rynny.jpg";
+import Image, { getImageProps, type StaticImageData } from "next/image";
+import podnosnik from "@/zdjecia/podnosnik-przy-bloku.jpg";
+import ciagnik from "@/zdjecia/ciagnik-na-lawecie.jpg";
 import siatka from "@/zdjecia/montaz-siatki-na-balkonie.jpg";
-import pickup from "@/zdjecia/auto-firmowe-pickup.jpg";
-import { seria } from "@/lib/seria";
+import wiezowiec from "@/zdjecia/wiezowiec-z-gory.jpg";
+import { rozmiarSerii, seria } from "@/lib/seria";
 
 // Pas zdjęć pod hero.
 // 1) Na komputerze raz po wczytaniu w środkowej ramce szybko przeskakuje kilka zdjęć (każde wjeżdża
@@ -14,30 +14,31 @@ import { seria } from "@/lib/seria";
 // 2) Na komputerze przy przewijaniu środkowe zdjęcie rozrasta się na całą szerokość, a boczne
 //    odjeżdżają na boki. Na telefonie, tablecie
 //    i przy ograniczonym ruchu zdjęcia stoją.
-// Telefon i tablet dostają tylko jedno zdjęcie. Reszta serii jest wczytywana leniwie,
-// więc w ukrytym układzie komputera przeglądarka jej nie pobiera.
+// Tablet dostaje tylko jedno zdjęcie, telefon żadnego, żeby „Co się stało?” było wyżej.
+// Zdjęcia są wczytywane leniwie, więc przeglądarka nie pobiera tych z ukrytego układu;
+// główne ma osobny preload od 768 px.
 
 type Zdjecie = { src: StaticImageData; alt: string };
 
 const boczne: { z: Zdjecie; slot: number }[] = [
   {
     z: {
-      src: dach,
-      alt: "Pracownik w kasku i uprzęży odśnieża dach budynku w Katowicach",
+      src: podnosnik,
+      alt: "Podnośnik przy bloku podczas prac na wysokości",
     },
     slot: 0,
   },
   {
     z: {
-      src: rynna,
-      alt: "Czyszczenie zapchanej rynny na dachu kamienicy",
+      src: ciagnik,
+      alt: "Ciągnik do odśnieżania na lawecie",
     },
     slot: 1,
   },
   {
     z: {
-      src: pickup,
-      alt: "Oznakowany samochód terenowy Pogotowia Sanitarnego w hali",
+      src: wiezowiec,
+      alt: "Wieżowiec w centrum miasta widziany z góry",
     },
     slot: 3,
   },
@@ -53,8 +54,14 @@ const ODST = 1.2;
 const lewo = (slot: number) => 50 - SZER / 2 + (slot - 2) * (SZER + ODST);
 
 const sprzet = seria[seria.length - 1];
+const { props: sprzetPreload } = getImageProps({
+  src: sprzet.src,
+  alt: "",
+  quality: 85,
+  sizes: "100vw",
+});
 
-function Seria({ sizes }: { sizes: string }) {
+function Seria() {
   return (
     <>
       {seria.map((z, i) => (
@@ -68,11 +75,8 @@ function Seria({ sizes }: { sizes: string }) {
             src={z.src}
             alt={i === seria.length - 1 ? z.alt : ""}
             fill
-            preload={i === seria.length - 1}
-            loading={i === seria.length - 1 ? "eager" : "lazy"}
             quality={85}
-            sizes={sizes}
-            placeholder="blur"
+            sizes={rozmiarSerii(i)}
             className="object-cover"
           />
         </div>
@@ -110,7 +114,10 @@ export function PasZdjec() {
       const gora = parseFloat(getComputedStyle(b).top) || 0;
       const r = s.getBoundingClientRect();
       const droga = r.height - b.offsetHeight;
-      const x = Math.min(1, Math.max(0, (gora - r.top) / Math.max(1, droga)));
+      // Na niskich oknach pas dochodzi do nagłówka już na starcie, więc ruch liczy się od góry strony.
+      const start = Math.max(0, r.top + window.scrollY - gora);
+      const koniec = r.top + window.scrollY - gora + droga;
+      const x = Math.min(1, Math.max(0, (window.scrollY - start) / Math.max(1, koniec - start)));
       // Lekka bezwładność: obraz dociąga za przewijaniem zamiast skakać z kółkiem myszy.
       teraz = teraz < 0 ? x : teraz + (x - teraz) * 0.16;
       if (Math.abs(x - teraz) < 0.0005) teraz = x;
@@ -136,14 +143,22 @@ export function PasZdjec() {
 
   return (
     <>
-      {/* Telefon i tablet: tylko środkowe zdjęcie. */}
-      <div className="wrap mt-10 lg:hidden">
+      <link
+        rel="preload"
+        as="image"
+        href={sprzetPreload.src}
+        imageSrcSet={sprzetPreload.srcSet}
+        imageSizes="100vw"
+        media="(min-width: 768px)"
+        fetchPriority="high"
+      />
+      {/* Tablet: tylko środkowe zdjęcie. */}
+      <div className="wrap mt-10 hidden md:block lg:hidden">
         <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
           <Image
             src={sprzet.src}
             alt={sprzet.alt}
             fill
-            preload
             quality={85}
             sizes="100vw"
             placeholder="blur"
@@ -218,7 +233,7 @@ export function PasZdjec() {
                       "calc(var(--s0, 0.375) + (1 - var(--s0, 0.375)) * var(--p))",
                   }}
                 >
-                  <Seria sizes="100vw" />
+                  <Seria />
                 </div>
               </div>
             </div>

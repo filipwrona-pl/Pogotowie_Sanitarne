@@ -1,0 +1,540 @@
+/* Pierwszy ekran: tekst po lewej, zdjęcie od góry do dołu wyspy i do jej prawej krawędzi. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(84px, 29vw, 128px);
+  column-gap: 14px;
+  padding-right: 0;
+}
+.heroTytul {
+  grid-area: 1 / 1;
+  padding-top: 12px;
+}
+@media (max-width: 379px) {
+  .heroTytul nav {
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .heroTytul nav span[aria-hidden] {
+    margin-inline: 4px;
+  }
+}
+.heroKontakt {
+  grid-area: 2 / 1 / auto / -1;
+  padding: 20px 20px 16px 0;
+}
+.heroZdjecie {
+  position: relative;
+  grid-area: 1 / 2;
+  overflow: hidden;
+  animation: odslona 500ms var(--ease-miekki) both;
+}
+.h1 {
+  margin-top: 4px;
+  font-size: 36px;
+  line-height: 1.06;
+}
+@media (min-width: 640px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) 236px;
+    column-gap: 32px;
+  }
+  .heroTytul {
+    padding-top: 40px;
+  }
+  .heroKontakt {
+    grid-area: 2 / 1;
+    padding: 32px 0 40px;
+  }
+  .heroZdjecie {
+    grid-area: 1 / 2 / span 2;
+  }
+  .h1 {
+    margin-top: 16px;
+    font-size: 52px;
+  }
+}
+@media (min-width: 1024px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    grid-template-rows: 1fr auto;
+    column-gap: 48px;
+    min-height: min(760px, calc(100svh - 132px));
+    max-width: none;
+    padding-left: max(32px, calc((100% - 1240px) / 2 + 32px));
+  }
+  .heroTytul {
+    align-self: end;
+  }
+  .heroKontakt {
+    padding-bottom: 56px;
+  }
+}
+@media (min-width: 1024px) {
+  .h1 span {
+    display: block;
+    margin-left: -0.05em;
+    font-size: 88px;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+}
+@media (min-width: 1280px) {
+  .h1 {
+    font-size: 64px;
+    line-height: 1.03;
+  }
+  .h1 span {
+    font-size: 112px;
+  }
+}
+@keyframes odslona {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* Wybór sytuacji */
+.sytuacje {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+  margin-top: 20px;
+}
+.sytuacja {
+  position: relative;
+  min-height: 48px;
+  border-bottom: 1px solid var(--color-linia-2);
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--color-tekst-3);
+  transition: color 200ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.sytuacja::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: var(--color-zielony);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms var(--ease-miekki);
+}
+.sytuacja[aria-pressed="true"] {
+  color: var(--color-czern);
+}
+.sytuacja[aria-pressed="true"]::after {
+  transform: none;
+}
+@media (hover: hover) {
+  .sytuacja:hover {
+    color: var(--color-zielony-ciemny);
+  }
+}
+@media (min-width: 768px) {
+  .sytuacje {
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 0;
+    margin-top: 32px;
+  }
+  .sytuacja {
+    min-height: 60px;
+  }
+}
+@media (min-width: 1024px) {
+  .sytuacja {
+    font-size: 28px;
+    min-height: 72px;
+  }
+}
+
+/* Rysunek: na telefonie dwa piętra (mieszkanie nad klatką), od 768 px jeden długi korytarz. */
+.rysunek {
+  display: flex;
+  flex-direction: column-reverse;
+  margin-top: 12px;
+}
+.polowa {
+  position: relative;
+}
+.polowa svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  stroke: var(--color-czern);
+  stroke-width: 1.6;
+}
+.polowa svg path,
+.polowa svg rect,
+.polowa svg circle {
+  transition: stroke 250ms ease, fill 250ms ease;
+}
+.polowa [data-cienka],
+.drzwiRysunek [data-cienka] {
+  stroke-width: 1;
+  opacity: 0.5;
+}
+.polowa [data-tlo] {
+  fill: var(--color-tlo);
+}
+.polowa [data-plama] {
+  fill: transparent;
+}
+.polowa g[data-on] [data-cienka] {
+  stroke-width: 1.6;
+  opacity: 1;
+}
+.polowa g[data-on] {
+  stroke: var(--color-zielony);
+  stroke-width: 3;
+}
+.polowa g[data-on] [data-plama] {
+  fill: var(--color-mieta-tekst);
+}
+@media (min-width: 768px) {
+  .rysunek {
+    flex-direction: row;
+    margin-top: 24px;
+  }
+  .polowa {
+    width: 50%;
+  }
+}
+
+.punkt {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+.kolko {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-zielony);
+  border-radius: 50%;
+  background: var(--color-tlo);
+  transition:
+    background-color 250ms ease,
+    box-shadow 250ms ease,
+    transform 300ms var(--ease-miekki);
+}
+.punkt[data-on] .kolko {
+  background: var(--color-zielony);
+  transition-delay: calc(var(--i) * 45ms);
+}
+.punkt[aria-pressed="true"] .kolko {
+  box-shadow:
+    0 0 0 3px var(--color-tlo),
+    0 0 0 6px var(--color-zielony-ciemny);
+  transform: scale(1.1);
+  transition-delay: 0ms;
+}
+.punkt:active .kolko {
+  transform: scale(0.92);
+}
+.podpis {
+  position: absolute;
+  left: 50%;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--color-tlo);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 200ms ease;
+}
+.punkt[data-podpis="gora"] .podpis {
+  bottom: 39px;
+}
+.punkt[data-podpis="dol"] .podpis {
+  top: 39px;
+}
+.punkt[data-podpis="prawo"] .podpis {
+  left: 40px;
+  transform: none;
+}
+.punkt[data-brzeg="lewy"] .podpis {
+  left: 6px;
+  transform: none;
+}
+.punkt[data-brzeg="prawy"] .podpis {
+  right: 6px;
+  left: auto;
+  transform: none;
+}
+.punkt[data-on] .podpis {
+  opacity: 1;
+  transition-delay: calc(var(--i) * 45ms);
+}
+.punkt[aria-pressed="true"] .podpis {
+  z-index: 1;
+  opacity: 1;
+}
+.punkt[aria-pressed="true"] {
+  z-index: 1;
+}
+@media (hover: hover) {
+  .punkt:hover {
+    z-index: 2;
+  }
+  .punkt:hover .podpis {
+    opacity: 1;
+    transition-delay: 0ms;
+  }
+  .punkt:hover .kolko {
+    transform: scale(1.15);
+  }
+}
+@media (min-width: 1024px) {
+  .kolko {
+    width: 24px;
+    height: 24px;
+  }
+  .podpis {
+    font-size: 16px;
+  }
+}
+
+.rysunek[data-wejscie="czeka"] .polowa svg {
+  clip-path: inset(0 100% 0 0);
+}
+.rysunek[data-wejscie="graj"] .polowa svg {
+  animation: odslona-bok 500ms var(--ease-miekki) backwards;
+}
+.rysunek[data-wejscie="graj"] .polowa:nth-child(2) svg {
+  animation-delay: 200ms;
+}
+.rysunek[data-wejscie="czeka"] .punkt {
+  opacity: 0;
+}
+.rysunek[data-wejscie="graj"] .punkt {
+  animation: punkt 300ms var(--ease-miekki) calc(450ms + var(--i) * 60ms) backwards;
+}
+@keyframes odslona-bok {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes punkt {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+/* Opisy leżą jeden na drugim, więc zmiana nie przesuwa strony. */
+.stos {
+  display: grid;
+}
+.ekran {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+}
+.ekran[data-widac] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 250ms ease;
+}
+
+/* Wielkie zdanie */
+.haslo {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+.haslo span {
+  display: block;
+}
+@media (min-width: 384px) {
+  .haslo {
+    font-size: 56px;
+  }
+}
+@media (min-width: 768px) {
+  .haslo {
+    font-size: 80px;
+  }
+}
+@media (min-width: 1024px) {
+  .haslo {
+    font-size: 104px;
+  }
+}
+@media (min-width: 1280px) {
+  .haslo {
+    font-size: 132px;
+  }
+}
+
+.przekroj {
+  display: grid;
+  margin-top: 40px;
+}
+.przekroj figcaption {
+  text-wrap: balance;
+  padding-inline: 20px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.przekroj svg {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  stroke: #fff;
+  stroke-width: 1.6;
+}
+.przekroj [data-cienka] {
+  stroke-width: 1;
+  opacity: 0.4;
+}
+.przekroj [data-brud] {
+  fill: rgb(255 255 255 / 0.16);
+  stroke-width: 1;
+}
+.przekroj [data-krople] {
+  fill: var(--color-zielony-na-czarnym);
+  stroke: none;
+}
+.przekroj [data-film] {
+  fill: var(--color-zielony-na-czarnym);
+  stroke: none;
+}
+.przekroj figure + figure {
+  margin-top: 32px;
+}
+@media (min-width: 768px) {
+  .przekroj {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 72px;
+  }
+  .przekroj figure + figure {
+    margin-top: 0;
+  }
+  .przekroj figure {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .przekroj figcaption {
+    padding-inline: 32px;
+  }
+}
+@media (min-width: 1240px) {
+  /* podpis w jednej linii z treścią strony */
+  .przekroj figure:first-child figcaption {
+    padding-left: calc((100vw - 32px - 1240px) / 2 + 32px);
+  }
+}
+.przekroj[data-wejscie="czeka"] :is([data-krople] path, [data-film]) {
+  opacity: 0;
+}
+.przekroj[data-wejscie="graj"] [data-krople] path {
+  animation: kropla 450ms var(--ease-miekki) backwards;
+}
+.przekroj[data-wejscie="graj"] [data-krople] path:nth-child(even) {
+  animation-delay: 90ms;
+}
+.przekroj[data-wejscie="graj"] [data-film] {
+  animation: odslona-bok 500ms var(--ease-miekki) 350ms backwards;
+}
+@keyframes kropla {
+  from {
+    opacity: 0;
+    transform: translateY(-36px);
+  }
+}
+
+.notatka {
+  margin-top: 24px;
+  font-size: 22px;
+  line-height: 1.4;
+}
+.notatka p + p {
+  margin-top: 1em;
+}
+@media (min-width: 1024px) {
+  .notatka {
+    margin-top: 40px;
+    font-size: 36px;
+    line-height: 1.32;
+    letter-spacing: -0.01em;
+  }
+}
+.linki a {
+  color: var(--color-zielony-ciemny);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+@media (hover: hover) {
+  .linki a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Przed i po: uchylone drzwi między dwiema kolumnami */
+.drzwi {
+  display: grid;
+  gap: 32px;
+  margin-top: 28px;
+}
+.drzwiRysunek {
+  display: none;
+  stroke: var(--color-zielony-ciemny);
+  stroke-width: 1.6;
+}
+.drzwiRysunek [data-tlo] {
+  fill: var(--color-mieta-tlo);
+}
+@media (min-width: 768px) {
+  .drzwi {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+}
+@media (min-width: 1024px) {
+  .drzwi {
+    grid-template-columns: minmax(0, 1fr) 240px minmax(0, 1fr);
+    margin-top: 56px;
+  }
+  .drzwiRysunek {
+    display: block;
+    align-self: end;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroZdjecie {
+    animation: none;
+  }
+  .sytuacja::after,
+  .kolko,
+  .podpis,
+  .ekran[data-widac] {
+    transition: none !important;
+  }
+}

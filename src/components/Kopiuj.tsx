@@ -31,6 +31,12 @@ function kopiujStaro(tekst: string) {
   return ok;
 }
 
+export const zapiszWSchowku = (tekst: string) =>
+  navigator.clipboard.writeText(tekst).then(
+    () => true,
+    () => kopiujStaro(tekst),
+  );
+
 type Stan = "gotowy" | "skopiowano" | "blad";
 
 export function Kopiuj({
@@ -47,10 +53,7 @@ export function Kopiuj({
   useEffect(() => () => window.clearTimeout(zegar.current), []);
 
   async function kopiuj() {
-    const udaloSie = await navigator.clipboard.writeText(wartosc).then(
-      () => true,
-      () => kopiujStaro(wartosc),
-    );
+    const udaloSie = await zapiszWSchowku(wartosc);
     setStan(udaloSie ? "skopiowano" : "blad");
     window.clearTimeout(zegar.current);
     zegar.current = window.setTimeout(() => setStan("gotowy"), 1800);

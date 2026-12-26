@@ -1,0 +1,448 @@
+/* Pierwszy ekran: rysunek pluskwy i podziałka */
+.okaz {
+  width: 100%;
+  max-width: 440px;
+  justify-self: center;
+}
+.okazRysunek {
+  width: 100%;
+  height: auto;
+  animation: rozwin 500ms var(--ease-miekki) both;
+}
+.okazOpis {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 20px;
+}
+@keyframes rozwin {
+  from {
+    clip-path: inset(0 50%);
+    transform: scale(0.97);
+  }
+  to {
+    clip-path: inset(0 0);
+    transform: none;
+  }
+}
+
+.podzialka {
+  flex: none;
+  max-width: 100%;
+}
+.lezy {
+  position: relative;
+  margin-bottom: 0.6mm;
+}
+.sylwetka {
+  position: absolute;
+  top: 50%;
+  max-width: none;
+}
+
+/* Atlas: telefon i tablet */
+.atlas {
+  display: grid;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--color-mieta);
+}
+.plansza {
+  display: contents;
+}
+.rysunek,
+.opis {
+  grid-column: 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 250ms var(--ease-miekki),
+    transform 400ms var(--ease-miekki),
+    visibility 0s 250ms;
+}
+.plansza[data-jest] > .rysunek,
+.plansza[data-jest] > .opis {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+.rysunek {
+  grid-row: 1;
+  padding: 24px 20px 20px;
+  transform: scale(0.95);
+}
+.duzy {
+  width: min(100%, 330px);
+  height: auto;
+  margin-inline: auto;
+}
+.wybor {
+  grid-row: 2;
+  grid-column: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 0 12px;
+}
+.wyborPrzycisk {
+  min-height: 48px;
+  border-radius: 8px;
+  background: var(--color-zielony-ciemny);
+  color: #fff;
+  font-weight: 600;
+  transition:
+    transform 160ms var(--ease-miekki),
+    background-color 250ms var(--ease-miekki),
+    color 250ms var(--ease-miekki);
+  -webkit-tap-highlight-color: transparent;
+}
+.wyborPrzycisk:active {
+  transform: scale(0.97);
+}
+.wyborPrzycisk[aria-pressed="true"] {
+  background: #fff;
+  color: var(--color-zielony-ciemny);
+  box-shadow: inset 0 0 0 2px var(--color-zielony-ciemny);
+}
+.opis {
+  grid-row: 3;
+  padding: 28px 20px 28px;
+}
+.naglowekOpisu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.wielkosc {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cechy {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+.pas {
+  display: none;
+}
+@media (min-width: 640px) {
+  .wybor {
+    grid-template-columns: repeat(6, 1fr);
+    padding: 0 20px;
+  }
+  .rysunek {
+    padding-top: 36px;
+  }
+  .duzy {
+    width: 420px;
+  }
+  .opis {
+    padding: 32px 36px 36px;
+  }
+  .cechy {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 1023px) {
+  /* Niewybrany opis nie rozpycha planszy; przyciski są nad nim, więc nie przesuwają się pod palcem. */
+  .atlas {
+    position: relative;
+  }
+  .plansza:not([data-jest]) > .opis {
+    position: absolute;
+  }
+}
+
+/* Atlas: pasy na komputerze. Każda plansza ma pełną szerokość, wąski pas to jej przycięcie. */
+@media (min-width: 1024px) {
+  .atlas {
+    container-type: inline-size;
+    position: relative;
+    display: block;
+    height: 680px;
+    border-radius: 0;
+    background: none;
+  }
+  .wybor {
+    display: none;
+  }
+  .plansza {
+    position: absolute;
+    inset: 0 auto 0 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+    width: calc(100cqw - 5 * 80px);
+    background: var(--color-mieta);
+    transform: translateX(calc(var(--i) * 80px + var(--przesun) * (100cqw - 5 * 80px - 72px)));
+    clip-path: inset(0 calc(100cqw - 5 * 80px - 72px) 0 0 round 12px);
+    transition:
+      transform 500ms var(--ease-miekki),
+      clip-path 500ms var(--ease-miekki);
+  }
+  .plansza[data-jest] {
+    clip-path: inset(0 0 0 0 round 12px);
+  }
+  .rysunek,
+  .opis {
+    grid-row: 1;
+    grid-column: auto;
+  }
+  .rysunek {
+    padding: 0 0 0 28px;
+    transform: translateX(-24px) scale(0.94);
+  }
+  .opis {
+    padding: 0 14px 0 12px;
+    transform: translateX(16px);
+  }
+  .plansza[data-jest] > .rysunek,
+  .plansza[data-jest] > .opis {
+    transition-delay: 120ms;
+    transition-duration: 380ms;
+  }
+  .duzy {
+    width: 100%;
+    max-width: 410px;
+  }
+  .naglowekOpisu {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .wielkosc {
+    flex-direction: row-reverse;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .cechy {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .pas {
+    position: absolute;
+    inset: 0 auto 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: 72px;
+    padding: 24px 0;
+    background: var(--color-zielony-ciemny);
+    color: #fff;
+    transition: opacity 200ms var(--ease-miekki);
+  }
+  .plansza[data-jest] > .pas {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .pas:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -8px;
+    border-radius: 12px;
+  }
+  /* Wybrana plansza pokazuje obwódkę na sobie, bo jej przycisk jest już niewidoczny. */
+  .plansza[data-jest]:has(.pas:focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 3px solid var(--color-zielony);
+    border-radius: 8px;
+    pointer-events: none;
+  }
+  .maly {
+    width: 56px;
+    height: auto;
+    transition: transform 400ms var(--ease-miekki);
+  }
+  .nazwaPasa {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1;
+  }
+}
+@media (min-width: 1280px) {
+  .atlas {
+    height: 620px;
+  }
+  .opis {
+    padding: 0 36px 0 24px;
+  }
+  .wielkosc {
+    gap: 20px;
+  }
+}
+@media (min-width: 1024px) and (hover: hover) {
+  .pas:hover {
+    background: var(--color-zielony-hover);
+  }
+  .pas:hover .maly {
+    transform: translateY(4px) scale(1.06);
+  }
+}
+
+/* Bez skryptu wszystkie plansze stoją jedna pod drugą. */
+@media (scripting: none) {
+  .atlas {
+    display: block;
+    height: auto;
+  }
+  .wybor,
+  .pas {
+    display: none;
+  }
+  .plansza {
+    position: static;
+    display: grid;
+    width: auto;
+    padding-block: 28px;
+    border-radius: 12px;
+    background: var(--color-mieta);
+    margin-bottom: 12px;
+    transform: none;
+    clip-path: none;
+  }
+  .rysunek,
+  .opis {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+
+/* Przekrój bloku */
+.pion {
+  overflow: hidden;
+  margin-top: 40px;
+}
+.pionPlansza {
+  position: relative;
+  /* Na telefonie widać środek budynku: kuchnie i szacht z rurami. */
+  width: 215%;
+  margin-left: -57.5%;
+}
+.pionPlansza svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.meble {
+  stroke: var(--color-zielony-ciemny);
+  stroke-width: 1.6;
+  opacity: 0.75;
+}
+.mebleZajete {
+  stroke: #fff;
+}
+.zajete {
+  fill: var(--color-zielony-ciemny);
+}
+.mury {
+  stroke: var(--color-czern);
+  stroke-width: 12;
+  stroke-linecap: butt;
+}
+.rury {
+  stroke: #8fbd9d;
+  stroke-width: 9;
+  stroke-linecap: butt;
+}
+.trasy {
+  stroke: var(--color-zielony);
+  stroke-width: 4;
+  stroke-dasharray: 1 10;
+}
+.trasyJasne {
+  stroke: var(--color-zielony-na-czarnym);
+}
+.owadzikJasny {
+  fill: #fff;
+  stroke: #fff;
+}
+.owadzik {
+  fill: var(--color-czern);
+  stroke: var(--color-czern);
+}
+.etykieta {
+  position: absolute;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.etykietaCiemna {
+  background: var(--color-zielony-ciemny);
+  color: #fff;
+}
+.trasy,
+.trasyOwady {
+  transition:
+    clip-path 500ms var(--ease-miekki),
+    opacity 400ms var(--ease-miekki) 400ms;
+}
+.pion[data-trasy="czeka"] .trasy {
+  clip-path: inset(50% 50%);
+}
+.pion[data-trasy="czeka"] .trasyOwady {
+  opacity: 0;
+}
+@media (min-width: 640px) {
+  .pionPlansza {
+    width: 150%;
+    margin-left: -25%;
+  }
+}
+@media (min-width: 1024px) {
+  .pion {
+    max-width: 1240px;
+    margin: 56px auto 0;
+    padding-inline: 32px;
+  }
+  .pionPlansza {
+    width: 100%;
+    margin-left: 0;
+  }
+  .etykieta {
+    font-size: 16px;
+  }
+}
+
+.linki a {
+  font-weight: 600;
+  color: var(--color-zielony-ciemny);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.linki a:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .okazRysunek {
+    animation: none;
+  }
+  .plansza,
+  .rysunek,
+  .opis,
+  .pas,
+  .maly,
+  .trasy,
+  .trasyOwady {
+    transition: none !important;
+  }
+}

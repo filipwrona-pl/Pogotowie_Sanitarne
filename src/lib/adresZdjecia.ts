@@ -8,5 +8,5 @@ export default function adresZdjecia({
   width: number;
   quality?: number;
 }) {
-  return src.replace(/\.\w+$/, `-${width}-${quality ?? 75}.webp`);
+  return src.replace(/\.\w+$/, `-${width}-${quality ?? 85}.webp`);
 }

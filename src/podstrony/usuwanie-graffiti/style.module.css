@@ -1,0 +1,447 @@
+.ciemna {
+  --obwodka: #fff;
+}
+
+/* Linki w tekście */
+.proza a {
+  font-weight: 600;
+  color: var(--color-zielony-ciemny);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.proza a:hover {
+  text-decoration-thickness: 2px;
+}
+.ciemna .proza a {
+  color: #fff;
+}
+
+/* Pierwszy ekran: gładki tynk z tekstem, pod nim cegła z napisem */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #f7f7f3;
+}
+.mur {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  margin-top: 20px;
+  padding: 56px 20px 84px;
+}
+.cegly {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+}
+.tynk {
+  position: absolute;
+  inset: -1px 0 auto;
+  z-index: -1;
+  width: 100%;
+  height: 52px;
+}
+.napis {
+  color: var(--color-zielony);
+}
+.kadr {
+  position: relative;
+  margin-inline: auto;
+}
+.kadr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.kadrPoziom {
+  display: none;
+}
+.kadrPion {
+  width: min(100%, 440px);
+  aspect-ratio: 1120 / 1050;
+}
+.slad {
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+}
+.pas {
+  --lewy: calc(var(--i) * 10%);
+  --prawy: calc(90% - var(--i) * 10% - 0.15%);
+  position: absolute;
+  inset: 0;
+  clip-path: inset(100% var(--prawy) -12% var(--lewy));
+  animation: zmywanie 460ms var(--ease-ruch) calc(1100ms + var(--i) * 120ms) backwards;
+}
+/* Skrajne pasy łapią drobiny poza kadrem */
+.pas:first-child {
+  --lewy: -8%;
+}
+.pas:last-child {
+  --prawy: -8%;
+}
+@keyframes zmywanie {
+  from {
+    clip-path: inset(-12% var(--prawy) -12% var(--lewy));
+  }
+}
+.napis[data-czeka] .pas {
+  animation-play-state: paused;
+}
+.odNowa {
+  animation: natrysk 260ms ease-out;
+}
+@keyframes natrysk {
+  from {
+    opacity: 0;
+  }
+}
+.powtorz {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--color-linia-2);
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition:
+    box-shadow 250ms var(--ease-miekki),
+    transform 160ms var(--ease-miekki);
+}
+.powtorz:active {
+  transform: translateX(-50%) scale(0.97);
+}
+@media (hover: hover) {
+  .powtorz:hover {
+    box-shadow: inset 0 0 0 1px var(--color-czern);
+  }
+}
+@media (min-width: 640px) {
+  .kadrPoziom {
+    display: block;
+    width: 100%;
+    max-width: 1240px;
+    aspect-ratio: 1660 / 600;
+  }
+  .kadrPion {
+    display: none;
+  }
+  .mur {
+    padding-inline: 32px;
+  }
+}
+@media (min-width: 1024px) {
+  .hero {
+    min-height: min(800px, calc(100svh - 116px));
+  }
+  .mur {
+    margin-top: 0;
+    padding-block: 50px 16px;
+  }
+  .kadrPoziom {
+    width: min(100%, max(720px, calc((100svh - 526px) * 2.767)));
+  }
+}
+@media (min-width: 1024px) {
+  .powtorz {
+    right: 20px;
+    left: auto;
+    transform: none;
+  }
+  .powtorz:active {
+    transform: scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pas,
+  .odNowa {
+    animation: none;
+  }
+  .napis[data-widac] .pas {
+    clip-path: inset(-12% var(--prawy) -12% var(--lewy));
+  }
+}
+
+/* Lista materiałów i ściana */
+.materialy {
+  display: grid;
+  gap: 24px;
+  margin-top: 20px;
+}
+.nazwy {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  column-gap: 36px;
+}
+.nazwa {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #8b948e;
+  transition: color 250ms var(--ease-miekki);
+}
+.nazwaTekst {
+  transition: transform 350ms var(--ease-miekki);
+}
+.nazwaStrzalka {
+  position: absolute;
+  left: 0;
+  width: 0.72em;
+  height: 0.72em;
+  color: var(--color-zielony-na-czarnym);
+  opacity: 0;
+  transform: translateX(-10px);
+  transition:
+    opacity 250ms var(--ease-miekki),
+    transform 350ms var(--ease-miekki);
+}
+.nazwa[aria-pressed="true"] {
+  color: #fff;
+}
+.nazwa[aria-pressed="true"] .nazwaTekst {
+  transform: translateX(0.95em);
+}
+.nazwa[aria-pressed="true"] .nazwaStrzalka {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) {
+  .nazwa:hover {
+    color: #fff;
+  }
+}
+.probka {
+  align-self: start;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #1c211e;
+}
+.sciana,
+.przekroj {
+  position: relative;
+  overflow: hidden;
+}
+.sciana {
+  aspect-ratio: 1;
+}
+.przekroj {
+  aspect-ratio: 600 / 132;
+  background: #eef0ec;
+}
+.przekrojOpis {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  padding: 10px 16px;
+}
+.plotno {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.farba {
+  color: var(--color-zielony);
+}
+.warstwa {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  background: #eef0ec;
+}
+.warstwa[data-stan] {
+  visibility: visible;
+}
+.warstwa[data-stan="wchodzi"] {
+  z-index: 1;
+  animation: odslona 480ms var(--ease-miekki);
+}
+@keyframes odslona {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.zadzwon.zadzwon {
+  display: none;
+}
+.opis dl {
+  display: grid;
+  gap: 18px;
+}
+.opis dt {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.opis dd {
+  margin-top: 4px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--color-na-czarnym);
+}
+.opis {
+  animation: opis 320ms var(--ease-miekki);
+}
+@keyframes opis {
+  from {
+    opacity: 0;
+  }
+}
+@media (min-width: 640px) {
+  .materialy {
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 48px;
+    margin-top: 32px;
+  }
+  .nazwy {
+    grid-template-columns: max-content;
+    align-content: space-between;
+    min-width: 236px;
+  }
+  .nazwa {
+    min-height: 60px;
+    font-size: 44px;
+  }
+  .opisy {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .opis dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+}
+@media (min-width: 1024px) {
+  .materialy {
+    grid-template-columns: 220px minmax(0, 1fr) 280px;
+    column-gap: 32px;
+    margin-top: 44px;
+  }
+  .nazwy {
+    min-width: 0;
+  }
+  .opisy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    grid-column: auto;
+  }
+  .zadzwon.zadzwon {
+    display: inline-flex;
+  }
+  .opis dl {
+    gap: 0;
+  }
+  .opis dl > div {
+    padding-block: 22px;
+    border-top: 1px solid var(--color-linia-czarna);
+  }
+  .opis dl > div:last-child {
+    border-bottom: 1px solid var(--color-linia-czarna);
+  }
+}
+@media (min-width: 1200px) {
+  .materialy {
+    grid-template-columns: 290px minmax(0, 1fr) 330px;
+    column-gap: 40px;
+  }
+  .nazwa {
+    min-height: 72px;
+    font-size: 56px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .warstwa[data-stan="wchodzi"],
+  .opis {
+    animation: none;
+  }
+  .nazwa,
+  .nazwaTekst,
+  .nazwaStrzalka {
+    transition: none;
+  }
+}
+
+/* Rysunek elewacji: na telefonie przycięty do kadru z drzwiami i napisem */
+.elewacja {
+  position: relative;
+  width: 142%;
+  margin-top: 32px;
+  margin-left: -10.9%;
+}
+.elewacja svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.kadrNapis {
+  position: absolute;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+@media (min-width: 768px) {
+  .elewacja {
+    width: 100%;
+    max-width: 1408px;
+    margin: 24px auto 0;
+  }
+  .kadrNapis {
+    font-size: 16px;
+  }
+}
+
+/* Wielkie słowa z opisem */
+.wiersz {
+  display: grid;
+  gap: 12px;
+  padding-block: 24px;
+  border-top: 1px solid var(--color-linia-2);
+}
+.wielkie {
+  font-size: 72px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-zielony-ciemny);
+}
+@media (min-width: 1024px) {
+  .wiersz {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 32px;
+    align-items: center;
+    padding-block: 40px;
+  }
+  .wielkie {
+    font-size: clamp(120px, 12.5vw, 172px);
+  }
+}
+.nadKadrem {
+  transform: translateY(calc(-100% - 5px));
+}

@@ -1,0 +1,289 @@
+.ramka {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 360 / 440;
+}
+@media (min-width: 640px) {
+  .ramka {
+    aspect-ratio: 1400 / 600;
+  }
+}
+.rysunek {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* o piksel mniejszy niż sadza, żeby nie prześwitywał na zaokrągleniach */
+  clip-path: inset(1px round 12px);
+}
+.rysunek :is(path, rect, polygon, circle) {
+  vector-effect: non-scaling-stroke;
+}
+
+.sadza {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ramka[data-czysto] .sadza {
+  opacity: 0;
+  transition: opacity 500ms var(--ease-miekki);
+}
+/* Zanim skrypt namaluje sadzę, rysunek jest już ciemny. Bez skryptu od razu widać czysty pokój. */
+@media (scripting: enabled) {
+  .ramka:not([data-gotowe])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(22 25 23 / 0.94);
+  }
+}
+
+/* Kółko leży nad sadzą, a podpis pojawia się po starciu. */
+.znacznik {
+  position: absolute;
+  z-index: 1;
+  left: var(--xs);
+  top: var(--ys);
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  pointer-events: none;
+  transition:
+    background-color 250ms var(--ease-miekki),
+    border-color 250ms var(--ease-miekki);
+}
+.ramka:not([data-gotowe]) .znacznik {
+  visibility: hidden;
+}
+.znacznik[data-odkryte] {
+  background: var(--color-zielony-ciemny);
+}
+.etykieta {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 6px);
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--color-zielony-ciemny);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -4px);
+  transition:
+    opacity 250ms var(--ease-miekki),
+    transform 250ms var(--ease-miekki);
+}
+.znacznik[data-odkryte] .etykieta {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@media (min-width: 640px) {
+  .znacznik {
+    left: var(--x);
+    top: var(--y);
+  }
+}
+
+.gabka {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 64px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease-out;
+}
+@media (min-width: 1024px) {
+  .gabka {
+    width: 84px;
+  }
+}
+.przelacznik {
+  flex-shrink: 0;
+  min-height: 46px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1.5px solid rgb(255 255 255 / 0.4);
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+  transition:
+    background-color 250ms var(--ease-miekki),
+    border-color 250ms var(--ease-miekki),
+    color 250ms var(--ease-miekki),
+    transform 160ms var(--ease-miekki);
+}
+.przelacznik {
+  min-width: 196px;
+}
+@media (hover: hover) {
+  .przelacznik:hover {
+    background: #fff;
+    border-color: #fff;
+    color: var(--color-czern);
+  }
+}
+.przelacznik:active {
+  transform: scale(0.97);
+}
+@media (max-width: 639px) {
+  .przelacznik {
+    width: 100%;
+  }
+}
+
+/* Trzy pasma: im dalej od ognia, tym krótsze i jaśniejsze. Tekst trzyma się lewej krawędzi treści. */
+.pasma {
+  container-type: inline-size;
+}
+.pasmo {
+  padding: 28px 20px;
+}
+.pasmo:nth-child(1) {
+  border-radius: 16px 16px 16px 0;
+  background: var(--color-zielony-ciemny);
+  color: #fff;
+}
+.pasmo:nth-child(2) {
+  width: calc(100% - 20px);
+  border-radius: 0 0 16px 0;
+  background: var(--color-mieta-tekst);
+}
+.pasmo:nth-child(3) {
+  width: calc(100% - 40px);
+  border-radius: 0 0 16px 16px;
+  background: var(--color-mieta);
+}
+@media (min-width: 768px) {
+  .pasmo {
+    padding: 40px 40px 40px max(32px, calc((100cqw - 1240px) / 2 + 32px));
+  }
+  .pasmo:nth-child(1) {
+    padding-block: 72px 80px;
+  }
+  .pasmo:nth-child(2) {
+    width: 84%;
+    padding-block: 48px 52px;
+  }
+  .pasmo:nth-child(3) {
+    width: 66%;
+    padding-block: 32px 36px;
+  }
+}
+
+/* Wielkie zdanie z rozmazaną sadzą pod dwoma słowami */
+.zdanie {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 44px;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  text-wrap: initial;
+}
+@media (min-width: 768px) {
+  .zdanie {
+    font-size: clamp(72px, 9.6vw, 136px);
+    line-height: 1.17;
+  }
+}
+.rozmazane {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  color: #fff;
+  white-space: nowrap;
+}
+.smuga {
+  position: absolute;
+  z-index: -1;
+  left: -0.16em;
+  top: 0.03em;
+  width: calc(100% + 1.1em);
+  height: 1.2em;
+  color: var(--color-czern);
+}
+
+/* Meble i ubrania: ostatnia kolumna na wspólnym miętowym tle */
+.rzeczy {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+.rzeczy :is(th, td) {
+  vertical-align: top;
+}
+@media (min-width: 768px) {
+  .rzeczy :is(th, td) {
+    padding: 26px 32px 26px 0;
+    border-top: 1px solid var(--color-linia-2);
+  }
+  .rzeczy thead :is(th, td) {
+    padding-block: 18px;
+    border-top: 0;
+  }
+  .rzeczy tr > :last-child {
+    padding-inline: 32px;
+    background: var(--color-mieta);
+  }
+  .rzeczy thead th:last-child {
+    border-radius: 12px 12px 0 0;
+  }
+  .rzeczy tbody tr:last-child td:last-child {
+    border-radius: 0 0 12px 12px;
+  }
+}
+@media (max-width: 767px) {
+  .rzeczy :is(tbody, tr, th, td) {
+    display: block;
+  }
+  .rzeczy thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .rzeczy tbody tr {
+    padding: 20px 0;
+    border-top: 1px solid var(--color-linia-2);
+  }
+  .rzeczy td {
+    margin-top: 8px;
+  }
+  .rzeczy td:last-child {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: var(--color-mieta);
+  }
+}
+
+.linki a {
+  color: var(--color-zielony-ciemny);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.linki a:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sadza,
+  .gabka,
+  .etykieta,
+  .znacznik {
+    transition: none;
+  }
+}

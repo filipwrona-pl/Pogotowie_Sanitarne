@@ -16,9 +16,11 @@ const bezWiszacych = (t: string) => t.replace(/(^| )([aiouwz]) /gi, "$1$2\u00a0"
 
 export function Opowiesc({
   tekst,
+  odTabletu = false,
   className = "",
 }: {
   tekst: string;
+  odTabletu?: boolean; // na telefonie zwykły tekst, bez ciemnienia
   className?: string;
 }) {
   const ref = useRef<HTMLParagraphElement>(null);
@@ -27,6 +29,7 @@ export function Opowiesc({
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (odTabletu && !window.matchMedia("(min-width: 768px)").matches) return;
     const slowa = [...el.querySelectorAll<HTMLElement>("[data-slowo]")];
     // Pozycja początku każdego słowa liczona w literach.
     let razem = 0;
@@ -92,13 +95,13 @@ export function Opowiesc({
         s.style.maskImage = "";
       });
     };
-  }, []);
+  }, [odTabletu]);
 
   return (
     <p
       ref={ref}
       data-bez-pojaw
-      className={`text-[24px] leading-[1.35] text-pretty sm:text-[30px] xl:text-[36px] xl:leading-[1.3] ${className}`}
+      className={`text-[22px] leading-[1.35] text-pretty sm:text-[28px] xl:text-[36px] xl:leading-[1.3] ${className}`}
     >
       {bezWiszacych(tekst).split("**").map((czesc, i) => {
         const tresc = czesc

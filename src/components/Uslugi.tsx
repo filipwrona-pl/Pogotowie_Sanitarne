@@ -7,7 +7,7 @@ export function Uslugi() {
     <section
       id="uslugi"
       aria-labelledby="uslugi-h2"
-      className="tlo-uslugi py-20 lg:py-28"
+      className="tlo-uslugi py-16 sm:py-20 lg:py-28"
     >
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-6">

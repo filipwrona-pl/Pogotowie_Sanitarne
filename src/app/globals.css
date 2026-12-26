@@ -55,6 +55,12 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+  /* Miejsce na dolny pasek, żeby pole wybrane klawiaturą nie chowało się pod nim */
+  @media (max-width: 1023px) {
+    html {
+      scroll-padding-bottom: 84px;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -64,7 +70,7 @@
     background: var(--color-tlo);
     color: var(--color-czern);
     font-family: var(--font-sans);
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.6;
   }
   h1,
@@ -83,9 +89,12 @@
     color: var(--color-zielony-glebia);
   }
   :focus-visible {
-    outline: 3px solid var(--color-zielony);
+    outline: 3px solid var(--obwodka, var(--color-zielony));
     outline-offset: 3px;
     border-radius: 6px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
   }
   [id] {
     scroll-margin-top: 88px;
@@ -144,12 +153,10 @@
   .przycisk-alarm {
     background: var(--color-czerwony);
     color: #fff;
-    box-shadow: 0 1px 2px rgb(227 6 19 / 0.2), 0 4px 12px rgb(227 6 19 / 0.12);
   }
   @media (hover: hover) {
     .przycisk-alarm:hover {
       background: var(--color-czerwony-hover);
-      box-shadow: 0 2px 4px rgb(227 6 19 / 0.2), 0 10px 24px rgb(227 6 19 / 0.22);
     }
     .przycisk-alarm:hover svg {
       transform: rotate(-12deg) scale(1.08);
@@ -187,12 +194,10 @@
   .przycisk-zielony {
     background: var(--color-zielony);
     color: #fff;
-    box-shadow: 0 1px 2px rgb(0 135 47 / 0.2), 0 4px 12px rgb(0 135 47 / 0.14);
   }
   @media (hover: hover) {
     .przycisk-zielony:hover {
       background: var(--color-zielony-hover);
-      box-shadow: 0 2px 4px rgb(0 135 47 / 0.2), 0 10px 24px rgb(0 135 47 / 0.22);
     }
   }
   .przycisk-jasny {
@@ -447,8 +452,10 @@
     border: 1px solid var(--color-ramka-pola);
     background: #fff;
     padding: 12px 16px;
-    font-size: 17px;
+    font-size: 16px;
     outline: none;
+    /* Po błędzie nad polem widać jego nazwę i tytuł kroku. */
+    scroll-margin-block: 170px 24px;
     transition:
       border-color 250ms var(--ease-miekki),
       box-shadow 250ms var(--ease-miekki);
@@ -715,6 +722,95 @@ html [data-naglowek][data-schowany]:not(:has(:focus-visible)) {
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
+/* Menu na telefonie: wyspa rośnie w dół, biała karta wjeżdża lekko przechylona i się prostuje,
+   pozycje pojawiają się po kolei. Zamykanie krótsze, bez kolejności. */
+.menu-mobilne {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms var(--ease-miekki);
+}
+.menu-mobilne[data-otwarte] {
+  grid-template-rows: 1fr;
+  transition-duration: 480ms;
+}
+.menu-karta {
+  /* Reszta ekranu to nagłówek, przycisk z telefonem, godziny i odstępy. */
+  height: calc(100dvh - 208px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  /* Cień na dole, dopóki lista ma ciąg dalszy; na końcu zasłania go tło jadące z treścią. */
+  background:
+    linear-gradient(to top, var(--color-tlo) 60%, transparent) bottom / 100% 64px no-repeat local,
+    linear-gradient(to top, rgb(13 16 14 / 0.2), transparent) bottom / 100% 36px no-repeat scroll,
+    var(--color-tlo);
+  opacity: 0;
+  transform: translate(20px, -14px) rotate(2deg);
+  transform-origin: 100% 0;
+  transition:
+    opacity 160ms ease-out,
+    transform 280ms var(--ease-miekki);
+}
+.menu-pozycja {
+  opacity: 0;
+  transform: translate(8px, 8px);
+  transition:
+    opacity 160ms ease-out,
+    transform 280ms var(--ease-miekki);
+}
+.menu-karta[data-przewijana] {
+  overflow-y: auto;
+}
+.menu-wiersz {
+  min-height: 44px;
+}
+/* Niskie ekrany: bez godzin i z ciaśniejszymi wierszami, żeby rozwinięte miasta mieściły się w całości.
+   Telefon w poziomie jest na to za niski, więc karta się tam przewija. */
+@media (max-height: 639px) {
+  .menu-karta {
+    height: calc(100dvh - 172px);
+  }
+  .menu-godziny {
+    display: none;
+  }
+  .menu-wiersz {
+    min-height: 40px;
+  }
+}
+@media (max-height: 549px) {
+  .menu-karta {
+    overflow-y: auto;
+  }
+}
+[data-otwarte] .menu-karta {
+  opacity: 1;
+  transform: none;
+  transition-duration: 220ms, 480ms;
+  transition-delay: 40ms;
+}
+[data-otwarte] .menu-pozycja {
+  opacity: 1;
+  transform: none;
+  transition-duration: 260ms, 420ms;
+  transition-delay: calc(90ms + var(--i, 0) * 35ms);
+}
+@media (min-width: 1024px) {
+  .menu-mobilne {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-mobilne,
+  .menu-mobilne[data-otwarte] {
+    transition: none;
+  }
+  .menu-karta,
+  .menu-pozycja {
+    transform: none;
+  }
+  [data-otwarte] .menu-pozycja {
+    transition-delay: 0ms;
+  }
+}
 /* Mega menu: elementy panelu wchodzą kolejno przy otwarciu. */
 @keyframes menu-wejscie {
   from {
@@ -821,15 +917,58 @@ html [data-naglowek][data-schowany]:not(:has(:focus-visible)) {
   transition-duration: 100ms;
 }
 .odslon:focus-visible {
-  outline: 2px solid var(--color-zielony);
+  outline: 2px solid var(--obwodka, var(--color-zielony));
   outline-offset: 3px;
+}
+
+/* Obwódka klawiatury: biała na ciemnych tłach, zielona na jasnych kartach wewnątrz nich. */
+.bg-zielony-ciemny,
+.bg-zielony,
+.bg-czern,
+.bg-czerwony,
+.blog-gora,
+.sadza-wyspa,
+.art-panel,
+.poczatek,
+.wyspa-szklo {
+  --obwodka: #fff;
+}
+.bg-karta,
+.bg-mieta,
+.bg-mieta-tlo,
+.menu-karta,
+.karta-szkody {
+  --obwodka: var(--color-zielony);
+}
+.suwak:has(input:focus-visible) {
+  outline: 3px solid var(--obwodka, var(--color-zielony));
+  outline-offset: 3px;
+}
+.suwak:has(input:focus-visible) .suwak-uchwyt {
+  box-shadow: 0 0 0 4px var(--color-zielony), 0 0 0 7px #fff;
+}
+
+/* Pilny numer na podstronie kontaktu */
+.odslon-duzy {
+  --o-h: 68px;
+  --o-ik: 52px;
+  font-size: 28px;
+}
+.odslon-lewo.odslon-duzy {
+  --o-sv: 24px;
+}
+@media (min-width: 640px) {
+  .odslon-duzy {
+    --o-h: 76px;
+    --o-ik: 60px;
+    font-size: 36px;
+  }
 }
 
 /* Telefon: zawsze czerwony, w kafelku biała słuchawka na ciemniejszej czerwieni. */
 .odslon-alarm {
   background: var(--color-czerwony);
   color: #fff;
-  box-shadow: 0 1px 2px rgb(227 6 19 / 0.2), 0 4px 12px rgb(227 6 19 / 0.12);
 }
 .odslon-alarm .odslon-ikona {
   background: #fff;
@@ -838,7 +977,6 @@ html [data-naglowek][data-schowany]:not(:has(:focus-visible)) {
 @media (hover: hover) {
   .odslon-alarm:hover {
     background: var(--color-czerwony-hover);
-    box-shadow: 0 2px 4px rgb(227 6 19 / 0.2), 0 10px 24px rgb(227 6 19 / 0.22);
   }
 }
 
@@ -868,7 +1006,42 @@ html [data-naglowek][data-schowany]:not(:has(:focus-visible)) {
 @media (hover: hover) {
   .odslon-zielony:hover {
     background: var(--color-zielony-hover);
-    box-shadow: 0 10px 24px rgb(0 135 47 / 0.2);
+  }
+}
+
+/* Słuchawka w nagłówku ustępuje dolnemu paskowi na telefonie i tablecie. */
+.naglowek-sluchawka {
+  transition:
+    opacity 250ms var(--ease-miekki),
+    transform 250ms var(--ease-miekki),
+    background-color 250ms var(--ease-miekki),
+    visibility 250ms;
+}
+[data-pasek] .naglowek-sluchawka {
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.85);
+}
+/* Telefon w poziomie: dolny pasek zabierałby za dużo ekranu, więc zostaje słuchawka w nagłówku. */
+@media (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .pasek-mobilny {
+    display: none;
+  }
+  [data-pasek] .naglowek-sluchawka {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  html {
+    scroll-padding-bottom: 12px;
+  }
+}
+
+/* Najwęższe telefony: „Zadzwoń” z numerem mieści się w karcie. */
+@media (max-width: 359.98px) {
+  .odslon:not(.odslon-maly) {
+    --o-pad: 9px;
+    font-size: 16px;
   }
 }
 
@@ -975,6 +1148,24 @@ html [data-naglowek][data-schowany]:not(:has(:focus-visible)) {
   }
 }
 
+/* Szeroki dolny pasek na tablecie z myszką: napis na środku przycisku. */
+.pasek-mobilny .odslon-lewo {
+  justify-content: center;
+}
+
+/* Najwęższe telefony: strzałka w dolnym pasku znika, żeby zmieścił się cały napis „Zadzwoń”. */
+@media (max-width: 359.98px) {
+  .odslon-lewo.pasek-kontakt {
+    padding-inline: 14px;
+  }
+  .odslon-lewo.pasek-kontakt .odslon-tekst {
+    transform: none;
+  }
+  .odslon-lewo.pasek-kontakt .odslon-ikona {
+    display: none;
+  }
+}
+
 /* Strzałka w „Poproś o wycenę”: ten sam ruch, czarna strzałka, czarny kafelek. */
 .odslon-obrys.odslon-lewo {
   --o-ik-kolor: var(--color-czern);
@@ -1019,6 +1210,29 @@ html [data-naglowek][data-schowany]:not(:has(:focus-visible)) {
 .ekran-przed {
   transform: translate3d(-28px, 0, 0);
 }
+/* Na telefonie karta ma wysokość aktualnego kroku i płynnie się do niej dopasowuje. */
+@media (max-width: 639.98px) {
+  .ekran {
+    interpolate-size: allow-keywords;
+    height: auto;
+    transition:
+      opacity 600ms var(--ease-miekki) 140ms,
+      transform 800ms var(--ease-miekki) 80ms,
+      filter 600ms var(--ease-miekki) 100ms,
+      height 500ms var(--ease-miekki);
+  }
+  .ekran-przed,
+  .ekran-po {
+    height: 0;
+    overflow: clip;
+    transition:
+      opacity 320ms ease-out,
+      transform 600ms var(--ease-miekki),
+      filter 320ms ease-out,
+      height 500ms var(--ease-miekki),
+      visibility 0s 600ms;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .ekran,
   .ekran-przed,
@@ -1061,6 +1275,9 @@ html [data-naglowek][data-schowany]:not(:has(:focus-visible)) {
   transition:
     color 300ms var(--ease-miekki),
     transform 300ms var(--ease-miekki);
+}
+.plyn-na-jasnym > button {
+  color: var(--color-tekst-3);
 }
 .plyn > button:active {
   transform: scale(0.9);
@@ -1179,6 +1396,25 @@ html [data-naglowek][data-schowany]:not(:has(:focus-visible)) {
 .plyn-napis > span[data-widoczny="true"] {
   opacity: 1;
   filter: none;
+}
+/* Dymek w dół: przy drugim wierszu listy, żeby nie zasłaniał pierwszego. */
+.plyn-w-dol > .plyn-ksztalt {
+  top: -12px;
+  bottom: auto;
+}
+.plyn-w-dol .plyn-kolo {
+  top: calc(12px + (44px - var(--p)) / 2);
+  bottom: auto;
+}
+.plyn-w-dol .plyn-dymek {
+  top: calc(12px + 44px + var(--p-odstep) - 4px);
+  bottom: auto;
+  transform: translate(-50%, -46px) scale(0.3, 0.7);
+}
+.plyn-w-dol .plyn-napis {
+  top: calc(44px + var(--p-odstep) - 4px);
+  bottom: auto;
+  transform: translate(-50%, -24px) scale(0.8);
 }
 /* Otwarty: kursor, klawiatura albo chwila po skopiowaniu (także na telefonie). */
 .plyn:is([data-stan="skopiowano"], [data-stan="blad"], :has(button:focus-visible)) .plyn-dymek {
@@ -1374,6 +1610,23 @@ html[data-tlo-ciemne] .wyspa-szklo {
   }
 }
 
+/* Pytania na karcie o stałej wysokości: wolne miejsce dostaje otwarte pytanie,
+   więc lista zawsze sięga dołu karty. */
+@media (min-width: 1024px) {
+  .lista-pelna > ul {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+  }
+  .lista-pelna > ul > li {
+    flex: 0 0 auto;
+    transition: flex-grow 500ms var(--ease-miekki);
+  }
+  .lista-pelna > ul > li:has([aria-expanded="true"]) {
+    flex-grow: 1;
+  }
+}
+
 /* „Kto przyjedzie”: zdjęcie wyskakuje nagle obok tekstu.
    Leży lekko przechylone, pod kursorem się prostuje. Na telefonie stoi prosto. */
 .zdjecie-nagle > img {
@@ -1396,6 +1649,1787 @@ html[data-tlo-ciemne] .wyspa-szklo {
 }
 @media (prefers-reduced-motion: reduce) {
   .zdjecie-nagle > img {
+    transition: none;
+  }
+}
+
+/* Podstrona kontaktu: dwie linijki hasła pod H1 stoją sklejone, potem się rozsuwają i odsłaniają numer.
+   Miejsce na numer jest zajęte od początku, ruszają się tylko transform i clip-path. */
+.rozsun {
+  --luka: 160px;
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: auto var(--luka) auto auto;
+  align-content: start;
+}
+.rozsun-gora,
+.rozsun-dol {
+  font-size: min(17cqw, 104px);
+  line-height: 1;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  margin-left: -0.04em;
+}
+.rozsun-gora {
+  grid-row: 1;
+  animation: rozsun-gora 700ms var(--ease-miekki) both;
+}
+.rozsun-dol {
+  grid-row: 3;
+  animation: rozsun-dol 700ms var(--ease-miekki) both;
+}
+.rozsun-srodek {
+  grid-row: 2;
+  align-self: center;
+  padding-top: 8px;
+  animation: rozsun-srodek 550ms var(--ease-miekki) 120ms both;
+}
+.rozsun-dol-tresc {
+  grid-row: 4;
+  padding-top: 8px;
+  animation: rozsun-dol-tresc 500ms var(--ease-miekki) 200ms both;
+}
+@media (min-width: 640px) {
+  .rozsun {
+    --luka: 188px;
+  }
+  .rozsun-dol-tresc {
+    padding-top: 20px;
+  }
+}
+@keyframes rozsun-gora {
+  from {
+    transform: translateY(calc(var(--luka) / 2));
+  }
+}
+@keyframes rozsun-dol {
+  from {
+    transform: translateY(calc(var(--luka) / -2));
+  }
+}
+@keyframes rozsun-srodek {
+  from {
+    opacity: 0;
+    clip-path: inset(50% -40px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-60px -40px);
+  }
+}
+@keyframes rozsun-dol-tresc {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rozsun-gora,
+  .rozsun-dol,
+  .rozsun-srodek,
+  .rozsun-dol-tresc {
+    animation: none;
+  }
+}
+
+/* Podstrona kontaktu: ogromne nazwy miast. Wskazana robi się zielona, reszta przygasa,
+   a między nazwą i adresem wyskakuje przechylone zdjęcie auta firmy (od 1280 px). */
+.miasto {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding-block: 18px;
+  border-top: 1px solid var(--color-linia-czarna);
+  transition: opacity 350ms var(--ease-miekki);
+  -webkit-tap-highlight-color: transparent;
+}
+.miasta > li:last-child .miasto {
+  border-bottom: 1px solid var(--color-linia-czarna);
+}
+.miasto-nazwa {
+  font-size: clamp(44px, 7.4vw, 100px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  transition:
+    color 300ms var(--ease-miekki),
+    transform 500ms var(--ease-miekki);
+}
+.miasto-okolice {
+  margin-left: 0.5em;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--color-mieta-tekst);
+}
+.miasto-adres {
+  line-height: 1.45;
+  color: var(--color-mieta-tekst);
+  transition: color 300ms var(--ease-miekki);
+}
+.miasto-auto {
+  display: none;
+}
+@media (min-width: 768px) {
+  .miasto {
+    grid-template-columns: 1fr 210px;
+    align-items: center;
+    gap: 24px;
+  }
+}
+@media (min-width: 1280px) {
+  .miasto-auto {
+    position: absolute;
+    top: 50%;
+    right: 250px;
+    z-index: 1;
+    display: block;
+    overflow: hidden;
+    width: 250px;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-34%) rotate(-7deg) scale(0.7);
+    transition:
+      opacity 160ms ease-out,
+      transform 260ms ease-out;
+  }
+}
+@media (hover: hover) {
+  .miasta:hover .miasto:not(:hover) {
+    opacity: 0.4;
+  }
+  .miasto:hover .miasto-nazwa {
+    color: var(--color-zielony-na-czarnym);
+    transform: translateX(10px);
+  }
+  .miasto:hover .miasto-adres {
+    color: #fff;
+  }
+  .miasto:hover {
+    z-index: 2;
+  }
+  .miasto:hover .miasto-auto {
+    opacity: 1;
+    transform: translateY(-50%) rotate(-3deg);
+    transition:
+      opacity 160ms ease-out,
+      transform 520ms cubic-bezier(0.34, 1.5, 0.64, 1);
+  }
+}
+.miasto:focus-visible .miasto-nazwa {
+  color: var(--color-zielony-na-czarnym);
+}
+@media (prefers-reduced-motion: reduce) {
+  .miasto,
+  .miasto-nazwa,
+  .miasto-auto {
+    transition-duration: 1ms !important;
+  }
+}
+
+/* „O nas”: instytucje, dla których pracuje firma. Na telefonie zwykła lista, od 1024 px duże nazwy
+   po lewej i zakres prac po prawej; wskazany wiersz jest biały, reszta przygaszona. */
+.zlecenia {
+  margin-top: 32px;
+}
+.zlecenia > li {
+  padding-block: 14px;
+}
+.zlecenia-nazwa {
+  font-size: 28px;
+  line-height: 1.1;
+}
+.zlecenia-praca {
+  margin-top: 4px;
+  font-size: 18px;
+  color: var(--color-mieta-tekst);
+}
+@media (min-width: 1024px) {
+  .zlecenia {
+    margin-top: 56px;
+  }
+  .zlecenia > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 64px;
+    align-items: center;
+    min-height: 84px;
+    padding-block: 0;
+  }
+  .zlecenia-nazwa {
+    font-size: clamp(44px, 4.7vw, 56px);
+    color: rgb(255 255 255 / 0.6);
+    transition: color 300ms var(--ease-miekki);
+  }
+  .zlecenia-praca {
+    margin-top: 0;
+    font-size: 22px;
+    line-height: 1.4;
+    color: #fff;
+    opacity: 0.65;
+    transition: opacity 200ms ease-out;
+  }
+  .zlecenia > li[data-aktywny] .zlecenia-nazwa {
+    color: #fff;
+  }
+  .zlecenia > li[data-aktywny] .zlecenia-praca {
+    opacity: 1;
+  }
+}
+/* Bez kursora nie ma czym wskazać wiersza, więc wszystkie są białe. */
+@media (min-width: 1024px) and (hover: none) {
+  .zlecenia-nazwa {
+    color: #fff;
+  }
+  .zlecenia-praca {
+    opacity: 1;
+  }
+}
+
+/* „O nas”: trzy miejsca, w których można sprawdzić firmę. Duża karta z opinią, obok dwie z rejestrami. */
+.sprawdzenia {
+  display: grid;
+  gap: 12px;
+}
+.sprawdzenie {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 20px;
+  border-radius: 12px;
+}
+.sprawdzenie:focus-visible {
+  outline-offset: 3px;
+  --obwodka: var(--color-zielony);
+}
+.sprawdzenie-liczba {
+  display: block;
+  margin-left: -0.03em;
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+.sprawdzenie-strzalka {
+  flex: none;
+  transition: transform 300ms var(--ease-miekki);
+}
+/* Karty mają różne szerokości i wysokości, a ich krawędzie celowo się mijają. */
+@media (max-width: 767px) {
+  .sprawdzenia > :nth-child(2) {
+    margin-left: 64px;
+  }
+  .sprawdzenia > :nth-child(3) {
+    margin-top: 6px;
+    margin-right: 44px;
+  }
+}
+@media (min-width: 768px) {
+  .sprawdzenia {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+    gap: 16px;
+  }
+  .sprawdzenia > :first-child {
+    grid-column: 1 / -1;
+    margin-right: 56px;
+  }
+  .sprawdzenia > :nth-child(3) {
+    margin-top: 72px;
+  }
+  .sprawdzenie {
+    gap: 40px;
+    padding: 32px;
+  }
+}
+@media (min-width: 1024px) {
+  .sprawdzenia {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: auto 1fr;
+  }
+  .sprawdzenia > :first-child {
+    grid-row: 1 / 3;
+    grid-column: auto;
+    margin-right: 0;
+  }
+  .sprawdzenia > :first-child .sprawdzenie {
+    padding: 48px;
+  }
+  .sprawdzenia > :first-child .sprawdzenie-liczba,
+  .sprawdzenia > :nth-child(3) .sprawdzenie-liczba {
+    font-size: clamp(112px, 11vw, 144px);
+  }
+  /* Zielona karta wchodzi obok nagłówka, miętowa wystaje pod czarną. */
+  .sprawdzenia > :nth-child(2) {
+    width: 68%;
+    margin-top: -128px;
+    margin-left: auto;
+  }
+  .sprawdzenia > :nth-child(2) .sprawdzenie {
+    min-height: 288px;
+  }
+  .sprawdzenia > :nth-child(3) {
+    margin-top: 16px;
+    margin-left: 40px;
+  }
+  .sprawdzenia > :nth-child(3) .sprawdzenie {
+    min-height: 400px;
+  }
+}
+@media (min-width: 1280px) {
+  .sprawdzenia > :nth-child(2) {
+    width: 64%;
+    margin-right: 24px;
+  }
+}
+/* Zielona karta leży lekko przechylona i prostuje się pod kursorem, jak zdjęcia na tej stronie. */
+.sprawdzenia > :nth-child(2) .sprawdzenie {
+  rotate: 2deg;
+  transition: rotate 500ms var(--ease-miekki);
+}
+@media (hover: hover) {
+  .sprawdzenia > :nth-child(2) .sprawdzenie:hover {
+    rotate: 0deg;
+  }
+}
+@media (hover: hover) {
+  .sprawdzenie:hover .sprawdzenie-strzalka {
+    transform: translate(4px, -4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sprawdzenia > :nth-child(2) .sprawdzenie,
+  .sprawdzenie-strzalka {
+    transition: none;
+  }
+}
+
+/* „O nas”: początek. Czarny ekran z tytułem, potem trzy zdjęcia schodzą się na środku,
+   przechylają i przygasają, a na nie linijka po linijce wchodzi wielkie zdanie.
+   --p: schodzenie się zdjęć, --c: przygaszenie (HistoriaFirmy.tsx).
+   --x, --y: przesunięcie na starcie względem miejsca końcowego. */
+.poczatek {
+  margin-top: -84px;
+  padding-bottom: 4svh;
+  overflow-x: clip;
+  background: var(--color-czern);
+  color: var(--color-tlo);
+}
+.poczatek-tytul {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 74svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 108px 20px 19svh;
+  text-align: center;
+}
+.poczatek-tytul h1 {
+  font-size: clamp(40px, 5.2vw, 104px);
+  line-height: 1.02;
+}
+.poczatek-scena {
+  position: relative;
+  height: 165svh;
+}
+.poczatek-kadr {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+.poczatek-zdjecie {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 12px;
+  transform: translate(calc((1 - var(--p, 0)) * var(--x)), calc((1 - var(--p, 0)) * var(--y)))
+    rotate(calc(var(--p, 0) * var(--kat)));
+  will-change: transform;
+}
+.poczatek-zdjecie::after {
+  position: absolute;
+  inset: 0;
+  background: var(--color-czern);
+  content: "";
+  opacity: calc(var(--c, 0) * 0.58);
+}
+.poczatek-zdjecie-1 {
+  --kat: -1.8deg;
+  --x: 0px;
+  --y: -36svh;
+  top: 22svh;
+  left: 9%;
+  width: 82%;
+  aspect-ratio: 4 / 3;
+}
+.poczatek-zdjecie-2 {
+  --kat: -6deg;
+  --x: -3vw;
+  --y: -36svh;
+  top: 43svh;
+  left: 4%;
+  width: 56%;
+  aspect-ratio: 4 / 3;
+}
+.poczatek-zdjecie-3 {
+  --kat: 8deg;
+  --x: 3vw;
+  --y: -40svh;
+  top: 55svh;
+  left: 41%;
+  width: 55%;
+  aspect-ratio: 4 / 3;
+}
+.poczatek-haslo {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  display: flex;
+  height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(50px, 15vw, 96px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+/* Zapas na polskie znaki, żeby maska ich nie przycinała. */
+.poczatek-linia {
+  display: block;
+  overflow: hidden;
+  margin-block: -0.12em;
+  padding: 0.12em 0.06em;
+}
+.poczatek-linia > span {
+  display: block;
+  transition: transform 800ms var(--ease-miekki);
+}
+.poczatek-linia[data-czeka] > span {
+  transform: translateY(125%);
+}
+@media (min-width: 768px) {
+  .poczatek-zdjecie-1 {
+    --x: 0px;
+    --y: -33svh;
+    top: 19svh;
+    left: 26%;
+    width: 48%;
+    aspect-ratio: 16 / 9;
+  }
+  .poczatek-zdjecie-2 {
+    --x: -23vw;
+    --y: -38svh;
+    top: 33svh;
+    left: 16%;
+    width: 31.5%;
+    aspect-ratio: 16 / 10;
+  }
+  .poczatek-zdjecie-3 {
+    --x: 23vw;
+    --y: -45svh;
+    top: 45svh;
+    left: 52.5%;
+    width: 31.5%;
+    aspect-ratio: 16 / 10;
+  }
+  .poczatek-haslo {
+    font-size: min(8.4vw, 17svh);
+  }
+}
+.poczatek-przyciski {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+@media (max-width: 639px) {
+  .poczatek-przyciski > * {
+    width: 100%;
+  }
+}
+@media (min-width: 1280px) {
+  .poczatek-przyciski {
+    display: contents;
+  }
+  .poczatek-przyciski > * {
+    --bok: max(32px, calc((100vw - 1560px) / 2));
+    position: absolute;
+    top: calc(50% + 54px - 9.5svh);
+    translate: 0 -50%;
+  }
+  .poczatek-formularz {
+    left: var(--bok);
+  }
+  .poczatek-telefon {
+    right: var(--bok);
+  }
+}
+/* Tablet w pionie: ekran jest wysoki, więc zdjęcia są większe i pokazują więcej w pionie. */
+@media (min-width: 768px) and (max-width: 1279px) and (orientation: portrait) {
+  .poczatek-zdjecie-1 {
+    left: 13%;
+    width: 74%;
+    aspect-ratio: 4 / 3;
+  }
+  .poczatek-zdjecie-2 {
+    --x: -3vw;
+    top: 42svh;
+    left: 5%;
+    width: 46%;
+    aspect-ratio: 4 / 3;
+  }
+  .poczatek-zdjecie-3 {
+    --x: 3vw;
+    top: 52svh;
+    left: 49%;
+    width: 46%;
+    aspect-ratio: 4 / 3;
+  }
+  .poczatek-haslo {
+    font-size: 11vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .poczatek-scena {
+    height: auto;
+  }
+  .poczatek-kadr {
+    --p: 1;
+    position: relative;
+    margin-top: -26svh;
+  }
+  .poczatek-haslo {
+    position: static;
+    height: auto;
+    padding-block: 24px 48px;
+  }
+}
+
+/* „O nas”: rozdziały historii pod początkiem. */
+.rozdzial {
+  display: grid;
+  gap: 16px;
+  padding-block: 40px;
+  border-top: 1px solid var(--color-linia-2);
+}
+.rozdzial-tytul {
+  font-size: 28px;
+  line-height: 1.08;
+}
+@media (min-width: 1024px) {
+  .rozdzial {
+    grid-template-columns: 260px minmax(0, 1fr) 280px;
+    gap: 48px;
+    align-items: start;
+    padding-block: 64px;
+  }
+  .rozdzial-tytul {
+    font-size: 36px;
+  }
+}
+
+/* „O nas” na telefonie: bez scen sterowanych przewijaniem i w krótszym układzie. */
+@media (max-width: 767px) {
+  .poczatek {
+    padding-bottom: 48px;
+  }
+  .poczatek-tytul {
+    min-height: 0;
+    padding: 116px 20px 32px;
+  }
+  .poczatek-scena {
+    height: auto;
+  }
+  .poczatek-kadr {
+    position: relative;
+    height: 96vw;
+    margin-top: 0;
+  }
+  .poczatek-zdjecie {
+    transform: rotate(var(--kat));
+    will-change: auto;
+  }
+  .poczatek-zdjecie::after {
+    content: none;
+  }
+  .poczatek-zdjecie-1 {
+    top: 2vw;
+  }
+  .poczatek-zdjecie-2 {
+    top: 40vw;
+  }
+  .poczatek-zdjecie-3 {
+    top: 50vw;
+  }
+  .poczatek-haslo {
+    position: static;
+    display: block;
+    height: auto;
+    padding: 24px 20px 0;
+    font-size: clamp(30px, 8.6vw, 56px);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  .poczatek-linia,
+  .poczatek-linia > span {
+    display: inline;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+  .poczatek-linia[data-czeka] > span {
+    transform: none;
+  }
+
+  .rozdzial {
+    grid-template-columns: minmax(0, 1fr) 104px;
+    gap: 6px 16px;
+    align-items: start;
+    padding-block: 20px;
+  }
+  .rozdzial-tytul {
+    font-size: 22px;
+  }
+  .rozdzial-tekst {
+    grid-column: 1;
+  }
+  .rozdzial-tekst > p {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .rozdzial-zdjecie {
+    grid-area: 1 / 2 / span 2;
+    margin-top: 4px;
+  }
+  .rozdzial .rozdzial-zdjecie.zdjecie-nagle > img {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .zlecenia {
+    margin-top: 20px;
+  }
+  .zlecenia > li {
+    padding-block: 9px;
+  }
+  .zlecenia-nazwa {
+    font-size: 22px;
+  }
+  .zlecenia-praca {
+    margin-top: 2px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+}
+
+/* Blog: góra listy, panel i zdjęcie obok siebie */
+.blog-gora {
+  display: grid;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--color-zielony-ciemny);
+  color: #fff;
+}
+.blog-gora-tekst {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 32px 20px 24px;
+}
+.blog-gora-zdjecie {
+  position: relative;
+  min-height: 220px;
+}
+.blog-gora-zdjecie img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 32%;
+}
+.blog-najnowszy {
+  display: block;
+  padding-top: 20px;
+  border-top: 1px solid rgb(255 255 255 / 0.22);
+}
+@media (min-width: 640px) {
+  .blog-gora-zdjecie {
+    min-height: 380px;
+  }
+  .blog-gora-zdjecie img {
+    object-position: 50% 27%;
+  }
+}
+@media (min-width: 768px) {
+  .blog-gora-tekst {
+    padding: 48px 32px 32px;
+  }
+}
+@media (min-width: 1024px) {
+  .blog-gora-zdjecie img {
+    object-position: 50% 32%;
+  }
+  .blog-gora {
+    grid-template-columns: 1fr 1fr;
+    min-height: min(760px, calc(100svh - 116px));
+  }
+  .blog-gora-tekst {
+    padding: 56px 56px 40px max(32px, calc((100vw - 1240px) / 2 + 16px));
+  }
+}
+
+/* Blog: filtry tematów */
+.blog-filtry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.blog-filtry button {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding-inline: 18px;
+  border: 1px solid var(--color-linia-2);
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 250ms var(--ease-miekki),
+    color 250ms var(--ease-miekki);
+}
+.blog-filtry button[aria-pressed="true"] {
+  border-color: var(--color-zielony-ciemny);
+  background: var(--color-zielony-ciemny);
+  color: #fff;
+}
+@media (hover: hover) {
+  .blog-filtry button[aria-pressed="false"]:hover {
+    background: var(--color-mieta);
+  }
+}
+/* Blog: szeroki wiersz listy, link z tytułu obejmuje cały wiersz */
+.blog-wiersz {
+  position: relative;
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 20px;
+}
+.blog-wiersz-zdjecie {
+  overflow: hidden;
+  border-radius: 12px;
+  aspect-ratio: 1;
+}
+.blog-wiersz-zdjecie img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease-miekki);
+}
+.blog-wiersz h3 {
+  font-size: 22px;
+  line-height: 1.18;
+}
+.blog-wiersz h3 a {
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 300ms var(--ease-miekki);
+}
+.blog-wiersz h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.blog-wiersz-wstep {
+  display: none;
+  color: var(--color-tekst-2);
+}
+.blog-wiersz-dane {
+  margin-top: 8px;
+  font-size: 16px;
+  color: var(--color-tekst-2);
+}
+@media (hover: hover) {
+  .blog-wiersz:hover h3 a {
+    text-decoration-color: var(--color-zielony);
+  }
+  .blog-wiersz:hover img {
+    transform: scale(1.03);
+  }
+}
+@media (min-width: 640px) {
+  .blog-wiersz {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 32px;
+    padding-block: 32px;
+  }
+  .blog-wiersz-zdjecie {
+    aspect-ratio: 3 / 2;
+  }
+  .blog-wiersz-tekst {
+    display: flex;
+    flex-direction: column;
+  }
+  .blog-wiersz h3 {
+    font-size: 28px;
+  }
+  .blog-wiersz-wstep {
+    display: block;
+    max-width: 520px;
+    margin-top: 12px;
+    font-size: 18px;
+  }
+  .blog-wiersz-dane {
+    margin-top: auto;
+    padding-top: 16px;
+  }
+}
+@media (min-width: 1024px) {
+  .blog-wiersz {
+    gap: 64px;
+    padding-block: 40px;
+  }
+  .blog-wiersz h3 {
+    font-size: 36px;
+    line-height: 1.1;
+  }
+}
+
+/* Artykuł: wąska kolumna do czytania */
+.blog-tresc {
+  font-size: 18px;
+  line-height: 1.65;
+}
+.blog-tresc section {
+  margin-top: 40px;
+}
+.blog-tresc h2 {
+  scroll-margin-top: 112px;
+  font-size: 28px;
+  line-height: 1.15;
+}
+.blog-tresc p,
+.blog-tresc ul,
+.blog-tresc figure {
+  margin-top: 16px;
+}
+.blog-tresc strong {
+  font-weight: 600;
+}
+.blog-tresc p a {
+  color: var(--color-zielony-ciemny);
+  font-weight: 600;
+  text-decoration: underline 1px;
+  text-underline-offset: 4px;
+}
+.blog-tresc p a:hover {
+  text-decoration-thickness: 2px;
+}
+.blog-tresc ul {
+  padding-left: 22px;
+  list-style: disc;
+}
+.blog-tresc li {
+  padding-left: 4px;
+}
+.blog-tresc li + li {
+  margin-top: 8px;
+}
+.blog-tresc li::marker {
+  color: var(--color-zielony);
+}
+.blog-tresc figure img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+.blog-tresc figcaption {
+  margin-top: 8px;
+  font-size: 16px;
+  color: var(--color-tekst-2);
+}
+.blog-skrot {
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--color-mieta);
+}
+.blog-skrot h2 {
+  font-size: 22px;
+  color: var(--color-zielony-ciemny);
+}
+.blog-skrot p {
+  margin-top: 8px;
+}
+@media (min-width: 1024px) {
+  .blog-tresc {
+    font-size: 18px;
+  }
+  .blog-tresc section {
+    margin-top: 56px;
+  }
+  .blog-tresc h2 {
+    font-size: 36px;
+  }
+  .blog-tresc .blog-skrot h2 {
+    font-size: 22px;
+  }
+  .blog-skrot {
+    padding: 28px 32px 30px;
+  }
+}
+
+/* Artykuł: spis treści i telefon obok tekstu */
+.blog-obok {
+  position: sticky;
+  top: 108px;
+  max-width: 340px;
+  margin-left: auto;
+}
+.blog-spis ol {
+  margin-top: 8px;
+}
+.blog-spis a {
+  display: block;
+  padding-block: 7px;
+  line-height: 1.35;
+  color: var(--color-tekst-2);
+  transition: color 250ms var(--ease-miekki);
+}
+.blog-spis a:hover,
+.blog-spis a[aria-current] {
+  color: var(--color-zielony-ciemny);
+}
+.blog-spis a[aria-current] {
+  font-weight: 600;
+}
+
+/* Artykuł: duże przejście do następnego */
+.art-nastepny {
+  display: grid;
+  gap: 18px;
+  margin-top: 20px;
+  padding-block: 20px;
+  border-block: 1px solid var(--color-linia-2);
+}
+.art-nastepny-tytul {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  transition: color 300ms var(--ease-miekki);
+}
+.art-nastepny-zdjecie {
+  overflow: hidden;
+  border-radius: 12px;
+}
+.art-nastepny img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 700ms var(--ease-miekki);
+}
+@media (hover: hover) {
+  .art-nastepny:hover .art-nastepny-tytul {
+    color: var(--color-zielony-ciemny);
+  }
+  .art-nastepny:hover img {
+    transform: scale(1.03);
+  }
+}
+@media (min-width: 1024px) {
+  .art-nastepny {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: 64px;
+    margin-top: 40px;
+    padding-block: 32px;
+  }
+  .art-nastepny-tytul {
+    font-size: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blog-wiersz-zdjecie img,
+  .art-nastepny img {
+    transition: none;
+  }
+}
+
+/* Artykuł: kolumna do czytania i spis treści z boku */
+.art-ze-spisem {
+  padding-block: 56px;
+}
+.art-kolumna > :first-child {
+  margin-top: 0;
+}
+.art-kolumna section > p,
+.art-kolumna section > ul:not(.rozmowa) {
+  max-width: 600px;
+}
+@media (min-width: 1024px) {
+  .art-ze-spisem {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 72px;
+    padding-block: 104px 112px;
+  }
+  .art-spis-z-prawej {
+    grid-template-columns: minmax(0, 1fr) 250px;
+  }
+  .art-spis-z-prawej > aside {
+    order: 2;
+  }
+  .art-spis {
+    position: sticky;
+    top: 116px;
+  }
+}
+
+/* Artykuł: tabela, na telefonie każdy wiersz jeden pod drugim */
+.art-tabela {
+  width: 100%;
+  margin-top: 24px;
+  text-align: left;
+}
+.art-tabela tr {
+  border-top: 1px solid var(--color-linia-2);
+}
+.art-tabela th {
+  font-weight: 600;
+}
+@media (max-width: 767px) {
+  .art-tabela,
+  .art-tabela tbody,
+  .art-tabela tr,
+  .art-tabela th,
+  .art-tabela td {
+    display: block;
+  }
+  .art-tabela thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .art-tabela tr {
+    padding-block: 14px;
+  }
+  .art-tabela tbody th {
+    font-size: 18px;
+    line-height: 1.3;
+  }
+  .art-tabela td {
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .art-tabela td:last-child::before {
+    content: attr(data-kolumna) ": ";
+    font-weight: 600;
+  }
+}
+@media (min-width: 768px) {
+  .art-tabela thead tr {
+    border-top: 0;
+  }
+  .art-tabela thead th {
+    padding-bottom: 12px;
+    color: var(--color-zielony-ciemny);
+  }
+  .art-tabela tbody th,
+  .art-tabela td {
+    padding: 18px 28px 18px 0;
+    vertical-align: top;
+    line-height: 1.45;
+  }
+  .art-tabela tbody th {
+    width: 32%;
+  }
+}
+
+/* Artykuł: ciemny panel wewnątrz kolumny */
+.art-panel {
+  padding: 32px 20px;
+  border-radius: 16px;
+  background: var(--color-czern);
+  color: #fff;
+}
+@media (min-width: 1024px) {
+  .art-panel {
+    padding: 56px;
+  }
+}
+
+/* Artykuły z własnym układem: wspólny nagłówek rozdziału i tekst na ciemnym tle */
+.blog-tresc .art-h2,
+.art-h2 {
+  scroll-margin-top: 112px;
+  font-size: 28px;
+  line-height: 1.08;
+}
+.blog-tresc-ciemna p a {
+  color: #fff;
+}
+.blog-tresc-ciemna li::marker {
+  color: var(--color-zielony-na-czarnym);
+}
+.blog-tresc .art-h2 + p {
+  margin-top: 16px;
+}
+.art-pole {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 14px;
+  padding-block: 10px;
+  border-top: 1px solid var(--color-linia-2);
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.art-pole input {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  accent-color: var(--color-zielony-ciemny);
+  cursor: pointer;
+}
+@media (min-width: 1024px) {
+  .blog-tresc .art-h2,
+  .art-h2 {
+    font-size: 44px;
+  }
+}
+
+/* Oś czasu */
+.os-wstep strong {
+  color: var(--color-czern);
+}
+.os-wstep a {
+  padding-block: 8px;
+  color: var(--color-czern);
+  font-weight: 800;
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+}
+.os-kiedy {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.os-112 {
+  display: inline-block;
+  margin-left: -0.04em;
+  font-family: var(--font-display);
+  font-size: 104px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+.os-rozdzial {
+  display: grid;
+  gap: 8px;
+  padding-block: 36px;
+}
+.os-rozdzial + .os-rozdzial {
+  border-top: 1px solid var(--color-linia-2);
+}
+@media (min-width: 1024px) {
+  .os-kiedy {
+    font-size: 28px;
+  }
+  .os-112 {
+    font-size: 210px;
+    line-height: 1;
+  }
+  .os-rozdzial {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 80px;
+    padding-block: 72px;
+  }
+}
+
+/* Poziom wody: karta testu, trzy rodzaje wody i dwa panele */
+.woda {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: hidden;
+  margin-top: 32px;
+  padding: 24px 20px;
+  border-radius: 16px;
+  background: var(--color-mieta);
+}
+.woda-poziom {
+  position: absolute;
+  inset: 0;
+  background: var(--color-mieta-tekst);
+  transition: transform 1100ms var(--ease-miekki);
+}
+.woda-wynik {
+  position: relative;
+  min-height: 172px;
+}
+.stopnie {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+.blog-tresc .stopnie p {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.stopnie > li {
+  margin-top: 0;
+  padding: 20px;
+  border-radius: 12px;
+  background: var(--color-mieta);
+}
+.stopnie > li:nth-child(2) {
+  background: var(--color-mieta-tekst);
+}
+.stopnie > li:nth-child(3) {
+  background: var(--color-zielony-ciemny);
+  color: #fff;
+}
+.wybory {
+  display: grid;
+  overflow: hidden;
+  margin-top: 56px;
+  border-radius: 16px;
+}
+.blog-tresc .wybor {
+  margin-top: 0;
+  padding: 32px 20px;
+}
+@media (min-width: 640px) {
+  .woda {
+    padding: 36px;
+  }
+}
+@media (min-width: 1024px) {
+  .woda {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    align-items: end;
+    gap: 72px;
+    margin-top: 48px;
+    padding: 44px 48px;
+  }
+  .stopnie {
+    margin-top: 32px;
+  }
+  .stopnie > li {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 32px;
+    padding: 24px 28px;
+  }
+  .blog-tresc .stopnie p {
+    margin-top: 0;
+  }
+  .wybory {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 96px;
+  }
+  .blog-tresc .wybor {
+    padding: 44px 40px 52px;
+  }
+  .blog-tresc .wybor .art-h2 {
+    font-size: 36px;
+  }
+}
+
+/* Sadza: jasna kolumna, ciemnozielona wyspa z krokami i miętowy pas */
+.sadza-kolumna {
+  max-width: 640px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+@media (min-width: 640px) {
+  .sadza-kolumna {
+    max-width: 664px;
+    padding-inline: 32px;
+  }
+}
+.sadza-kolumna > :first-child {
+  margin-top: 0;
+}
+.sadza-pas {
+  padding-block: 48px;
+}
+.sadza-pas + .sadza-pas:not(.sadza-wyspa, .sadza-mieta) {
+  padding-top: 0;
+}
+.sadza-wyspa {
+  margin-inline: 12px;
+  border-radius: 16px;
+  background: var(--color-zielony-ciemny);
+  color: #fff;
+}
+.sadza-wyspa + .sadza-pas.sadza-rzeczy,
+.sadza-mieta + .sadza-pas.sadza-pas {
+  padding-top: 48px;
+}
+.sadza-mieta {
+  background: var(--color-mieta-tlo);
+}
+.sadza-kroki {
+  display: grid;
+  gap: 24px;
+  margin-block: 32px;
+}
+.sadza-kroki > li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  padding: 0;
+}
+.sadza-kroki > li + li {
+  margin-top: 0;
+}
+.sadza-kroki span {
+  color: var(--color-mieta-tekst);
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 0.9;
+}
+.sadza-kroki h3 {
+  font-size: 22px;
+  line-height: 1.15;
+}
+.sadza-kroki p {
+  margin-top: 6px;
+}
+@media (min-width: 1024px) {
+  .sadza-pas {
+    padding-block: 96px;
+  }
+  .sadza-pas + .sadza-pas:not(.sadza-wyspa, .sadza-mieta) {
+    padding-top: 0;
+  }
+  .sadza-wyspa + .sadza-pas.sadza-rzeczy,
+  .sadza-mieta + .sadza-pas.sadza-pas {
+    padding-top: 96px;
+  }
+  .sadza-wyspa {
+    margin-inline: 16px;
+  }
+  .sadza-kroki {
+    gap: 36px;
+    margin-block: 48px;
+  }
+  .sadza-kroki > li {
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: center;
+  }
+  .sadza-kroki span {
+    font-size: 150px;
+    line-height: 0.85;
+  }
+  .sadza-kroki h3 {
+    font-size: 28px;
+  }
+}
+
+/* Karta szkody: arkusz do odhaczania, lista zdjęć i pytania na rozmowę */
+.karta-szkody {
+  min-width: 0;
+  padding: 24px 20px 12px;
+  border-radius: 12px;
+  background: var(--color-karta);
+  box-shadow: var(--shadow-miekki);
+}
+.ujecia {
+  display: grid;
+  gap: 18px;
+}
+.blog-tresc .ujecia p {
+  margin-top: 4px;
+}
+.blog-tresc .rozmowa {
+  display: grid;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 0;
+  list-style: none;
+}
+.blog-tresc .rozmowa > li {
+  margin-top: 0;
+  width: fit-content;
+  padding: 14px 20px;
+  border-radius: 16px 16px 16px 4px;
+  background: #fff;
+  color: var(--color-czern);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+@media (min-width: 640px) {
+  .karta-szkody {
+    padding: 36px 36px 24px;
+  }
+}
+@media (min-width: 1024px) {
+  .blog-tresc .rozmowa > li {
+    padding: 16px 24px;
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .woda-poziom {
+    transition: none;
+  }
+}
+.sadza-rzeczy .blog-tresc > p,
+.blog-tresc .ujecia-po > p {
+  margin-top: 28px;
+}
+
+/* Tryb dużego kontrastu: system usuwa tła, więc przyciski i pola dostają widoczną krawędź. */
+@media (forced-colors: active) {
+  .odslon {
+    border: 1px solid ButtonText;
+  }
+  .pole:focus {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+/* Strona 404: cyfry w szerokości treści wyrastają kolejno od dołu.
+   Na komputerze stoją na dolnej krawędzi wyspy i są przez nią lekko ucięte. */
+.cyfry-404 {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--color-zielony);
+}
+.cyfry-404 > g {
+  transform-box: fill-box;
+  animation: cyfra-404 900ms var(--ease-miekki) both;
+}
+.cyfry-404 > g:nth-child(2) {
+  animation-delay: 110ms;
+}
+.cyfry-404 > g:nth-child(3) {
+  animation-delay: 220ms;
+}
+@keyframes cyfra-404 {
+  from {
+    transform: translateY(110%);
+  }
+}
+@media (min-width: 1024px) {
+  .cyfry-404 {
+    margin-bottom: -5%;
+  }
+}
+
+/* Podstrony miast: zbliżenie mapy na miasto i okolice. Na komputerze leży za tekstem po prawej,
+   na telefonie pod nim, a brzegi przechodzą w zieleń wyspy. */
+.okolice-ramka {
+  --stopnie: 4.2;
+  position: relative;
+  height: 330px;
+  container-type: inline-size;
+}
+/* Zanika sam teren, nazwy zostają czytelne. */
+.okolice-teren {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(to bottom, transparent, #000 56px);
+}
+.okolice-mapa {
+  --d: calc(100cqw / var(--stopnie));
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.okolice-obraz {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--d) * 6.4);
+  max-width: none;
+  height: auto;
+  translate: -50% -50%;
+}
+.okolice-punkt {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.okolice-punkt::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+}
+.okolice-nazwa {
+  position: absolute;
+  top: 0;
+  translate: 0 -50%;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.okolice-miasto {
+  z-index: 1;
+}
+.okolice-miasto::before {
+  top: -8px;
+  left: -8px;
+  width: 16px;
+  height: 16px;
+}
+.okolice-miasto .okolice-nazwa {
+  border-radius: 6px;
+  background: #fff;
+  padding: 2px 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-zielony-ciemny);
+}
+@media (min-width: 640px) {
+  .okolice-ramka {
+    --stopnie: 6;
+    height: 570px;
+  }
+  .okolice-nazwa {
+    font-size: 16px;
+  }
+}
+@media (min-width: 1024px) {
+  .okolice-ramka {
+    --stopnie: 4.6;
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: min(52%, 1000px);
+    height: auto;
+  }
+  .okolice-teren {
+    mask-image: linear-gradient(to right, transparent, #000 34%);
+  }
+  .okolice-miasto .okolice-nazwa {
+    font-size: 22px;
+  }
+}
+@media (min-width: 1536px) {
+  .okolice-ramka {
+    --stopnie: 6;
+  }
+}
+
+/* Gliwice: radiostacja wyrasta z dolnej krawędzi wyspy, a z jej szczytu rozchodzą się fale. */
+.radiostacja {
+  position: relative;
+  width: min(100%, 560px);
+  aspect-ratio: 640 / 780;
+  margin: clamp(56px, 13vw, 88px) auto 0;
+}
+.radiostacja svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  overflow: visible;
+  stroke: #fff;
+}
+.radiostacja-fale {
+  stroke: var(--color-zielony-na-czarnym);
+  stroke-width: 1.5;
+}
+.radiostacja-fale circle {
+  opacity: calc(0.75 - var(--i) * 0.12);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.radiostacja-nazwa {
+  position: absolute;
+  translate: -50% -50%;
+  background: var(--color-zielony-ciemny);
+  padding: 2px 8px;
+  font-size: 14px;
+  white-space: nowrap;
+  color: var(--color-mieta-tekst);
+}
+.radiostacja-miasto {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+.radiostacja[data-fale="czeka"] :is(.radiostacja-fale circle, .radiostacja-nazwa) {
+  opacity: 0;
+}
+.radiostacja[data-fale="graj"] .radiostacja-fale circle {
+  animation: radiostacja-fala 1100ms var(--ease-miekki) calc(var(--i) * 170ms) backwards;
+}
+.radiostacja[data-fale="graj"] .radiostacja-nazwa {
+  animation: radiostacja-nazwa 500ms ease-out calc(350ms + var(--i) * 170ms) backwards;
+}
+@keyframes radiostacja-fala {
+  from {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+}
+@keyframes radiostacja-nazwa {
+  from {
+    opacity: 0;
+  }
+}
+@media (min-width: 1024px) {
+  .radiostacja {
+    position: absolute;
+    right: max(0px, calc((100% - 1240px) / 2 - 80px));
+    bottom: -40px;
+    width: 39%;
+    max-width: 580px;
+    aspect-ratio: 640 / 860;
+    margin: 0;
+  }
+  .radiostacja-nazwa {
+    font-size: 16px;
+  }
+  .radiostacja-miasto {
+    font-size: 18px;
+  }
+}
+
+/* Polityka prywatności */
+.polityka-tytul {
+  margin-top: 8px;
+  font-size: 44px;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+.polityka-spis summary::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  margin-left: auto;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 250ms var(--ease-miekki);
+}
+.polityka-spis[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+.polityka-spis summary {
+  list-style: none;
+}
+.polityka-spis summary::-webkit-details-marker {
+  display: none;
+}
+@media (min-width: 640px) {
+  .polityka-tytul {
+    font-size: 88px;
+  }
+}
+@media (min-width: 1024px) {
+  .polityka-tytul {
+    font-size: 128px;
+  }
+}
+@media (min-width: 1280px) {
+  .polityka-tytul {
+    font-size: 152px;
+  }
+}
+
+/* Zgoda na statystyki */
+.zgoda {
+  position: fixed;
+  z-index: 41;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 12px;
+  max-height: calc(100svh - 108px);
+  padding: 16px;
+  overflow-y: auto;
+  color: var(--color-czern);
+  background: var(--color-karta);
+  border: 1px solid var(--color-linia-2);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgb(13 16 14 / 0.14);
+  transition: bottom 300ms var(--ease-miekki);
+  animation: zgoda-wejscie 400ms var(--ease-miekki);
+}
+.zgoda-przycisk {
+  min-height: 46px;
+  padding: 0 16px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--color-karta);
+  border: 1px solid var(--color-czern);
+  border-radius: 8px;
+  transition:
+    color 250ms var(--ease-miekki),
+    background-color 250ms var(--ease-miekki);
+}
+.zgoda-przycisk:hover {
+  color: #fff;
+  background: var(--color-czern);
+}
+@keyframes zgoda-wejscie {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@media (max-width: 1023px) {
+  html[data-pasek] .zgoda {
+    bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 1023px) and (max-height: 500px) {
+  html[data-pasek] .zgoda {
+    bottom: 12px;
+  }
+}
+@media (min-width: 640px) {
+  .zgoda {
+    right: auto;
+    left: 16px;
+    bottom: 16px;
+    width: 420px;
+    padding: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zgoda {
+    animation: none;
     transition: none;
   }
 }

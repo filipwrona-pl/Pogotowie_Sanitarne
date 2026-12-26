@@ -1,0 +1,243 @@
+.scena {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  width: min(100%, 1300px);
+  margin: 24px auto 0;
+  padding-inline: 8px;
+}
+.rysunek {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: #fff;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.rysunek path {
+  vector-effect: non-scaling-stroke;
+}
+.bryla > .gruba,
+.bryla > .srednia {
+  fill: var(--color-zielony-ciemny);
+}
+.gruba {
+  stroke-width: 1.6;
+}
+.srednia {
+  stroke-width: 1.1;
+}
+.cienka {
+  stroke-width: 0.8;
+  stroke-opacity: 0.6;
+}
+.drobna {
+  stroke-width: 0.6;
+  stroke-opacity: 0.32;
+}
+.linie {
+  pointer-events: none;
+}
+.odTabletu {
+  display: none;
+}
+
+.wycinek {
+  fill: var(--color-zielony-na-czarnym);
+  fill-opacity: 0;
+  stroke: none;
+  cursor: pointer;
+  transition: fill-opacity 300ms var(--ease-miekki);
+}
+.wycinek[data-swieci] {
+  fill-opacity: 0.3;
+}
+.kopula {
+  cursor: pointer;
+  fill: var(--color-zielony-ciemny);
+}
+.kopula > path:first-child {
+  transition: fill 300ms var(--ease-miekki);
+}
+.kopula > path:not(:first-child) {
+  fill: none;
+}
+.kopula[data-swieci] > path:first-child {
+  fill: var(--color-zielony);
+}
+.kopula[data-swieci] .cienka {
+  stroke-opacity: 1;
+}
+
+.swiatla {
+  pointer-events: none;
+}
+.swiatla > path {
+  stroke-width: 2.4;
+  stroke-opacity: 0.75;
+  transition:
+    stroke 300ms var(--ease-miekki),
+    stroke-width 300ms var(--ease-miekki);
+}
+.swiatla > path[data-swieci] {
+  stroke: var(--color-zielony-na-czarnym);
+  stroke-opacity: 1;
+  stroke-width: 5;
+}
+.scena[data-swiatla="czeka"] .swiatla > path {
+  opacity: 0;
+}
+.scena[data-swiatla="graj"] .swiatla > path {
+  animation: zapal 320ms var(--ease-miekki) calc(var(--i) * 16ms) backwards;
+}
+@keyframes zapal {
+  from {
+    opacity: 0;
+    stroke-width: 9;
+  }
+}
+
+.przycisk {
+  --obwodka: #fff;
+  grid-column: span 2;
+  min-height: 48px;
+  padding-inline: 4px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-mieta-tekst);
+  transition: color 250ms var(--ease-miekki);
+}
+.przycisk span {
+  display: inline-block;
+  padding-block: 4px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat,
+    linear-gradient(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.3)) 0 100% / 100% 1px no-repeat;
+  transition: background-size 300ms var(--ease-miekki);
+}
+.przycisk[aria-pressed="true"] {
+  color: #fff;
+}
+.przycisk[aria-pressed="true"] span {
+  background-size:
+    100% 2px,
+    100% 1px;
+}
+.przycisk[data-czesc="srodmiescie"] {
+  grid-area: 1 / 1 / auto / span 3;
+}
+.przycisk[data-czesc="polnoc"] {
+  grid-area: 1 / 4 / auto / span 3;
+}
+.przycisk[data-czesc="zachod"] {
+  grid-area: 3 / 1 / auto / span 2;
+}
+.przycisk[data-czesc="poludnie"] {
+  grid-area: 3 / 3 / auto / span 2;
+}
+.przycisk[data-czesc="wschod"] {
+  grid-area: 3 / 5 / auto / span 2;
+}
+
+.panel {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+}
+.panel[data-wybrana] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 350ms var(--ease-miekki);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .przycisk:hover {
+    color: #fff;
+  }
+  .przycisk:hover span {
+    background-size:
+    100% 2px,
+    100% 1px;
+  }
+}
+
+@media (min-width: 768px) {
+  .odTabletu {
+    display: inline;
+  }
+  .swiatla > path {
+    stroke-width: 5;
+  }
+  .swiatla > path[data-swieci] {
+    stroke-width: 9;
+  }
+  .przycisk {
+    font-size: 22px;
+  }
+}
+
+/* Na komputerze nazwy stoją wokół rysunku, każda przy swojej części */
+@media (min-width: 1024px) {
+  .scena {
+    position: relative;
+    display: block;
+    width: min(88%, 1200px);
+    margin-top: 112px;
+    padding-inline: 0;
+  }
+  .przycisk {
+    position: absolute;
+    padding-inline: 8px;
+  }
+  .przycisk[data-czesc="srodmiescie"] {
+    left: 42.1%;
+    bottom: calc(100% + 12px);
+    translate: -50%;
+  }
+  .przycisk[data-czesc="polnoc"] {
+    left: 72%;
+    bottom: calc(100% + 4px);
+  }
+  .przycisk[data-czesc="wschod"] {
+    right: -4%;
+    top: 36%;
+  }
+  .przycisk[data-czesc="poludnie"] {
+    left: 50%;
+    top: calc(100% + 16px);
+    translate: -50%;
+  }
+  .przycisk[data-czesc="zachod"] {
+    left: -3%;
+    top: 10%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .przycisk {
+    font-size: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wycinek,
+  .kopula > path,
+  .swiatla > path,
+  .przycisk,
+  .przycisk span,
+  .panel[data-wybrana] {
+    transition: none;
+  }
+}
+
+.wiersz h3 a > span {
+  transition: transform 300ms var(--ease-miekki);
+}
+@media (hover: hover) and (pointer: fine) {
+  .wiersz:hover h3 a > span {
+    transform: translateX(6px);
+  }
+}

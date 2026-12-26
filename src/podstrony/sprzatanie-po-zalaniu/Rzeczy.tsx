@@ -1,0 +1,63 @@
+"use client";
+
+import { useState } from "react";
+import { bezSierot } from "@/lib/tekst";
+import s from "./style.module.css";
+
+const ZOSTAJE: { nazwa: string; czysta: string; scieki: string; stracone?: true }[] = [
+  { nazwa: "Płytki i terakota", czysta: "Wystarczy umyć.", scieki: "Umyć i zdezynfekować." },
+  { nazwa: "Szkło, metal, plastik", czysta: "Umyć i wytrzeć do sucha.", scieki: "Umyć i zdezynfekować." },
+  { nazwa: "Lite drewno", czysta: "Suszyć powoli, z dala od grzejnika.", scieki: "Oceniamy na miejscu." },
+  { nazwa: "Ubrania i pościel", czysta: "Uprać od razu.", scieki: "Zwykle do wyrzucenia.", stracone: true },
+  { nazwa: "Dywan", czysta: "Tylko gdy szybko wyschnie.", scieki: "Do wyrzucenia.", stracone: true },
+];
+
+const WYRZUCIC = [
+  ["Meble z płyty wiórowej", "Puchną i tracą sztywność."],
+  ["Nasiąknięty materac", "W środku długo zostaje mokry."],
+  ["Kartony i papier", "Szybko łapią pleśń."],
+  ["Płyty gipsowe i wełna", "Piją wodę jak gąbka."],
+  ["Jedzenie, które zamokło", "Nawet jeśli wygląda dobrze."],
+];
+
+export function Rzeczy() {
+  const [scieki, ustaw] = useState(false);
+  return (
+    <div data-bez-pojaw className="mt-8 lg:mt-12">
+      <div role="group" aria-label="Rodzaj wody" className={s.przelacznik}>
+        <button type="button" aria-pressed={!scieki} onClick={() => ustaw(false)}>
+          Czysta woda
+        </button>
+        <button type="button" aria-pressed={scieki} onClick={() => ustaw(true)}>
+          Ścieki
+        </button>
+      </div>
+      <div className="mt-8 grid gap-12 lg:mt-10 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:gap-20">
+        <div>
+          <h3 className="text-[18px] tracking-normal text-zielony-ciemny">Zwykle da się uratować</h3>
+          <ul className="mt-3 border-t border-linia-2">
+            {ZOSTAJE.map((r) => (
+              <li key={r.nazwa} data-stracone={scieki && !!r.stracone} className={s.rzecz}>
+                <span className={s.rzeczNazwa}>
+                  <span>{bezSierot(r.nazwa)}</span>
+                </span>
+                <span className="text-tekst-2">{bezSierot(scieki ? r.scieki : r.czysta)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="lg:self-end">
+          <h3 className="text-[18px] tracking-normal text-zielony-ciemny">Zwykle do wyrzucenia</h3>
+          <ul className="mt-3 grid gap-x-6 gap-y-4 border-t border-linia-2 pt-4 max-lg:sm:grid-cols-2">
+            {WYRZUCIC.map(([nazwa, czemu]) => (
+              <li key={nazwa}>
+                <span className="block font-semibold">{bezSierot(nazwa)}</span>
+                <span className="text-tekst-2">{bezSierot(czemu)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}

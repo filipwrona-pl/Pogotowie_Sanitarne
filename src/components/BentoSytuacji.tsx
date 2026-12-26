@@ -1,8 +1,9 @@
 import Image, { type StaticImageData } from "next/image";
+import { naKadr } from "@/lib/naKadr";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { sytuacje } from "@/lib/dane";
-import zgon from "@/zdjecia/dezynfekcja-korytarza-opryskiwacz.jpg";
+import zgon from "@/zdjecia/pracownik-w-jasnym-korytarzu.jpg";
 import zalanie from "@/zdjecia/osuszacz-w-piwnicy.jpg";
 import pozar from "@/zdjecia/dezynfekcja-mieszkania.jpg";
 
@@ -19,7 +20,7 @@ const glowne: Record<string, { usluga: string; opis: string; zdjecie: StaticImag
   },
   woda: {
     usluga: "Sprzątanie po\u00a0zalaniu",
-    opis: "Usuwamy wodę i\u00a0osuszamy ściany.",
+    opis: "Usuwamy wodę, sprzątamy i\u00a0dezynfekujemy.",
     zdjecie: zalanie,
     kadr: "object-center",
     sizes: "(min-width: 1280px) 304px, (min-width: 1024px) 25vw, 50vw",
@@ -76,7 +77,7 @@ export function BentoSytuacji() {
                     src={g.zdjecie}
                     alt=""
                     fill
-                    sizes={g.sizes}
+                    sizes={duzy ? g.sizes : naKadr(g.sizes, g.zdjecie, 0.69)}
                     placeholder="blur"
                     className={`object-cover transition-transform duration-700 ease-[var(--ease-miekki)] group-hover:scale-[1.03] ${g.kadr}`}
                   />
@@ -87,7 +88,7 @@ export function BentoSytuacji() {
                   />
                   <Strzalka className="absolute top-4 right-4 border-white/40 bg-czern/60" />
                   <div className="relative">
-                    <span className={`${TYTUL} ${duzy ? "text-[28px] lg:text-[36px]" : "text-[19px] sm:text-[22px]"}`}>
+                    <span className={`${TYTUL} ${duzy ? "text-[28px] lg:text-[36px]" : "text-[18px] sm:text-[22px]"}`}>
                       {s.tytul}
                     </span>
                     <h3 className={`mt-2 ${USLUGA} ${duzy ? "text-base lg:text-lg" : "text-sm sm:text-base"}`}>
@@ -108,7 +109,7 @@ export function BentoSytuacji() {
           >
             <div className="flex items-end justify-between gap-4">
               <div>
-                <span className={`${TYTUL} text-[24px] lg:text-[28px]`}>Masz ubezpieczenie?</span>
+                <span className={`${TYTUL} text-[22px] lg:text-[28px]`}>Masz ubezpieczenie?</span>
                 <h3 className={`mt-2 ${USLUGA} text-base`}>
                   Sprzątanie z&nbsp;ubezpieczenia po&nbsp;zgonie, zalaniu i&nbsp;pożarze
                 </h3>

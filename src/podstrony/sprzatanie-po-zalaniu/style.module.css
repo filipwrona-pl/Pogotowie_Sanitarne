@@ -1,0 +1,357 @@
+/* Pierwszy ekran */
+.hero {
+  padding: 16px 0 40px;
+}
+.zdjecie {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: 50% 32%;
+}
+@media (min-width: 640px) {
+  .hero {
+    padding: 28px 0 64px;
+  }
+}
+@media (min-width: 1024px) {
+  .zdjecie {
+    height: min(600px, calc(100svh - 290px));
+    min-height: 420px;
+    aspect-ratio: auto;
+  }
+}
+.linki a {
+  font-weight: 600;
+  color: var(--color-zielony-ciemny);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.linki a:hover {
+  text-decoration-thickness: 2px;
+}
+.linki strong {
+  font-weight: 600;
+  color: var(--color-czern);
+}
+
+/* Przekrój budynku */
+.wyspa {
+  --obwodka: #fff;
+}
+.przekroj {
+  display: grid;
+  gap: 28px;
+  padding-block: 28px 48px;
+}
+.zakladki {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.zakladka {
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 8px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #fff;
+  transition:
+    background-color 250ms var(--ease-miekki),
+    color 250ms var(--ease-miekki);
+}
+.zakladka[aria-selected="true"] {
+  background: #fff;
+  border-color: #fff;
+  color: var(--color-zielony-ciemny);
+}
+.rysunek {
+  position: relative;
+  margin-inline: -12px;
+}
+.rysunek svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.mur,
+.cienka,
+.struga,
+.deszcz {
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.mur {
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+.cienka {
+  stroke: #fff;
+  stroke-width: 1;
+  opacity: 0.55;
+}
+.struga {
+  stroke: var(--color-zielony-na-czarnym);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+}
+.deszcz {
+  stroke: var(--color-zielony-na-czarnym);
+  stroke-width: 2;
+}
+.kaluza,
+.poziom,
+.kropla {
+  fill: var(--color-zielony-na-czarnym);
+  transform-box: fill-box;
+}
+.kaluza {
+  transform-origin: 50% 50%;
+}
+.poziom {
+  transform-origin: 50% 100%;
+}
+.pietro {
+  position: absolute;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--color-zielony-ciemny);
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--color-mieta-tekst);
+}
+.twoje {
+  background: #fff;
+  font-weight: 600;
+  color: var(--color-zielony-ciemny);
+}
+.punkt {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  translate: -50% -50%;
+}
+.punkt::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--color-zielony-ciemny);
+  transition:
+    transform 300ms var(--ease-miekki),
+    background-color 300ms var(--ease-miekki);
+}
+.punkt[data-wybrany="true"]::before {
+  background: var(--color-zielony-na-czarnym);
+  transform: scale(1.2);
+}
+@media (hover: hover) {
+  .punkt:hover::before {
+    transform: scale(1.35);
+  }
+}
+.dalej {
+  stroke-linecap: butt;
+}
+@media (min-width: 1024px) {
+  .dalej {
+    display: none;
+  }
+}
+/* Opisy leżą w jednej komórce, więc wysokość nie skacze przy zmianie źródła */
+.opisy {
+  display: grid;
+}
+.opis {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+}
+.opis[data-widoczny="true"] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 350ms var(--ease-miekki);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rysunek[data-ruch="czeka"] :is(.struga, .kaluza, .poziom, .kropla, .deszcz) {
+    opacity: 0;
+  }
+  .rysunek[data-ruch="graj"] .struga {
+    animation: struga 700ms var(--ease-ruch) var(--od) backwards;
+  }
+  .rysunek[data-ruch="graj"] .kaluza {
+    animation: kaluza 700ms var(--ease-miekki) var(--od) backwards;
+  }
+  .rysunek[data-ruch="graj"] .poziom {
+    animation: poziom 1000ms var(--ease-miekki) var(--od) backwards;
+  }
+  .rysunek[data-ruch="graj"] :is(.kropla, .deszcz) {
+    animation: kropla 400ms var(--ease-miekki) 500ms backwards;
+  }
+}
+@keyframes struga {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes kaluza {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes poziom {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes kropla {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@media (min-width: 640px) {
+  .zakladki {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .rysunek {
+    margin-inline: 0;
+  }
+  .pietro {
+    font-size: 16px;
+  }
+}
+@media (min-width: 1024px) {
+  .przekroj {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-rows: auto 1fr;
+    gap: 28px 56px;
+    padding-block: 40px 72px;
+  }
+  .rysunek {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+  .zakladki {
+    grid-area: 1 / 2;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .opisy {
+    grid-area: 2 / 2;
+  }
+  .zakladka {
+    padding: 10px 0;
+    border-width: 0 0 1px;
+    border-radius: 0;
+    text-align: left;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: rgb(255 255 255 / 0.66);
+  }
+  .zakladka[aria-selected="true"] {
+    background: none;
+    border-color: var(--color-zielony-na-czarnym);
+    box-shadow: 0 1px 0 var(--color-zielony-na-czarnym);
+    color: #fff;
+  }
+  @media (hover: hover) {
+    .zakladka:hover {
+      color: #fff;
+    }
+  }
+}
+
+/* Lista rzeczy */
+.przelacznik {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid var(--color-linia-2);
+  border-radius: 8px;
+}
+.przelacznik button {
+  min-height: 46px;
+  padding-inline: 20px;
+  border-radius: 5px;
+  font-weight: 600;
+  transition:
+    background-color 250ms var(--ease-miekki),
+    color 250ms var(--ease-miekki);
+}
+.przelacznik button[aria-pressed="true"] {
+  background: var(--color-zielony-ciemny);
+  color: #fff;
+}
+.rzecz {
+  display: grid;
+  gap: 2px 24px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--color-linia-2);
+}
+.rzeczNazwa {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+.rzeczNazwa > span {
+  background: linear-gradient(currentColor, currentColor) 0 58% / 0% 3px no-repeat;
+  transition:
+    background-size 450ms var(--ease-miekki),
+    color 300ms var(--ease-miekki);
+}
+.rzecz[data-stracone="true"] .rzeczNazwa > span {
+  background-size: 100% 3px;
+  color: var(--color-tekst-3);
+}
+@media (min-width: 640px) {
+  .rzecz {
+    grid-template-columns: minmax(0, 1fr) 200px;
+    align-items: center;
+    padding-block: 14px;
+  }
+  .rzeczNazwa {
+    font-size: 44px;
+  }
+}
+
+/* Wzór rozmowy */
+.rozmowa {
+  margin-top: 24px;
+  font-size: 28px;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+}
+.rozmowa p {
+  text-wrap: wrap;
+}
+.rozmowa b {
+  font-weight: 600;
+  color: var(--color-zielony-ciemny);
+  text-decoration: underline;
+  text-decoration-color: var(--color-zielony);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+}
+@media (min-width: 640px) {
+  .rozmowa {
+    margin-top: 32px;
+    font-size: 44px;
+    line-height: 1.36;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rzeczNazwa > span,
+  .opis[data-widoczny="true"] {
+    transition: none;
+  }
+}

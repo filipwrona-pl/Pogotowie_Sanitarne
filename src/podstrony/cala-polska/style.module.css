@@ -1,0 +1,331 @@
+/* Mapa: na telefonie i tablecie pod tekstem, od 1024 px po prawej stronie pierwszego ekranu */
+.ramka {
+  position: relative;
+  height: 350px;
+  margin-top: 8px;
+}
+.plan {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 340px;
+  aspect-ratio: 105 / 100;
+  translate: -50% 0;
+}
+.luki {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.luk,
+.odnosnik {
+  vector-effect: non-scaling-stroke;
+  transition:
+    stroke 250ms var(--ease-miekki),
+    stroke-width 250ms var(--ease-miekki),
+    opacity 250ms var(--ease-miekki);
+}
+.luk {
+  stroke: var(--color-zielony-na-czarnym);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.daleki {
+  stroke-width: 2.5;
+}
+.lukWybrany {
+  stroke: #fff;
+  stroke-width: 3.5;
+}
+.odnosnik {
+  display: none;
+  stroke: #fff;
+  stroke-width: 1;
+  opacity: 0.35;
+}
+.odnosnikWybrany {
+  opacity: 1;
+}
+
+.kropka {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #fff;
+  transition: scale 250ms var(--ease-miekki);
+}
+.kropkaDaleka {
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+}
+.kropkaWybrana {
+  scale: 1.4;
+}
+
+/* Pole dotyku 44 px, widoczna sama nazwa */
+.nazwa {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #fff;
+}
+.nazwa > span {
+  border-radius: 6px;
+  padding: 2px 8px;
+  transition:
+    background-color 200ms var(--ease-miekki),
+    color 200ms var(--ease-miekki);
+}
+.nazwaWybrana > span {
+  background: #fff;
+  color: var(--color-zielony-ciemny);
+}
+.prawo {
+  left: 6px;
+  top: -22px;
+}
+.pod {
+  top: 2px;
+  left: 0;
+  translate: -50% 0;
+}
+.odKomputera {
+  display: none;
+}
+.wSlupku {
+  right: 0;
+  top: -22px;
+}
+
+/* Wszystkie opinie leżą w jednej komórce, więc wysokość się nie zmienia przy wybieraniu */
+.opinia {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(8px);
+}
+.opiniaWybrana {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 320ms var(--ease-miekki),
+    transform 320ms var(--ease-miekki);
+}
+.kilometry {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+/* Łuki wychodzą z Gliwic: koło przycięcia rośnie od miasta */
+@keyframes luki {
+  from {
+    clip-path: circle(0 at 45.2% 77.4%);
+  }
+  to {
+    clip-path: circle(75% at 45.2% 77.4%);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .luki {
+    animation: luki 1100ms var(--ease-ruch) 350ms backwards;
+  }
+  .ramka[data-luki="czeka"] .luki {
+    animation: none;
+    clip-path: circle(0 at 45.2% 77.4%);
+  }
+  .ramka[data-luki="graj"] .luki {
+    animation: luki 1100ms var(--ease-ruch) backwards;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .luk,
+  .odnosnik,
+  .kropka,
+  .nazwa > span,
+  .opiniaWybrana {
+    transition: none;
+  }
+}
+/* Bez skryptu nie da się wybierać, więc widać wszystkie opinie */
+@media (scripting: none) {
+  .opinia {
+    grid-area: auto;
+    margin-bottom: 32px;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .ramka {
+    height: 560px;
+  }
+  .plan {
+    top: 20px;
+    width: 540px;
+  }
+  .nazwa {
+    font-size: 18px;
+  }
+}
+@media (min-width: 768px) {
+  .opinia {
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+@media (min-width: 1024px) {
+  .ramka {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    margin: 0;
+    pointer-events: none;
+  }
+  .plan {
+    top: 34px;
+    left: auto;
+    right: 32px;
+    width: 500px;
+    translate: none;
+    pointer-events: auto;
+  }
+  .odnosnik {
+    display: block;
+  }
+  .odKomputera {
+    display: flex;
+  }
+  .doTabletu {
+    display: none;
+  }
+  .opinia {
+    grid-template-columns: 400px minmax(0, 1fr);
+  }
+  .kilometry {
+    font-size: 112px;
+  }
+}
+@media (min-width: 1280px) {
+  .plan {
+    top: 8px;
+    right: 0;
+    width: 620px;
+  }
+  .opinia {
+    grid-template-columns: 460px minmax(0, 1fr);
+    gap: 60px;
+  }
+  .kilometry {
+    font-size: 144px;
+  }
+}
+
+/* Rozmowa: zdania klienta po lewej, nasze po prawej, niżej o pół wiersza */
+.rozmowa {
+  display: grid;
+  gap: 36px;
+}
+.wymiana {
+  display: grid;
+  gap: 14px;
+}
+.klient,
+.my {
+  text-wrap: balance;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  font-size: 28px;
+}
+.klient {
+  padding-right: 24px;
+}
+.my {
+  padding-left: 24px;
+  color: var(--color-zielony);
+}
+@media (min-width: 768px) {
+  .rozmowa {
+    gap: 56px;
+  }
+  .wymiana {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+  }
+  .klient,
+  .my {
+    padding: 0;
+  }
+  .my {
+    margin-top: 48px;
+  }
+}
+@media (min-width: 1280px) {
+  .klient,
+  .my {
+    font-size: 36px;
+  }
+}
+
+/* Województwa jako jeden akapit */
+.kraj {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.24;
+  font-size: 28px;
+  color: var(--color-na-czarnym);
+  text-wrap: pretty;
+}
+.kraj a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--color-zielony-na-czarnym);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.16em;
+  transition: color 250ms var(--ease-miekki);
+}
+@media (hover: hover) {
+  .kraj a:hover {
+    color: var(--color-zielony-na-czarnym);
+  }
+}
+@media (min-width: 768px) {
+  .kraj {
+    font-size: 44px;
+    line-height: 1.2;
+  }
+}
+.sprawy a {
+  font-weight: 600;
+  color: var(--color-zielony-ciemny);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+@media (hover: hover) {
+  .sprawy a:hover {
+    text-decoration-thickness: 2px;
+  }
+}

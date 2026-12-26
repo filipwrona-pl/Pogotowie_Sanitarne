@@ -11,7 +11,7 @@ import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
 // powtórzona trzy razy, po pierwszej kopii pasek wraca niezauważalnie o jej szerokość).
 // Stają, gdy kursor jest na opiniach albo fokus w sekcji, gdy pasek jest poza ekranem,
 // i przy ograniczonym ruchu. Myszką można je złapać i przesuwać,
-// palcem przewija się je normalnie. Po dotknięciu palcem karuzela już sama nie rusza.
+// palcem i strzałkami klawiatury przewija się je normalnie. Po dotknięciu palcem karuzela już sama nie rusza.
 const SZYBKOSC = 38; // px na sekundę
 const bezZmian = () => () => {};
 
@@ -187,9 +187,9 @@ export function OpinieKaruzela() {
                 <span key={i} className="flex items-center">
                   <span
                     data-napis="Opinie klientów z Fixly"
-                    className="font-display text-[56px] leading-[1.15] tracking-[-0.02em] whitespace-nowrap before:content-[attr(data-napis)] sm:text-[88px] lg:text-[120px]"
+                    className="font-display text-[40px] leading-[1.15] tracking-[-0.02em] whitespace-nowrap before:content-[attr(data-napis)] sm:text-[88px] lg:text-[120px]"
                   />
-                  <Star className="mx-6 size-8 shrink-0 fill-zielony text-zielony sm:mx-10 sm:size-12" />
+                  <Star className="mx-4 size-6 shrink-0 fill-zielony text-zielony sm:mx-10 sm:size-12" />
                 </span>
               ))}
             </span>
@@ -200,6 +200,7 @@ export function OpinieKaruzela() {
       <ul
         ref={pasek}
         aria-label="Opinie klientów z Fixly"
+        tabIndex={0}
         onPointerEnter={(e) => e.pointerType === "mouse" && setWstrzymane(true)}
         onPointerLeave={(e) =>
           e.pointerType === "mouse" && !chwyt.current && setWstrzymane(false)
@@ -219,7 +220,7 @@ export function OpinieKaruzela() {
           if (!nad) setWstrzymane(false);
         }}
         onTouchStart={() => setDotknieta(true)}
-        className={`relative left-1/2 mt-10 flex w-screen -translate-x-1/2 gap-5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] md:px-[max(32px,calc((100vw-1240px)/2+32px))] [&::-webkit-scrollbar]:hidden ${lapie ? "cursor-grabbing select-none" : "cursor-grab"}`}
+        className={`relative left-1/2 mt-6 flex w-screen -translate-x-1/2 gap-3 sm:mt-10 sm:gap-5 overflow-x-auto px-5 pb-2 focus-visible:-outline-offset-3 [scrollbar-width:none] md:px-[max(32px,calc((100vw-1240px)/2+32px))] [&::-webkit-scrollbar]:hidden ${lapie ? "cursor-grabbing select-none" : "cursor-grab"}`}
       >
         {lista.map((o, i) => (
           <li
@@ -229,7 +230,7 @@ export function OpinieKaruzela() {
                 (i < opinie.length || i >= 2 * opinie.length)) ||
               undefined
             }
-            className="flex w-[82vw] max-w-[380px] shrink-0 flex-col rounded-xl border border-linia bg-karta p-6 sm:w-[360px] lg:w-[380px]"
+            className="flex w-[74vw] max-w-[380px] shrink-0 flex-col rounded-xl border border-linia bg-karta p-5 sm:w-[360px] sm:p-6 lg:w-[380px]"
           >
             <div className="flex items-center justify-between">
               <span
@@ -247,10 +248,10 @@ export function OpinieKaruzela() {
               </span>
               <span className="liczby text-sm text-tekst-2">5/5</span>
             </div>
-            <blockquote className="mt-5 flex-1 text-[17px] leading-relaxed text-pretty">
+            <blockquote className="mt-3 flex-1 text-[16px] leading-normal sm:mt-5 sm:text-[16px] sm:leading-relaxed text-pretty">
               „{o.tresc}”
             </blockquote>
-            <p className="mt-6 flex items-center gap-3 border-t border-linia pt-4 text-[15px]">
+            <p className="mt-4 flex items-center gap-3 border-t border-linia pt-3 sm:mt-6 sm:pt-4 text-[16px]">
               <span
                 aria-hidden="true"
                 className="grid size-9 shrink-0 place-items-center rounded-full bg-mieta font-semibold text-zielony-ciemny"
@@ -270,32 +271,32 @@ export function OpinieKaruzela() {
         ))}
       </ul>
 
-      <div className="mt-14 overflow-hidden rounded-xl border border-linia bg-tlo">
+      <div className="mt-6 overflow-hidden sm:mt-14 rounded-xl border border-linia bg-tlo">
         <dl className="grid grid-cols-2 gap-px border-b border-linia bg-linia">
-          <div className="bg-tlo px-5 py-7 sm:px-8 sm:py-9">
+          <div className="bg-tlo px-5 py-4 sm:px-8 sm:py-9">
             <dt className="sr-only">Średnia ocena na Fixly</dt>
-            <dd className="flex items-center gap-2 font-display text-[44px] leading-none sm:text-[64px]">
+            <dd className="flex items-center gap-2 font-display text-[28px] leading-none sm:text-[64px]">
               {firma.fixlyOcena}
               <Star
                 aria-hidden="true"
-                className="size-7 fill-zielony text-zielony sm:size-10"
+                className="size-5 fill-zielony text-zielony sm:size-10"
               />
             </dd>
-            <dd className="mt-3 text-[15px] text-tekst-2">
+            <dd className="mt-1.5 text-[16px] text-tekst-2 sm:mt-3">
               średnia ocena na Fixly
             </dd>
           </div>
-          <div className="bg-tlo px-5 py-7 sm:px-8 sm:py-9">
+          <div className="bg-tlo px-5 py-4 sm:px-8 sm:py-9">
             <dt className="sr-only">Liczba opinii na Fixly</dt>
-            <dd className="font-display text-[44px] leading-none sm:text-[64px]">
+            <dd className="font-display text-[28px] leading-none sm:text-[64px]">
               {firma.fixlyOpinie}
             </dd>
-            <dd className="mt-3 text-[15px] text-tekst-2">
+            <dd className="mt-1.5 text-[16px] text-tekst-2 sm:mt-3">
               opinii klientów na Fixly
             </dd>
           </div>
         </dl>
-        <div className="flex flex-col gap-6 px-5 py-7 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-4 px-5 pt-4 pb-5 sm:gap-6 sm:px-8 sm:py-7 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <a
               href={firma.fixlyUrl}

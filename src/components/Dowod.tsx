@@ -2,7 +2,7 @@ import Image from "next/image";
 import { OpinieKaruzela } from "./OpinieKaruzela";
 import { Opowiesc } from "./Opowiesc";
 import { ZdjecieNagle } from "./ZdjecieNagle";
-import szkolenie from "@/zdjecia/hero-szkolenie.jpg";
+import pickup from "@/zdjecia/auto-firmowe-pickup.jpg";
 import ekipa from "@/zdjecia/ekipa-przy-aucie.jpg";
 
 export function Dowod() {
@@ -10,7 +10,7 @@ export function Dowod() {
     <section
       id="o-firmie"
       aria-labelledby="dowod-h2"
-      className="overflow-x-clip pt-20 pb-28 lg:pt-28 lg:pb-[max(11rem,24vh)]"
+      className="overflow-x-clip pt-16 pb-16 sm:pt-20 sm:pb-28 lg:pt-28 lg:pb-[max(11rem,24vh)]"
     >
       <div className="wrap">
         {/* Krótka opowieść o firmie. Słowa ciemnieją w trakcie
@@ -22,7 +22,7 @@ export function Dowod() {
             </h2>
             <Opowiesc
               className="mt-8 lg:mt-10"
-              tekst="Działamy od 2009 roku. Wchodzimy do mieszkań po zgonach, zalaniach i pożarach, których nikt nie powinien sprzątać sam."
+              tekst="Działamy od 2009 roku. Sprzątamy i dezynfekujemy mieszkania po zgonach, zalaniach i pożarach."
             />
             <Opowiesc
               className="mt-7 lg:mt-9"
@@ -32,8 +32,8 @@ export function Dowod() {
           </div>
           <ZdjecieNagle>
             <Image
-              src={szkolenie}
-              alt="Szkolenie z dezynfekcji: pracownik w kombinezonie obsługuje zamgławiacz"
+              src={pickup}
+              alt="Oznakowany samochód terenowy Pogotowia Sanitarnego w hali"
               sizes="(min-width: 1280px) 380px, (min-width: 1024px) 320px, 100vw"
               className="aspect-[4/3] h-auto w-full rounded-xl object-cover lg:aspect-[4/5]"
               placeholder="blur"
@@ -41,7 +41,7 @@ export function Dowod() {
           </ZdjecieNagle>
         </div>
 
-        <div className="mt-14 grid gap-10 lg:mt-24 lg:grid-cols-[400px_minmax(0,1fr)] lg:items-center lg:gap-16 xl:grid-cols-[500px_minmax(0,1fr)]">
+        <div className="mt-10 grid gap-8 sm:mt-14 sm:gap-10 lg:mt-24 lg:grid-cols-[400px_minmax(0,1fr)] lg:items-center lg:gap-16 xl:grid-cols-[500px_minmax(0,1fr)]">
           <ZdjecieNagle kat={-3} className="max-lg:order-last">
             <Image
               src={ekipa}
@@ -52,7 +52,7 @@ export function Dowod() {
             />
           </ZdjecieNagle>
           <div>
-            <Opowiesc tekst="Przyjeżdżamy z własnym sprzętem: osuszaczami, opryskiwaczami i środkami do dezynfekcji. Gdy trzeba pracować wysoko, bierzemy podnośnik." />
+            <Opowiesc tekst="Przyjeżdżamy z własnym sprzętem: opryskiwaczami i środkami do dezynfekcji. Gdy trzeba pracować wysoko, bierzemy podnośnik." />
             <p className="mt-6 text-lg leading-relaxed text-balance text-tekst-2">
               Pracujemy dla osób prywatnych, wspólnot, zarządców budynków i
               firm.
@@ -60,7 +60,7 @@ export function Dowod() {
           </div>
         </div>
 
-        <div id="opinie" className="mt-20 lg:mt-28">
+        <div id="opinie" className="mt-14 sm:mt-20 lg:mt-28">
           <OpinieKaruzela />
         </div>
       </div>

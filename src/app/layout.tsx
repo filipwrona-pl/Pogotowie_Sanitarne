@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Red_Hat_Display, Red_Hat_Text } from "next/font/google";
+import { Zgoda } from "@/components/Zgoda";
+import { pomiar, statystyki } from "@/lib/pomiar";
 import "./globals.css";
 
 const display = Red_Hat_Display({
@@ -31,6 +33,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   robots: { index: false, follow: false },
+  ...(pomiar.searchConsole ? { verification: { google: pomiar.searchConsole } } : {}),
 };
 
 export const viewport: Viewport = {
@@ -45,7 +48,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${display.variable} ${tekst.variable} antialiased`}
     >
-      <body className="min-h-screen">{children}</body>
+      <body className="min-h-screen">
+        {children}
+        {statystyki ? <Zgoda /> : null}
+      </body>
     </html>
   );
 }

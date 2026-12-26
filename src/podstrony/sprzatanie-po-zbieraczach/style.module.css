@@ -1,0 +1,441 @@
+/* Rysunki cienką linią. Wypełnienie w kolorze tła sprawia, że rzeczy zasłaniają się nawzajem. */
+.rysunek {
+  --tlo-rysunku: var(--color-tlo);
+  display: block;
+  overflow: visible;
+  fill: var(--tlo-rysunku);
+  stroke: var(--color-czern);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.rysunek * {
+  vector-effect: non-scaling-stroke;
+}
+.grubo {
+  stroke-width: 2.6;
+}
+.zostaje {
+  fill: var(--color-mieta);
+  stroke: var(--color-zielony);
+  stroke-width: 2.2;
+}
+
+/* Pierwszy ekran: stosy przylegają do prawej i dolnej krawędzi */
+.poczatek {
+  position: relative;
+  overflow: hidden;
+  padding-top: 20px;
+}
+.stosy {
+  width: 132%;
+  margin: 28px 0 0 -30%;
+}
+@media (min-width: 640px) {
+  .stosy {
+    width: 100%;
+    margin: 0;
+  }
+}
+@media (min-width: 1024px) {
+  .poczatek {
+    display: flex;
+    align-items: center;
+    /* rysunek sięga pod nagłówek, do górnej krawędzi strony */
+    margin-top: -84px;
+    min-height: min(100svh, 920px);
+    padding-block: 130px 56px;
+  }
+  .stosy {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    height: 100%;
+    max-width: 66%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .stosy {
+    right: -76px;
+    max-width: 70%;
+  }
+}
+
+/* Pokój */
+.wyspa {
+  --obwodka: #fff;
+}
+.wyspa .rysunek {
+  --tlo-rysunku: var(--color-zielony-ciemny);
+  stroke: rgb(255 255 255 / 0.82);
+}
+.wyspa .zostaje {
+  fill: var(--color-zielony-glebia);
+  stroke: var(--color-zielony-na-czarnym);
+}
+.scena {
+  position: relative;
+  margin-top: 28px;
+  aspect-ratio: 732 / 640;
+  overflow: hidden;
+}
+.scena .rysunek {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: auto;
+  /* na telefonie widać okno i stół, bez skrajnych stosów */
+  left: -71%;
+}
+@media (min-width: 640px) {
+  .scena {
+    aspect-ratio: 1400 / 640;
+  }
+  .scena .rysunek {
+    left: 0;
+    width: 100%;
+  }
+}
+
+.droga,
+.wybor,
+.reszta {
+  transition:
+    opacity 320ms ease-out calc(var(--i, 0) * 22ms),
+    transform 420ms var(--ease-miekki) calc(var(--i, 0) * 22ms);
+}
+.stol,
+.podpis,
+.szyba,
+.widok,
+.swiatlo,
+.otwarte,
+.zamkniete,
+.brud {
+  transition: opacity 450ms ease-out;
+}
+.przenies {
+  transform: translate(var(--x), var(--y));
+  transition: transform 500ms var(--ease-ruch) calc(var(--i) * 40ms);
+}
+.stol,
+.podpis,
+.otwarte,
+.widok,
+.swiatlo {
+  opacity: 0;
+}
+.szyba {
+  fill: var(--color-mieta);
+  opacity: 0.12;
+}
+.widok {
+  stroke: var(--color-zielony);
+}
+.swiatlo {
+  fill: #fff;
+  stroke: none;
+}
+.miejsce {
+  fill: rgb(61 203 110 / 0.16);
+  stroke: var(--color-zielony-na-czarnym);
+  stroke-dasharray: 6 6;
+}
+.podpis {
+  position: absolute;
+  left: 74.3%;
+  top: 71%;
+  translate: -50% -100%;
+  border-radius: 8px;
+  background: #fff;
+  padding: 4px 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-zielony-ciemny);
+  white-space: nowrap;
+}
+@media (max-width: 639px) {
+  .podpis {
+    left: 71%;
+    padding: 2px 8px;
+    font-size: 14px;
+  }
+}
+
+.etapy:has(input:is([value="1"], [value="2"], [value="3"], [value="4"]):checked) .droga,
+.etapy:has(input:is([value="2"], [value="3"], [value="4"]):checked) .wybor,
+.etapy:has(input:is([value="3"], [value="4"]):checked) .reszta {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.etapy:has(input:is([value="2"], [value="3"], [value="4"]):checked) :is(.stol, .podpis) {
+  opacity: 1;
+}
+.etapy:has(input:is([value="2"], [value="3"], [value="4"]):checked) .przenies {
+  transform: none;
+}
+.etapy:has(input[value="3"]:checked) .szyba {
+  opacity: 0.3;
+}
+.etapy:has(input[value="4"]:checked) :is(.szyba, .otwarte, .widok) {
+  opacity: 1;
+}
+.etapy:has(input[value="4"]:checked) .swiatlo {
+  opacity: 0.14;
+}
+.etapy:has(input[value="4"]:checked) :is(.zamkniete, .brud) {
+  opacity: 0;
+}
+
+/* Wybór etapu: na telefonie rząd nazw i jeden opis, na komputerze pięć kolumn z opisami */
+.wybierak {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  justify-content: space-between;
+}
+.etap {
+  position: relative;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  border-top: 1px solid rgb(255 255 255 / 0.3);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-mieta-tekst);
+  cursor: pointer;
+  transition: color 200ms ease-out;
+}
+.etap::before {
+  content: "";
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-zielony-na-czarnym);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 350ms var(--ease-miekki);
+}
+.etap:has(:checked) {
+  color: #fff;
+}
+.etap:has(:checked)::before {
+  transform: none;
+}
+.etap input,
+.temat input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.etap:has(:focus-visible),
+.temat:has(:focus-visible) {
+  outline: 3px solid var(--obwodka, var(--color-zielony));
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.opis label {
+  display: block;
+  cursor: pointer;
+}
+.opis {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  visibility: hidden;
+  opacity: 0;
+  padding-top: 8px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.etapy:has([value="0"]:checked) [data-etap="0"],
+.etapy:has([value="1"]:checked) [data-etap="1"],
+.etapy:has([value="2"]:checked) [data-etap="2"],
+.etapy:has([value="3"]:checked) [data-etap="3"],
+.etapy:has([value="4"]:checked) [data-etap="4"] {
+  visibility: visible;
+  opacity: 1;
+  color: #fff;
+}
+/* Komputer: mniejszy rysunek, a obok pięć etapów jeden pod drugim */
+@media (min-width: 1024px) {
+  .etapy {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: 56px;
+    margin-top: 40px;
+  }
+  .scena {
+    margin-top: 0;
+  }
+  .wyspa .rysunek {
+    stroke-width: 1;
+  }
+  .wybierak {
+    display: block;
+  }
+  .etap {
+    min-height: 44px;
+    padding-top: 6px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .opis {
+    visibility: visible;
+    opacity: 1;
+    padding: 0 0 14px;
+    font-size: 16px;
+    color: var(--color-mieta-tekst);
+    transition: color 200ms ease-out;
+  }
+}
+@media (hover: hover) {
+  .etap:hover {
+    color: #fff;
+  }
+}
+
+/* Ustalenia: duże słowa, wybrane czarne, obok rysunek i szczegóły */
+.ustalenia {
+  display: grid;
+  gap: 24px;
+  margin-top: 28px;
+}
+.tematy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.temat {
+  position: relative;
+  padding-block: 6px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-tekst-3);
+  cursor: pointer;
+  transition: color 250ms ease-out;
+}
+.temat span {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 3px no-repeat;
+  transition: background-size 400ms var(--ease-miekki);
+}
+.temat:has(:checked) {
+  color: var(--color-zielony-ciemny);
+}
+.temat:has(:checked) span {
+  background-size: 100% 3px;
+}
+.karta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: 12px;
+  background: var(--color-mieta);
+  padding: 24px 20px;
+}
+.szczegol {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  font-size: 18px;
+  line-height: 1.5;
+}
+.szczegol svg {
+  height: 130px;
+  width: auto;
+  margin: 0 0 16px -8px;
+  --tlo-rysunku: #fff;
+}
+.szczegol .zostaje,
+.szczegol svg.zostaje {
+  fill: #fff;
+}
+.ustalenia:has([value="0"]:checked) [data-ustalenie="0"],
+.ustalenia:has([value="1"]:checked) [data-ustalenie="1"],
+.ustalenia:has([value="2"]:checked) [data-ustalenie="2"],
+.ustalenia:has([value="3"]:checked) [data-ustalenie="3"],
+.ustalenia:has([value="4"]:checked) [data-ustalenie="4"] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 350ms ease-out;
+}
+@media (hover: hover) {
+  .temat:hover {
+    color: var(--color-czern);
+  }
+}
+@media (min-width: 768px) {
+  .ustalenia {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: stretch;
+    gap: 40px;
+    margin-top: 48px;
+  }
+  .temat {
+    font-size: 36px;
+  }
+  .karta {
+    padding: 32px;
+  }
+  .szczegol {
+    display: flex;
+    gap: 16px;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .szczegol svg {
+    height: 200px;
+    max-width: 100%;
+    align-self: flex-start;
+  }
+}
+@media (min-width: 1280px) {
+  .szczegol svg {
+    height: 260px;
+  }
+  .temat {
+    font-size: 72px;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+  }
+}
+
+/* Wielkie zdanie o zgodzie */
+.zgoda {
+  max-width: 9em;
+  font-size: clamp(44px, 9.4vw, 128px);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  color: var(--color-zielony-ciemny);
+}
+
+.linki a {
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--color-zielony-ciemny);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.linki a:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etapy *,
+  .etap::before,
+  .ustalenia * {
+    transition: none !important;
+  }
+}

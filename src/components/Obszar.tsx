@@ -2,26 +2,13 @@
 
 import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
+import { auta } from "@/lib/auta";
 import { firma, miasta } from "@/lib/dane";
-import autoBus from "@/zdjecia/auto-bus-firmowy.jpg";
-import autoDostawcze from "@/zdjecia/auto-dostawcze.jpg";
-import autoPodnosnik from "@/zdjecia/auto-podnosnik.jpg";
-import autoBiale from "@/zdjecia/auto-biale.jpg";
-import autoWywrotka from "@/zdjecia/auto-wywrotka.jpg";
 import { MapaRozciagnieta } from "./MapaRozciagnieta";
 
 // Mapa na całą górę sekcji, cały dół to karty lokalizacji.
 // Bez słowa „oddział”: biura nie przyjmują klientów, to firma przyjeżdża.
-
-// Na kartach auta firmy, a nie zlecenia: zdjęcie nie udaje, że zrobiono je w danym mieście.
-const auta: Record<string, { zdjecie: StaticImageData; kadr: string }> = {
-  gliwice: { zdjecie: autoBus, kadr: "50% 45%" },
-  katowice: { zdjecie: autoDostawcze, kadr: "50% 50%" },
-  wroclaw: { zdjecie: autoBiale, kadr: "50% 50%" },
-  zakopane: { zdjecie: autoPodnosnik, kadr: "50% 60%" },
-  "cala-polska": { zdjecie: autoWywrotka, kadr: "50% 32%" },
-};
 
 // Mapa rusza dopiero, gdy kursor zatrzyma się na karcie. Przy szybkim przejeździe przez rząd stoi.
 const POSTOJ_MAPY = 90;
@@ -82,7 +69,7 @@ export function Obszar() {
             </h2>
             <p className="mt-5 max-w-[460px] text-lg text-mieta-tekst">
               W&nbsp;Gliwicach, Katowicach, Wrocławiu i&nbsp;Zakopanem
-              sprzątamy po zgonach, zalaniach i&nbsp;pożarach, także
+              oraz w&nbsp;okolicach sprzątamy po zgonach, zalaniach i&nbsp;pożarach, także
               z&nbsp;ubezpieczenia. Przyjeżdżamy też do innych miast
               w&nbsp;Polsce.
             </p>
@@ -135,7 +122,7 @@ export function Obszar() {
                     />
                     <span className="absolute inset-0 bg-linear-to-t from-czern/85 via-czern/25 to-transparent" />
                   </span>
-                  <h3 className="relative font-display text-[22px] leading-none font-extrabold tracking-tight whitespace-nowrap xl:text-[30px]">
+                  <h3 className="relative font-display text-[22px] leading-none font-extrabold tracking-tight whitespace-nowrap xl:text-[28px]">
                     {m.nazwa}
                   </h3>
                 </a>

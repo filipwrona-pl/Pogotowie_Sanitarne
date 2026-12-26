@@ -25,6 +25,10 @@ Strona działa pod adresem http://localhost:3000.
 | `npm run cf:preview` | podgląd tej wersji na http://localhost:8787 |
 | `npm run cf:deploy` | wdrożenie na Cloudflare |
 
+## Statystyki
+
+Identyfikatory Google Analytics, Cloudflare Web Analytics i Search Console wpisuje się w `src/lib/pomiar.ts`. Skrypty uruchamiają się dopiero po zgodzie, a puste pole wyłącza narzędzie.
+
 ## Zmienne środowiskowe
 
 Formularz wysyła zgłoszenia przez Resend. Lokalnie zmienne wpisuje się w pliku `.env.local`.

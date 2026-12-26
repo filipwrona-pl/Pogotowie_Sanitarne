@@ -109,7 +109,7 @@ export function MapaRozciagnieta({ aktywne, wMenu = false }: { aktywne: string |
           key={m.nazwa}
           aria-hidden="true"
           className={`absolute size-0 transition-[color,opacity] duration-500 ease-[var(--ease-miekki)] ${
-            kraj ? "text-white" : "text-mieta-tekst"
+            kraj ? "text-white" : "text-white/90"
           } ${cel && (wMenu || m.dl - cel.dl > 4.8) ? "opacity-0" : ""} ${
             cel && m.dl - cel.dl > 2 ? "max-xl:opacity-0" : ""
           } ${m.szerokie ? "max-lg:hidden" : ""}`}
@@ -122,7 +122,7 @@ export function MapaRozciagnieta({ aktywne, wMenu = false }: { aktywne: string |
               }`}
             />
             <span
-              className={`absolute top-0 -translate-y-1/2 text-[13px] whitespace-nowrap lg:text-sm ${
+              className={`absolute top-0 -translate-y-1/2 text-[14px] whitespace-nowrap lg:text-sm ${
                 m.lewo ? "right-2" : "left-2"
               }`}
             >
@@ -148,7 +148,7 @@ export function MapaRozciagnieta({ aktywne, wMenu = false }: { aktywne: string |
               />
               <span className="absolute -top-1 -left-1 size-2 rounded-full bg-white lg:-top-1.5 lg:-left-1.5 lg:size-3" />
               <span
-                className={`absolute top-0 -translate-y-1/2 rounded-md px-2 py-0.5 text-[15px] font-semibold whitespace-nowrap transition-colors duration-500 ease-[var(--ease-miekki)] lg:text-lg ${
+                className={`absolute top-0 -translate-y-1/2 rounded-md px-2 py-0.5 text-[16px] font-semibold whitespace-nowrap transition-colors duration-500 ease-[var(--ease-miekki)] lg:text-lg ${
                   m.podpis === "lewo" ? "right-1.5 lg:right-2.5" : "left-1.5 lg:left-2.5"
                 } ${ten ? "bg-white text-zielony-ciemny" : "text-white"}`}
               >

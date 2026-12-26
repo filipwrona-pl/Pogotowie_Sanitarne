@@ -5,10 +5,12 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { grupyUslug, realizacje } from "@/lib/dane";
+import { naKadr } from "@/lib/naKadr";
 import { Suwak } from "./Suwak";
 
 // Na komputerze sekcja stoi przypięta (lista i opis aktywnej realizacji), a po prawej
-// kolejne zdjęcia „Przed” i „Po” wjeżdżają od dołu na poprzednie. Na telefonie i tablecie lista suwaków.
+// kolejne zdjęcia „Przed” i „Po” wjeżdżają od dołu na poprzednie. Na telefonie jeden suwak i wybór
+// realizacji przyciskami z numerami, na tablecie lista suwaków.
 export function Realizacje() {
   return (
     <section
@@ -42,11 +44,12 @@ function Lista() {
   return (
     <div className="wrap py-16 sm:py-20">
       <Naglowek podpis="Zdjęcia z naszych zleceń. Przesuń suwak, żeby zobaczyć efekt." />
-      <ul className="mt-10 grid gap-8 md:grid-cols-3">
+      <WyborNaTelefonie />
+      <ul className="mt-10 hidden gap-8 md:grid md:grid-cols-3">
         {realizacje.map((r) => (
           <li key={r.tytul}>
             <Suwak {...r} />
-            <h3 className="mt-4 text-xl">{r.tytul}</h3>
+            <h3 className="mt-4 text-[22px]">{r.tytul}</h3>
             <p className="mt-1 text-na-czarnym">{r.opis}</p>
           </li>
         ))}
@@ -56,9 +59,65 @@ function Lista() {
   );
 }
 
+// Realizacje leżą jedna na drugiej, więc wysokość jest stała, a zdjęcia pobierają się razem,
+// gdy sekcja się zbliża, i zmiana jest natychmiastowa.
+function WyborNaTelefonie() {
+  const [aktywna, setAktywna] = useState(0);
+  return (
+    <div className="mt-7 md:hidden" data-bez-pojaw>
+      <div role="group" aria-label="Wybierz realizację" className="grid grid-cols-3 gap-2">
+        {realizacje.map((r, i) => (
+          <button
+            key={r.tytul}
+            type="button"
+            aria-pressed={i === aktywna}
+            onClick={() => setAktywna(i)}
+            className={`h-12 rounded-lg border px-1 font-display text-base font-extrabold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97] ${
+              i === aktywna
+                ? "border-tlo bg-tlo text-czern"
+                : "border-white/20 text-tlo active:bg-white/10"
+            }`}
+          >
+            {r.krotko}
+          </button>
+        ))}
+      </div>
+      <div className="mt-3 grid">
+        {realizacje.map((r, i) => {
+          const ta = i === aktywna;
+          return (
+            <div
+              key={r.tytul}
+              inert={!ta}
+              className={`[grid-area:1/1] ${ta ? "z-10" : ""}`}
+            >
+              {/* Poprzednie zdjęcie znika dopiero, gdy nowe je zakryje, więc nic nie prześwituje. */}
+              <div
+                className={`transition-opacity motion-reduce:transition-none ${
+                  ta ? "opacity-100 duration-300" : "opacity-0 delay-300 duration-0"
+                }`}
+              >
+                <Suwak {...r} ramka="aspect-[4/5]" />
+              </div>
+              <div
+                className={`transition-opacity motion-reduce:transition-none ${
+                  ta ? "opacity-100 delay-100 duration-200" : "opacity-0 duration-100"
+                }`}
+              >
+                <h3 className="mt-4 text-[22px]">{r.tytul}</h3>
+                <p className="mt-1 text-na-czarnym">{r.opis}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function Zacheta() {
   return (
-    <div className="mt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+    <div className="mt-8 md:mt-12 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
       <p className="text-lg font-semibold">Masz podobne zlecenie?</p>
       <PrzyciskOdslon href="#kontakt" wariant="jasny" className="w-full sm:w-auto">
         Poproś o kontakt
@@ -204,7 +263,7 @@ function Wybor() {
         <Naglowek podpis="Zdjęcia z naszych zleceń. Przewiń, żeby zobaczyć każde miejsce przed i po naszej pracy." />
       </div>
 
-      {/* Tor: przy 5 realizacjach razem ok. 3 ekrany przewijania. */}
+      {/* Tor: przy 3 realizacjach razem ok. 1,8 ekranu przewijania. */}
       <div
         ref={tor}
         style={{ height: `calc(100svh + ${(kadry.length - 1) * NA_ZDJECIE + POSTOJ}svh)` }}
@@ -220,7 +279,7 @@ function Wybor() {
                       type="button"
                       onClick={() => przewin(i * 2)}
                       aria-current={i === aktywna ? "true" : undefined}
-                      className={`relative flex items-center gap-2 py-2 [@media(max-height:999px)]:py-1 [@media(max-height:859px)]:py-0.5 text-left font-display text-[22px] [@media(max-height:859px)]:text-[19px] font-extrabold tracking-tight transition-[opacity,padding] duration-500 ease-[var(--ease-miekki)] ${
+                      className={`relative flex items-center gap-2 py-2 [@media(max-height:999px)]:py-1 [@media(max-height:859px)]:py-0.5 text-left font-display text-[22px] [@media(max-height:859px)]:text-[18px] font-extrabold tracking-tight transition-[opacity,padding] duration-500 ease-[var(--ease-miekki)] ${
                         i === aktywna
                           ? "pl-5 text-tlo opacity-100"
                           : "pl-0 opacity-45 hover:opacity-80"
@@ -244,7 +303,7 @@ function Wybor() {
                 <Warstwy aktywna={aktywna}>
                   {(r) => (
                     <>
-                      <h3 className="text-[26px] leading-[1.08] whitespace-nowrap xl:text-[32px] xl:[@media(max-height:859px)]:text-[28px]">
+                      <h3 className="text-[22px] leading-[1.08] whitespace-nowrap xl:text-[28px]">
                         {r.tytul}
                       </h3>
                       <p className="mt-3 text-lg text-pretty text-na-czarnym">
@@ -261,7 +320,7 @@ function Wybor() {
                         {(r) => (
 <a
                             href={`/${r.usluga}`}
-                            className="group inline-flex items-center gap-1.5 text-[15px] leading-6 font-semibold whitespace-nowrap text-zielony-na-czarnym xl:text-base"
+                            className="group inline-flex items-center gap-1.5 text-[16px] leading-6 font-semibold whitespace-nowrap text-zielony-na-czarnym xl:text-base"
                           >
                             <span className="podkreslenie">
                               {nazwaUslugi(r.usluga)}
@@ -303,7 +362,7 @@ function Wybor() {
                                   src={r[etap]}
                                   alt=""
                                   fill
-                                  sizes="56px"
+                                  sizes={naKadr("56px", r[etap], 0.85)}
                                   className="object-cover"
                                 />
                               </button>
@@ -345,7 +404,7 @@ function Wybor() {
                     src={k.zdjecie}
                     alt={k.alt}
                     fill
-                    sizes="(min-width: 1280px) 720px, 58vw"
+                    sizes={naKadr("(min-width: 1280px) 720px, 58vw", k.zdjecie, 0.8)}
                     placeholder="blur"
                     className="object-cover"
                   />

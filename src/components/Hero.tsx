@@ -27,7 +27,7 @@ export function Hero() {
                 zalaniach i&nbsp;pożarach
               </span>
             </span>{" "}
-            <span className="mt-4 block text-[19px] leading-snug tracking-normal text-czern/80 sm:text-[22px]">
+            <span className="mt-4 block text-[18px] leading-snug tracking-normal text-czern/80 sm:text-[22px]">
               <span className="block animate-opadanie" style={opoznienie(220)}>
                 Gliwice, Katowice, Wrocław i&nbsp;Zakopane
               </span>
@@ -37,12 +37,13 @@ export function Hero() {
             className="mt-5 max-w-[560px] animate-opadanie text-lg text-tekst-2"
             style={opoznienie(300)}
           >
-            Robimy też sprzątanie z&nbsp;ubezpieczenia. Poza tymi miastami
-            przyjmujemy zlecenia z&nbsp;całej Polski. Firmę prowadzi krajowy konsultant do spraw
+            Sprzątamy też szkody zgłoszone z&nbsp;ubezpieczenia. Przyjeżdżamy na
+            zlecenia w&nbsp;całej Polsce. Pogotowie Sanitarne prowadzi krajowy konsultant do spraw
             dezynfekcji funeralnej.
           </p>
 
           <div
+            data-hero-kontakt
             className="mt-8 flex animate-opadanie flex-wrap items-center gap-3"
             style={opoznienie(380)}
           >
@@ -73,14 +74,17 @@ export function Hero() {
               </span>
             </a>
           </div>
+          <p className="mt-4 animate-opadanie text-tekst-2" style={opoznienie(420)}>
+            {firma.godziny}. Wieczorem zostaw numer, oddzwonimy rano.
+          </p>
         </div>
 
         <div
           className="max-w-[600px] animate-opadanie lg:justify-self-end lg:pb-1"
           style={opoznienie(460)}
         >
-          <dl className="grid grid-cols-3 divide-x divide-linia-2 border-t border-linia-2 pt-6">
-            <div className="group relative flex flex-col-reverse justify-end pr-4">
+          <dl className="grid grid-cols-[1fr_auto_1fr] divide-x sm:grid-cols-3 lg:grid-cols-[1fr_auto_1fr] xl:grid-cols-3 divide-linia-2 border-t border-linia-2 pt-6">
+            <div className="group relative flex flex-col-reverse justify-end pr-3 sm:pr-4">
               <dt className="mt-1 text-sm leading-snug text-tekst-2">
                 {/* Cała kolumna (4,9, gwiazdki i podpis) prowadzi do Fixly. */}
                 <a
@@ -93,7 +97,7 @@ export function Hero() {
                 </a>
               </dt>
               <dd className="flex flex-wrap items-center gap-x-2 gap-y-1 transition-transform duration-300 ease-[var(--ease-miekki)] group-hover:-translate-y-0.5">
-                <span className="liczby font-display text-[30px] leading-none font-extrabold tracking-tight sm:text-[38px]">
+                <span className="liczby font-display text-[28px] leading-none font-extrabold tracking-tight sm:text-[36px]">
                   {firma.fixlyOcena}
                 </span>
                 <span className="sr-only">na 5</span>
@@ -107,28 +111,28 @@ export function Hero() {
                 </span>
               </dd>
             </div>
-            <div className="flex flex-col-reverse justify-end px-4">
+            <div className="flex flex-col-reverse justify-end px-3 sm:px-4">
               <dt className="mt-1 text-sm leading-snug text-tekst-2">
                 roku w branży
               </dt>
-              <dd className="liczby font-display text-[30px] leading-none font-extrabold tracking-tight sm:text-[38px]">
+              <dd className="liczby font-display text-[28px] leading-none font-extrabold tracking-tight sm:text-[36px]">
                 <span className="mr-1.5 text-[0.5em] font-bold text-tekst-2">
                   od
                 </span>
                 {firma.odRoku}
               </dd>
             </div>
-            <div className="flex flex-col-reverse justify-end pl-4">
+            <div className="flex flex-col-reverse justify-end pl-3 sm:pl-4">
               <dt className="mt-1 text-sm leading-snug text-tekst-2">
                 oddziały firmy
               </dt>
-              <dd className="liczby font-display text-[30px] leading-none font-extrabold tracking-tight sm:text-[38px]">
+              <dd className="liczby font-display text-[28px] leading-none font-extrabold tracking-tight sm:text-[36px]">
                 3
               </dd>
             </div>
           </dl>
           <figure className="mt-6">
-            <blockquote className="text-[17px] leading-snug text-pretty">
+            <blockquote className="text-[16px] leading-snug text-pretty">
               „{opiniaGlowna.tresc}”
             </blockquote>
             <figcaption className="mt-1.5 text-sm text-tekst-2">
