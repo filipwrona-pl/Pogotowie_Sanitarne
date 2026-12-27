@@ -1,8 +1,9 @@
-import Image from "next/image";
+import Image from "@/components/Zdjecie";
+import { KontaktHero } from "@/components/KontaktHero";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import osuszacz from "@/zdjecia/osuszacz-w-piwnicy.jpg";
-import { KontaktHero, Okruszki, PytaniaPodstrony } from "../Czesci";
+import { Okruszki, PytaniaPodstrony } from "../Czesci";
 import { MiastaGrupy, OpiniaHero, OpinieGrupy, WiecejOUsludze } from "../CzesciGrup";
 import { ZdjecieEtap } from "../ZdjecieEtap";
 import { sprzataniePoZalaniu as p } from "./dane";
@@ -18,14 +19,14 @@ export function SprzataniePoZalaniu() {
   return (
     <>
       <section aria-labelledby="h1" data-bez-pojaw className={s.hero}>
-        <div className="wrap grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:items-center lg:gap-16">
+        <div className="wrap hero-foto hero-foto-jasne [--pod-zdjeciem:496px] grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:items-center lg:gap-16">
           <div>
             <Okruszki slug="sprzatanie-po-zalaniu" nazwa={p.nazwa} className="text-tekst-2" />
-            <h1 id="h1" className="mt-2 text-[40px] leading-[1.04] sm:mt-3 sm:text-[52px] xl:text-[64px]">
-              Sprzątanie <span className="whitespace-nowrap">po&nbsp;zalaniu</span>
+            <h1 id="h1" className="mt-2 text-[clamp(36px,10.3vw,46px)] leading-[1.04] sm:mt-3 sm:text-[52px] lg:text-[44px] xl:text-[64px]">
+              Sprzątanie <span className="whitespace-nowrap">po&nbsp;zalaniu</span> mieszkania i&nbsp;piwnicy
             </h1>
-            <p className="mt-4 max-w-[30ch] text-[18px] leading-[1.45] text-tekst-2 sm:mt-5 sm:text-[22px]">
-              {bezSierot("Sprzątanie po zalaniu mieszkania, piwnicy i garażu, także po wybiciu kanalizacji.")}
+            <p className="mt-4 leading-[1.45] text-tekst-2 sm:mt-5 sm:max-w-[30ch] sm:text-[22px]">
+              {bezSierot("Zbieramy wodę i szlam, sprzątamy i dezynfekujemy, także po wybiciu kanalizacji.")}
             </p>
             <KontaktHero className="mt-6 lg:mt-8" />
             <OpiniaHero o={opiniaNaStart} className="mt-5 max-w-[500px] border-t border-linia-2 pt-5 sm:mt-6 sm:pt-6" />
@@ -35,14 +36,15 @@ export function SprzataniePoZalaniu() {
             alt="Żółto-czarny osuszacz powietrza stoi w betonowej piwnicy pod rurami"
             placeholder="blur"
             preload
-            sizes="(min-width: 1024px) 500px, (min-width: 768px) 704px, 100vw"
-            className={s.zdjecie}
+            sizes="(min-width: 1280px) 612px, (min-width: 1024px) 48vw, (min-width: 768px) 94vw, 95vw"
+            className={`hero-foto-obraz ${s.zdjecie}`}
           />
         </div>
       </section>
 
-      <section aria-labelledby="zakres-h2" className="bg-mieta-tlo">
-        <div className="wrap grid gap-10 py-14 sm:py-20 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-20 lg:py-28">
+      <section aria-labelledby="zakres-h2" className="px-3 sm:px-4">
+        <div className="rounded-2xl wyspa-zielen">
+        <div className="wrap grid gap-10 py-11 sm:py-20 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-20 lg:py-28">
           <div>
             <h2 id="zakres-h2" className="naglowek-sekcji">
               Co robimy po zalaniu
@@ -52,7 +54,7 @@ export function SprzataniePoZalaniu() {
                 "Zbieramy wodę, myjemy podłogi i ściany, a potem je dezynfekujemy. Zniszczone meble i rzeczy wynosimy i wywozimy.",
               )}
             </p>
-            <div className={`mt-8 grid max-w-[620px] gap-4 border-t border-linia-2 pt-6 text-tekst-2 ${s.linki}`}>
+            <div className={`mt-8 grid max-w-[620px] gap-4 border-t border-linia-2 pt-6 text-tekst-2 linki-tekst ${s.linki}`}>
               <p>
                 {zeZnacznikami(
                   "**Zanim wejdziesz do środka:** jeśli woda sięga kontaktów albo kabli, zostań na zewnątrz, dopóki prąd nie jest odcięty. Gdy ktoś jest ranny albo czuć gaz, wyjdź i zadzwoń pod 112.",
@@ -70,15 +72,16 @@ export function SprzataniePoZalaniu() {
               src={mul}
               alt="Płytki pokryte mułem i resztkami wody, w progu mokra wycieraczka"
               placeholder="blur"
-              sizes="(min-width: 1024px) 400px, (min-width: 768px) 704px, 100vw"
-              className="aspect-[4/3] w-full rounded-xl object-cover object-bottom lg:aspect-[4/5]"
+              sizes="(min-width: 1024px) 411px, 91vw"
+              className="aspect-[2/1] w-full rounded-xl object-cover object-bottom sm:aspect-[4/3] lg:aspect-[4/5]"
             />
             <figcaption className="mt-3 text-tekst-2">Muł na podłodze, zanim zaczniemy sprzątać</figcaption>
           </figure>
         </div>
+        </div>
       </section>
 
-      <section aria-labelledby="piwnica-h2" className="wrap py-14 sm:py-20 lg:py-28">
+      <section aria-labelledby="piwnica-h2" className="jasna wrap py-11 sm:py-20 lg:py-28">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
           <h2 id="piwnica-h2" className="naglowek-sekcji">
             {bezSierot("Piwnica przed sprzątaniem i po nim")}
@@ -103,14 +106,16 @@ export function SprzataniePoZalaniu() {
         </div>
       </section>
 
+      <WiecejOUsludze {...wiecej} className="pb-3 sm:pb-4" />
+
       <section aria-labelledby="droga-h2" className="px-3 sm:px-4">
-        <div className={`overflow-hidden rounded-2xl bg-zielony-ciemny pt-14 text-white sm:pt-20 ${s.wyspa}`}>
+        <div className={`overflow-clip rounded-2xl bg-zielony-ciemny pt-14 text-white sm:pt-20 ${s.wyspa}`}>
           <div className="wrap">
             <h2 id="droga-h2" className="naglowek-sekcji">
-              Skąd leci woda?
+              {bezSierot("Co zrobić, gdy woda zalewa mieszkanie?")}
             </h2>
-            <p className="mt-4 max-w-[46ch] text-[18px] text-mieta-tekst">
-              {bezSierot("Wybierz źródło. Zobaczysz, którędy woda idzie przez budynek i co zrobić, zanim przyjedziemy.")}
+            <p className="mt-4 max-w-[46ch] text-[18px] text-na-zielonym">
+              {bezSierot("Najpierw ustal, skąd leci. Wybierz źródło, a zobaczysz, którędy woda idzie przez budynek i co zrobić, zanim przyjedziemy.")}
             </p>
             <Przekroj />
             <noscript>
@@ -122,12 +127,12 @@ export function SprzataniePoZalaniu() {
 
       <OpinieGrupy {...opinie} />
 
-      <section aria-labelledby="rzeczy-h2" className="wrap py-14 sm:py-20 lg:py-28">
+      <section aria-labelledby="rzeczy-h2" className="jasna wrap py-11 sm:py-20 lg:py-28">
         <h2 id="rzeczy-h2" className="naglowek-sekcji">
-          Co da się uratować
+          {bezSierot("Co da się uratować po zalaniu?")}
         </h2>
         <Rzeczy />
-        <p className={`mt-10 max-w-[620px] text-tekst-2 ${s.linki}`}>
+        <p className={`mt-10 max-w-[620px] text-tekst-2 linki-tekst ${s.linki}`}>
           {zeZnacznikami(
             "Ścieki niosą bakterie, dlatego miękkich rzeczy po nich zwykle się nie ratuje. Zanim cokolwiek wyrzucisz, zrób zdjęcia. Przydadzą się, gdy szkoda idzie [z ubezpieczenia](/sprzatanie-z-ubezpieczenia).",
           )}
@@ -135,7 +140,7 @@ export function SprzataniePoZalaniu() {
       </section>
 
       <section aria-labelledby="rozmowa-h2" className="px-3 sm:px-4">
-        <div className="bg-mieta-tlo rounded-2xl py-14 sm:py-20 lg:py-24">
+        <div className="rounded-2xl wyspa-czern py-11 sm:py-20 lg:py-24">
           <div className="wrap">
             <h2 id="rozmowa-h2" className="naglowek-sekcji">
               Co powiedzieć przez telefon
@@ -146,7 +151,7 @@ export function SprzataniePoZalaniu() {
                 i&nbsp;sięga <b>kostek</b>. Prąd jest <b>wyłączony</b>. W&nbsp;środku są <b>kartony i&nbsp;stara szafa</b>.”
               </p>
             </blockquote>
-            <div className={`mt-10 grid gap-5 text-tekst-2 sm:grid-cols-2 sm:gap-12 lg:mt-14 lg:ml-auto lg:max-w-[860px] ${s.linki}`}>
+            <div className={`mt-10 grid gap-5 text-tekst-2 sm:grid-cols-2 sm:gap-12 lg:mt-14 lg:ml-auto lg:max-w-[860px] linki-tekst ${s.linki}`}>
               <p>
                 {bezSierot(
                   "Podmień podkreślone słowa na swoje. Tyle wystarczy, żebyśmy wiedzieli, z czym przyjechać, i mogli porozmawiać o cenie.",
@@ -161,8 +166,6 @@ export function SprzataniePoZalaniu() {
           </div>
         </div>
       </section>
-
-      <WiecejOUsludze {...wiecej} />
 
       <MiastaGrupy {...miasta} />
 

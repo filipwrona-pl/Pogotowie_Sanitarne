@@ -1,17 +1,18 @@
-import Image from "next/image";
+import { PostepTasmy } from "@/components/klient/PostepTasmy";
+import { JednoOtwarte } from "@/components/klient/JednoOtwarte";
+import { Zwijany } from "@/components/Zwijane";
+import Image from "@/components/Zdjecie";
 import { ArrowRight } from "lucide-react";
+import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { zakopane } from "@/lib/podstronyMiast";
 import { bezSierot } from "@/lib/tekst";
 import podnosnik from "@/zdjecia/auto-podnosnik.jpg";
-import { Podhale } from "./Podhale";
+import { LINKI_ZIELONE } from "../CzesciGrup";
+import { uslugiMiasta } from "../miasta";
+import { miejscowosci } from "./miejscowosci";
 
-const [zgon, zalanie, pozar, ubezpieczenie] = zakopane.uslugi.opisy;
-
-const pozostale = [
-  ["Sprzątanie po pożarze", "/sprzatanie-po-pozarze", pozar],
-  ["Sprzątanie po zgonie", "/sprzatanie-po-zgonie", zgon],
-  ["Sprzątanie z ubezpieczenia", "/sprzatanie-z-ubezpieczenia", ubezpieczenie],
-] as const;
+const { naglowek, lista } = uslugiMiasta("zakopane");
+const [zgon, ...pozostale] = lista;
 
 function Nazwa({ href, children }: { href: string; children: string }) {
   return (
@@ -24,23 +25,21 @@ function Nazwa({ href, children }: { href: string; children: string }) {
   );
 }
 
-// Zalanie jako główna sprawa obok zdjęcia, pozostałe trzy usługi w spokojnych wierszach.
+// Sprzątanie po zgonie jako główna sprawa obok zdjęcia, pozostałe trzy usługi w spokojnych wierszach.
 export function ZakopaneUslugi() {
   return (
-    <section aria-labelledby="uslugi-h2" className="py-14 sm:py-20 lg:py-28">
+    <section aria-labelledby="uslugi-h2" className="jasna py-11 sm:py-20 lg:py-28">
       <div className="wrap">
         <div className="grid gap-8 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-16">
           <div className="flex flex-col gap-8 md:justify-between">
             <h2 id="uslugi-h2" className="naglowek-sekcji">
-              {bezSierot(zakopane.uslugi.naglowek)}
+              {bezSierot(naglowek)}
             </h2>
             <div>
-              <h3 className="text-[28px] leading-tight sm:text-[36px] lg:text-[44px]">
-                <Nazwa href="/sprzatanie-po-zalaniu">Sprzątanie po zalaniu</Nazwa>
+              <h3 className="text-[28px] leading-tight lg:text-[36px]">
+                <Nazwa href={zgon.href}>{zgon.nazwa}</Nazwa>
               </h3>
-              <p className="mt-3 max-w-[560px] text-lg text-tekst-2 lg:text-[22px] lg:leading-normal">
-                {bezSierot(zalanie)}
-              </p>
+              <p className={`mt-3 max-w-[620px] text-lg text-tekst-2 lg:text-[22px] lg:leading-normal ${LINKI_ZIELONE}`}>{zeZnacznikami(zgon.opis)}</p>
             </div>
           </div>
           <div className="zdjecie-zoom relative overflow-hidden rounded-xl max-md:aspect-[16/10] md:min-h-[360px] lg:min-h-[460px]">
@@ -48,43 +47,65 @@ export function ZakopaneUslugi() {
               src={podnosnik}
               alt="Auto firmy z podnośnikiem koszowym"
               fill
-              sizes="(min-width: 1280px) 460px, (min-width: 768px) 50vw, 100vw"
+              sizes="(min-width: 1024px) 441px, (min-width: 768px) 53vw, 95vw"
               placeholder="blur"
               className="object-cover object-[56%_70%]"
             />
           </div>
         </div>
-        <ul className="mt-10 lg:mt-16">
-          {pozostale.map(([nazwa, href, opis]) => (
-            <li
-              key={href}
-              className="grid gap-x-16 gap-y-1 border-t border-linia-2 py-5 last:pb-0 lg:grid-cols-2 lg:items-center lg:py-7"
-            >
+        <ul className="tasma mt-8 sm:mt-10 lg:mt-16">
+          {pozostale.map(({ nazwa, href, opis }) => (
+            <li key={href} className="grid gap-x-16 gap-y-1 border-t border-linia-2 py-5 last:pb-0 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-7">
               <h3 className="text-[22px] leading-tight lg:text-[28px]">
                 <Nazwa href={href}>{nazwa}</Nazwa>
               </h3>
-              <p className="text-lg text-tekst-2">{bezSierot(opis)}</p>
+              <p className={`text-tekst-2 sm:text-lg ${LINKI_ZIELONE}`}>{zeZnacznikami(opis)}</p>
             </li>
           ))}
         </ul>
+        <PostepTasmy ile={pozostale.length} />
       </div>
     </section>
   );
 }
 
+// Miejscowości Podhala od najwyżej położonej, każda z przykładem sprawy.
 export function ZakopanePodhale() {
   return (
     <section aria-labelledby="podhale-h2" className="px-3 pt-3 sm:px-4 sm:pt-4">
-      <div className="[container-type:inline-size]">
-        <Podhale>
-          <h2 id="podhale-h2" className="naglowek-sekcji max-w-[560px]">
-            {bezSierot(zakopane.okolice.naglowek)}
-          </h2>
-          <p className="mt-5 max-w-[390px] text-lg text-mieta-tekst">
-            Kościelisko leży prawie 500 metrów wyżej niż Rabka-Zdrój. Wybierz miejscowość i&nbsp;zobacz przykład sprawy,
-            w&nbsp;której pomagamy.
-          </p>
-        </Podhale>
+      <div className="rounded-2xl bg-zielony-ciemny py-11 text-white [--obwodka:#fff] sm:py-20 lg:py-24">
+        <div className="wrap">
+          <div className="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-16">
+            <h2 id="podhale-h2" className="naglowek-sekcji">
+              {bezSierot(zakopane.okolice.naglowek)}
+            </h2>
+            <p className="max-w-[500px] text-lg text-na-zielonym">
+              Kościelisko leży prawie 500 metrów wyżej niż Rabka-Zdrój. Przy każdej miejscowości jest przykład sprawy, w&nbsp;której pomagamy.
+            </p>
+          </div>
+          <JednoOtwarte start="0" tag="ul" className="zwijane mt-8 grid gap-x-10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+            {[...miejscowosci].reverse().map((p, i) => (
+              <li key={p.nazwa} className="border-t border-white/20 py-6 lg:pb-10">
+                <Zwijany
+                  nr={i}
+                  className="flex items-baseline justify-between gap-4 text-[22px] leading-tight"
+                  tytul={
+                    <>
+                      {p.nazwa}{" "}
+                      <span className="liczby shrink-0 font-sans text-base font-normal tracking-normal text-na-zielonym max-sm:ml-2 max-sm:text-sm">
+                        {p.m} m n.p.m.
+                      </span>
+                    </>
+                  }
+                >
+                  <p className="mt-2 text-na-zielonym [&_a]:font-semibold [&_a]:text-white [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-4 [&_a:hover]:decoration-2">
+                    {zeZnacznikami(p.tekst)}
+                  </p>
+                </Zwijany>
+              </li>
+            ))}
+          </JednoOtwarte>
+        </div>
       </div>
     </section>
   );

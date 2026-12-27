@@ -23,7 +23,7 @@ function Tresc({ blok }: { blok: Blok }) {
   }
   if (blok.typ === "lista") {
     return (
-      <ul className="max-w-[640px] list-disc space-y-3 pl-5 marker:text-zielony">
+      <ul className="max-w-[640px] list-disc space-y-3 pl-5 marker:text-zielony-ciemny">
         {blok.punkty.map((p) => (
           <li key={p}>{zeZnacznikami(zlacz(p))}</li>
         ))}
@@ -85,7 +85,7 @@ export function Polityka() {
       <section aria-labelledby="h1" data-bez-pojaw className="px-3 pt-3 sm:px-4 sm:pt-4">
         <div className="rounded-2xl bg-zielony-ciemny text-white [--obwodka:#fff]">
           <div className="wrap pt-4 pb-10 sm:pt-10 sm:pb-14 lg:pb-16">
-            <Okruszki nazwa="Polityka prywatności" className="text-mieta-tekst [&_a]:text-white" />
+            <Okruszki nazwa="Polityka prywatności" className="text-na-zielonym [&_a]:text-white" />
             <h1 id="h1" className="polityka-tytul">
               Polityka <br />
               prywatności
@@ -94,7 +94,7 @@ export function Polityka() {
               <PrzyciskOdslon href={firma.telefonHref} className="w-full sm:w-auto">
                 Zadzwoń: <span className="liczby">{firma.telefon}</span>
               </PrzyciskOdslon>
-              <p className="text-mieta-tekst">
+              <p className="text-na-zielonym">
                 Aktualna od <time dateTime={aktualizacja.data}>{aktualizacja.opis}</time>
               </p>
             </div>
@@ -103,7 +103,7 @@ export function Polityka() {
               {skrot.map(([nazwa, tekst]) => (
                 <li key={nazwa} className="border-t border-white/20 py-5 md:pb-0">
                   <h3 className="text-[22px] leading-tight">{nazwa}</h3>
-                  <p className="mt-2 text-lg text-mieta-tekst">{bezSierot(tekst)}</p>
+                  <p className="mt-2 text-lg text-na-zielonym">{bezSierot(tekst)}</p>
                 </li>
               ))}
             </ul>

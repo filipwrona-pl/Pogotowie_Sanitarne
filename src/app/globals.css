@@ -5,6 +5,62 @@
 /* niskie ekrany komputerów: stopka się zagęszcza, żeby zmieścić się w całości */
 @custom-variant niski (@media (min-width: 64rem) and (max-height: 939px));
 
+/* Arial (na Androidzie Roboto) o szerokości Red Hat, żeby tekst nie przeskakiwał, zanim wczyta się właściwy krój. */
+@font-face {
+  font-family: "Zastępczy nagłówek";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 800;
+  ascent-override: 103.81%;
+  descent-override: 31.10%;
+  line-gap-override: 0%;
+  size-adjust: 98.06%;
+}
+@font-face {
+  font-family: "Zastępczy tekst";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 400;
+  ascent-override: 103.31%;
+  descent-override: 30.95%;
+  line-gap-override: 0%;
+  size-adjust: 98.54%;
+}
+@font-face {
+  font-family: "Zastępczy tekst";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 600;
+  ascent-override: 104.20%;
+  descent-override: 31.22%;
+  line-gap-override: 0%;
+  size-adjust: 97.7%;
+}
+@font-face {
+  font-family: "Zastępczy nagłówek Android";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 800;
+  ascent-override: 97.70%;
+  descent-override: 29.27%;
+  line-gap-override: 0%;
+  size-adjust: 104.2%;
+}
+@font-face {
+  font-family: "Zastępczy tekst Android";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 400;
+  ascent-override: 104.09%;
+  descent-override: 31.19%;
+  line-gap-override: 0%;
+  size-adjust: 97.8%;
+}
+@font-face {
+  font-family: "Zastępczy tekst Android";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 600;
+  ascent-override: 98.07%;
+  descent-override: 29.38%;
+  line-gap-override: 0%;
+  size-adjust: 103.8%;
+}
+
 @theme {
   --color-tlo: #fafaf7;
   --color-tlo-2: #f0f1ec;
@@ -16,36 +72,29 @@
   --color-linia: rgb(13 16 14 / 0.09);
   --color-linia-2: rgb(13 16 14 / 0.16);
   --color-ramka-pola: #8a918c;
-  --color-zielony: #00872f;
-  --color-zielony-hover: #006f26;
   --color-zielony-ciemny: #004d20;
   --color-zielony-glebia: #003d19;
-  --color-mieta: #e6f3ea;
-  --color-mieta-hover: #d5eadc;
-  --color-mieta-tlo: #eef6f0;
-  --color-mieta-tekst: #bfe3cb;
+  --color-na-zielonym: #e6e5dd;
+  --color-piasek: #e9e8e0;
+  --color-logo: #00872F;
+  --color-logo-jasny: #3DCB6E;
   --color-czerwony: #e30613;
   --color-czerwony-hover: #c1050f;
   --color-blad: #a8150e;
   --color-na-czarnym: #b4bbb6;
   --color-linia-czarna: rgb(255 255 255 / 0.12);
-  --color-zielony-na-czarnym: #3dcb6e;
 
-  --font-display: var(--font-rh-display), system-ui, sans-serif;
-  --font-sans: var(--font-rh-text), system-ui, sans-serif;
+  --font-display: var(--kroj-naglowki), var(--kroj-naglowki-polskie), var(--kroj-naglowki-pelny), var(--kroj-naglowki-polskie-pelny), "Zastępczy nagłówek", "Zastępczy nagłówek Android", system-ui, sans-serif;
+  --font-sans: var(--kroj-tekst), var(--kroj-tekst-polskie), var(--kroj-tekst-pelny), var(--kroj-tekst-polskie-pelny), "Zastępczy tekst", "Zastępczy tekst Android", system-ui, sans-serif;
 
   --shadow-miekki: 0 1px 2px rgb(13 16 14 / 0.04), 0 4px 10px rgb(13 16 14 / 0.04), 0 16px 36px rgb(13 16 14 / 0.07);
   --shadow-panel: 0 1px 2px rgb(13 16 14 / 0.04), 0 12px 24px rgb(13 16 14 / 0.06), 0 32px 64px rgb(13 16 14 / 0.08);
   --ease-miekki: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-ruch: cubic-bezier(0.65, 0, 0.35, 1);
 
-  --animate-maska: maska 900ms var(--ease-miekki) both;
-  --animate-zdjecie: zdjecie 1100ms var(--ease-miekki) both;
   --animate-opadanie: opadanie 850ms ease-out both;
   --animate-wjazd-rog: wjazd-rog 520ms var(--ease-miekki) both;
   --animate-opadanie-zdjecie: opadanie-zdjecie 1000ms ease-out both;
-  --animate-puls: puls 600ms var(--ease-miekki) both;
-  --animate-potrzasniecie: potrzasniecie 360ms var(--ease-miekki);
 }
 
 @layer base {
@@ -85,11 +134,11 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: var(--color-mieta-hover);
+    background: var(--color-piasek);
     color: var(--color-zielony-glebia);
   }
   :focus-visible {
-    outline: 3px solid var(--obwodka, var(--color-zielony));
+    outline: 3px solid var(--obwodka, var(--color-zielony-ciemny));
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -162,77 +211,6 @@
       transform: rotate(-12deg) scale(1.08);
     }
   }
-  .przycisk-mieta {
-    background: var(--color-mieta);
-    color: var(--color-zielony-ciemny);
-    box-shadow: inset 0 0 0 1px rgb(0 77 32 / 0.08);
-  }
-  @media (hover: hover) {
-    .przycisk-mieta:hover {
-      background: var(--color-mieta-hover);
-      box-shadow: inset 0 0 0 1px rgb(0 77 32 / 0.14), 0 8px 20px rgb(0 77 32 / 0.1);
-    }
-    .przycisk-mieta:hover svg {
-      transform: translateX(3px);
-    }
-  }
-  /* Drugi przycisk obok czerwonego telefonu: neutralny obrys, bez koloru */
-  .przycisk-obrys {
-    background: transparent;
-    color: var(--color-czern);
-    box-shadow: inset 0 0 0 1.5px rgb(13 16 14 / 0.22);
-  }
-  @media (hover: hover) {
-    .przycisk-obrys:hover {
-      background: #fff;
-      box-shadow: inset 0 0 0 1.5px var(--color-czern), 0 8px 20px rgb(13 16 14 / 0.08);
-    }
-    .przycisk-obrys:hover svg {
-      transform: translateX(3px);
-    }
-  }
-  .przycisk-zielony {
-    background: var(--color-zielony);
-    color: #fff;
-  }
-  @media (hover: hover) {
-    .przycisk-zielony:hover {
-      background: var(--color-zielony-hover);
-    }
-  }
-  .przycisk-jasny {
-    background: #fff;
-    color: var(--color-zielony-ciemny);
-  }
-  @media (hover: hover) {
-    .przycisk-jasny:hover {
-      background: var(--color-mieta);
-      box-shadow: 0 10px 24px rgb(0 0 0 / 0.18);
-    }
-    .przycisk-jasny:hover svg {
-      transform: translateX(3px);
-    }
-  }
-
-  /* Klikalne karty */
-  .karta-link {
-    transition:
-      transform 400ms var(--ease-miekki),
-      box-shadow 400ms var(--ease-miekki),
-      border-color 400ms var(--ease-miekki),
-      background-color 400ms var(--ease-miekki);
-  }
-  @media (hover: hover) {
-    .karta-link:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-miekki);
-      border-color: var(--color-linia-2);
-    }
-  }
-  .karta-link:active {
-    transform: translateY(-1px) scale(0.99);
-    transition-duration: 120ms;
-  }
 
   .zdjecie-zoom img {
     transition: transform 900ms var(--ease-miekki);
@@ -289,30 +267,12 @@
     }
   }
 
-  /* Stopka: duża nazwa firmy na szerokość treści (na telefonie w dwóch linijkach).
-     Wielkość liczona od szerokości kolumny, żeby napis kończył się równo z prawą krawędzią. */
-  .stopka-nazwa {
-    container-type: inline-size;
-    font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    white-space: nowrap;
-  }
-  .stopka-nazwa > span {
-    display: block;
-    font-size: 20cqw;
-    line-height: 0.98;
-    margin-left: -0.047em;
-  }
-  @media (min-width: 768px) {
-    .stopka-nazwa > span {
-      font-size: 10.23cqw;
-    }
-  }
-
   /* „Gdzie działamy”: plan mapy Polski, wyśrodkowany w punkcie left/top.
-     --s, --tx i --ty ustawia MapaRozciagnieta.tsx przy wskazanym mieście. */
+     Zmienne każdego miasta ustawia MapaRozciagnieta.tsx. */
   .mapa-plan {
+    --s: 1;
+    --tx: -50%;
+    --ty: -50%;
     position: absolute;
     left: 50%;
     top: 50%;
@@ -321,6 +281,26 @@
     transform-origin: 0 0;
     transform: translate(var(--tx), var(--ty)) scale(var(--s));
     transition: transform 700ms var(--ease-miekki);
+  }
+  [data-stan~="mapa:gliwice"] .mapa-plan {
+    --s: var(--zblizenie);
+    --tx: var(--gliwice-tx);
+    --ty: var(--gliwice-ty);
+  }
+  [data-stan~="mapa:katowice"] .mapa-plan {
+    --s: var(--zblizenie);
+    --tx: var(--katowice-tx);
+    --ty: var(--katowice-ty);
+  }
+  [data-stan~="mapa:wroclaw"] .mapa-plan {
+    --s: var(--zblizenie);
+    --tx: var(--wroclaw-tx);
+    --ty: var(--wroclaw-ty);
+  }
+  [data-stan~="mapa:zakopane"] .mapa-plan {
+    --s: var(--zblizenie);
+    --tx: var(--zakopane-tx);
+    --ty: var(--zakopane-ty);
   }
   /* Napisy i kropki zachowują wielkość przy przybliżeniu */
   .mapa-stale {
@@ -336,7 +316,7 @@
     opacity: 0;
     transition: opacity 900ms var(--ease-miekki);
   }
-  .granica-swieci {
+  .granica[data-jest] {
     opacity: 1;
   }
   .granica svg {
@@ -350,12 +330,12 @@
     stroke-linecap: round;
   }
   .granica-poswiata {
-    stroke: #6ff0a0;
+    stroke: #c2c1ba;
     stroke-width: 2.2;
     filter: blur(9px);
   }
   .granica-linia {
-    stroke: #c9f5d8;
+    stroke: #e7e6df;
     stroke-opacity: 0.75;
     stroke-width: 0.26;
   }
@@ -365,10 +345,10 @@
     stroke-dasharray: 9 41;
     filter: blur(1.5px);
   }
-  .granica-swieci .granica-poswiata {
+  .granica[data-jest] .granica-poswiata {
     animation: granica-oddech 3.6s ease-in-out infinite alternate;
   }
-  .granica-swieci .granica-swiatlo {
+  .granica[data-jest] .granica-swiatlo {
     animation: granica-bieg 9s linear infinite;
   }
   @keyframes granica-oddech {
@@ -422,7 +402,7 @@
       will-change: opacity;
     }
   }
-  .karta-auto-widac {
+  .karta-auto[data-jest] {
     opacity: 1;
     transition:
       opacity 60ms linear,
@@ -435,7 +415,7 @@
     .mapa-stale {
       transition: none;
     }
-    .granica-swieci .granica-poswiata {
+    .granica[data-jest] .granica-poswiata {
       animation: none;
     }
     .granica-swiatlo {
@@ -466,8 +446,8 @@
     }
   }
   .pole:focus {
-    border-color: var(--color-zielony);
-    box-shadow: 0 0 0 4px rgb(0 135 47 / 0.14);
+    border-color: var(--color-zielony-ciemny);
+    box-shadow: 0 0 0 4px rgb(0 77 32 / 0.14);
   }
   .pole[aria-invalid="true"] {
     border-color: var(--color-blad);
@@ -476,11 +456,6 @@
 }
 
 /* Wejście pierwszego ekranu: raz, po wczytaniu */
-@keyframes pojaw-status {
-  from {
-    opacity: 0;
-  }
-}
 /* Wejście hero: elementy pierwszego ekranu spadają z góry z miękkim odbiciem.
    Treść jest od razu w kodzie strony, telefon działa od pierwszej chwili. */
 /* Szybka seria zdjęć w pasie pod hero: każde wjeżdża od dolnego lewego rogu. */
@@ -526,52 +501,6 @@
     transform: none;
   }
 }
-@keyframes maska {
-  from {
-    transform: translateY(105%);
-  }
-  to {
-    transform: none;
-  }
-}
-@keyframes zdjecie {
-  from {
-    clip-path: inset(12% 0 0 0 round 12px);
-    transform: scale(1.06);
-  }
-  to {
-    clip-path: inset(0 0 0 0 round 12px);
-    transform: none;
-  }
-}
-@keyframes puls {
-  0% {
-    transform: scale(0.6);
-    opacity: 0;
-  }
-  60% {
-    transform: scale(1.08);
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-@keyframes potrzasniecie {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  25% {
-    transform: translateX(-5px);
-  }
-  50% {
-    transform: translateX(4px);
-  }
-  75% {
-    transform: translateX(-2px);
-  }
-}
 @keyframes kreska {
   from {
     stroke-dashoffset: 24;
@@ -581,15 +510,76 @@
   }
 }
 
-/* Pojawianie przy przewijaniu (Pojawianie.tsx). Poza warstwami, żeby wygrywało z klasami Tailwinda. */
-.pojaw-start {
-  opacity: 0;
-  transform: translateY(12px);
+/* Wjeżdżanie treści na ekran w czystym CSS. Postęp zależy od miejsca na ekranie, nie od czasu,
+   więc przy szybkim przewijaniu treść jest od razu gotowa. Starsze przeglądarki pokazują ją bez ruchu.
+   Element w pudełku z overflow: hidden się nie rusza, dlatego pudełka z treścią mają overflow: clip. */
+@keyframes wjazd {
+  from {
+    opacity: 0;
+    translate: 0 var(--wjazd-skok);
+  }
 }
-.pojaw-wejscie {
-  transition:
-    opacity 600ms var(--ease-miekki),
-    transform 700ms var(--ease-miekki) !important;
+@keyframes wjazd-zdjecia {
+  from {
+    opacity: 0;
+    translate: 0 var(--wjazd-skok);
+    scale: 0.95;
+  }
+}
+@keyframes wjazd-wyspy {
+  from {
+    translate: 0 calc(var(--wjazd-skok) * 1.5);
+    scale: 0.97;
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    :root {
+      --wjazd-skok: 32px;
+      --wjazd-droga: 200px;
+      --wjazd-przed: 0px;
+    }
+    /* Na telefonie przewija się szybciej, więc ruch zaczyna się już pod ekranem i kończy tuż nad dolną krawędzią. */
+    @media (max-width: 1023px) {
+      :root {
+        --wjazd-skok: 16px;
+        --wjazd-droga: 70px;
+        --wjazd-przed: -10px;
+      }
+    }
+    :where(main :is(h2, h3, h4, p, li, blockquote, figcaption, dl > div, .przycisk, .tasma, [data-pojaw]), footer :is(nav, .wrap > div)):where(
+        :not([data-bez-pojaw], [data-bez-pojaw] *, li *, dl > div *, blockquote *, .tasma *, .przycisk *, [data-pojaw] *, footer nav *)
+      ) {
+      animation: wjazd linear backwards;
+      animation-timing-function: var(--ease-miekki);
+      animation-timeline: view(block 0px var(--wjazd-przed));
+      animation-range: entry 0% entry var(--wjazd-droga);
+    }
+    :where(main :is(img, .zdjecie-zoom, div:has(> :is(img, picture)))):where(
+        :not([data-bez-pojaw], [data-bez-pojaw] *, li *, .tasma *, .zdjecie-zoom *, [data-pojaw] *, div:has(> :is(img, picture)) *)
+      ) {
+      animation: wjazd-zdjecia linear backwards;
+      animation-timing-function: var(--ease-miekki);
+      animation-timeline: view(block 0px var(--wjazd-przed));
+      animation-range: entry 0% entry calc(var(--wjazd-droga) * 1.3);
+    }
+    /* W przypiętych scenach treść stoi względem ekranu, więc ruch zatrzymałby się w połowie. */
+    :where(main .sticky *, [data-nachodzenie] #opinie *) {
+      animation: none;
+    }
+    /* Zwinięta treść ma wysokość 0, więc nigdy nie weszłaby na ekran. */
+    @media (max-width: 639px) {
+      :where(main .zwijana-tresc *) {
+        animation: none;
+      }
+    }
+    :where(main > section:not([data-bez-pojaw]).px-3 > .rounded-2xl) {
+      animation: wjazd-wyspy linear backwards;
+      animation-timing-function: var(--ease-miekki);
+      animation-timeline: view(block 0px var(--wjazd-przed));
+      animation-range: entry 0% entry calc(var(--wjazd-droga) * 1.3);
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -729,7 +719,7 @@ html [data-naglowek][data-schowany]:not(:has(:focus-visible)) {
   grid-template-rows: 0fr;
   transition: grid-template-rows 280ms var(--ease-miekki);
 }
-.menu-mobilne[data-otwarte] {
+.menu-mobilne[data-jest] {
   grid-template-rows: 1fr;
   transition-duration: 480ms;
 }
@@ -757,7 +747,7 @@ html [data-naglowek][data-schowany]:not(:has(:focus-visible)) {
     opacity 160ms ease-out,
     transform 280ms var(--ease-miekki);
 }
-.menu-karta[data-przewijana] {
+.menu-karta[data-jest] {
   overflow-y: auto;
 }
 .menu-wiersz {
@@ -781,13 +771,13 @@ html [data-naglowek][data-schowany]:not(:has(:focus-visible)) {
     overflow-y: auto;
   }
 }
-[data-otwarte] .menu-karta {
+.menu-mobilne[data-jest] .menu-karta {
   opacity: 1;
   transform: none;
   transition-duration: 220ms, 480ms;
   transition-delay: 40ms;
 }
-[data-otwarte] .menu-pozycja {
+.menu-mobilne[data-jest] .menu-pozycja {
   opacity: 1;
   transform: none;
   transition-duration: 260ms, 420ms;
@@ -800,14 +790,14 @@ html [data-naglowek][data-schowany]:not(:has(:focus-visible)) {
 }
 @media (prefers-reduced-motion: reduce) {
   .menu-mobilne,
-  .menu-mobilne[data-otwarte] {
+  .menu-mobilne[data-jest] {
     transition: none;
   }
   .menu-karta,
   .menu-pozycja {
     transform: none;
   }
-  [data-otwarte] .menu-pozycja {
+  .menu-mobilne[data-jest] .menu-pozycja {
     transition-delay: 0ms;
   }
 }
@@ -827,8 +817,9 @@ html [data-naglowek][data-schowany]:not(:has(:focus-visible)) {
   animation-delay: var(--d, 0ms);
 }
 /* Ukryty panel nie gra; po wskazaniu animacja startuje od nowa. */
-#panel-uslugi:not([data-aktywny]) .menu-wejscie,
-#panel-miasta:not([data-aktywny]) .menu-wejscie {
+#panel-uslugi:not([data-jest]) .menu-wejscie,
+#panel-miasta:not([data-jest]) .menu-wejscie,
+[data-uslugi-grupy]:not([data-jest]) .menu-wejscie {
   animation: none;
 }
 
@@ -917,15 +908,13 @@ html [data-naglowek][data-schowany]:not(:has(:focus-visible)) {
   transition-duration: 100ms;
 }
 .odslon:focus-visible {
-  outline: 2px solid var(--obwodka, var(--color-zielony));
+  outline: 2px solid var(--obwodka, var(--color-zielony-ciemny));
   outline-offset: 3px;
 }
 
 /* Obwódka klawiatury: biała na ciemnych tłach, zielona na jasnych kartach wewnątrz nich. */
 .bg-zielony-ciemny,
-.bg-zielony,
 .bg-czern,
-.bg-czerwony,
 .blog-gora,
 .sadza-wyspa,
 .art-panel,
@@ -934,18 +923,45 @@ html [data-naglowek][data-schowany]:not(:has(:focus-visible)) {
   --obwodka: #fff;
 }
 .bg-karta,
-.bg-mieta,
-.bg-mieta-tlo,
 .menu-karta,
 .karta-szkody {
-  --obwodka: var(--color-zielony);
+  --obwodka: var(--color-zielony-ciemny);
 }
 .suwak:has(input:focus-visible) {
-  outline: 3px solid var(--obwodka, var(--color-zielony));
+  outline: 3px solid var(--obwodka, var(--color-zielony-ciemny));
   outline-offset: 3px;
 }
 .suwak:has(input:focus-visible) .suwak-uchwyt {
-  box-shadow: 0 0 0 4px var(--color-zielony), 0 0 0 7px #fff;
+  box-shadow: 0 0 0 4px var(--color-zielony-ciemny), 0 0 0 7px #fff;
+}
+
+/* Ciemne wyspy: tekst, linki i linie w środku same przechodzą na jasne odcienie. */
+:root {
+  --wyspa-zielona: var(--color-zielony-ciemny);
+  --wyspa-czarna: var(--color-czern);
+}
+.wyspa-zielen,
+.wyspa-czern {
+  --obwodka: #fff;
+  --color-czern: var(--color-tlo);
+  --color-zielony-ciemny: var(--color-tlo);
+  --color-linia-2: rgb(255 255 255 / 0.22);
+  color: var(--color-tlo);
+}
+.wyspa-zielen .odslon,
+.wyspa-czern .odslon {
+  --color-czern: var(--wyspa-czarna);
+  --color-zielony-ciemny: var(--wyspa-zielona);
+}
+.wyspa-zielen {
+  --color-tekst-3: var(--color-na-czarnym);
+  --color-tekst-2: var(--color-na-zielonym);
+  background: var(--wyspa-zielona);
+}
+.wyspa-czern {
+  --color-tekst-3: var(--color-na-czarnym);
+  --color-tekst-2: var(--color-na-czarnym);
+  background: var(--wyspa-czarna);
 }
 
 /* Pilny numer na podstronie kontaktu */
@@ -998,14 +1014,14 @@ html [data-naglowek][data-schowany]:not(:has(:focus-visible)) {
 
 /* Wysłanie formularza: zielony, biały kafelek z zieloną strzałką. */
 .odslon-zielony {
-  --o-ik-kolor-cel: var(--color-zielony);
+  --o-ik-kolor-cel: var(--color-zielony-ciemny);
   --o-ik-ruch: none;
-  background: var(--color-zielony);
+  background: var(--color-zielony-ciemny);
   color: #fff;
 }
 @media (hover: hover) {
   .odslon-zielony:hover {
-    background: var(--color-zielony-hover);
+    background: var(--color-zielony-glebia);
   }
 }
 
@@ -1298,13 +1314,13 @@ html [data-naglowek][data-schowany]:not(:has(:focus-visible)) {
   width: 19px;
   height: 19px;
 }
-.plyn > button svg[data-widoczny="true"] {
+.plyn > button svg[data-jest] {
   opacity: 1;
   filter: none;
   transform: none;
 }
 .plyn > button svg:last-child {
-  color: var(--color-zielony-na-czarnym);
+  color: var(--color-tlo);
 }
 /* Małe przyciski przy numerach i mailach: w spoczynku sama cicha ikona, kółko i dymek dopiero
    pod kursorem. */
@@ -1393,7 +1409,7 @@ html [data-naglowek][data-schowany]:not(:has(:focus-visible)) {
     opacity 250ms ease-out,
     filter 250ms ease-out;
 }
-.plyn-napis > span[data-widoczny="true"] {
+.plyn-napis > span[data-jest] {
   opacity: 1;
   filter: none;
 }
@@ -1473,12 +1489,12 @@ main [data-bok].animate-opadanie-zdjecie {
   will-change: transform;
 }
 
-/* Tła sekcji Realizacje (czarne) i Usługi (miętowe). */
+/* Tła sekcji Realizacje (czarne) i Usługi (jasne). */
 .tlo-realizacje {
   background: var(--color-czern);
 }
 .tlo-uslugi {
-  background: var(--color-mieta-tlo);
+  background: var(--color-tlo);
 }
 /* Nad czarną sekcją nagłówek dostaje wyraźniejszą jasną obwódkę, żeby się nie zlewał. */
 .wyspa-szklo {
@@ -1526,20 +1542,20 @@ html[data-tlo-ciemne] .wyspa-szklo {
     transform: scale(1.14);
     transition: transform 350ms var(--ease-miekki);
   }
-  .wiersz-uslug[data-aktywny="true"] {
+  .wiersz-uslug[data-jest] {
     z-index: 1;
   }
-  .wiersz-uslug[data-aktywny="true"] .wiersz-tlo {
+  .wiersz-uslug[data-jest] .wiersz-tlo {
     opacity: 1;
   }
-  .wiersz-uslug[data-aktywny="true"] .wiersz-nazwa {
+  .wiersz-uslug[data-jest] .wiersz-nazwa {
     transform: translateX(6px);
   }
-  .wiersz-uslug[data-aktywny="true"] .wiersz-zdjecie {
+  .wiersz-uslug[data-jest] .wiersz-zdjecie {
     clip-path: inset(0 0 0 0 round 12px);
     transition-duration: 600ms;
   }
-  .wiersz-uslug[data-aktywny="true"] .wiersz-zdjecie img {
+  .wiersz-uslug[data-jest] .wiersz-zdjecie img {
     transform: none;
     transition-duration: 900ms;
   }
@@ -1577,7 +1593,7 @@ html[data-tlo-ciemne] .wyspa-szklo {
   transition: transform 380ms var(--ease-miekki);
 }
 .pytanie-ikona {
-  color: var(--color-zielony);
+  color: var(--color-zielony-ciemny);
   transition:
     transform 380ms var(--ease-miekki),
     color 300ms var(--ease-miekki);
@@ -1610,45 +1626,28 @@ html[data-tlo-ciemne] .wyspa-szklo {
   }
 }
 
-/* Pytania na karcie o stałej wysokości: wolne miejsce dostaje otwarte pytanie,
-   więc lista zawsze sięga dołu karty. */
-@media (min-width: 1024px) {
-  .lista-pelna > ul {
-    display: flex;
-    height: 100%;
-    flex-direction: column;
-  }
-  .lista-pelna > ul > li {
-    flex: 0 0 auto;
-    transition: flex-grow 500ms var(--ease-miekki);
-  }
-  .lista-pelna > ul > li:has([aria-expanded="true"]) {
-    flex-grow: 1;
-  }
-}
-
 /* „Kto przyjedzie”: zdjęcie wyskakuje nagle obok tekstu.
    Leży lekko przechylone, pod kursorem się prostuje. Na telefonie stoi prosto. */
-.zdjecie-nagle > img {
+.zdjecie-nagle img {
   transition:
     transform 620ms cubic-bezier(0.34, 1.5, 0.64, 1),
     opacity 160ms linear;
 }
-.zdjecie-nagle[data-nagle="czeka"] > img {
+.zdjecie-nagle[data-wejscie="czeka"] img {
   opacity: 0;
   transform: translateY(48px) rotate(calc(var(--kat) * -3)) scale(0.55);
   transition: none;
 }
 @media (min-width: 64rem) {
-  .zdjecie-nagle:not([data-nagle="czeka"]) > img {
+  .zdjecie-nagle:not([data-wejscie="czeka"]) img {
     transform: rotate(var(--kat));
   }
-  .zdjecie-nagle:not([data-nagle="czeka"]):hover > img {
+  .zdjecie-nagle:not([data-wejscie="czeka"]):hover img {
     transform: rotate(0deg) scale(1.02);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .zdjecie-nagle > img {
+  .zdjecie-nagle img {
     transition: none;
   }
 }
@@ -1763,11 +1762,11 @@ html[data-tlo-ciemne] .wyspa-szklo {
   font-size: 18px;
   font-weight: 400;
   letter-spacing: 0;
-  color: var(--color-mieta-tekst);
+  color: var(--color-na-zielonym);
 }
 .miasto-adres {
   line-height: 1.45;
-  color: var(--color-mieta-tekst);
+  color: var(--color-na-zielonym);
   transition: color 300ms var(--ease-miekki);
 }
 .miasto-auto {
@@ -1804,7 +1803,7 @@ html[data-tlo-ciemne] .wyspa-szklo {
     opacity: 0.4;
   }
   .miasto:hover .miasto-nazwa {
-    color: var(--color-zielony-na-czarnym);
+    color: var(--color-tlo);
     transform: translateX(10px);
   }
   .miasto:hover .miasto-adres {
@@ -1822,7 +1821,7 @@ html[data-tlo-ciemne] .wyspa-szklo {
   }
 }
 .miasto:focus-visible .miasto-nazwa {
-  color: var(--color-zielony-na-czarnym);
+  color: var(--color-tlo);
 }
 @media (prefers-reduced-motion: reduce) {
   .miasto,
@@ -1847,7 +1846,7 @@ html[data-tlo-ciemne] .wyspa-szklo {
 .zlecenia-praca {
   margin-top: 4px;
   font-size: 18px;
-  color: var(--color-mieta-tekst);
+  color: var(--color-na-zielonym);
 }
 @media (min-width: 1024px) {
   .zlecenia {
@@ -1874,10 +1873,10 @@ html[data-tlo-ciemne] .wyspa-szklo {
     opacity: 0.65;
     transition: opacity 200ms ease-out;
   }
-  .zlecenia > li[data-aktywny] .zlecenia-nazwa {
+  .zlecenia > li[data-jest] .zlecenia-nazwa {
     color: #fff;
   }
-  .zlecenia > li[data-aktywny] .zlecenia-praca {
+  .zlecenia > li[data-jest] .zlecenia-praca {
     opacity: 1;
   }
 }
@@ -1907,7 +1906,7 @@ html[data-tlo-ciemne] .wyspa-szklo {
 }
 .sprawdzenie:focus-visible {
   outline-offset: 3px;
-  --obwodka: var(--color-zielony);
+  --obwodka: var(--color-zielony-ciemny);
 }
 .sprawdzenie-liczba {
   display: block;
@@ -2315,7 +2314,7 @@ html[data-tlo-ciemne] .wyspa-szklo {
     grid-area: 1 / 2 / span 2;
     margin-top: 4px;
   }
-  .rozdzial .rozdzial-zdjecie.zdjecie-nagle > img {
+  .rozdzial .rozdzial-zdjecie.zdjecie-nagle img {
     opacity: 1;
     transform: none;
     transition: none;
@@ -2421,7 +2420,7 @@ html[data-tlo-ciemne] .wyspa-szklo {
 }
 @media (hover: hover) {
   .blog-filtry button[aria-pressed="false"]:hover {
-    background: var(--color-mieta);
+    background: var(--color-tlo-2);
   }
 }
 /* Blog: szeroki wiersz listy, link z tytułu obejmuje cały wiersz */
@@ -2468,7 +2467,7 @@ html[data-tlo-ciemne] .wyspa-szklo {
 }
 @media (hover: hover) {
   .blog-wiersz:hover h3 a {
-    text-decoration-color: var(--color-zielony);
+    text-decoration-color: var(--color-zielony-ciemny);
   }
   .blog-wiersz:hover img {
     transform: scale(1.03);
@@ -2533,12 +2532,15 @@ html[data-tlo-ciemne] .wyspa-szklo {
 .blog-tresc strong {
   font-weight: 600;
 }
+/* Linki w ciągłym tekście. Na ciemnych wyspach kolor sam przechodzi na jasny. */
+.linki-tekst a,
 .blog-tresc p a {
   color: var(--color-zielony-ciemny);
   font-weight: 600;
   text-decoration: underline 1px;
   text-underline-offset: 4px;
 }
+.linki-tekst a:hover,
 .blog-tresc p a:hover {
   text-decoration-thickness: 2px;
 }
@@ -2553,7 +2555,7 @@ html[data-tlo-ciemne] .wyspa-szklo {
   margin-top: 8px;
 }
 .blog-tresc li::marker {
-  color: var(--color-zielony);
+  color: var(--color-zielony-ciemny);
 }
 .blog-tresc figure img {
   width: 100%;
@@ -2570,7 +2572,7 @@ html[data-tlo-ciemne] .wyspa-szklo {
 .blog-skrot {
   padding: 20px;
   border-radius: 12px;
-  background: var(--color-mieta);
+  background: var(--color-tlo-2);
 }
 .blog-skrot h2 {
   font-size: 22px;
@@ -2792,7 +2794,7 @@ html[data-tlo-ciemne] .wyspa-szklo {
   color: #fff;
 }
 .blog-tresc-ciemna li::marker {
-  color: var(--color-zielony-na-czarnym);
+  color: var(--color-tlo);
 }
 .blog-tresc .art-h2 + p {
   margin-top: 16px;
@@ -2883,12 +2885,13 @@ html[data-tlo-ciemne] .wyspa-szklo {
   margin-top: 32px;
   padding: 24px 20px;
   border-radius: 16px;
-  background: var(--color-mieta);
+  background: var(--wyspa-zielona);
 }
 .woda-poziom {
   position: absolute;
   inset: 0;
-  background: var(--color-mieta-tekst);
+  background: var(--color-zielony-glebia);
+  transform: translateY(calc((0.9 - var(--objawy) * 0.15) * 100%));
   transition: transform 1100ms var(--ease-miekki);
 }
 .woda-wynik {
@@ -2908,11 +2911,9 @@ html[data-tlo-ciemne] .wyspa-szklo {
 .stopnie > li {
   margin-top: 0;
   padding: 20px;
+  border: 1px solid var(--color-linia-2);
   border-radius: 12px;
-  background: var(--color-mieta);
-}
-.stopnie > li:nth-child(2) {
-  background: var(--color-mieta-tekst);
+  background: var(--color-karta);
 }
 .stopnie > li:nth-child(3) {
   background: var(--color-zielony-ciemny);
@@ -2984,7 +2985,7 @@ html[data-tlo-ciemne] .wyspa-szklo {
 .sadza-pas {
   padding-block: 48px;
 }
-.sadza-pas + .sadza-pas:not(.sadza-wyspa, .sadza-mieta) {
+.sadza-pas + .sadza-pas:not(.sadza-wyspa, .sadza-linia) {
   padding-top: 0;
 }
 .sadza-wyspa {
@@ -2994,11 +2995,11 @@ html[data-tlo-ciemne] .wyspa-szklo {
   color: #fff;
 }
 .sadza-wyspa + .sadza-pas.sadza-rzeczy,
-.sadza-mieta + .sadza-pas.sadza-pas {
+.sadza-linia + .sadza-pas.sadza-pas {
   padding-top: 48px;
 }
-.sadza-mieta {
-  background: var(--color-mieta-tlo);
+.sadza-linia {
+  border-block: 1px solid var(--color-linia-2);
 }
 .sadza-kroki {
   display: grid;
@@ -3014,7 +3015,7 @@ html[data-tlo-ciemne] .wyspa-szklo {
   margin-top: 0;
 }
 .sadza-kroki span {
-  color: var(--color-mieta-tekst);
+  color: var(--color-na-zielonym);
   font-family: var(--font-display);
   font-size: 64px;
   font-weight: 800;
@@ -3031,11 +3032,11 @@ html[data-tlo-ciemne] .wyspa-szklo {
   .sadza-pas {
     padding-block: 96px;
   }
-  .sadza-pas + .sadza-pas:not(.sadza-wyspa, .sadza-mieta) {
+  .sadza-pas + .sadza-pas:not(.sadza-wyspa, .sadza-linia) {
     padding-top: 0;
   }
   .sadza-wyspa + .sadza-pas.sadza-rzeczy,
-  .sadza-mieta + .sadza-pas.sadza-pas {
+  .sadza-linia + .sadza-pas.sadza-pas {
     padding-top: 96px;
   }
   .sadza-wyspa {
@@ -3129,7 +3130,7 @@ html[data-tlo-ciemne] .wyspa-szklo {
   display: block;
   width: 100%;
   height: auto;
-  color: var(--color-zielony);
+  color: var(--color-zielony-ciemny);
 }
 .cyfry-404 > g {
   transform-box: fill-box;
@@ -3152,110 +3153,12 @@ html[data-tlo-ciemne] .wyspa-szklo {
   }
 }
 
-/* Podstrony miast: zbliżenie mapy na miasto i okolice. Na komputerze leży za tekstem po prawej,
-   na telefonie pod nim, a brzegi przechodzą w zieleń wyspy. */
-.okolice-ramka {
-  --stopnie: 4.2;
-  position: relative;
-  height: 330px;
-  container-type: inline-size;
-}
-/* Zanika sam teren, nazwy zostają czytelne. */
-.okolice-teren {
-  position: absolute;
-  inset: 0;
-  mask-image: linear-gradient(to bottom, transparent, #000 56px);
-}
-.okolice-mapa {
-  --d: calc(100cqw / var(--stopnie));
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-.okolice-obraz {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: calc(var(--d) * 6.4);
-  max-width: none;
-  height: auto;
-  translate: -50% -50%;
-}
-.okolice-punkt {
-  position: absolute;
-  width: 0;
-  height: 0;
-}
-.okolice-punkt::before {
-  content: "";
-  position: absolute;
-  top: -4px;
-  left: -4px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #fff;
-}
-.okolice-nazwa {
-  position: absolute;
-  top: 0;
-  translate: 0 -50%;
-  font-size: 14px;
-  white-space: nowrap;
-}
-.okolice-miasto {
-  z-index: 1;
-}
-.okolice-miasto::before {
-  top: -8px;
-  left: -8px;
-  width: 16px;
-  height: 16px;
-}
-.okolice-miasto .okolice-nazwa {
-  border-radius: 6px;
-  background: #fff;
-  padding: 2px 8px;
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--color-zielony-ciemny);
-}
-@media (min-width: 640px) {
-  .okolice-ramka {
-    --stopnie: 6;
-    height: 570px;
-  }
-  .okolice-nazwa {
-    font-size: 16px;
-  }
-}
-@media (min-width: 1024px) {
-  .okolice-ramka {
-    --stopnie: 4.6;
-    position: absolute;
-    inset: 0 0 0 auto;
-    width: min(52%, 1000px);
-    height: auto;
-  }
-  .okolice-teren {
-    mask-image: linear-gradient(to right, transparent, #000 34%);
-  }
-  .okolice-miasto .okolice-nazwa {
-    font-size: 22px;
-  }
-}
-@media (min-width: 1536px) {
-  .okolice-ramka {
-    --stopnie: 6;
-  }
-}
-
 /* Gliwice: radiostacja wyrasta z dolnej krawędzi wyspy, a z jej szczytu rozchodzą się fale. */
 .radiostacja {
   position: relative;
-  width: min(100%, 560px);
-  aspect-ratio: 640 / 780;
-  margin: clamp(56px, 13vw, 88px) auto 0;
+  width: min(100% - 40px, 400px);
+  aspect-ratio: 640 / 700;
+  margin: 72px auto 0;
 }
 .radiostacja svg {
   position: absolute;
@@ -3266,7 +3169,7 @@ html[data-tlo-ciemne] .wyspa-szklo {
   stroke: #fff;
 }
 .radiostacja-fale {
-  stroke: var(--color-zielony-na-czarnym);
+  stroke: var(--color-tlo);
   stroke-width: 1.5;
 }
 .radiostacja-fale circle {
@@ -3281,21 +3184,20 @@ html[data-tlo-ciemne] .wyspa-szklo {
   padding: 2px 8px;
   font-size: 14px;
   white-space: nowrap;
-  color: var(--color-mieta-tekst);
+  color: var(--color-na-zielonym);
 }
 .radiostacja-miasto {
   font-size: 16px;
   font-weight: 600;
   color: #fff;
 }
-.radiostacja[data-fale="czeka"] :is(.radiostacja-fale circle, .radiostacja-nazwa) {
-  opacity: 0;
-}
-.radiostacja[data-fale="graj"] .radiostacja-fale circle {
-  animation: radiostacja-fala 1100ms var(--ease-miekki) calc(var(--i) * 170ms) backwards;
-}
-.radiostacja[data-fale="graj"] .radiostacja-nazwa {
-  animation: radiostacja-nazwa 500ms ease-out calc(350ms + var(--i) * 170ms) backwards;
+@media (prefers-reduced-motion: no-preference) {
+  .radiostacja-fale circle {
+    animation: radiostacja-fala 1100ms var(--ease-miekki) calc(300ms + var(--i) * 170ms) backwards;
+  }
+  .radiostacja-nazwa {
+    animation: radiostacja-nazwa 500ms ease-out calc(650ms + var(--i) * 170ms) backwards;
+  }
 }
 @keyframes radiostacja-fala {
   from {
@@ -3431,5 +3333,287 @@ html[data-tlo-ciemne] .wyspa-szklo {
   .zgoda {
     animation: none;
     transition: none;
+  }
+}
+
+/* Treść, którą widać tylko po wyborze. Atrybuty opisuje lib/wybor.ts. */
+.tylko-wybrane:not([data-jest]) {
+  display: none;
+}
+
+/* Rozwijane wiersze na telefonie (Zwijane.tsx). Od 640 px i bez skryptów cała treść jest widoczna. */
+.zwijany-przycisk {
+  display: none;
+}
+.zwijana-tresc,
+.zwijana-tresc > div {
+  display: contents;
+}
+@media (max-width: 639px) and (scripting: enabled) {
+  .zwijane.zwijane {
+    display: block;
+  }
+  .zwijane.zwijane > * {
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  }
+  .zwijane.zwijane > :last-child {
+    border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  }
+  .zwijane .zwijany-tytul {
+    position: relative;
+    display: block;
+    min-height: 0;
+    margin: 0;
+    padding: 15px 40px 15px 0;
+    font-size: 18px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .zwijany-przycisk {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .zwijany-przycisk svg {
+    transition: transform 300ms var(--ease-miekki);
+  }
+  .zwijany-przycisk[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+  .zwijana-tresc {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 400ms var(--ease-miekki),
+      visibility 400ms;
+  }
+  .zwijana-tresc[data-jest] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+  .zwijana-tresc > div {
+    display: block;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .zwijana-tresc > div > * {
+    margin-top: 0;
+  }
+  .zwijana-tresc > div > :not(:last-child) {
+    margin-bottom: 8px;
+  }
+  .zwijana-tresc > div > :last-child {
+    margin-bottom: 20px;
+  }
+}
+
+/* Karty przesuwane palcem na telefonie. Kolejna karta wystaje, więc widać, że jest ich więcej. */
+@media (max-width: 639px) {
+  .tasma.tasma {
+    display: flex;
+    gap: 12px;
+    margin-inline: -20px;
+    padding-inline: 20px;
+    overflow-x: auto;
+    border: 0;
+    scroll-padding-inline: 20px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .tasma::-webkit-scrollbar {
+    display: none;
+  }
+  .tasma.tasma > * {
+    flex: 0 0 80%;
+    margin: 0;
+    padding: 18px;
+    border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+    border-radius: 12px;
+    scroll-snap-align: start;
+  }
+  .tasma.tasma.tasma-zdjecia > * {
+    flex-basis: 72%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  .tasma-zdjecia img {
+    aspect-ratio: 1;
+  }
+  .tasma.tasma.tasma-pary > * {
+    flex-basis: 90%;
+  }
+  .tasma-pary img {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+/* Pierwszy ekran ze zdjęciem u góry na telefonie. Zdjęcie przechodzi w tło, a tekst zaczyna się na jego dolnej krawędzi.
+   Wysokość zależy od ekranu, żeby czerwony przycisk zawsze był widoczny bez przewijania. */
+@media (max-width: 639px) {
+  .hero-foto.hero-foto {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-top: 0;
+  }
+  .hero-foto > * {
+    position: relative;
+    z-index: 1;
+  }
+  .hero-foto .hero-foto-obraz.hero-foto-obraz {
+    z-index: 0;
+    order: -1;
+    width: auto;
+    height: clamp(84px, calc(100svh - var(--pod-zdjeciem)), 300px);
+    aspect-ratio: auto;
+    margin: 0 0 -44px;
+    border-radius: 0;
+    mask-image: linear-gradient(#000 52%, transparent);
+  }
+  .hero-foto .hero-foto-obraz img {
+    height: 100%;
+    border-radius: 0;
+    aspect-ratio: auto;
+  }
+  .wrap.hero-foto .hero-foto-obraz.hero-foto-obraz {
+    width: calc(100% + 40px);
+    max-width: none;
+    margin-inline: -20px;
+  }
+  /* Na jasnym tle zdjęcie ma ostre krawędzie i stoi w ramce szerokości nagłówka. */
+  .hero-foto-jasne.hero-foto .hero-foto-obraz.hero-foto-obraz {
+    margin: 0 12px 4px;
+    border-radius: 16px;
+    mask-image: none;
+  }
+  .wrap.hero-foto-jasne.hero-foto .hero-foto-obraz.hero-foto-obraz {
+    width: calc(100% + 2 * var(--foto-bok, 8px));
+    margin-inline: calc(-1 * var(--foto-bok, 8px));
+  }
+}
+
+/* Strona główna na telefonie: zdjęcie pod całym pierwszym ekranem. */
+@media (max-width: 639px) {
+  .hero-glowny {
+    --obwodka: #fff;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin-inline: -8px;
+    padding: clamp(96px, calc(100svh - 584px), 330px) 20px 28px;
+    border-radius: 16px;
+    background: var(--color-czern);
+    color: #fff;
+  }
+  .hero-glowny-zdjecie {
+    position: absolute;
+    inset: min(0px, calc((100svh - 844px) * 0.35)) 0 auto;
+    z-index: -1;
+    height: max(560px, calc(100svh - 98px));
+  }
+  .hero-glowny-zdjecie img {
+    object-position: 50% 100%;
+  }
+  .hero-glowny-zdjecie::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgb(13 16 14 / 0) 16%, rgb(13 16 14 / 0.72) 44%, var(--color-czern) 88%);
+  }
+}
+
+/* Pierwszy ekran z rysunkiem na telefonie: rysunek stoi zaraz pod telefonem, a cytat dopiero pod nim. */
+@media (max-width: 639px) {
+  .hero-kolej.hero-kolej {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .hero-kolej .hero-rozpusc {
+    display: contents;
+  }
+  .hero-kolej > * {
+    flex: none;
+  }
+  .hero-kolej > .wrap > :not(.hero-rozpusc),
+  .hero-kolej > .wrap > .hero-rozpusc > :not(.hero-rozpusc),
+  .hero-kolej > .wrap > .hero-rozpusc > .hero-rozpusc > * {
+    margin-inline: 20px;
+  }
+  .hero-kolej .hero-opinia {
+    order: 9;
+    margin-top: 20px;
+    padding-bottom: 24px;
+  }
+}
+
+/* Wieża radiostacji kończy się na dolnej krawędzi rysunku, a kręgi nad nią zostają w całości. */
+@media (max-width: 639px) {
+  .hero-kolej > .radiostacja {
+    margin-top: 56px;
+    clip-path: inset(-80px -40px 0);
+  }
+}
+
+/* Najwęższe telefony: podpisy na rysunkach nie poszerzają strony. */
+@media (max-width: 359px) {
+  main {
+    overflow-x: clip;
+  }
+}
+
+/* Pasek postępu pod kartami przesuwanymi palcem. */
+.tasma-postep {
+  display: none;
+}
+@media (max-width: 639px) {
+  .tasma-postep {
+    display: block;
+    height: 3px;
+    margin-block: 20px 4px;
+    border-radius: 2px;
+    background: color-mix(in srgb, currentColor 18%, transparent);
+    overflow: hidden;
+  }
+  .tasma-postep > span {
+    display: block;
+    width: calc(100% / var(--ile));
+    height: 100%;
+    border-radius: inherit;
+    background: currentColor;
+    transform: translateX(calc(var(--postep, 0) * (var(--ile) - 1) * 100%));
+  }
+}
+
+/* Dwie jasne sekcje pod rząd rozdziela na telefonie linia w połowie odstępu. */
+@media (max-width: 639px) {
+  .jasna:has(+ .jasna) {
+    padding-bottom: 44px;
+  }
+  .jasna + .jasna {
+    position: relative;
+    padding-top: 44px;
+  }
+  .jasna + .jasna::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 20px;
+    left: 20px;
+    height: 1px;
+    background: var(--color-linia-2);
   }
 }

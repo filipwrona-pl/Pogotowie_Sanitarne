@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import niebo from "./niebo.webp";
-import { okna, type Kadr } from "./okna";
+import { okna, wybor, type Kadr } from "./okna";
 import s from "./style.module.css";
 
 // Budynek w skali: 1 m = 50 jednostek, ludzie mają 1,75 m.
@@ -57,7 +57,7 @@ function Czlowiek({ m, odwroc = false }: { m: number; odwroc?: boolean }) {
 function Zwykle({ a, b }: { a: number; b: number }) {
   return (
     <g>
-      <rect x={x(a)} y={y(b + 1.5)} width={1.5 * M} height={1.5 * M} fill="#e4e9e5" />
+      <rect x={x(a)} y={y(b + 1.5)} width={1.5 * M} height={1.5 * M} fill="#f0f1ec" />
       <path d={`M${x(a + 0.75)} ${y(b)}V${y(b + 1.5)}M${x(a + 0.86)} ${y(b + 0.65)}v-9`} />
       <path d={`M${x(a - 0.12)} ${y(b)}H${x(a + 1.62)}`} strokeWidth="4" />
     </g>
@@ -70,10 +70,10 @@ function rogi({ x: a, y: b, w, h }: Kadr) {
   return `M${l} ${g + r}V${g}H${l + r}M${p - r} ${g}H${p}V${g + r}M${p} ${d - r}V${d}H${p - r}M${l + r} ${d}H${l}V${d - r}`;
 }
 
-export function Budynek({ wybrane, wybierz }: { wybrane: string; wybierz: (id: string) => void }) {
+export function Budynek() {
   const okno = (id: string, dodatki?: ReactNode) => (
-    <g className={s.wybor} data-wybrane={wybrane === id || undefined} onClick={() => wybierz(id)}>
-      <path d={ksztalt(id)} fill="#c9d3cc" />
+    <g className={s.wybor} data-wybor={id} {...wybor.dla(id)}>
+      <path d={ksztalt(id)} fill="#d1d0c9" />
       <g className={s.czystaSzyba} clipPath={`url(#okno-${id})`}>
         <image href={niebo.src} x="-60" y="20" width="1420" height="800" preserveAspectRatio="xMidYMid slice" />
       </g>
@@ -98,19 +98,19 @@ export function Budynek({ wybrane, wybierz }: { wybrane: string; wybierz: (id: s
         {/* klatka schodowa */}
         <rect x={x(1.5)} y={y(12)} width={4 * M} height={12 * M} />
         <rect x={x(1.35)} y={y(12.25)} width={4.3 * M} height={0.25 * M} />
-        <rect x={x(2.95)} y={y(2.2)} width={1.1 * M} height={2.2 * M} fill="#e4e9e5" />
+        <rect x={x(2.95)} y={y(2.2)} width={1.1 * M} height={2.2 * M} fill="#f0f1ec" />
         <path d={`M${x(3.85)} ${y(1.05)}v-12`} strokeWidth="3" />
         {/* hala w przekroju */}
         <rect x={x(17.2)} y={y(5.05)} width={8 * M} height={5.05 * M} />
-        <rect x={x(20.4)} y={y(4.75)} width={4.5 * M} height={4.75 * M} fill="#d5eadc" stroke="none" />
+        <rect x={x(20.4)} y={y(4.75)} width={4.5 * M} height={4.75 * M} fill="#e9e8e0" stroke="none" />
         <path
           d={`M${x(20.4)} ${y(0)}V${y(4.75)}H${x(20.9)}V${y(5.3)}M${x(24.1)} ${y(5.3)}V${y(4.75)}H${x(24.9)}V${y(0)}`}
           fill="none"
         />
-        <rect x={x(20.95)} y={y(5.25)} width={3.1 * M} height={0.55 * M} fill="#d5eadc" stroke="none" />
+        <rect x={x(20.95)} y={y(5.25)} width={3.1 * M} height={0.55 * M} fill="#e9e8e0" stroke="none" />
         <path d={`M${x(17.05)} ${y(5.3)}H${x(20.9)}V${y(5.05)}H${x(17.05)}ZM${x(24.1)} ${y(5.3)}H${x(25.35)}V${y(5.05)}H${x(24.1)}Z`} />
         {/* wejście z daszkiem */}
-        <rect x={x(18.1)} y={y(2.2)} width={1.2 * M} height={2.2 * M} fill="#e4e9e5" />
+        <rect x={x(18.1)} y={y(2.2)} width={1.2 * M} height={2.2 * M} fill="#f0f1ec" />
         <path d={`M${x(18.7)} ${y(0)}V${y(2.2)}M${x(18.6)} ${y(1.05)}v-12M${x(18.8)} ${y(1.05)}v-12`} />
         <rect x={x(17.5)} y={y(2.75)} width={2.4 * M} height={0.22 * M} fill="#0d100e" />
         {/* zwykłe okna z klamkami */}
@@ -128,7 +128,7 @@ export function Budynek({ wybrane, wybierz }: { wybrane: string; wybierz: (id: s
       {/* krzewy pod fasadą */}
       <path
         d={`M${x(13.9)} ${ZIEMIA}q-10-26 14-32q4-22 28-16q14-20 34-4q22-12 32 8q24 0 20 24q8 10 2 20Z`}
-        fill="#00872f"
+        fill="#004d20"
         stroke="#0d100e"
         strokeWidth="2"
       />
@@ -140,7 +140,7 @@ export function Budynek({ wybrane, wybierz }: { wybrane: string; wybierz: (id: s
       <Czlowiek m={22.4} />
 
       {okna.map((o) => (
-        <g key={o.id} className={s.kadry} data-wybrane={wybrane === o.id || undefined}>
+        <g key={o.id} className={s.kadry} {...wybor.dla(o.id)}>
           {o.kadry.map((k) => (
             <g key={k.x + k.y} fill="none" strokeLinecap="square">
               <path d={rogi(k)} stroke="#fff" strokeWidth="9" />

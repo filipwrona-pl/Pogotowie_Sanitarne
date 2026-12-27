@@ -4,15 +4,15 @@ export const opiniaNaStart = opinia("Aneta", "Katowice");
 
 export const opinie: TrescOpinii = {
   naglowek: "Opinie po deratyzacji i dezynsekcji",
+  tlo: "jasne",
+  uklad: "obok",
   duza: opinia("Alicja", "Piotrków Trybunalski"),
   male: [opinia("Jola", "Bytom"), opinia("Agnieszka", "Jastrzębie-Zdrój")],
-  tlo: "jasne",
-  uklad: "karta",
 };
 
 export const wiecej: TrescUslugi = {
   naglowek: "Zwalczanie myszy i szczurów w domu, bloku i firmie",
-  tlo: "mieta",
+  tlo: "zielen",
   uklad: "wiersze",
   czesci: [
     [
@@ -33,15 +33,14 @@ export const wiecej: TrescUslugi = {
     ],
     [
       "Sprzątanie po gryzoniach",
-      "Odchody i gniazda trzeba zebrać, a miejsce zdezynfekować. Możemy zrobić to na strychu, w garażu i w piwnicy, a pogryzione rzeczy [wywieźć](/wywoz-odpadow).",
+      "Odchody i gniazda trzeba zebrać, a miejsce [zdezynfekować](/dezynfekcja). Możemy zrobić to na strychu, w garażu i w piwnicy, a pogryzione rzeczy [wywieźć](/wywoz-odpadow). W tej samej rozmowie zgłosisz też [zalaną piwnicę](/sprzatanie-po-zalaniu), mieszkanie [po zgonie](/sprzatanie-po-zgonie) i [po pożarze](/sprzatanie-po-pozarze), także ze szkodą [z ubezpieczenia](/sprzatanie-z-ubezpieczenia).",
     ],
   ],
 };
 
 export const miasta: TrescMiast = {
   naglowek: "Deratyzacja w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
-  tlo: "mieta",
-  uklad: "kolumny",
+  tlo: "jasne",
   teksty: [
     "Deratyzację robimy w domach, piwnicach i firmach, także w Tarnowskich Górach, Pyskowicach i Rudzie Śląskiej.",
     "Stąd jest opinia Anety z pierwszego ekranu. Przyjeżdżamy też do Mysłowic, Tychów i Siemianowic Śląskich.",

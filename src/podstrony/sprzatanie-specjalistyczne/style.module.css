@@ -34,7 +34,7 @@
   width: 18px;
   height: 18px;
   flex: none;
-  color: var(--color-zielony);
+  color: var(--color-zielony-ciemny);
   transition: transform 300ms var(--ease-miekki);
 }
 @media (hover: hover) {
@@ -146,8 +146,8 @@
     transform 200ms var(--ease-miekki);
 }
 .znak[aria-pressed="true"] .pole {
-  border-color: var(--color-zielony);
-  background: var(--color-zielony);
+  border-color: var(--color-zielony-ciemny);
+  background: var(--color-zielony-ciemny);
   color: #fff;
 }
 .znak[aria-pressed="true"] .pole svg {
@@ -168,19 +168,19 @@
   margin-bottom: 6px;
   padding: 18px 16px 20px;
   border-radius: 12px;
-  background: #1f6339;
+  background: var(--color-zielony-glebia);
 }
 .wybrany[data-miejsce="0"] {
   background: #fff;
   color: var(--color-zielony-ciemny);
 }
 .wybrany[data-miejsce="1"] {
-  background: var(--color-mieta-tekst);
+  background: var(--color-na-zielonym);
   color: var(--color-zielony-glebia);
 }
 .wybrany[data-miejsce="2"] {
-  background: #86cd9c;
-  color: var(--color-zielony-glebia);
+  background: var(--color-zielony-glebia);
+  color: #fff;
 }
 .slowo {
   font-weight: 600;
@@ -234,7 +234,7 @@
   border-bottom: 1px solid rgb(255 255 255 / 0.2);
 }
 .inny .opis {
-  color: var(--color-mieta-tekst);
+  color: var(--color-na-zielonym);
 }
 
 @media (hover: hover) {

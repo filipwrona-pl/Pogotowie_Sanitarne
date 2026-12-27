@@ -1,31 +1,15 @@
-import type { Metadata } from "next";
 import { artykuly } from "@/artykuly";
 import { Blog } from "@/components/Blog";
-import { Naglowek } from "@/components/Naglowek";
-import { PasekMobilny } from "@/components/PasekMobilny";
-import { Pojawianie } from "@/components/Pojawianie";
-import { Stopka } from "@/components/Stopka";
+import { Oprawa } from "@/components/Oprawa";
 import { pytaniaBlog } from "@/lib/dane";
+import { ADRES, pytaniaDane } from "@/lib/daneStrukturalne";
+import { metadaneStrony } from "@/lib/metadane";
 
-const ADRES = "https://pogotowiesanitarne.pl";
 const tytul = "Blog: poradnik po zgonie, zalaniu i pożarze";
 const opis =
   "Co zrobić po zgonie, zalaniu i pożarze i jak zgłosić szkodę z ubezpieczenia. Pomagamy w Gliwicach, Katowicach, Wrocławiu, Zakopanem i okolicach.";
 
-export const metadata: Metadata = {
-  title: tytul,
-  description: opis,
-  alternates: { canonical: "/blog" },
-  openGraph: {
-    type: "website",
-    locale: "pl_PL",
-    siteName: "Pogotowie Sanitarne",
-    url: "/blog",
-    title: tytul,
-    description: opis,
-    images: "/opengraph-image.jpg",
-  },
-};
+export const metadata = metadaneStrony("/blog", tytul, opis);
 
 const daneStrukturalne = {
   "@context": "https://schema.org",
@@ -47,31 +31,14 @@ const daneStrukturalne = {
         datePublished: a.data,
       })),
     },
-    {
-      "@type": "FAQPage",
-      mainEntity: pytaniaBlog.map((p) => ({
-        "@type": "Question",
-        name: p.pytanie,
-        acceptedAnswer: { "@type": "Answer", text: p.odpowiedz },
-      })),
-    },
+    pytaniaDane(pytaniaBlog),
   ],
 };
 
 export default function StronaBloga() {
   return (
-    <>
-      <Naglowek />
-      <main id="tresc">
-        <Blog />
-      </main>
-      <Stopka />
-      <PasekMobilny />
-      <Pojawianie />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(daneStrukturalne).replace(/</g, "\\u003c") }}
-      />
-    </>
+    <Oprawa sciezka="/blog" dane={daneStrukturalne}>
+      <Blog />
+    </Oprawa>
   );
 }

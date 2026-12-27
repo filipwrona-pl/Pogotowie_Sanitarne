@@ -1,49 +1,3 @@
-/* Pierwszy ekran: tekst w linii z resztą strony, zdjęcie do prawej krawędzi */
-.hero {
-  display: grid;
-  gap: 32px;
-  padding-bottom: 64px;
-}
-.heroTekst {
-  padding: 8px 20px 0;
-}
-.heroZdjecie {
-  width: calc(100% - 24px);
-  height: 380px;
-  margin-inline: 12px;
-  border-radius: 12px;
-  object-fit: cover;
-  object-position: 50% 28%;
-}
-@media (min-width: 768px) {
-  .heroTekst {
-    padding: 24px 32px 0;
-  }
-  .heroZdjecie {
-    width: calc(100% - 32px);
-    height: 560px;
-    margin-inline: 16px;
-  }
-}
-@media (min-width: 1024px) {
-  .hero {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-    gap: 48px;
-    padding: 14px 16px 112px 0;
-  }
-  .heroTekst {
-    align-self: center;
-    padding: 0 0 0 max(32px, calc((100vw - 1240px) / 2 + 32px));
-  }
-  .heroZdjecie {
-    width: 100%;
-    height: clamp(560px, calc(100svh - 140px), 820px);
-    margin: 0;
-    border-radius: 16px;
-    object-position: 50% 30%;
-  }
-}
-
 /* Rok w budynku */
 .wyspa {
   --obwodka: #fff;
@@ -88,33 +42,33 @@
 
 /* bryła */
 .ziemia { fill: var(--color-zielony-glebia); }
-.front { fill: #f4f7f2; }
-.bok { fill: #bfe3cb; }
-.cokol { fill: #8fb89c; }
-.cokolBok { fill: #6f9f7f; }
+.front { fill: #f7f6f1; }
+.bok { fill: #e6e5dd; }
+.cokol { fill: #abaaa3; }
+.cokolBok { fill: #8f8e87; }
 .okno { fill: #0b3a1e; }
 .polac { fill: var(--color-czern); }
 .dachowki { fill: none; stroke: #fff; stroke-opacity: 0.14; stroke-width: 1; }
 .wiatrownica { fill: #2c342f; }
-.komin { fill: #dfe9e1; }
-.kominBok { fill: #8fb89c; }
+.komin { fill: #e7e6df; }
+.kominBok { fill: #abaaa3; }
 .kominGora { fill: #0b3a1e; }
-.plyta { fill: #dfe9e1; }
-.balustrada { fill: #d3e6d9; stroke: #6f9f7f; }
-.balustradaBok { fill: #8fb89c; stroke: #6f9f7f; }
+.plyta { fill: #e7e6df; }
+.balustrada { fill: #e1e0d9; stroke: #8f8e87; }
+.balustradaBok { fill: #abaaa3; stroke: #8f8e87; }
 .bialy { fill: #fff; }
-.sopel { fill: #fff; stroke: #6f9f7f; stroke-width: 1.2; stroke-linejoin: round; }
-.cien { fill: #cfe3d5; }
-.sciezka { fill: #6f9f7f; }
+.sopel { fill: #fff; stroke: #8f8e87; stroke-width: 1.2; stroke-linejoin: round; }
+.cien { fill: #dddcd5; }
+.sciezka { fill: #8f8e87; }
 
 .szyby {
-  fill: #93a89a;
-  stroke: #f4f7f2;
+  fill: #a2a19a;
+  stroke: #f7f6f1;
   transition: fill 400ms var(--ease-miekki);
 }
 .rynna {
   fill: none;
-  stroke: #6f8a79;
+  stroke: #82817a;
   stroke-width: 5;
   stroke-linejoin: round;
   transition: stroke 400ms var(--ease-miekki);
@@ -122,26 +76,26 @@
 .rynnaPozioma { stroke-width: 7; stroke-linecap: round; }
 .napis {
   fill: none;
-  stroke: var(--color-zielony);
+  stroke: var(--color-zielony-ciemny);
   stroke-width: 0.34;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 .gniazdo {
   fill: none;
-  stroke: #bfe3cb;
+  stroke: #e6e5dd;
   stroke-width: 2;
   stroke-linecap: round;
   transition: stroke 400ms var(--ease-miekki);
 }
 .ptak { fill: #fff; stroke: #0b3a1e; stroke-width: 0.8; }
-.ptakSkrzydlo { fill: #8fb89c; }
+.ptakSkrzydlo { fill: #abaaa3; }
 .ptakNogi { stroke: #fff; stroke-width: 1.4; }
-.siatka { fill: none; stroke: var(--color-zielony); stroke-width: 1.2; }
-.pien { fill: none; stroke: #8fb89c; stroke-linecap: round; }
-.korona { fill: var(--color-zielony); }
+.siatka { fill: none; stroke: var(--color-zielony-ciemny); stroke-width: 1.2; }
+.pien { fill: none; stroke: #abaaa3; stroke-linecap: round; }
+.korona { fill: var(--color-zielony-ciemny); }
 .liscie,
-.lisciRynna { fill: #3dcb6e; }
+.lisciRynna { fill: #fafaf7; }
 
 /* warstwy pór roku: domyślnie schowane, miesiące włączają je niżej */
 .sniegZiemia,
@@ -159,30 +113,30 @@
 }
 .linka { fill: none; stroke: #fff; stroke-width: 1.4; }
 
-.scena:is([data-mies="12"], [data-mies="1"], [data-mies="2"]) :is(.sniegZiemia, .sniegDach),
-.scena[data-mies="3"] .sniegPlaty,
-.scena:is([data-mies="1"], [data-mies="2"], [data-mies="3"]) .sople,
-.scena:is([data-mies="10"], [data-mies="11"]) :is(.lisciRynna, .liscieZiemia),
-.scena:is([data-mies="4"], [data-mies="5"], [data-mies="6"], [data-mies="7"], [data-mies="8"], [data-mies="9"], [data-mies="10"]) .lisciePierwsze,
-.scena:is([data-mies="5"], [data-mies="6"], [data-mies="7"], [data-mies="8"], [data-mies="9"], [data-mies="10"]) .liscieReszta,
-.scena:is([data-mies="5"], [data-mies="6"], [data-mies="7"], [data-mies="8"], [data-mies="9"]) .korona,
-.scena:is([data-mies="3"], [data-mies="4"], [data-mies="5"], [data-mies="6"], [data-mies="7"], [data-mies="8"], [data-mies="9"]) .ptaki,
-.scena:is([data-mies="10"], [data-mies="11"], [data-mies="12"], [data-mies="1"], [data-mies="2"]) .siatka,
-.scena:is([data-mies="12"], [data-mies="1"], [data-mies="2"], [data-mies="3"]) .zSniegiem,
-.scena:is([data-mies="3"], [data-mies="4"], [data-mies="11"], [data-mies="12"]) .zRynnami,
-.scena:is([data-mies="4"], [data-mies="5"], [data-mies="6"], [data-mies="7"], [data-mies="8"], [data-mies="9"], [data-mies="10"]) .zOknami,
+:is([data-stan="12"], [data-stan="1"], [data-stan="2"]) .scena :is(.sniegZiemia, .sniegDach),
+[data-stan="3"] .scena .sniegPlaty,
+:is([data-stan="1"], [data-stan="2"], [data-stan="3"]) .scena .sople,
+:is([data-stan="10"], [data-stan="11"]) .scena :is(.lisciRynna, .liscieZiemia),
+:is([data-stan="4"], [data-stan="5"], [data-stan="6"], [data-stan="7"], [data-stan="8"], [data-stan="9"], [data-stan="10"]) .scena .lisciePierwsze,
+:is([data-stan="5"], [data-stan="6"], [data-stan="7"], [data-stan="8"], [data-stan="9"], [data-stan="10"]) .scena .liscieReszta,
+:is([data-stan="5"], [data-stan="6"], [data-stan="7"], [data-stan="8"], [data-stan="9"]) .scena .korona,
+:is([data-stan="3"], [data-stan="4"], [data-stan="5"], [data-stan="6"], [data-stan="7"], [data-stan="8"], [data-stan="9"]) .scena .ptaki,
+:is([data-stan="10"], [data-stan="11"], [data-stan="12"], [data-stan="1"], [data-stan="2"]) .scena .siatka,
+:is([data-stan="12"], [data-stan="1"], [data-stan="2"], [data-stan="3"]) .scena .zSniegiem,
+:is([data-stan="3"], [data-stan="4"], [data-stan="11"], [data-stan="12"]) .scena .zRynnami,
+:is([data-stan="4"], [data-stan="5"], [data-stan="6"], [data-stan="7"], [data-stan="8"], [data-stan="9"], [data-stan="10"]) .scena .zOknami,
 .scena .zGniazdami,
 .scena .zNapisem {
   opacity: 1;
 }
-.scena:is([data-mies="3"], [data-mies="4"], [data-mies="11"], [data-mies="12"]) .rynna {
-  stroke: #3dcb6e;
+:is([data-stan="3"], [data-stan="4"], [data-stan="11"], [data-stan="12"]) .scena .rynna {
+  stroke: #fafaf7;
 }
-.scena:is([data-mies="4"], [data-mies="5"], [data-mies="6"], [data-mies="7"], [data-mies="8"], [data-mies="9"], [data-mies="10"]) .szyby {
-  fill: #3dcb6e;
+:is([data-stan="4"], [data-stan="5"], [data-stan="6"], [data-stan="7"], [data-stan="8"], [data-stan="9"], [data-stan="10"]) .scena .szyby {
+  fill: #fafaf7;
 }
-.scena:is([data-mies="10"], [data-mies="11"], [data-mies="12"], [data-mies="1"], [data-mies="2"]) .gniazdo {
-  stroke: #3dcb6e;
+:is([data-stan="10"], [data-stan="11"], [data-stan="12"], [data-stan="1"], [data-stan="2"]) .scena .gniazdo {
+  stroke: #fafaf7;
 }
 
 /* podpisy na końcach linii */
@@ -195,7 +149,7 @@
   opacity: 0;
   transition: opacity 400ms var(--ease-miekki);
 }
-.podpis[data-widac] { opacity: 1; }
+.podpis[data-jest] { opacity: 1; }
 .pSnieg { left: 75.1%; bottom: 87%; transform: translateX(-50%); }
 .pRynny { left: 12.4%; bottom: 82%; transform: translateX(-50%); }
 .pGniazda { left: 89.5%; bottom: 71%; transform: translateX(-50%); }
@@ -216,9 +170,9 @@
   text-align: center;
   font-size: 14px;
   line-height: 1.5;
-  color: var(--color-mieta-tekst);
+  color: var(--color-na-zielonym);
 }
-.skala [data-wybrany] { color: #fff; font-weight: 600; }
+.skala [data-jest] { color: #fff; font-weight: 600; }
 .suwak input {
   position: absolute;
   inset: 0 auto auto calc(100% / 24 - var(--uchwyt) / 2);
@@ -283,21 +237,21 @@
   text-align: right;
   font-weight: 600;
   line-height: 1.25;
-  color: var(--color-mieta-tekst);
+  color: var(--color-na-zielonym);
 }
 .opis {
   grid-column: 1 / -1;
   min-height: 3em;
   line-height: 1.5;
-  color: var(--color-mieta-tekst);
+  color: var(--color-na-zielonym);
 }
-.terminy h3 { color: var(--color-mieta-tekst); transition: color 300ms var(--ease-miekki); }
-.terminy [data-teraz] h3 { color: #fff; }
-.terminy [data-teraz] .kiedy { color: #3dcb6e; }
+.terminy h3 { color: var(--color-na-zielonym); transition: color 300ms var(--ease-miekki); }
+.terminy li[data-jest] h3 { color: #fff; }
+.terminy li[data-jest] .kiedy { color: #fafaf7; }
 
 @media (min-width: 768px) {
   .rok { padding-block: 64px; }
-  .miesiac { font-size: 88px; line-height: 1.1; }
+  .miesiac { font-size: 64px; line-height: 1.1; }
   .podpis { font-size: 16px; }
   .scena { margin-inline: 0; }
   .kiedy { max-width: none; }
@@ -305,15 +259,23 @@
 }
 @media (min-width: 1024px) {
   .rok {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
-    column-gap: 56px;
-    row-gap: 28px;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: 40px 56px;
+    padding-block: 32px 72px;
   }
-  .rysunek { display: flex; flex-direction: column; justify-content: space-between; grid-area: 1 / 1 / 3 / 2; }
-  .miesiac { font-size: 96px; }
-  .scena { margin-top: -28px; }
-  .opis { min-height: 3em; }
+  .rokNaglowek { align-self: center; }
+  .rysunek { align-self: end; }
+  .scena { margin-top: -20px; }
+  .kiedyZlecic { grid-column: 1 / -1; }
+  .terminy {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .terminy li { display: block; }
+  .terminy h3 { min-height: 3.4em; font-size: 18px; }
+  .kiedy { text-align: left; }
+  .opis { margin-top: 8px; }
 }
 
 /* lista budynków */
@@ -358,7 +320,7 @@
   text-underline-offset: 0.14em;
 }
 @media (hover: hover) {
-  .mail:hover { color: var(--color-zielony); }
+  .mail:hover { color: var(--color-zielony-ciemny); }
 }
 @media (min-width: 768px) {
   .mail { font-size: 44px; }
@@ -366,7 +328,7 @@
 @media (min-width: 1024px) {
   .tabela { margin-top: 56px; }
   .zapytanie { margin-top: 48px; }
-  .mail { font-size: clamp(72px, 6.3vw, 86px); line-height: 1.1; letter-spacing: -0.035em; }
+  .mail { font-size: 56px; }
 }
 @media (max-width: 1023px) {
   .tabela thead { display: none; }
@@ -396,7 +358,6 @@
 .komunalne {
   display: grid;
   gap: 32px;
-  padding-bottom: 64px;
 }
 .komunalneZdjecie {
   width: 100%;
@@ -419,7 +380,6 @@
     grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
     gap: 80px;
     align-items: center;
-    padding-bottom: 112px;
   }
   .komunalneZdjecie { height: auto; aspect-ratio: 848 / 1190; object-position: 50% 100%; }
 }

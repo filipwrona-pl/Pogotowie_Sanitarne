@@ -1,4 +1,4 @@
-import { Raz } from "./Rura";
+import { Raz } from "./Raz";
 import s from "./style.module.css";
 
 const ZIEMIA = 300;

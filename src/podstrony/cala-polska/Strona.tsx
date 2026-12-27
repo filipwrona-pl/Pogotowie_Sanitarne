@@ -1,14 +1,15 @@
-import Image from "next/image";
+import Image from "@/components/Zdjecie";
+import { KontaktHero } from "@/components/KontaktHero";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { firma } from "@/lib/dane";
 import { bezSierot } from "@/lib/tekst";
 import bus from "@/zdjecia/auto-bus-firmowy.jpg";
-import { KontaktHero, Okruszki, PytaniaPodstrony } from "../Czesci";
-import { MiastaGrupy, OpinieGrupy, WiecejOUsludze } from "../CzesciGrup";
+import { Okruszki, PytaniaPodstrony } from "../Czesci";
+import { Cytat, MiastaGrupy, WiecejOUsludze } from "../CzesciGrup";
 import { calaPolska as p } from "./dane";
 import { MapaOpinii } from "./MapaOpinii";
 import { miejsca } from "./miejsca";
-import { miasta, opinie, wiecej } from "./tresc";
+import { cytat, miasta, wiecej } from "./tresc";
 import s from "./style.module.css";
 
 const rozmowa = [
@@ -37,7 +38,7 @@ export function CalaPolska() {
         <MapaOpinii
           miejsca={miejsca}
           zrodlo={
-            <p className="mt-8 border-t border-white/20 pt-4 text-[14px] text-mieta-tekst">
+            <p className="mt-8 border-t border-white/20 pt-4 text-[14px] text-na-zielonym">
               Opinie wystawili klienci na Fixly, przepisujemy je bez poprawek.{" "}
               <a
                 href={firma.fixlyUrl}
@@ -50,21 +51,21 @@ export function CalaPolska() {
             </p>
           }
         >
-          <Okruszki nazwa={p.nazwa} className="text-mieta-tekst [&_a]:text-white" />
+          <Okruszki nazwa={p.nazwa} className="text-na-zielonym [&_a]:text-white" />
           <h1
             id="h1"
-            className="mt-1 text-[36px] leading-[1.06] sm:mt-4 sm:text-[52px] lg:text-[44px] xl:text-[64px] xl:leading-[1.03]"
+            className="mt-1 text-[clamp(36px,10.3vw,46px)] leading-[1.06] sm:mt-4 sm:text-[52px] lg:text-[44px] xl:text-[64px] xl:leading-[1.03]"
           >
             {bezSierot(p.h1)}
           </h1>
-          <p className="mt-4 max-w-[480px] text-lg text-mieta-tekst sm:mt-6">
+          <p className="mt-4 max-w-[480px] sm:text-lg text-na-zielonym sm:mt-6">
             {bezSierot("Podaj miejscowość, ustalimy termin. Na mapie są miasta, z których klienci wystawili nam opinie.")}
           </p>
           <KontaktHero ciemne className="mt-5 sm:mt-8" />
         </MapaOpinii>
       </section>
 
-      <section aria-labelledby="rozmowa-h2" className="py-14 sm:py-20 lg:py-28">
+      <section aria-labelledby="rozmowa-h2" className="jasna py-11 sm:py-20 lg:py-28">
         <div className="wrap">
           <h2 id="rozmowa-h2" className="naglowek-sekcji max-w-[900px]">
             {bezSierot("Mieszkasz daleko? Wystarczy telefon")}
@@ -89,10 +90,10 @@ export function CalaPolska() {
         </div>
       </section>
 
-      <OpinieGrupy {...opinie} className="pb-3 sm:pb-4" />
+      <WiecejOUsludze {...wiecej} className="pb-3 sm:pb-4" />
 
       <section aria-labelledby="kraj-h2" className="px-3 sm:px-4">
-        <div className="rounded-2xl bg-czern py-14 text-white [--obwodka:#fff] sm:py-20 lg:py-24">
+        <div className="rounded-2xl bg-czern py-11 text-white [--obwodka:#fff] sm:py-20 lg:py-24">
           <div className="wrap">
             <h2 id="kraj-h2" className="naglowek-sekcji max-w-[900px]">
               Przyjmujemy zlecenia z&nbsp;16 województw
@@ -102,9 +103,9 @@ export function CalaPolska() {
         </div>
       </section>
 
-      <section aria-labelledby="sprawy-h2" className="py-14 sm:py-20 lg:py-28">
+      <section aria-labelledby="sprawy-h2" className="jasna py-11 sm:py-20 lg:py-28">
         <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
-          <div className={s.sprawy}>
+          <div className="linki-tekst">
             <h2 id="sprawy-h2" className="naglowek-sekcji">
               {bezSierot("Z czym przyjedziemy do każdego województwa")}
             </h2>
@@ -118,13 +119,14 @@ export function CalaPolska() {
                 "Przy mniejszych zleceniach, takich jak [dezynsekcja](/dezynsekcja), [deratyzacja](/deratyzacja) czy [wywóz odpadów](/wywoz-odpadow), zadzwoń i zapytaj o swoją okolicę. Od razu powiemy, czy przyjedziemy.",
               )}
             </p>
+            <Cytat o={cytat} className="mt-8 max-w-[600px]" />
           </div>
           <div className="zdjecie-zoom relative overflow-hidden rounded-xl max-lg:aspect-[4/3] lg:min-h-[460px]">
             <Image
               src={bus}
               alt="Bus Pogotowia Sanitarnego z numerem telefonu na boku"
               fill
-              sizes="(min-width: 1280px) 463px, (min-width: 1024px) 38vw, 100vw"
+              sizes="(min-width: 1280px) 574px, (min-width: 1024px) 51vw, (min-width: 768px) 94vw, 95vw"
               placeholder="blur"
               className="object-cover object-[60%_65%]"
             />
@@ -132,10 +134,9 @@ export function CalaPolska() {
         </div>
       </section>
 
-      <WiecejOUsludze {...wiecej} />
       <MiastaGrupy {...miasta} />
 
-      <PytaniaPodstrony p={p} />
+      <PytaniaPodstrony p={p} linia={false} />
     </>
   );
 }

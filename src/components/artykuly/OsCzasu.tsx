@@ -1,7 +1,8 @@
-import Image from "next/image";
+import Image from "@/components/Zdjecie";
 import type { Artykul } from "@/artykuly/typy";
 import { bezSierot } from "@/lib/tekst";
-import { Bloki, Okruszki, Podpis, Telefon, Tytul, zeZnacznikami } from "./Czesci";
+import { KontaktHero } from "../KontaktHero";
+import { Bloki, Okruszki, Podpis, Tytul, zeZnacznikami } from "./Czesci";
 
 // Spokojny układ według czasu: po lewej moment, po prawej to, co wtedy zrobić.
 export function OsCzasu({ a }: { a: Artykul }) {
@@ -16,7 +17,7 @@ export function OsCzasu({ a }: { a: Artykul }) {
           <Podpis a={a} className="text-tekst-2 max-lg:hidden" />
           <div>
             <p className="os-wstep max-w-[600px] text-lg leading-relaxed text-tekst-2 sm:text-[22px]">{zeZnacznikami(a.skrot)}</p>
-            <Telefon a={a} className="mt-7" />
+            <KontaktHero sprawa={a.podTelefonem} className="mt-7" />
             <Podpis a={a} className="mt-5 text-tekst-2 lg:hidden" />
           </div>
         </div>
@@ -35,7 +36,7 @@ export function OsCzasu({ a }: { a: Artykul }) {
         <div className="rounded-2xl bg-zielony-ciemny py-10 text-white sm:py-16 lg:py-20">
           <div className="wrap grid gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-20">
             <div>
-              <p className="os-kiedy text-mieta-tekst">{pierwszy.kiedy}</p>
+              <p className="os-kiedy text-na-zielonym">{pierwszy.kiedy}</p>
               <a href="tel:112" aria-label="Zadzwoń pod 112" className="os-112 liczby">
                 112
               </a>
@@ -54,7 +55,7 @@ export function OsCzasu({ a }: { a: Artykul }) {
           return (
             <section key={r.id} aria-labelledby={r.id} className="os-rozdzial">
               <div>
-                <p className="os-kiedy text-zielony lg:sticky lg:top-28">{bezSierot(r.kiedy ?? "")}</p>
+                <p className="os-kiedy text-zielony-ciemny lg:sticky lg:top-28">{bezSierot(r.kiedy ?? "")}</p>
               </div>
               <div className="blog-tresc max-w-[600px]">
                 <Tytul r={r} />

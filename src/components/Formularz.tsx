@@ -4,7 +4,7 @@ import { useRef, useState, type InputHTMLAttributes, type ReactNode } from "reac
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
 import { firma, miasta, sytuacje } from "@/lib/dane";
-import { pelnyNumer } from "@/lib/telefon";
+import { pelnyEmail, pelnyNumer } from "@/lib/telefon";
 import { zapamietajZgloszenie } from "@/lib/zgloszenie";
 import { zdarzenie } from "@/lib/zgoda";
 
@@ -48,7 +48,7 @@ function bladPola(pole: Pole, d: Dane): string {
     case "telefon":
       return !pelnyNumer(w) ? "Wpisz cały numer telefonu, 9 cyfr." : "";
     case "email":
-      return w && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(w) ? "Sprawdź adres, na przykład jan@poczta.pl." : "";
+      return w && !pelnyEmail(w) ? "Sprawdź adres, na przykład jan@poczta.pl." : "";
     default:
       return "";
   }
@@ -190,8 +190,8 @@ const wybor =
   "flex items-center justify-between gap-3 rounded-lg border text-left font-semibold transition-[background-color,border-color,transform] duration-500 ease-[var(--ease-miekki)] active:scale-[0.98]";
 const wyborStan = (wybrany: boolean) =>
   wybrany
-    ? "border-zielony bg-mieta text-zielony-ciemny"
-    : "border-linia-2 bg-tlo hover:border-zielony hover:bg-mieta-tlo";
+    ? "border-zielony-ciemny bg-zielony-ciemny text-white"
+    : "border-linia-2 bg-tlo hover:border-zielony-ciemny hover:bg-karta";
 
 // Formularz w trzech krokach: co się stało, gdzie, do kogo oddzwonić.
 // Poziom nagłówka karty: h2 tam, gdzie nad formularzem nie ma nagłówka sekcji.
@@ -343,7 +343,7 @@ export function Formularz({
   const wysylanie = stan === "wysylanie";
 
   return (
-    <div data-bez-pojaw className="@container rounded-2xl bg-zielony p-2 text-czern">
+    <div data-bez-pojaw className="@container rounded-2xl bg-zielony-ciemny p-2 text-czern">
       <div className="px-3 pt-2.5 pb-3 text-white sm:px-6 sm:pt-4 sm:pb-5">
         <Naglowek className="font-display text-[min(18px,5.85cqw)] leading-tight font-extrabold tracking-normal sm:text-[22px]">
           Zostaw zgłoszenie, oddzwonimy
@@ -366,7 +366,7 @@ export function Formularz({
             {[1, 2, 3].map((n) => (
               <span key={n} className="h-1 overflow-hidden rounded-full bg-tlo-2">
                 <span
-                  className={`block h-full origin-left rounded-full bg-zielony transition-transform duration-700 ease-[var(--ease-miekki)] motion-reduce:transition-none ${
+                  className={`block h-full origin-left rounded-full bg-zielony-ciemny transition-transform duration-700 ease-[var(--ease-miekki)] motion-reduce:transition-none ${
                     n <= numerKroku(krok) ? "scale-x-100" : "scale-x-0"
                   }`}
                 />
@@ -398,7 +398,7 @@ export function Formularz({
                   ) : (
                     <ArrowRight
                       aria-hidden="true"
-                      className="size-[18px] shrink-0 text-tekst-3 max-sm:hidden transition-[transform,color] duration-300 ease-[var(--ease-miekki)] group-hover:translate-x-0.5 group-hover:text-zielony"
+                      className="size-[18px] shrink-0 text-tekst-3 max-sm:hidden transition-[transform,color] duration-300 ease-[var(--ease-miekki)] group-hover:translate-x-0.5 group-hover:text-zielony-ciemny"
                     />
                   )}
                 </button>

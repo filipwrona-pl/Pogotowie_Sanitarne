@@ -1,8 +1,11 @@
-import Image from "next/image";
+import { JednoOtwarte } from "@/components/klient/JednoOtwarte";
+import { Zwijany } from "@/components/Zwijane";
+import Image from "@/components/Zdjecie";
+import { KontaktHero } from "@/components/KontaktHero";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import pickup from "@/zdjecia/auto-firmowe-pickup.jpg";
-import { KontaktHero, Okruszki, PytaniaPodstrony } from "../Czesci";
+import { Okruszki, PytaniaPodstrony } from "../Czesci";
 import { MiastaGrupy, OpiniaHero, OpinieGrupy, WiecejOUsludze } from "../CzesciGrup";
 import { Atlas } from "./Atlas";
 import { owady } from "./gatunki";
@@ -34,14 +37,14 @@ const pokoje = [
 export function Dezynsekcja() {
   return (
     <>
-      <section aria-labelledby="h1" data-bez-pojaw className="wrap pt-6 pb-14 lg:pt-10 lg:pb-20">
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12">
-          <div>
+      <section aria-labelledby="h1" data-bez-pojaw className="wrap pt-2 pb-11 sm:pt-6 sm:pb-14 lg:pt-10 lg:pb-20">
+        <div className="hero-kolej grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12">
+          <div className="hero-rozpusc">
             <Okruszki slug="dezynsekcja" nazwa={p.nazwa} />
-            <h1 id="h1" className="mt-3 text-[36px] leading-[1.04] sm:text-[52px] lg:text-[44px] xl:text-[64px]">
+            <h1 id="h1" className="mt-3 text-[clamp(36px,10.3vw,46px)] leading-[1.04] sm:text-[52px] lg:text-[44px] xl:text-[64px]">
               {bezSierot(p.h1)}
             </h1>
-            <p className="mt-4 max-w-[520px] text-lg text-tekst-2 sm:mt-6">
+            <p className="mt-4 max-w-[520px] sm:text-lg text-tekst-2 sm:mt-6">
               {bezSierot("Dezynsekcja to zwalczanie owadów. Usuwamy pluskwy, prusaki, karaluchy, pchły, rybiki i mrówki.")}
             </p>
             <KontaktHero className="mt-6 sm:mt-8" />
@@ -49,7 +52,7 @@ export function Dezynsekcja() {
           </div>
 
           <figure className={s.okaz}>
-            <Image src={owady[0].duzy} alt={owady[0].alt} priority className={s.okazRysunek} />
+            <Image src={owady[0].duzy} alt={owady[0].alt} preload className={s.okazRysunek} />
             <figcaption className={s.okazOpis}>
               <Podzialka owad={owady[0]} dlugosc={40} />
               <p className="max-w-[220px] leading-snug">
@@ -60,10 +63,10 @@ export function Dezynsekcja() {
         </div>
       </section>
 
-      <section aria-labelledby="atlas-h2" className="wrap pt-6 pb-20 lg:pb-28">
+      <section aria-labelledby="atlas-h2" className="jasna wrap pt-6 pb-20 lg:pb-28">
         <div className="mb-8 lg:mb-10 lg:flex lg:items-end lg:justify-between lg:gap-12">
           <h2 id="atlas-h2" className="naglowek-sekcji">
-            Kogo widzisz?
+            Jakiego owada widzisz w&nbsp;domu?
           </h2>
           <p className="mt-3 max-w-[440px] text-lg text-tekst-2 lg:mt-0">
             {bezSierot("Wybierz owada najbardziej podobnego do Twojego. Jeśli żaden nie pasuje, opisz go nam przez telefon.")}
@@ -72,19 +75,22 @@ export function Dezynsekcja() {
         <Atlas />
       </section>
 
-      <section aria-labelledby="przygotuj-h2" className="wrap pb-20 lg:pb-28">
+      <WiecejOUsludze {...wiecej} />
+
+      <section aria-labelledby="przygotuj-h2" className="jasna wrap py-11 sm:py-20 lg:py-28">
         <h2 id="przygotuj-h2" className="naglowek-sekcji max-w-[820px]">
           Jak przygotować mieszkanie do dezynsekcji
         </h2>
-        <div className="mt-8 border-linia-2 border-b lg:mt-12">
-          {pokoje.map((o) => (
+        <JednoOtwarte start="0" className="zwijane mt-8 border-linia-2 border-b lg:mt-12">
+          {pokoje.map((o, i) => (
             <div key={o.nazwa} className="grid gap-x-12 gap-y-2 border-t border-linia-2 py-6 lg:grid-cols-[260px_minmax(0,1.5fr)_minmax(0,1fr)] lg:py-8">
-              <h3 className="text-[22px] leading-tight text-zielony-ciemny lg:text-[28px]">{o.nazwa}</h3>
-              <p className="lg:text-lg">{bezSierot(o.zrob)}</p>
-              <p className="font-semibold lg:text-lg">{bezSierot(o.zostaw)}</p>
+              <Zwijany nr={i} tytul={o.nazwa} className="text-[22px] leading-tight text-zielony-ciemny lg:text-[28px]">
+                <p className="lg:text-lg">{bezSierot(o.zrob)}</p>
+                <p className="font-semibold lg:text-lg">{bezSierot(o.zostaw)}</p>
+              </Zwijany>
             </div>
           ))}
-        </div>
+        </JednoOtwarte>
         <p className="mt-6 max-w-[760px] text-lg text-tekst-2">
           {bezSierot(
             "Resztę podamy przez telefon, bo przygotowanie zależy od owada i metody. Powiedz też, czy w domu są małe dzieci, kobieta w ciąży, ktoś z astmą albo zwierzęta, także rybki.",
@@ -93,7 +99,7 @@ export function Dezynsekcja() {
       </section>
 
       <section aria-labelledby="sasiedzi-h2" className="px-3 sm:px-4">
-        <div className="overflow-hidden rounded-2xl bg-mieta-tlo pt-14 sm:pt-20">
+        <div className="overflow-hidden">
           <div className="wrap">
             <div className="mx-auto max-w-[760px] lg:text-center">
               <h2 id="sasiedzi-h2" className="naglowek-sekcji">
@@ -112,20 +118,20 @@ export function Dezynsekcja() {
 
       <OpinieGrupy {...opinie} className="pt-3 sm:pt-4" />
 
-      <section aria-labelledby="monitoring-h2" className="wrap py-20 lg:py-28">
+      <section aria-labelledby="monitoring-h2" className="jasna wrap py-20 lg:py-28">
         <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:gap-10 lg:gap-16">
           <Image
             src={pickup}
             alt="Oznakowany pickup Pogotowia Sanitarnego w jasnej hali"
             placeholder="blur"
-            sizes="(min-width: 1280px) 530px, (min-width: 768px) 44vw, 92vw"
+            sizes="(min-width: 1280px) 595px, (min-width: 1024px) 48vw, (min-width: 768px) 49vw, 95vw"
             className="aspect-[5/4] w-full rounded-xl object-cover object-[50%_72%] md:aspect-[4/5]"
           />
           <div>
             <h2 id="monitoring-h2" className="naglowek-sekcji">
               Kontrola i&nbsp;monitoring owadów po zabiegu
             </h2>
-            <div className={`mt-6 space-y-4 text-lg ${s.linki}`}>
+            <div className={`mt-6 space-y-4 text-lg linki-tekst`}>
               <p>
                 {bezSierot(
                   "Możemy wrócić i sprawdzić, czy owady się nie pojawiły. Mieszkania, pomieszczenia gospodarcze i całe budynki obejmujemy też stałym monitoringiem, żeby zauważyć je wcześnie.",
@@ -146,11 +152,9 @@ export function Dezynsekcja() {
         </div>
       </section>
 
-      <WiecejOUsludze {...wiecej} />
-
       <MiastaGrupy {...miasta} />
 
-      <PytaniaPodstrony p={p} />
+      <PytaniaPodstrony p={p} linia={false} />
     </>
   );
 }

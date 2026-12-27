@@ -1,7 +1,8 @@
-"use client";
-
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import type { CSSProperties } from "react";
+import { Wejscie } from "@/components/klient/Wejscie";
+import { Wybor } from "@/components/klient/Wybor";
 import { bezSierot } from "@/lib/tekst";
+import { naStart } from "@/lib/wybor";
 import s from "./style.module.css";
 import { zrodla } from "./zrodla";
 
@@ -56,63 +57,25 @@ const RURY = "M308 170V735H360M316 170V735M308 735V748H860M316 735H364V720M380 7
 const DESZCZ = "M200 34l-10 22M262 20l-10 22M296 52l-8 18M236 74l-10 22M176 92l-10 22M388 18l-8 18";
 const procent = (v: number, od: number, zakres: number) => `${(((v - od) / zakres) * 100).toFixed(2)}%`;
 
+const START = zrodla[1].id;
+const wybor = naStart(START);
+const opis = (z: (typeof zrodla)[number]) => `Przekrój budynku. ${z.nazwa}: ${z.droga}`;
+
+// Woda rusza, gdy przekrój wchodzi na ekran. Bez skryptu i przy ograniczonym ruchu od razu widać całą drogę.
 export function Przekroj() {
-  const [nr, ustawNr] = useState(1);
-  const rysunek = useRef<HTMLDivElement>(null);
-  const zakladki = useRef<(HTMLButtonElement | null)[]>([]);
-  const z = zrodla[nr];
-
-  // Woda rusza, gdy przekrój wchodzi na ekran. Bez skryptu i przy ograniczonym ruchu od razu widać całą drogę.
-  useEffect(() => {
-    const el = rysunek.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.6) return;
-    el.dataset.ruch = "czeka";
-    const obserwator = new IntersectionObserver(
-      ([w]) => {
-        if (!w.isIntersecting && w.boundingClientRect.top > 0) return;
-        el.dataset.ruch = "graj";
-        obserwator.disconnect();
-      },
-      { rootMargin: "0px 0px -40% 0px" },
-    );
-    obserwator.observe(el);
-    return () => {
-      obserwator.disconnect();
-      delete el.dataset.ruch;
-    };
-  }, []);
-
-  const wybierz = (i: number) => {
-    if (rysunek.current) rysunek.current.dataset.ruch = "graj";
-    ustawNr(i);
-  };
-
-  const klawisz = (e: KeyboardEvent) => {
-    const krok = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-    const cel = e.key === "Home" ? 0 : e.key === "End" ? zrodla.length - 1 : krok ? (nr + krok + zrodla.length) % zrodla.length : null;
-    if (cel === null) return;
-    e.preventDefault();
-    wybierz(cel);
-    zakladki.current[cel]?.focus();
-  };
-
   return (
-    <div data-bez-pojaw className={s.przekroj}>
-      <div role="tablist" aria-label="Skąd jest woda" onKeyDown={klawisz} className={s.zakladki}>
-        {zrodla.map((x, i) => (
+    <Wybor start={START} data-bez-pojaw className={s.przekroj}>
+      <div role="tablist" aria-label="Skąd jest woda" className={s.zakladki}>
+        {zrodla.map((x) => (
           <button
             key={x.id}
-            ref={(el) => {
-              zakladki.current[i] = el;
-            }}
             type="button"
             role="tab"
             id={`zrodlo-${x.id}`}
-            aria-selected={i === nr}
+            {...wybor.opcja(x.id, "aria-selected")}
+            data-opis={opis(x)}
             aria-controls={`opis-${x.id}`}
-            tabIndex={i === nr ? 0 : -1}
-            onClick={() => wybierz(i)}
+            tabIndex={x.id === START ? 0 : -1}
             className={s.zakladka}
           >
             {bezSierot(x.nazwa)}
@@ -120,61 +83,68 @@ export function Przekroj() {
         ))}
       </div>
 
-      <div ref={rysunek} className={s.rysunek}>
-        <svg viewBox={`${OKNO.x} ${OKNO.y} ${OKNO.szer} ${OKNO.wys}`} fill="none" role="img" aria-label={`Przekrój budynku. ${z.nazwa}: ${z.droga}`}>
+      <Wejscie start={0.6} dol={40} data-graj className={s.rysunek}>
+        <svg viewBox={`${OKNO.x} ${OKNO.y} ${OKNO.szer} ${OKNO.wys}`} fill="none" role="img" aria-label={opis(zrodla[1])} data-opisany>
           <path d={GRUNT} className={s.mur} />
           <path d={DALEJ} className={`${s.cienka} ${s.dalej}`} />
           <path d={WYPOSAZENIE + SCHODY} className={s.cienka} />
           <path d={RURY} className={s.cienka} />
           <path d={MURY} className={s.mur} />
-          <g key={z.id}>
-            {z.id === "dach" && <path d={DESZCZ} className={s.deszcz} />}
-            {z.kaluze.map((k) => (
-              <rect
-                key={`${k.x}-${k.y}`}
-                x={k.x}
-                y={k.y}
-                width={k.szer}
-                height={k.wys ?? 8}
-                className={k.wys ? s.poziom : s.kaluza}
-                style={{ "--od": `${k.od}s` } as CSSProperties}
-              />
-            ))}
-            {z.linie.map((d, i) => (
-              <path key={d} d={d} pathLength={1} className={s.struga} style={{ "--od": `${i * 0.14}s` } as CSSProperties} />
-            ))}
-            {z.krople.map(([x, y]) => (
-              <path key={`${x}-${y}`} d={`M${x} ${y - 16}c5 9 9 13 9 19a9 9 0 0 1 -18 0c0 -6 4 -10 9 -19z`} className={s.kropla} />
-            ))}
-          </g>
+          {zrodla.map((z) => (
+            <g key={z.id} {...wybor.dla(z.id)} className="tylko-wybrane">
+              {z.id === "dach" && <path d={DESZCZ} className={s.deszcz} />}
+              {z.kaluze.map((k) => (
+                <rect
+                  key={`${k.x}-${k.y}`}
+                  x={k.x}
+                  y={k.y}
+                  width={k.szer}
+                  height={k.wys ?? 8}
+                  className={k.wys ? s.poziom : s.kaluza}
+                  style={{ "--od": `${k.od}s` } as CSSProperties}
+                />
+              ))}
+              {z.linie.map((d, i) => (
+                <path key={d} d={d} pathLength={1} className={s.struga} style={{ "--od": `${i * 0.14}s` } as CSSProperties} />
+              ))}
+              {z.krople.map(([x, y]) => (
+                <path key={`${x}-${y}`} d={`M${x} ${y - 16}c5 9 9 13 9 19a9 9 0 0 1 -18 0c0 -6 4 -10 9 -19z`} className={s.kropla} />
+              ))}
+            </g>
+          ))}
         </svg>
-        {z.pietra.map((nazwa, i) => (
-          <span
-            key={i}
-            aria-hidden="true"
-            className={`${s.pietro} ${i === z.twoje ? s.twoje : ""}`}
-            style={{ left: procent(352, OKNO.x, OKNO.szer), top: procent(PODLOGI[i] - (i === 3 ? 112 : 122), OKNO.y, OKNO.wys) }}
-          >
-            {nazwa}
-          </span>
+        {zrodla.map((z) => (
+          <div key={z.id} {...wybor.dla(z.id)} className="tylko-wybrane">
+            {z.pietra.map((nazwa, i) => (
+              <span
+                key={i}
+                aria-hidden="true"
+                className={`${s.pietro} ${i === z.twoje ? s.twoje : ""}`}
+                style={{ left: procent(352, OKNO.x, OKNO.szer), top: procent(PODLOGI[i] - (i === 3 ? 112 : 122), OKNO.y, OKNO.wys) }}
+              >
+                {nazwa}
+              </span>
+            ))}
+          </div>
         ))}
-        {zrodla.map((x, i) => (
+        {zrodla.map((x) => (
           <button
             key={x.id}
             type="button"
             tabIndex={-1}
             aria-hidden="true"
-            onClick={() => wybierz(i)}
-            data-wybrany={i === nr}
+            data-wybor={x.id}
+            data-opis={opis(x)}
+            {...wybor.dla(x.id)}
             className={s.punkt}
             style={{ left: procent(x.punkt[0], OKNO.x, OKNO.szer), top: procent(x.punkt[1], OKNO.y, OKNO.wys) }}
           />
         ))}
-      </div>
+      </Wejscie>
 
       <div className={s.opisy}>
-        {zrodla.map((x, i) => (
-          <div key={x.id} role="tabpanel" id={`opis-${x.id}`} aria-labelledby={`zrodlo-${x.id}`} data-widoczny={i === nr} className={s.opis}>
+        {zrodla.map((x) => (
+          <div key={x.id} role="tabpanel" id={`opis-${x.id}`} aria-labelledby={`zrodlo-${x.id}`} {...wybor.dla(x.id)} className={s.opis}>
             <p className="text-[18px] leading-[1.5] font-semibold text-white">{bezSierot(x.droga)}</p>
             <dl className="mt-5 grid gap-4">
               {(
@@ -185,14 +155,14 @@ export function Przekroj() {
                 ] as const
               ).map(([co, tekst]) => (
                 <div key={co}>
-                  <dt className="font-semibold text-zielony-na-czarnym">{co}</dt>
-                  <dd className="text-mieta-tekst">{bezSierot(tekst)}</dd>
+                  <dt className="font-semibold text-tlo">{co}</dt>
+                  <dd className="text-na-zielonym">{bezSierot(tekst)}</dd>
                 </div>
               ))}
             </dl>
           </div>
         ))}
       </div>
-    </div>
+    </Wybor>
   );
 }

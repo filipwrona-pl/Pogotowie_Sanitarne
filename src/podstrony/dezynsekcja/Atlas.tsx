@@ -1,43 +1,42 @@
-"use client";
-
-import Image from "next/image";
-import { useState, type CSSProperties } from "react";
+import Image from "@/components/Zdjecie";
+import type { CSSProperties } from "react";
+import { Wybor } from "@/components/klient/Wybor";
 import { bezSierot } from "@/lib/tekst";
+import { naStart } from "@/lib/wybor";
 import { owady } from "./gatunki";
 import { Podzialka } from "./Podzialka";
 import s from "./style.module.css";
 
 // Atlas sześciu owadów. Na komputerze pasy: wybrany rozsuwa się w planszę, reszta zostaje wąska.
 // Na telefonie i tablecie jedna plansza i rząd przycisków pod rysunkiem.
-export function Atlas() {
-  // Na start prusak: pluskwa jest już na pierwszym ekranie.
-  const [aktywny, setAktywny] = useState(1);
+// Na start prusak: pluskwa jest już na pierwszym ekranie.
+const START = "1";
+const wybor = naStart(START);
 
+export function Atlas() {
   return (
-    <div className={s.atlas} data-bez-pojaw>
+    <Wybor start={START} className={s.atlas} data-bez-pojaw>
       <div role="group" aria-label="Wybierz owada" className={s.wybor}>
         {owady.map((o, i) => (
-          <button key={o.klucz} type="button" aria-pressed={i === aktywny} onClick={() => setAktywny(i)} className={s.wyborPrzycisk}>
+          <button key={o.klucz} type="button" {...wybor.opcja(`${i}`)} className={s.wyborPrzycisk}>
             {o.nazwa}
           </button>
         ))}
       </div>
 
-      {owady.map((o, i) => {
-        const jest = i === aktywny;
-        return (
+      {owady.map((o, i) => (
           <article
             key={o.klucz}
             aria-label={o.nazwa}
-            data-jest={jest || undefined}
+            {...wybor.dla(`${i}`)}
             className={s.plansza}
-            style={{ "--i": i, "--przesun": i > aktywny ? 1 : 0 } as CSSProperties}
+            style={{ "--i": i } as CSSProperties}
           >
             <div className={s.rysunek}>
               <Image src={o.duzy} alt={o.alt} loading={i ? "lazy" : "eager"} className={s.duzy} />
             </div>
 
-            <div className={s.opis} inert={!jest} aria-hidden={!jest}>
+            <div className={s.opis} inert={`${i}` !== START} data-wylacz {...wybor.dla(`${i}`)}>
               <div className={s.naglowekOpisu}>
                 <div>
                   <h3 className="text-[36px] leading-none xl:text-[44px]">{o.nazwa}</h3>
@@ -67,13 +66,12 @@ export function Atlas() {
               </dl>
             </div>
 
-            <button type="button" aria-pressed={jest} onClick={() => setAktywny(i)} className={s.pas}>
+            <button type="button" {...wybor.opcja(`${i}`)} className={s.pas}>
               <Image src={o.maly} alt="" loading="eager" className={s.maly} />
               <span className={s.nazwaPasa}>{o.nazwa}</span>
             </button>
           </article>
-        );
-      })}
-    </div>
+      ))}
+    </Wybor>
   );
 }

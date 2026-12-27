@@ -1,3 +1,5 @@
+import { naStart } from "@/lib/wybor";
+
 // Okna do wyboru. Kadry są w metrach na rysunku budynku: x od lewej, y od ziemi.
 export type Kadr = { x: number; y: number; w: number; h: number; napis: "nad" | "pod" | "w" };
 
@@ -72,3 +74,5 @@ export const okna: RodzajOkna[] = [
     ],
   },
 ];
+
+export const wybor = naStart(okna[0].id);

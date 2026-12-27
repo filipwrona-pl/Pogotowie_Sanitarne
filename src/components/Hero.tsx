@@ -1,40 +1,75 @@
 import { ArrowRight, Phone, Star } from "lucide-react";
+import { getImageProps } from "next/image";
+import Image from "@/components/Zdjecie";
 import { firma, opiniaGlowna } from "@/lib/dane";
+import { zestawy } from "@/lib/zestawy";
+import zamglawiacz from "@/zdjecia/hero-szkolenie.jpg";
 import { BentoSytuacji } from "./BentoSytuacji";
 import { PasZdjec } from "./PasZdjec";
 
 const opoznienie = (ms: number) => ({ animationDelay: `${ms}ms` });
 
+const SZEROKOSC = "150vw";
+const { props: zdjecieProps } = getImageProps({ src: zamglawiacz, alt: "", quality: 85, sizes: SZEROKOSC });
+const pliki = zestawy(zdjecieProps.srcSet, zamglawiacz.width, SZEROKOSC);
+
 // Pierwszy ekran: jasne tło, czerń tylko jako wyspa
 // z wyborem sytuacji. Po lewej usługa, miasta, telefon i dowody (Fixly, od 2009, oddziały),
 // po prawej liczby i jedna opinia z Fixly; pod spodem pas zdjęć (PasZdjec.tsx).
+// Na telefonie zdjęcie wypełnia wyspę, a H1 i przyciski stoją na jego dolnej, przyciemnionej części.
 export function Hero() {
   return (
-    <section aria-labelledby="h1" data-bez-pojaw className="pt-6 lg:pt-10">
+    <section aria-labelledby="h1" data-bez-pojaw className="pt-3 sm:pt-6 lg:pt-10">
+      <link
+        rel="preload"
+        as="image"
+        type="image/avif"
+        imageSrcSet={pliki.telefon ?? pliki.avif}
+        imageSizes={SZEROKOSC}
+        media="(max-width: 639px)"
+        fetchPriority="high"
+      />
       <div className="wrap grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-14">
-        <div>
+        <div className="hero-glowny">
+          <div className="hero-glowny-zdjecie sm:hidden">
+            <Image
+              src={zamglawiacz}
+              alt="Pracownik w białym kombinezonie, masce i okularach trzyma zamgławiacz do dezynfekcji"
+              fill
+              quality={85}
+              sizes={SZEROKOSC}
+              placeholder="blur"
+              className="object-cover"
+            />
+          </div>
           <h1
             id="h1"
-            className="text-[40px] leading-[1.03] sm:text-[52px] xl:text-[64px]"
+            className="text-[clamp(46px,15vw,76px)] leading-[0.98] max-sm:tracking-[-0.045em] max-sm:[word-spacing:0.06em] sm:text-[52px] sm:leading-[1.03] xl:text-[64px]"
           >
-            <span className="block pb-[0.06em]">
-              <span className="block animate-opadanie" style={opoznienie(60)}>
-                Sprzątanie po zgonach,
+            <span className="block sm:pb-[0.06em]">
+              <span className="block animate-opadanie [animation-delay:60ms] sm:inline-block">
+                Sprzątanie
+              </span>{" "}
+              <span className="block animate-opadanie [animation-delay:150ms] sm:inline-block sm:[animation-delay:60ms]">
+                po&nbsp;zgonach,
               </span>
             </span>{" "}
-            <span className="block pb-[0.08em]">
-              <span className="block animate-opadanie" style={opoznienie(140)}>
-                zalaniach i&nbsp;pożarach
+            <span className="block sm:pb-[0.08em]">
+              <span className="block animate-opadanie [animation-delay:240ms] sm:inline-block sm:[animation-delay:140ms]">
+                zalaniach
+              </span>{" "}
+              <span className="block animate-opadanie [animation-delay:330ms] sm:inline-block sm:[animation-delay:140ms]">
+                i&nbsp;pożarach
               </span>
             </span>{" "}
-            <span className="mt-4 block text-[18px] leading-snug tracking-normal text-czern/80 sm:text-[22px]">
+            <span className="mt-4 block text-[18px] leading-snug tracking-normal text-czern/80 max-sm:text-white [word-spacing:normal] sm:text-[22px]">
               <span className="block animate-opadanie" style={opoznienie(220)}>
                 Gliwice, Katowice, Wrocław i&nbsp;Zakopane
               </span>
             </span>
           </h1>
           <p
-            className="mt-5 max-w-[560px] animate-opadanie text-lg text-tekst-2"
+            className="mt-5 max-w-[560px] animate-opadanie text-lg text-tekst-2 max-sm:order-1 max-sm:text-base max-sm:text-na-czarnym"
             style={opoznienie(300)}
           >
             Sprzątamy też szkody zgłoszone z&nbsp;ubezpieczenia. Przyjeżdżamy na
@@ -44,7 +79,7 @@ export function Hero() {
 
           <div
             data-hero-kontakt
-            className="mt-8 flex animate-opadanie flex-wrap items-center gap-3"
+            className="mt-6 flex animate-opadanie flex-wrap items-center gap-3 sm:mt-8"
             style={opoznienie(380)}
           >
             <a
@@ -63,7 +98,7 @@ export function Hero() {
             </a>
             <a
               href="#kontakt"
-              className="odslon odslon-obrys odslon-lewo w-full sm:w-auto"
+              className="odslon odslon-obrys odslon-lewo w-full max-sm:bg-white max-sm:text-czern sm:w-auto"
             >
               <span className="odslon-ikona-start" aria-hidden="true">
                 <ArrowRight />
@@ -74,7 +109,7 @@ export function Hero() {
               </span>
             </a>
           </div>
-          <p className="mt-4 animate-opadanie text-tekst-2" style={opoznienie(420)}>
+          <p className="mt-3 animate-opadanie text-tekst-2 max-sm:text-white sm:mt-4" style={opoznienie(420)}>
             {firma.godziny}. Wieczorem zostaw numer, oddzwonimy rano.
           </p>
         </div>
@@ -105,7 +140,7 @@ export function Hero() {
                   {[0, 1, 2, 3, 4].map((i) => (
                     <Star
                       key={i}
-                      className="size-3.5 fill-zielony text-zielony sm:size-4"
+                      className="size-3.5 fill-zielony-ciemny text-zielony-ciemny sm:size-4"
                     />
                   ))}
                 </span>

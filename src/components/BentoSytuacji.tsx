@@ -1,5 +1,5 @@
-import Image, { type StaticImageData } from "next/image";
-import { naKadr } from "@/lib/naKadr";
+import Image from "@/components/Zdjecie";
+import type { StaticImageData } from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { sytuacje } from "@/lib/dane";
@@ -15,7 +15,7 @@ const glowne: Record<string, { usluga: string; opis: string; zdjecie: StaticImag
     opis: "Sprzątamy i\u00a0dezynfekujemy pomieszczenie, a\u00a0potem usuwamy zapach.",
     zdjecie: zgon,
     kadr: "object-[50%_38%]",
-    sizes: "(min-width: 1280px) 616px, (min-width: 1024px) 50vw, 100vw",
+    sizes: "(min-width: 1280px) 582px, (min-width: 1024px) 46vw, 91vw",
     miejsce: "col-span-2 min-h-[300px] lg:row-span-2",
   },
   woda: {
@@ -23,7 +23,7 @@ const glowne: Record<string, { usluga: string; opis: string; zdjecie: StaticImag
     opis: "Usuwamy wodę, sprzątamy i\u00a0dezynfekujemy.",
     zdjecie: zalanie,
     kadr: "object-center",
-    sizes: "(min-width: 1280px) 304px, (min-width: 1024px) 25vw, 50vw",
+    sizes: "(min-width: 1280px) 285px, (min-width: 1024px) 23vw, 48vw",
     miejsce: "min-h-[230px] lg:min-h-[270px]",
   },
   ogien: {
@@ -31,7 +31,7 @@ const glowne: Record<string, { usluga: string; opis: string; zdjecie: StaticImag
     opis: "Sprzątamy sadzę i\u00a0usuwamy zapach spalenizny.",
     zdjecie: pozar,
     kadr: "object-[24%_50%]",
-    sizes: "(min-width: 1280px) 304px, (min-width: 1024px) 25vw, 50vw",
+    sizes: "(min-width: 1024px) 406px, (min-width: 768px) 45vw, 346px",
     miejsce: "min-h-[230px] lg:min-h-[270px]",
   },
 };
@@ -54,7 +54,7 @@ function Strzalka({ className = "" }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
-      className={`grid size-10 shrink-0 place-items-center rounded-full border text-white transition-[background-color,border-color] duration-500 ease-[var(--ease-miekki)] group-hover:border-zielony group-hover:bg-zielony ${className}`}
+      className={`grid size-10 shrink-0 place-items-center rounded-full border text-white transition-[background-color,border-color] duration-500 ease-[var(--ease-miekki)] group-hover:border-zielony-ciemny group-hover:bg-zielony-ciemny ${className}`}
     >
       <ArrowUpRight className="size-5 transition-transform duration-500 ease-[var(--ease-miekki)] group-hover:rotate-45" />
     </span>
@@ -77,7 +77,8 @@ export function BentoSytuacji() {
                     src={g.zdjecie}
                     alt=""
                     fill
-                    sizes={duzy ? g.sizes : naKadr(g.sizes, g.zdjecie, 0.69)}
+                    quality={70}
+                    sizes={g.sizes}
                     placeholder="blur"
                     className={`object-cover transition-transform duration-700 ease-[var(--ease-miekki)] group-hover:scale-[1.03] ${g.kadr}`}
                   />

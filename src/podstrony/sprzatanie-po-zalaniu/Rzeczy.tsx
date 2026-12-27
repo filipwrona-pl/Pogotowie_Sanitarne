@@ -1,7 +1,6 @@
-"use client";
-
-import { useState } from "react";
+import { Wybor } from "@/components/klient/Wybor";
 import { bezSierot } from "@/lib/tekst";
+import { naStart } from "@/lib/wybor";
 import s from "./style.module.css";
 
 const ZOSTAJE: { nazwa: string; czysta: string; scieki: string; stracone?: true }[] = [
@@ -20,35 +19,40 @@ const WYRZUCIC = [
   ["Jedzenie, które zamokło", "Nawet jeśli wygląda dobrze."],
 ];
 
+const wybor = naStart("czysta");
+
 export function Rzeczy() {
-  const [scieki, ustaw] = useState(false);
   return (
-    <div data-bez-pojaw className="mt-8 lg:mt-12">
+    <Wybor start="czysta" data-bez-pojaw className="mt-8 lg:mt-12">
       <div role="group" aria-label="Rodzaj wody" className={s.przelacznik}>
-        <button type="button" aria-pressed={!scieki} onClick={() => ustaw(false)}>
+        <button type="button" {...wybor.opcja("czysta")}>
           Czysta woda
         </button>
-        <button type="button" aria-pressed={scieki} onClick={() => ustaw(true)}>
+        <button type="button" {...wybor.opcja("scieki")}>
           Ścieki
         </button>
       </div>
-      <div className="mt-8 grid gap-12 lg:mt-10 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:gap-20">
+      <div className="mt-8 grid gap-8 sm:gap-12 lg:mt-10 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] lg:gap-20">
         <div>
           <h3 className="text-[18px] tracking-normal text-zielony-ciemny">Zwykle da się uratować</h3>
           <ul className="mt-3 border-t border-linia-2">
             {ZOSTAJE.map((r) => (
-              <li key={r.nazwa} data-stracone={scieki && !!r.stracone} className={s.rzecz}>
+              <li key={r.nazwa} {...(r.stracone && wybor.dla("scieki"))} className={s.rzecz}>
                 <span className={s.rzeczNazwa}>
                   <span>{bezSierot(r.nazwa)}</span>
                 </span>
-                <span className="text-tekst-2">{bezSierot(scieki ? r.scieki : r.czysta)}</span>
+                {(["czysta", "scieki"] as const).map((woda) => (
+                  <span key={woda} {...wybor.dla(woda)} className="tylko-wybrane text-tekst-2">
+                    {bezSierot(r[woda])}
+                  </span>
+                ))}
               </li>
             ))}
           </ul>
         </div>
         <div className="lg:self-end">
           <h3 className="text-[18px] tracking-normal text-zielony-ciemny">Zwykle do wyrzucenia</h3>
-          <ul className="mt-3 grid gap-x-6 gap-y-4 border-t border-linia-2 pt-4 max-lg:sm:grid-cols-2">
+          <ul className="mt-3 grid gap-x-6 gap-y-4 border-t border-linia-2 pt-4 max-lg:grid-cols-2">
             {WYRZUCIC.map(([nazwa, czemu]) => (
               <li key={nazwa}>
                 <span className="block font-semibold">{bezSierot(nazwa)}</span>
@@ -58,6 +62,6 @@ export function Rzeczy() {
           </ul>
         </div>
       </div>
-    </div>
+    </Wybor>
   );
 }

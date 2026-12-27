@@ -1,6 +1,4 @@
-"use client";
-
-import { useEffect, useRef } from "react";
+import { Wejscie } from "@/components/klient/Wejscie";
 import s from "./style.module.css";
 
 // Przekrój pionu w bloku: trzy piętra, po dwa mieszkania, w środku szacht z rurami.
@@ -38,33 +36,11 @@ function Owadzik({ x, y, kat, jasny }: { x: number; y: number; kat: number; jasn
   );
 }
 
+// Drogi owadów odsłaniają się raz, gdy rysunek wchodzi na ekran.
 export function Pion() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  // Drogi owadów odsłaniają się raz, gdy rysunek wchodzi na ekran.
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
-    el.dataset.trasy = "czeka";
-    const obserwator = new IntersectionObserver(
-      ([w]) => {
-        if (!w.isIntersecting && w.boundingClientRect.top > 0) return;
-        el.dataset.trasy = "graj";
-        obserwator.disconnect();
-      },
-      { rootMargin: "0px 0px -35% 0px" },
-    );
-    obserwator.observe(el);
-    return () => {
-      obserwator.disconnect();
-      delete el.dataset.trasy;
-    };
-  }, []);
-
   return (
-    <div
-      ref={ref}
+    <Wejscie
+      dol={35}
       data-bez-pojaw
       className={s.pion}
       role="img"
@@ -118,6 +94,6 @@ export function Pion() {
           szparą w stropie
         </span>
       </div>
-    </div>
+    </Wejscie>
   );
 }

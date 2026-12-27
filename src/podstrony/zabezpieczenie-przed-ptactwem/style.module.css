@@ -3,7 +3,7 @@
   fill: var(--cialo, #4a524d);
 }
 .szyja {
-  fill: var(--szyja, var(--color-zielony));
+  fill: var(--szyja, var(--color-zielony-ciemny));
 }
 .skrzydlo {
   fill: var(--skrzydlo, var(--color-czern));
@@ -30,33 +30,9 @@
   overflow-x: clip;
   padding-block: 12px 56px;
 }
-.tytul {
-  margin-top: 8px;
-  font-size: 40px;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-}
-@media (max-width: 374px) {
-  .tytul {
-    font-size: 36px;
-  }
-}
 @media (min-width: 640px) {
   .hero {
     padding-block: 28px 80px;
-  }
-  .tytul {
-    font-size: 84px;
-  }
-}
-@media (min-width: 1024px) {
-  .tytul {
-    font-size: 130px;
-  }
-}
-@media (min-width: 1280px) {
-  .tytul {
-    font-size: 162px;
   }
 }
 
@@ -68,9 +44,9 @@
 }
 .elewacja {
   position: relative;
-  --cialo: var(--color-mieta-tekst);
+  --cialo: var(--color-na-zielonym);
   --skrzydlo: #fff;
-  --szyja: var(--color-zielony-na-czarnym);
+  --szyja: var(--color-tlo);
   --pasek: var(--color-zielony-ciemny);
 }
 .elewacja > svg {
@@ -89,15 +65,15 @@
   stroke-linejoin: round;
 }
 .oczka {
-  stroke: var(--color-zielony-na-czarnym);
+  stroke: var(--color-tlo);
   stroke-width: 1;
 }
 .linka {
-  stroke: var(--color-zielony-na-czarnym);
+  stroke: var(--color-tlo);
   stroke-width: 2.5;
 }
 .kolce {
-  stroke: var(--color-zielony-na-czarnym);
+  stroke: var(--color-tlo);
   stroke-width: 1.5;
 }
 .kolce,
@@ -114,12 +90,12 @@
 .siatka {
   clip-path: inset(-4px -4px -4px -4px);
 }
-.ochrona[data-jest="nie"] .kolce,
-.elewacja[data-czeka] .ochrona[data-miejsce="balkon"] .kolce {
+.ochrona:not([data-jest]) .kolce,
+.elewacja[data-wejscie="czeka"] .ochrona[data-miejsce="balkon"] .kolce {
   transform: scaleY(0);
 }
-.ochrona[data-jest="nie"] .siatka,
-.elewacja[data-czeka] .ochrona[data-miejsce="balkon"] .siatka {
+.ochrona:not([data-jest]) .siatka,
+.elewacja[data-wejscie="czeka"] .ochrona[data-miejsce="balkon"] .siatka {
   clip-path: inset(-4px -4px 101% -4px);
 }
 .gosc {
@@ -127,14 +103,14 @@
     transform 500ms cubic-bezier(0.5, 0.1, 0.75, 0.75),
     opacity 200ms linear 300ms;
 }
-.gosc[data-jest="tak"] {
+.gosc[data-jest] {
   opacity: 0;
   transform: translate(150px, -190px) rotate(-10deg);
 }
-.gosc[data-jest="tak"][data-lewo] {
+.gosc[data-jest][data-lewo] {
   transform: translate(-150px, -190px) rotate(10deg);
 }
-.elewacja[data-czeka] .gosc[data-miejsce="balkon"] {
+.elewacja[data-wejscie="czeka"] .gosc[data-miejsce="balkon"] {
   opacity: 1;
   transform: none;
 }
@@ -175,7 +151,7 @@
 }
 @media (hover: hover) {
   .miejsce[aria-pressed="false"]:hover span {
-    background: var(--color-zielony-hover);
+    background: var(--color-zielony-glebia);
   }
 }
 .opisy {
@@ -185,7 +161,7 @@
   grid-area: 1 / 1;
   transition: opacity 300ms var(--ease-miekki);
 }
-.opis[data-wybrane="false"] {
+.opis:not([data-jest]) {
   visibility: hidden;
   opacity: 0;
   transition: none;
@@ -212,43 +188,6 @@
     align-self: start;
     padding-bottom: 80px;
   }
-}
-
-/* Napis na całą szerokość wyspy */
-.wielki {
-  font-family: var(--font-display);
-  font-size: 88px;
-  font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.045em;
-  color: var(--color-zielony-ciemny);
-}
-@media (min-width: 640px) {
-  .wielki {
-    font-size: 112px;
-    white-space: nowrap;
-  }
-}
-@media (min-width: 1024px) {
-  .wielki {
-    font-size: 156px;
-  }
-}
-@media (min-width: 1280px) {
-  .wielki {
-    font-size: 196px;
-  }
-}
-
-.tekstLinki a {
-  font-weight: 600;
-  color: var(--color-zielony-ciemny);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-.tekstLinki a:hover {
-  text-decoration-thickness: 2px;
 }
 
 /* Gołąb w gnieździe stoi na pierwszej linii listy */

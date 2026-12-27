@@ -1,5 +1,6 @@
-import Image from "next/image";
+import Image from "@/components/Zdjecie";
 import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
+import { naMiejsce } from "@/lib/naKadr";
 import { auta } from "@/lib/auta";
 import { firma, miasta, pytaniaKontakt } from "@/lib/dane";
 import ekipa from "@/zdjecia/ekipa-przy-aucie.jpg";
@@ -41,8 +42,8 @@ export function KontaktStrona() {
                       <Kopiuj wartosc={firma.telefon} podpowiedz="Kopiuj numer" className="plyn-duzy" />
                     </span>
                   </div>
-                  <p className="mt-2 text-mieta-tekst">{firma.godziny}</p>
-                  <OcenaFixly className="-mt-2 text-mieta-tekst" />
+                  <p className="mt-2 text-na-zielonym">{firma.godziny}</p>
+                  <OcenaFixly className="-mt-2 text-na-zielonym" />
                 </div>
                 {/* Na telefonie jeden adres, żeby formularz zaczynał się na pierwszym ekranie. */}
                 <ul className="rozsun-dol-tresc">
@@ -67,7 +68,7 @@ export function KontaktStrona() {
               <Formularz naglowek="h2" />
             </div>
 
-            <p className="max-w-[500px] text-lg text-mieta-tekst lg:self-end">
+            <p className="max-w-[500px] text-lg text-na-zielonym lg:self-end">
               Sprzątamy po zgonie, zalaniu i&nbsp;pożarze, także z&nbsp;ubezpieczenia. Przyjeżdżamy do Gliwic,
               Katowic, Wrocławia, Zakopanego i&nbsp;okolic.
             </p>
@@ -130,19 +131,19 @@ export function KontaktStrona() {
 
       {/* Miasta na całą szerokość, po prawej adresy (.miasta w globals.css) */}
       <section aria-labelledby="dojazd-h2" className="px-3 sm:px-4">
-        <div className="overflow-hidden rounded-2xl bg-zielony-ciemny py-14 text-tlo sm:py-20 lg:py-24">
+        <div className="overflow-clip rounded-2xl bg-zielony-ciemny py-14 text-tlo sm:py-20 lg:py-24">
           <div className="wrap">
             <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-16">
               <div>
                 <h2 id="dojazd-h2" className="naglowek-sekcji">
                   Dokąd przyjeżdżamy
                 </h2>
-                <p className="mt-4 text-lg text-mieta-tekst">Biura nie przyjmują wizyt, przyjeżdżamy do klienta.</p>
+                <p className="mt-4 text-lg text-na-zielonym">Biura nie przyjmują wizyt, przyjeżdżamy do klienta.</p>
               </div>
               <ul className="flex flex-wrap gap-x-6 lg:justify-end">
                 {glowneUslugi.map(([nazwa, href]) => (
                   <li key={href}>
-                    <a href={href} className="group inline-flex min-h-11 items-center font-semibold text-mieta-tekst">
+                    <a href={href} className="group inline-flex min-h-11 items-center font-semibold text-na-zielonym">
                       <span className="podkreslenie">{nazwa}</span>
                     </a>
                   </li>
@@ -161,7 +162,7 @@ export function KontaktStrona() {
                         {m.slug === "cala-polska" ? null : <span className="miasto-okolice"> i&nbsp;okolice</span>}
                       </h3>
                       <span aria-hidden="true" className="miasto-auto">
-                        <Image src={auto.zdjecie} alt="" fill sizes="340px" className="object-cover" style={{ objectPosition: auto.kadr }} />
+                        <Image src={auto.zdjecie} alt="" fill sizes={`${naMiejsce(auto.zdjecie, 250, 188)}px`} placeholder="blur" className="object-cover" style={{ objectPosition: auto.kadr }} />
                       </span>
                       <span className="miasto-adres">
                         {biuro ? (
@@ -183,10 +184,9 @@ export function KontaktStrona() {
         </div>
       </section>
 
-      {/* Pytania na białej karcie w miętowej wyspie. Od 1024 px karta ma stałą wysokość całej wyspy,
-          a nagłówek jedzie razem z ekranem, aż dojdzie do przycisku telefonu. */}
-      <section aria-labelledby="przed-h2" className="px-3 py-3 sm:px-4 sm:py-4">
-        <div className="rounded-2xl bg-mieta-tlo py-14 sm:py-20">
+      {/* Nagłówek jedzie razem z ekranem, aż dojdzie do przycisku telefonu. */}
+      <section aria-labelledby="przed-h2" className="py-14 sm:py-20 lg:py-28">
+        <div>
           <div className="wrap grid gap-10 lg:min-h-[770px] xl:min-h-[718px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
             <div className="flex flex-col items-start gap-6 lg:gap-10">
               <div className="flex-1">
@@ -203,7 +203,7 @@ export function KontaktStrona() {
                 Zadzwoń: <span className="liczby">{firma.telefon}</span>
               </PrzyciskOdslon>
             </div>
-            <div className="rounded-xl bg-karta lista-pelna px-5 py-3 sm:px-8 sm:py-6 [&>ul]:border-b-0 [&>ul>li:first-child]:border-t-0">
+            <div>
               <ListaPytan lista={pytaniaKontakt} />
             </div>
           </div>

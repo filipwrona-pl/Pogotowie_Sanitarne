@@ -1,7 +1,6 @@
-"use client";
-
-import { useState } from "react";
+import { Wybor } from "@/components/klient/Wybor";
 import { bezSierot } from "@/lib/tekst";
+import { naStart } from "@/lib/wybor";
 import { Pokoj } from "./Pokoj";
 import s from "./style.module.css";
 
@@ -32,37 +31,37 @@ const stany = [
   },
 ];
 
-export function DzienZabiegu() {
-  const [stan, setStan] = useState(0);
+const START = "0";
+const wybor = naStart(START);
 
+export function DzienZabiegu() {
   return (
-    <div data-bez-pojaw>
+    <Wybor start={START} data-bez-pojaw>
       <div className="wrap">
         <div role="group" aria-label="Pora dnia zabiegu" className={s.os}>
           {stany.map((x, i) => (
             <button
               key={x.krotko}
               type="button"
-              aria-pressed={i === stan}
+              {...wybor.opcja(`${i}`)}
               aria-controls={`stan-${i}`}
-              onClick={() => setStan(i)}
               className={s.pora}
             >
               {x.krotko}
             </button>
           ))}
-          <span aria-hidden="true" className={s.suwak} style={{ transform: `translateX(${stan * 100}%)` }} />
+          <span aria-hidden="true" className={s.suwak} />
         </div>
         <div className={s.dzien}>
           <div className={s.rama}>
-            <Pokoj stan={stan} />
+            <Pokoj />
           </div>
           <div className={s.stos} aria-live="polite">
             {stany.map((x, i) => (
               <div
                 key={x.krotko}
                 id={`stan-${i}`}
-                data-widoczny={i === stan}
+                {...wybor.dla(`${i}`)}
                 className={`${s.panel} grid content-start gap-2 sm:gap-4`}
               >
                 <h3 className="text-[28px] leading-tight">{bezSierot(x.tytul)}</h3>
@@ -72,6 +71,6 @@ export function DzienZabiegu() {
           </div>
         </div>
       </div>
-    </div>
+    </Wybor>
   );
 }

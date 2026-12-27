@@ -60,7 +60,7 @@
 }
 @media (hover: hover) {
   .miejsce[aria-pressed="false"]:hover {
-    background: var(--color-mieta);
+    background: var(--color-tlo-2);
   }
 }
 
@@ -111,7 +111,7 @@
   stroke-width: 3;
 }
 .auto .szyba {
-  fill: var(--color-mieta-hover);
+  fill: var(--color-piasek);
 }
 .auto .opona,
 .auto .sruba {
@@ -126,19 +126,19 @@
 
 /* Rzeczy wjeżdżają od otwartego tyłu skrzyni */
 .rzecz {
-  transform: translate(var(--x), var(--y));
+  transform: translate(calc((var(--od, -8) + var(--x)) * 20px), var(--y));
   opacity: 0;
   transition:
     transform 200ms var(--ease-miekki),
     opacity 140ms ease;
 }
-.rzecz[data-jest="true"] {
+[data-jest] > .rzecz {
   opacity: 1;
   transition:
     transform 500ms var(--ease-miekki) calc(var(--i) * 60ms),
     opacity 160ms ease calc(var(--i) * 60ms);
 }
-.scena[data-pusta] .rzecz {
+.scena[data-wejscie="czeka"] .rzecz {
   transform: translate(-160px, var(--y));
   opacity: 0;
   transition: none;
@@ -147,13 +147,13 @@
   fill: #fff;
 }
 .auto .f1 {
-  fill: var(--color-mieta);
+  fill: var(--color-tlo-2);
 }
 .auto .f2 {
-  fill: var(--color-mieta-tekst);
+  fill: var(--color-na-zielonym);
 }
 .auto .f3 {
-  fill: var(--color-zielony);
+  fill: var(--color-zielony-ciemny);
 }
 .auto .f4 {
   fill: var(--color-zielony-ciemny);
@@ -166,18 +166,18 @@
   stroke-width: 3.4;
 }
 .auto .rama {
-  stroke: var(--color-zielony);
+  stroke: var(--color-zielony-ciemny);
   stroke-width: 4;
 }
 .auto .jasna {
-  stroke: var(--color-mieta-tekst);
+  stroke: var(--color-na-zielonym);
   stroke-width: 1.8;
 }
 
 .opis {
   padding: 24px 20px;
   border-radius: 12px;
-  background: var(--color-mieta-tlo);
+  background: var(--color-tlo);
 }
 .zdanie {
   margin-top: 12px;
@@ -256,73 +256,14 @@
 }
 
 /* Zdanie z miejscami */
-.zdania {
-  display: grid;
-  gap: 32px;
-}
-.stale {
-  color: #fff;
-}
-.slowo {
-  font: inherit;
-  letter-spacing: inherit;
-  text-align: left;
-  color: #7d8580;
-  -webkit-tap-highlight-color: transparent;
-}
-.slowo[aria-pressed="true"] .nazwa {
-  color: #fff;
-  text-decoration: underline;
-  text-decoration-color: var(--color-zielony-na-czarnym);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.16em;
-}
-.nazwa {
-  transition: color 200ms ease;
-}
-.szczegoly {
-  display: grid;
-  padding-top: 24px;
-  border-top: 1px solid var(--color-linia-czarna);
-}
-.szczegol {
-  grid-area: 1 / 1;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 120ms ease,
-    visibility 0s 120ms;
-}
-.szczegol[data-wybrane="true"] {
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 250ms ease 100ms;
-}
-@media (max-width: 1023px) {
-  .zdania h2 {
-    line-height: 1.25;
-  }
-}
-@media (min-width: 1024px) {
-  .zdania {
-    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
-    gap: 72px;
-  }
-  .szczegoly {
-    align-self: end;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .rzecz,
-  .rzecz[data-jest="true"],
+  [data-jest] > .rzecz,
   .pierwsze,
   .drugie,
   .scena[data-dwa="false"] .drugie,
-  .miejsce,
-  .nazwa,
-  .szczegol,
-  .szczegol[data-wybrane="true"] {
+  .miejsce {
     transition: none;
   }
 }

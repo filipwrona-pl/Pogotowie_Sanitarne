@@ -1,61 +1,8 @@
-"use client";
-
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { bezSierot } from "@/lib/tekst";
+import { napisy, RODZAJE, START } from "./masa";
+import { Przelicznik } from "./Przelicznik";
 import s from "./style.module.css";
-
-// Masa 1 m³ w kg: dolna i górna granica.
-const RODZAJE = [
-  { id: "swiezy", nazwa: "Świeży", opis: "dopiero spadł", od: 100, do: 200 },
-  { id: "osiadly", nazwa: "Osiadły", opis: "leży od kilku dni", od: 200, do: 350 },
-  { id: "mokry", nazwa: "Mokry", opis: "po odwilży", od: 400, do: 800 },
-  { id: "lod", nazwa: "Lód", opis: "zamarznięta warstwa", od: 900, do: 900 },
-] as const;
-
-const OSOBA = 80;
-const AUTO = 1.5;
-
-const zaokr = (kg: number) => (kg < 100 ? Math.round(kg / 5) * 5 : Math.round(kg / 10) * 10);
-const liczba = (n: number) => {
-  const [calosc, ulamek] = String(n).split(".");
-  return calosc.replace(/\B(?=(\d{3})+$)/g, "\u00a0") + (ulamek ? `,${ulamek}` : "");
-};
-const tony = (t: number) => liczba(t < 10 ? Math.max(0.1, Math.round(t * 10) / 10) : Math.round(t));
-const odmiana = (n: number, [jeden, kilka, wiele]: readonly [string, string, string]) =>
-  n === 1 ? jeden : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? kilka : wiele;
-
-function osoby(kg: number) {
-  const n = Math.round(kg / OSOBA);
-  if (n < 1) return "To mniej niż waży jedna dorosła osoba.";
-  if (n === 1) return "Tak, jakby na każdym metrze dachu stała dorosła osoba.";
-  return `Tak, jakby na każdym metrze dachu ${odmiana(n, ["stała", "stały", "stało"])} ${n}\u00a0${odmiana(n, ["dorosła osoba", "dorosłe osoby", "dorosłych osób"])}.`;
-}
-
-function auta(t: number) {
-  const n = Math.round(t / AUTO);
-  if (n < 1) return "To mniej niż waży samochód osobowy.";
-  return `Mniej więcej tyle ${odmiana(n, ["waży", "ważą", "waży"])} ${liczba(n)}\u00a0${odmiana(n, ["samochód osobowy", "samochody osobowe", "samochodów osobowych"])}.`;
-}
-
-// Wyświetlana liczba dogania wynik w ok. 300 ms.
-function usePlynna(cel: number) {
-  const [wartosc, setWartosc] = useState(cel);
-  const teraz = useRef(cel);
-  useEffect(() => {
-    const od = teraz.current;
-    if (od === cel) return;
-    const czas = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 300;
-    const start = performance.now();
-    let klatka = requestAnimationFrame(function krok(t) {
-      const p = czas ? Math.min(1, Math.max(0, (t - start) / czas)) : 1;
-      teraz.current = od + (cel - od) * (1 - (1 - p) ** 3);
-      setWartosc(teraz.current);
-      if (p < 1) klatka = requestAnimationFrame(krok);
-    });
-    return () => cancelAnimationFrame(klatka);
-  }, [cel]);
-  return wartosc;
-}
 
 // Rzut izometryczny: metr na metr dachu i słup śniegu nad nim.
 const CX = 350;
@@ -81,38 +28,32 @@ const KROPKI = [
   [-34, 46], [-14, 52], [2, 47], [20, 58], [36, 53], [-42, 63], [-22, 69], [-2, 66], [16, 75], [34, 70],
 ] as const;
 
+const n = napisy(START);
+
 export function WagaSniegu() {
-  const [rodzaj, setRodzaj] = useState<(typeof RODZAJE)[number]["id"]>("mokry");
-  const [cm, setCm] = useState(30);
-  const [pole, setPole] = useState("200");
-
-  const r = RODZAJE.find((x) => x.id === rodzaj) ?? RODZAJE[2];
-  const od = zaokr((r.od * cm) / 100);
-  const max = zaokr((r.do * cm) / 100);
-  const plynna = usePlynna(max);
-  const m2 = Number(pole) || 0;
-  const tOd = (od * m2) / 1000;
-  const tDo = (max * m2) / 1000;
-
   return (
-    <div className={s.waga}>
+    <Przelicznik className={s.waga} style={{ "--cm": START.cm } as CSSProperties}>
       <div className={s.wynik}>
         <p className={s.kg}>
-          <span className={s.przyimek}>{od === max ? "około" : "nawet"}</span>
+          <span data-pole="okolo" className={s.przyimek}>
+            {n.okolo}
+          </span>
           <span className={s.wielka} aria-hidden="true">
-            {liczba(plynna === max ? max : Math.round(plynna))}
+            <span data-plynna="">{n.kg}</span>
             <span className={s.jednostka}> kg</span>
           </span>
-          <span className="sr-only">{liczba(max)} kg</span>
+          <span className="sr-only">
+            <span data-pole="kg">{n.kg}</span> kg
+          </span>
           <span className={s.naMetr}>na każdy metr kwadratowy</span>
         </p>
         <p className="mt-3 max-w-[460px] text-lg text-na-czarnym">
-          {bezSierot(osoby(max))} {od === max ? null : `Dolna granica dla takiego śniegu to ${liczba(od)}\u00a0kg.`}
+          <span data-pole="osoby">{n.osoby}</span> <span data-pole="dolna">{n.dolna}</span>
         </p>
       </div>
 
       <div className={s.rysunek}>
-        <svg viewBox="10 20 672 566" fill="none" role="img" aria-label={`Wycinek dachu metr na metr, na nim ${cm} cm śniegu`}>
+        <svg viewBox="10 20 672 566" fill="none" role="img" aria-label={n.rysunek}>
           <defs>
             <clipPath id="nad-dachem">
               <path d={`M0 -300H700V${CY}L${pkt(B, -B)}L${pkt(B, B)}L${pkt(-B, B)}L0 ${CY}Z`} />
@@ -127,7 +68,7 @@ export function WagaSniegu() {
           <path d={lewaSciana(-17, -22)} className={s.papa} />
           <path d={prawaSciana(-17, -22)} className={s.papa} />
           <g clipPath="url(#nad-dachem)">
-            <g className={s.slup} data-rodzaj={rodzaj} style={{ transform: `translateY(${(WYS - cm) * PX}px)` } as CSSProperties}>
+            <g className={s.slup}>
               <path className={s.lewa} d={wielokat(pkt(-B, B, WYS), pkt(B, B, WYS), pkt(B, B), pkt(-B, B))} />
               <path className={s.prawa} d={wielokat(pkt(B, B, WYS), pkt(B, -B, WYS), pkt(B, -B), pkt(B, B))} />
               <path className={s.gora} d={wielokat(pkt(-B, -B, WYS), pkt(B, -B, WYS), pkt(B, B, WYS), pkt(-B, B, WYS))} />
@@ -154,9 +95,9 @@ export function WagaSniegu() {
             </g>
           </g>
           <path className={s.miarka} d={`M${CX - 232} ${CY}h20`} />
-          <g className={s.miara} style={{ transform: `translateY(${-cm * PX}px)` }}>
-            <text x={CX - 240} y={CY - 8} textAnchor="end">
-              {cm} cm
+          <g className={s.miara}>
+            <text data-pole="cm" x={CX - 240} y={CY - 8} textAnchor="end">
+              {n.cm}
             </text>
             <text className={s.metr} x={CX - 82} y={CY + 42} textAnchor="middle">
               1 m
@@ -172,8 +113,8 @@ export function WagaSniegu() {
         <div>
           <div className="flex items-baseline justify-between gap-4 text-lg font-semibold">
             <label htmlFor="grubosc">Grubość warstwy</label>
-            <span className="liczby text-[22px]" aria-hidden="true">
-              {cm} cm
+            <span data-pole="cm" className="liczby text-[22px]" aria-hidden="true">
+              {n.cm}
             </span>
           </div>
           <input
@@ -182,11 +123,10 @@ export function WagaSniegu() {
             min={5}
             max={80}
             step={5}
-            value={cm}
-            onChange={(e) => setCm(Number(e.target.value))}
-            aria-valuetext={`${cm} cm, ${od === max ? "około" : "nawet"} ${max} kg na metr kwadratowy`}
+            defaultValue={START.cm}
+            autoComplete="off"
+            aria-valuetext={n.grubosc}
             className={s.suwak}
-            style={{ "--p": `${((cm - 5) / 75) * 100}%` } as CSSProperties}
           />
           <div aria-hidden="true" className="flex justify-between text-sm text-na-czarnym">
             <span>5 cm</span>
@@ -199,7 +139,7 @@ export function WagaSniegu() {
           </p>
           <div role="group" aria-labelledby="rodzaj-sniegu" className="mt-3 grid grid-cols-2 gap-2">
             {RODZAJE.map((x) => (
-              <button key={x.id} type="button" aria-pressed={x.id === rodzaj} onClick={() => setRodzaj(x.id)} className={s.wybor}>
+              <button key={x.id} type="button" data-wybor={x.id} aria-pressed={x.id === START.rodzaj} className={s.wybor}>
                 <span className="block text-lg leading-tight font-semibold">{x.nazwa}</span>
                 <span className="block text-sm leading-snug">{bezSierot(x.opis)}</span>
               </button>
@@ -216,27 +156,24 @@ export function WagaSniegu() {
               type="text"
               inputMode="numeric"
               autoComplete="off"
-              value={pole}
-              onChange={(e) => setPole(e.target.value.replace(/\D/g, "").slice(0, 5))}
+              defaultValue={START.m2}
             />
             <span aria-hidden="true">m²</span>
             <span className="sr-only">metrów kwadratowych</span>
           </span>
           <output htmlFor="grubosc powierzchnia" className={s.tony}>
-            {m2 ? (
-              <>
-                <span className="liczby block text-[36px] leading-tight font-extrabold tracking-tight lg:text-[44px]">
-                  {tony(tOd) === tony(tDo) ? `około ${tony(tDo)}` : `od ${tony(tOd)} do ${tony(tDo)}`}
-                  {"\u00a0t"}
-                </span>
-                <span className="mt-1 block text-na-czarnym">{bezSierot(auta(tDo))}</span>
-              </>
-            ) : (
-              <span className="block text-na-czarnym">Wpisz powierzchnię, a policzymy cały dach.</span>
-            )}
+            <span
+              data-pole="tony"
+              className="liczby block text-[36px] leading-tight font-extrabold tracking-tight empty:hidden lg:text-[44px]"
+            >
+              {n.tony}
+            </span>
+            <span data-pole="auta" className="mt-1 block text-na-czarnym">
+              {n.auta}
+            </span>
           </output>
         </div>
       </div>
-    </div>
+    </Przelicznik>
   );
 }

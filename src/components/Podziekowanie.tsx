@@ -1,11 +1,8 @@
-"use client";
-
-import Image from "next/image";
-import { useState } from "react";
+import Image from "@/components/Zdjecie";
+import { KartaZgloszenia, KiedyOddzwonimy } from "@/components/klient/Zgloszenie";
 import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
 import { firma, opiniaGlowna } from "@/lib/dane";
-import { ostatnieZgloszenie } from "@/lib/zgloszenie";
-import ekipa from "@/zdjecia/ekipa-przy-aucie.jpg";
+import sprzet from "@/zdjecia/sprzet-na-zleceniu.jpg";
 import szkolenie from "@/zdjecia/hero-szkolenie.jpg";
 import { ZdjecieNagle } from "./ZdjecieNagle";
 
@@ -22,8 +19,6 @@ const pytaniaPrzezTelefon = [
 // wyspa, karta w zielonej ramce jak formularz, zdjęcie jak w „Kto przyjedzie”.
 // Po odświeżeniu nie ma już danych zgłoszenia i zamiast karty stoi zdjęcie.
 export function Podziekowanie() {
-  const [zgloszenie] = useState(ostatnieZgloszenie);
-
   return (
     <>
       <section aria-labelledby="h1" data-bez-pojaw className="px-3 pt-3 sm:px-4 sm:pt-4">
@@ -38,8 +33,8 @@ export function Podziekowanie() {
                   mamy Twoje zgłoszenie
                 </span>
               </h1>
-              <p className="mt-5 max-w-[480px] animate-opadanie text-lg text-mieta-tekst" style={opoznienie(220)}>
-                {zgloszenie?.oddzwonimy ?? "Oddzwonimy na podany numer. Telefon odbieramy codziennie od 8 do 20."}
+              <p className="mt-5 max-w-[480px] animate-opadanie text-lg text-na-zielonym" style={opoznienie(220)}>
+                <KiedyOddzwonimy>Oddzwonimy na podany numer. Telefon odbieramy codziennie od 8 do 20.</KiedyOddzwonimy>
               </p>
               <div className="mt-8 flex animate-opadanie flex-wrap gap-3" style={opoznienie(300)}>
                 <PrzyciskOdslon href={firma.telefonHref} className="w-full sm:w-auto">
@@ -52,38 +47,15 @@ export function Podziekowanie() {
             </div>
 
             <div className="animate-opadanie" style={opoznienie(380)}>
-              {zgloszenie ? (
-                <div className="rounded-2xl bg-zielony p-2 text-czern">
-                  <h2 className="px-4 pt-3 pb-4 text-[22px] leading-tight text-white sm:px-6 sm:pt-4 sm:pb-5 sm:text-[22px]">
-                    Twoje zgłoszenie
-                  </h2>
-                  <div className="rounded-xl bg-karta p-5 sm:p-7">
-                    <dl className="divide-y divide-linia border-b border-linia">
-                      {[
-                        ["Sprawa", zgloszenie.sprawa],
-                        ["Miejscowość", zgloszenie.miejscowosc],
-                        ["Telefon", zgloszenie.telefon],
-                      ].map(([etykieta, wartosc]) => (
-                        <div key={etykieta} className="flex justify-between gap-6 py-4 first:pt-0">
-                          <dt className="text-tekst-2">{etykieta}</dt>
-                          <dd className="liczby line-clamp-2 min-w-0 text-right font-semibold break-words">{wartosc}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                    <p className="mt-4 text-sm leading-relaxed text-tekst-2">
-                      Jeśli w numerze jest błąd, zadzwoń do nas albo wyślij formularz jeszcze raz.
-                    </p>
-                  </div>
-                </div>
-              ) : (
+              <KartaZgloszenia>
                 <Image
                   src={szkolenie}
                   alt="Szkolenie z dezynfekcji: pracownik w kombinezonie obsługuje zamgławiacz"
-                  sizes="(min-width: 1024px) 560px, 100vw"
+                  sizes="(min-width: 1280px) 556px, (min-width: 1024px) 44vw, 98vw"
                   placeholder="blur"
                   className="aspect-[4/3] h-auto w-full rounded-xl object-cover object-[50%_40%]"
                 />
-              )}
+              </KartaZgloszenia>
             </div>
           </div>
         </div>
@@ -112,8 +84,8 @@ export function Podziekowanie() {
           </div>
           <ZdjecieNagle>
             <Image
-              src={ekipa}
-              alt="Ekipa Pogotowia Sanitarnego wyładowuje sprzęt z oklejonego auta firmy"
+              src={sprzet}
+              alt="Sprzęt Pogotowia Sanitarnego przygotowany do pracy: odkurzacze, opryskiwacze, węże i kartony"
               sizes="(min-width: 1280px) 500px, (min-width: 1024px) 400px, 100vw"
               className="h-auto w-full rounded-xl"
               placeholder="blur"

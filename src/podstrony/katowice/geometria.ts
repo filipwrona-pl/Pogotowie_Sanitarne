@@ -122,11 +122,6 @@ export const KOPULA_ZEBRA = zakres(180, 360, 18)
   .map((st) => sciezka(zakres(0, 66, 6).map((k) => czasza(k, st))))
   .join("") + sciezka(luk((st) => czasza(66, st), 0, 360, 10));
 
-// Ćwiartki dachu między kopułą a obwodem
-const wycinek = (od: number) =>
-  sciezka([...luk((st) => kopula(KOPULA.r, 0, st), od, od + 90), ...luk((st) => dach(R, 0, st), od, od + 90).reverse()], true);
-export const WYCINKI = { polnoc: wycinek(45), zachod: wycinek(135), poludnie: wycinek(225), wschod: wycinek(315) };
-
 // Światła na obwodzie, kolejno od północy zgodnie z ruchem wskazówek zegara
 const NA_CWIARTKE = 22;
 const KROK = 90 / NA_CWIARTKE;

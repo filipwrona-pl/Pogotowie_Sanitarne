@@ -1,22 +1,16 @@
 import type { CSSProperties } from "react";
-import Image from "next/image";
+import Image from "@/components/Zdjecie";
+import { OBRAZ, x, y } from "@/lib/planMapy";
+import { naStart } from "@/lib/wybor";
 import teren from "@/zdjecia/mapa-teren.webp";
 
 // Mapa do sekcji „Gdzie działamy” i do menu „Miasta” (wMenu).
-// W spoczynku widać cały kraj. Wskazane miasto: mapa łagodnie się do niego przybliża.
+// W spoczynku widać cały kraj. Miasto wskazuje stan „mapa:adres” elementu wyżej (lib/wybor.ts):
+// mapa łagodnie się do niego przybliża.
 // „Cała Polska”: granica świeci i wolno biegnie po niej światło.
 // Zwykłe kropki, bez pinezek: biura nie przyjmują klientów.
 //
 // Tło to prawdziwa rzeźba terenu, granice i rzeki (mapa-teren.webp).
-// Plan mapy obejmuje prostokąt ZACHOD–WSCHOD x POLUDNIE–POLNOC, a obraz wystaje poza niego (OBRAZ).
-const ZACHOD = 14.1;
-const WSCHOD = 24.2;
-const POLNOC = 54.9;
-const POLUDNIE = 48.95;
-const OBRAZ = { zachod: 9, wschod: 27, polnoc: 56, poludnie: 47.5 };
-
-const x = (dl: number) => ((dl - ZACHOD) / (WSCHOD - ZACHOD)) * 100;
-const y = (szer: number) => ((POLNOC - szer) / (POLNOC - POLUDNIE)) * 100;
 
 // Kształt Polski (Natural Earth, uproszczony) w układzie planu 105 x 100, do rozjaśnienia kraju.
 const KONTUR =
@@ -24,10 +18,10 @@ const KONTUR =
 
 // Cztery kluczowe miasta, pokazane jednakowo.
 const glowne = [
-  { nazwa: "Wrocław", szer: 51.108, dl: 17.038, podpis: "prawo" },
-  { nazwa: "Gliwice", szer: 50.294, dl: 18.668, podpis: "lewo" },
-  { nazwa: "Katowice", szer: 50.264, dl: 19.024, podpis: "prawo" },
-  { nazwa: "Zakopane", szer: 49.299, dl: 19.949, podpis: "lewo" },
+  { slug: "wroclaw", nazwa: "Wrocław", szer: 51.108, dl: 17.038, podpis: "prawo" },
+  { slug: "gliwice", nazwa: "Gliwice", szer: 50.294, dl: 18.668, podpis: "lewo" },
+  { slug: "katowice", nazwa: "Katowice", szer: 50.264, dl: 19.024, podpis: "prawo" },
+  { slug: "zakopane", nazwa: "Zakopane", szer: 49.299, dl: 19.949, podpis: "lewo" },
 ] as const;
 
 // Miasta dla orientacji. `szerokie`: tylko od 1024 px, na mniejszych mapach byłoby za ciasno.
@@ -55,24 +49,31 @@ const ZBLIZENIE = 1.7;
 const SKUPIENIE = { x: 66, y: 33 };
 const SKUPIENIE_MENU = { x: 50, y: 24 };
 
-function przesuniecie(miasto: { szer: number; dl: number } | undefined, skupienie: typeof SKUPIENIE) {
-  const os = (c: number, cel: number) => (miasto ? (c + cel) / 2 - c * ZBLIZENIE : 0) - 50;
-  return {
-    "--s": miasto ? ZBLIZENIE : 1,
-    "--tx": `${os(miasto ? x(miasto.dl) : 0, skupienie.x).toFixed(2)}%`,
-    "--ty": `${os(miasto ? y(miasto.szer) : 0, skupienie.y).toFixed(2)}%`,
-  } as CSSProperties;
+// Skala i przesunięcie dla każdego miasta w zmiennych --adres-tx i --adres-ty. Wybiera je .mapa-plan w globals.css.
+function przesuniecia(skupienie: typeof SKUPIENIE) {
+  const os = (c: number, cel: number) => `${((c + cel) / 2 - c * ZBLIZENIE - 50).toFixed(2)}%`;
+  return Object.fromEntries([
+    ["--zblizenie", ZBLIZENIE],
+    ...glowne.flatMap((m) => [
+      [`--${m.slug}-tx`, os(x(m.dl), skupienie.x)],
+      [`--${m.slug}-ty`, os(y(m.szer), skupienie.y)],
+    ]),
+  ]) as CSSProperties;
 }
 
-export function MapaRozciagnieta({ aktywne, wMenu = false }: { aktywne: string | null; wMenu?: boolean }) {
-  const kraj = aktywne === "Cała Polska";
-  const cel = glowne.find((m) => m.nazwa === aktywne);
+const wybor = naStart("mapa:");
+const KRAJ = "mapa:cala-polska";
+// Główne miasta, przy których `m` leży tak daleko na wschód, że wypadałoby na krawędzi i byłoby ucięte.
+const zaDaleko = (m: { dl: number }, stopnie: number) =>
+  glowne.filter((g) => m.dl - g.dl > stopnie).map((g) => `mapa:${g.slug}`).join(" ");
+
+export function MapaRozciagnieta({ wMenu = false }: { wMenu?: boolean }) {
   return (
     <div
       role="img"
       aria-label="Mapa Polski z zaznaczonymi miastami: Gliwice, Katowice, Wrocław i Zakopane. Zlecenia przyjmujemy z całego kraju."
       className={`mapa-plan ${wMenu ? "mapa-plan-menu" : ""}`}
-      style={przesuniecie(cel, wMenu ? SKUPIENIE_MENU : SKUPIENIE)}
+      style={przesuniecia(wMenu ? SKUPIENIE_MENU : SKUPIENIE)}
     >
       <div
         className="absolute"
@@ -92,7 +93,7 @@ export function MapaRozciagnieta({ aktywne, wMenu = false }: { aktywne: string |
           className="max-w-none"
         />
       </div>
-      <div aria-hidden="true" className={`granica ${kraj ? "granica-swieci" : ""}`}>
+      <div aria-hidden="true" {...wybor.dla(KRAJ)} className="granica">
         <svg viewBox="0 0 105 100" className="granica-poswiata">
           <path d={KONTUR} />
         </svg>
@@ -105,25 +106,48 @@ export function MapaRozciagnieta({ aktywne, wMenu = false }: { aktywne: string |
       </div>
       {tlo.map((m) => (
         <span
-          // przy przybliżeniu miasta daleko na wschodzie wypadałyby na krawędzi i byłyby ucięte
           key={m.nazwa}
           aria-hidden="true"
-          className={`absolute size-0 transition-[color,opacity] duration-500 ease-[var(--ease-miekki)] ${
-            kraj ? "text-white" : "text-white/90"
-          } ${cel && (wMenu || m.dl - cel.dl > 4.8) ? "opacity-0" : ""} ${
-            cel && m.dl - cel.dl > 2 ? "max-xl:opacity-0" : ""
-          } ${m.szerokie ? "max-lg:hidden" : ""}`}
+          {...wybor.dla(zaDaleko(m, wMenu ? -Infinity : 4.8))}
+          className={`absolute size-0 transition-opacity duration-500 ease-[var(--ease-miekki)] data-jest:opacity-0 ${m.szerokie ? "max-lg:hidden" : ""}`}
+          style={miejsce(m)}
+        >
+          <span
+            {...wybor.dla(zaDaleko(m, 2))}
+            className="transition-opacity duration-500 ease-[var(--ease-miekki)] max-xl:data-jest:opacity-0"
+          >
+            <span className="mapa-stale">
+              <span
+                {...wybor.dla(KRAJ)}
+                className="group text-white/90 transition-colors duration-500 ease-[var(--ease-miekki)] data-jest:text-white"
+              >
+                <span className="absolute -top-[3px] -left-[3px] size-1.5 rounded-full bg-current transition-[scale] duration-500 ease-[var(--ease-miekki)] group-data-jest:scale-150" />
+                <span
+                  className={`absolute top-0 -translate-y-1/2 text-[14px] whitespace-nowrap lg:text-sm ${
+                    m.lewo ? "right-2" : "left-2"
+                  }`}
+                >
+                  {m.nazwa}
+                </span>
+              </span>
+            </span>
+          </span>
+        </span>
+      ))}
+      {glowne.map((m) => (
+        <span
+          key={m.nazwa}
+          aria-hidden="true"
+          {...wybor.dla(`mapa:${m.slug}`)}
+          className="group absolute size-0 data-jest:z-10"
           style={miejsce(m)}
         >
           <span className="mapa-stale">
+            <span className="absolute -top-7 -left-7 size-14 scale-50 rounded-full border border-white/50 bg-white/10 opacity-0 transition-[scale,opacity] duration-500 ease-[var(--ease-miekki)] group-data-jest:scale-100 group-data-jest:opacity-100" />
+            <span className="absolute -top-1 -left-1 size-2 rounded-full bg-white lg:-top-1.5 lg:-left-1.5 lg:size-3" />
             <span
-              className={`absolute -top-[3px] -left-[3px] size-1.5 rounded-full bg-current transition-[scale] duration-500 ease-[var(--ease-miekki)] ${
-                kraj ? "scale-150" : ""
-              }`}
-            />
-            <span
-              className={`absolute top-0 -translate-y-1/2 text-[14px] whitespace-nowrap lg:text-sm ${
-                m.lewo ? "right-2" : "left-2"
+              className={`absolute top-0 -translate-y-1/2 rounded-md px-2 py-0.5 text-[16px] font-semibold whitespace-nowrap text-white transition-colors duration-500 ease-[var(--ease-miekki)] group-data-jest:bg-white group-data-jest:text-zielony-ciemny lg:text-lg ${
+                m.podpis === "lewo" ? "right-1.5 lg:right-2.5" : "left-1.5 lg:left-2.5"
               }`}
             >
               {m.nazwa}
@@ -131,33 +155,6 @@ export function MapaRozciagnieta({ aktywne, wMenu = false }: { aktywne: string |
           </span>
         </span>
       ))}
-      {glowne.map((m) => {
-        const ten = aktywne === m.nazwa;
-        return (
-          <span
-            key={m.nazwa}
-            aria-hidden="true"
-            className={`absolute size-0 ${ten ? "z-10" : ""}`}
-            style={miejsce(m)}
-          >
-            <span className="mapa-stale">
-              <span
-                className={`absolute -top-7 -left-7 size-14 rounded-full border border-white/50 bg-white/10 transition-[scale,opacity] duration-500 ease-[var(--ease-miekki)] ${
-                  ten ? "scale-100 opacity-100" : "scale-50 opacity-0"
-                }`}
-              />
-              <span className="absolute -top-1 -left-1 size-2 rounded-full bg-white lg:-top-1.5 lg:-left-1.5 lg:size-3" />
-              <span
-                className={`absolute top-0 -translate-y-1/2 rounded-md px-2 py-0.5 text-[16px] font-semibold whitespace-nowrap transition-colors duration-500 ease-[var(--ease-miekki)] lg:text-lg ${
-                  m.podpis === "lewo" ? "right-1.5 lg:right-2.5" : "left-1.5 lg:left-2.5"
-                } ${ten ? "bg-white text-zielony-ciemny" : "text-white"}`}
-              >
-                {m.nazwa}
-              </span>
-            </span>
-          </span>
-        );
-      })}
     </div>
   );
 }

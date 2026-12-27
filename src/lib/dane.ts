@@ -22,7 +22,8 @@ export const firma = {
   fixlyUrl: "https://fixly.pl/profil/kx5fi4am",
   fixlyOcena: "4,9",
   fixlyOpinie: 87,
-  oddzialy: ["Gliwice", "Wrocław", "Zakopane"],
+  // Dzień ostatniego sprawdzenia danych w sekcji „Fakty o firmie”.
+  faktyZDnia: "2026-12-26",
   emailOferty: "oferty@pogotowiesanitarne.pl",
   // Adresy siedziby i oddziałów.
   biura: [

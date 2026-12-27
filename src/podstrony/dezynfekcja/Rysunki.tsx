@@ -1,13 +1,13 @@
+import { wSytuacjach, wybor } from "./miejsca";
 // Rysunki cienką linią. Części z data-miejsce zapalają się razem z kółkiem (style.module.css).
-type Props = { zapalone: (id: string) => boolean };
 
-const m = (id: string, zapalone: Props["zapalone"]) => ({ "data-miejsce": id, "data-on": zapalone(id) || undefined });
+const m = (id: string) => ({ "data-miejsce": id, ...wybor.dla(wSytuacjach(id)) });
 
 const STOPNI = 8;
 const schody = `M212 370${Array.from({ length: STOPNI }, () => "v-17h20").join("")}`;
 const tralki = Array.from({ length: STOPNI }, (_, i) => `M${222 + i * 20} ${353 - i * 17}v-94`).join("");
 
-export function RysunekKlatki({ zapalone }: Props) {
+export function RysunekKlatki() {
   return (
     <svg viewBox="0 0 720 392" fill="none" aria-hidden="true">
       {/* strop, ściana zewnętrzna i podłoga */}
@@ -17,12 +17,12 @@ export function RysunekKlatki({ zapalone }: Props) {
       <path data-cienka d="M84 144H140V316H84ZM84 206L140 150M84 236L140 180" />
       <path d="M144 236V276" strokeWidth="3" />
       {/* domofon */}
-      <g {...m("domofon", zapalone)}>
+      <g {...m("domofon")}>
         <rect x="24" y="196" width="28" height="56" rx="4" />
         <path data-cienka d="M38 196V156" />
         <path d="M31 206H45M31 211H45M31 216H45M35 238H41" />
       </g>
-      <g {...m("swiatlo", zapalone)}>
+      <g {...m("swiatlo")}>
         <path data-cienka d="M188 230V196" />
         <rect x="178" y="230" width="20" height="20" rx="3" />
         <path d="M188 234V246" />
@@ -30,7 +30,7 @@ export function RysunekKlatki({ zapalone }: Props) {
       {/* schody i poręcz */}
       <path d={schody} />
       <path data-cienka d={tralki} />
-      <g {...m("porecz", zapalone)}>
+      <g {...m("porecz")}>
         <path data-cienka d="M310 184L288 154" />
         <path d="M206 273L222 259L372 131" strokeWidth="4" strokeLinecap="round" />
       </g>
@@ -38,7 +38,7 @@ export function RysunekKlatki({ zapalone }: Props) {
       {/* winda */}
       <path d="M398 370V118H494V370M406 370V126H486V370M446 126V370" />
       <path data-cienka d="M424 96H468V108H424ZM440 105L446 99L452 105" />
-      <g {...m("winda", zapalone)}>
+      <g {...m("winda")}>
         <path data-cienka d="M524 218V178" />
         <rect x="514" y="218" width="20" height="44" rx="4" />
         <path d="M519 233L524 228L529 233M519 247L524 252L529 247" />
@@ -47,7 +47,7 @@ export function RysunekKlatki({ zapalone }: Props) {
       <path d="M572 370V118H680V370M580 370V126H672V370" />
       <path data-cienka d="M594 142H658V222H594ZM594 268H658V350H594Z" />
       <circle cx="626" cy="182" r="4" />
-      <g {...m("klamka", zapalone)}>
+      <g {...m("klamka")}>
         <path data-cienka d="M662 262V300" />
         <path d="M662 236V262M662 246H642" strokeWidth="3" strokeLinecap="round" />
       </g>
@@ -56,19 +56,19 @@ export function RysunekKlatki({ zapalone }: Props) {
   );
 }
 
-export function RysunekMieszkania({ zapalone }: Props) {
+export function RysunekMieszkania() {
   return (
     <svg viewBox="0 0 720 392" fill="none" aria-hidden="true">
       <path d="M0 40H720M1 40V370M706 40V370" />
-      <g {...m("podloga", zapalone)}>
+      <g {...m("podloga")}>
         <rect data-plama x="0" y="370" width="706" height="8" stroke="none" />
         <path d="M0 370H720M0 378H720" />
       </g>
-      <g {...m("listwa", zapalone)}>
+      <g {...m("listwa")}>
         <rect data-plama x="1" y="358" width="469" height="12" stroke="none" />
         <path d="M1 358H470" />
       </g>
-      <g {...m("wlacznik", zapalone)}>
+      <g {...m("wlacznik")}>
         <rect x="38" y="230" width="20" height="20" rx="3" />
         <path data-cienka d="M48 230V194" />
         <path d="M48 234V246" />
@@ -77,7 +77,7 @@ export function RysunekMieszkania({ zapalone }: Props) {
       <path d="M112 96H268V214H112ZM190 96V214" />
       <path data-cienka d="M120 104H182V206H120ZM198 104H260V206H198ZM128 160L166 112M206 160L244 112" />
       <path d="M92 82H288" strokeWidth="3" strokeLinecap="round" />
-      <g {...m("parapet", zapalone)}>
+      <g {...m("parapet")}>
         <path d="M100 216H280V224H100Z" />
       </g>
       {/* grzejnik */}
@@ -92,14 +92,14 @@ export function RysunekMieszkania({ zapalone }: Props) {
       <path data-tlo d="M526 62H578V118H526Z" />
       <path data-cienka d="M536 98L556 74" />
       <path data-tlo d="M514 262H590C590 286 576 296 564 298V370H540V298C528 296 514 286 514 262Z" />
-      <g {...m("bateria", zapalone)}>
+      <g {...m("bateria")}>
         <path data-cienka d="M552 232V194" />
         <path d="M552 262V240C552 230 536 230 536 242M552 246H564" strokeWidth="3" strokeLinecap="round" />
       </g>
       <path data-tlo d="M656 268H698V316H656Z" />
       <path data-tlo d="M612 316H698C696 340 684 348 676 350V370H640V350C624 346 612 334 612 316Z" />
       <path d="M612 316H698" strokeWidth="3" strokeLinecap="round" />
-      <g {...m("spluczka", zapalone)}>
+      <g {...m("spluczka")}>
         <path data-cienka d="M676 264V224" />
         <path d="M652 266H702" strokeWidth="4" strokeLinecap="round" />
       </g>

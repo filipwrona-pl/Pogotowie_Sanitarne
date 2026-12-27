@@ -1,7 +1,8 @@
-import Image from "next/image";
+import Image from "@/components/Zdjecie";
 import type { Artykul } from "@/artykuly/typy";
 import { bezSierot } from "@/lib/tekst";
-import { Bloki, Okruszki, Podpis, podziel, rozdzial, Telefon, Tytul } from "./Czesci";
+import { KontaktHero } from "../KontaktHero";
+import { Bloki, Okruszki, Podpis, podziel, rozdzial, Tytul } from "./Czesci";
 
 // Czarna góra ze zdjęciem, niżej jedna kolumna; kroki czyszczenia sadzy na ciemnozielonej wyspie.
 export function Sadza({ a }: { a: Artykul }) {
@@ -24,13 +25,13 @@ export function Sadza({ a }: { a: Artykul }) {
               <Okruszki a={a} ciemne />
               <h1 className="mt-3 text-[36px] leading-[1.03] sm:text-[52px] xl:text-[64px]">{bezSierot(a.tytul)}</h1>
               <p className="mt-6 max-w-[600px] text-lg leading-relaxed text-na-czarnym">{bezSierot(a.skrot)}</p>
-              <Telefon a={a} ciemne className="mt-7" />
+              <KontaktHero sprawa={a.podTelefonem} ciemne className="mt-7" />
               <Podpis a={a} className="mt-5 text-na-czarnym" />
             </div>
             <Image
               src={a.zdjecie}
               alt={a.alt}
-              sizes="(min-width: 1024px) 700px, 120vw"
+              sizes="(min-width: 1280px) 1032px, (min-width: 1024px) 81vw, 116vw"
               placeholder="blur"
               preload
               className="aspect-square w-full rounded-xl object-cover object-[62%_50%] lg:aspect-[4/5]"
@@ -88,7 +89,7 @@ export function Sadza({ a }: { a: Artykul }) {
         </div>
       </section>
 
-      <div className="sadza-pas sadza-mieta">
+      <div className="sadza-pas sadza-linia">
         <div className="sadza-kolumna blog-tresc">
           {[woda, zapach].map((r) => (
             <section key={r.id} aria-labelledby={r.id}>

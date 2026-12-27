@@ -87,7 +87,7 @@ export const zalaneMieszkanie: Artykul = {
       tytul: "Zanim wyrzucisz zniszczone rzeczy",
       bloki: [
         { typ: "tekst", tekst: "Ubezpieczyciel może chcieć je zobaczyć. Sfotografuj każdą z osobna i zapytaj, czy możesz je wynieść. Zobacz też, [co zrobić przed sprzątaniem](/blog/ubezpieczenie-mieszkania-co-zrobic-przed-sprzataniem)." },
-        { typ: "tekst", tekst: "Jeśli wody jest dużo albo wybiła kanalizacja, zadzwoń. Przy [sprzątaniu po zalaniu](/sprzatanie-po-zalaniu) usuwamy wodę, sprzątamy, dezynfekujemy i wywozimy to, czego nie da się uratować." },
+        { typ: "tekst", tekst: "Jeśli wody jest dużo albo wybiła kanalizacja, zadzwoń. Przy [sprzątaniu po zalaniu](/sprzatanie-po-zalaniu) usuwamy wodę, sprzątamy, robimy [dezynfekcję](/dezynfekcja) i wywozimy to, czego nie da się uratować." },
       ],
     },
   ],

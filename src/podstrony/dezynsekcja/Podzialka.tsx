@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/Zdjecie";
 import type { Owad } from "./gatunki";
 import s from "./style.module.css";
 

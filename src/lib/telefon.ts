@@ -11,3 +11,5 @@ export function pelnyNumer(wpis: string) {
   const ile = cyfryNumeru(wpis).length;
   return ile >= 9 && ile <= 15;
 }
+
+export const pelnyEmail = (wpis: string) => /^[^\s@,;:<>()"]+@[^\s@,;:<>()"]+\.[^\s@,;:<>()"]+$/.test(wpis);

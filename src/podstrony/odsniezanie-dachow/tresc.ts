@@ -1,18 +1,12 @@
-import { opinia, type TrescMiast, type TrescOpinii, type TrescUslugi } from "../CzesciGrup";
+import { opinia, type TrescMiast, type TrescUslugi } from "../CzesciGrup";
 
 export const opiniaNaStart = opinia("Ewa", "Chorzów");
 
-export const opinie: TrescOpinii = {
-  naglowek: "Opinie z Fixly o naszej pracy",
-  duza: opinia("Alicja", "Piotrków Trybunalski"),
-  male: [opinia("Wojtek", "Katowice"), opinia("Józek", "Katowice")],
-  tlo: "mieta",
-  uklad: "karta",
-};
+export const cytat = opinia("Alicja", "Piotrków Trybunalski");
 
 export const wiecej: TrescUslugi = {
   naglowek: "Dachy, sople i nawisy, którymi się zajmujemy",
-  tlo: "mieta",
+  tlo: "zielen",
   uklad: "kolumny",
   czesci: [
     [
@@ -25,7 +19,7 @@ export const wiecej: TrescUslugi = {
     ],
     [
       "Usuwanie sopli z dachu",
-      "Sople rosną tam, gdzie ciepło ucieka przez dach i topi śnieg. Strącamy je z podnośnika albo z góry, a chodnik pod nimi jest w tym czasie zamknięty.",
+      "Sople rosną tam, gdzie ciepło ucieka przez dach i topi śnieg, a także przy [zapchanych rynnach](/czyszczenie-rynien). Strącamy je z podnośnika albo z góry, a chodnik pod nimi jest w tym czasie zamknięty.",
     ],
     [
       "Usuwanie nawisów śnieżnych",
@@ -37,7 +31,7 @@ export const wiecej: TrescUslugi = {
 export const miasta: TrescMiast = {
   naglowek: "Odśnieżanie dachów w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
   tlo: "jasne",
-  uklad: "wiersze",
+  bezGory: true,
   teksty: [
     "Odśnieżamy hale, bloki i domy, także w Pyskowicach, Zabrzu i Knurowie.",
     "Przy sklepie ustal z nami porę, w której pod ścianą nie ma klientów. Jeździmy też do Dąbrowy Górniczej i Mysłowic.",

@@ -1,10 +1,11 @@
-import Image from "next/image";
+import Image from "@/components/Zdjecie";
 import type { Artykul } from "@/artykuly/typy";
 import { firma } from "@/lib/dane";
 import { bezSierot } from "@/lib/tekst";
+import { KontaktHero } from "../KontaktHero";
 import { PrzyciskOdslon } from "../PrzyciskOdslon";
 import { SpisTresci } from "../SpisTresci";
-import { Bloki, Okruszki, Podpis, Telefon } from "./Czesci";
+import { Bloki, Okruszki, Podpis } from "./Czesci";
 
 // Układ dla artykułów bez własnego pomysłu: wąska kolumna, obok spis treści i telefon.
 export function Zwykly({ a }: { a: Artykul }) {
@@ -15,7 +16,7 @@ export function Zwykly({ a }: { a: Artykul }) {
           <Okruszki a={a} />
           <h1 className="mt-2 text-[36px] leading-[1.06] sm:text-[44px] xl:text-[64px]">{bezSierot(a.tytul)}</h1>
           <p className="mt-4 max-w-[560px] text-lg text-tekst-2 sm:mt-5">{bezSierot(a.wstep)}</p>
-          <Telefon a={a} className="mt-6 sm:mt-8" />
+          <KontaktHero sprawa={a.podTelefonem} className="mt-6 sm:mt-8" />
           <Podpis a={a} className="mt-5 text-tekst-2" />
         </div>
         <Image

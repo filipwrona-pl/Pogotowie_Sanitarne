@@ -4,15 +4,15 @@ export const opiniaNaStart = opinia("Agnieszka", "Jastrzębie-Zdrój");
 
 export const opinie: TrescOpinii = {
   naglowek: "Opinie o zwalczaniu szkodników",
-  duza: opinia("Jola", "Bytom"),
-  male: [opinia("Bartłomiej", "Przemyśl"), opinia("Alicja", "Piotrków Trybunalski")],
   tlo: "zielen",
   uklad: "szeroki",
+  duza: opinia("Jola", "Bytom"),
+  male: [opinia("Bartłomiej", "Przemyśl"), opinia("Alicja", "Piotrków Trybunalski")],
 };
 
 export const wiecej: TrescUslugi = {
   naglowek: "Pluskwy, prusaki i pchły: od czego zacząć",
-  tlo: "mieta",
+  tlo: "czern",
   uklad: "kolumny",
   czesci: [
     [
@@ -21,7 +21,7 @@ export const wiecej: TrescUslugi = {
     ],
     [
       "Prusaki i karaluchy w bloku",
-      "Wchodzą wzdłuż rur albo przyjeżdżają ze sprzętem i kartonami. Zabieg w jednej kuchni pomaga na krótko, jeśli owady są w całym pionie, dlatego dezynsekcję budynku najlepiej zamówić przez wspólnotę.",
+      "Wchodzą wzdłuż rur albo przyjeżdżają ze sprzętem i kartonami. Zabieg w jednej kuchni pomaga na krótko, jeśli owady są w całym pionie, dlatego dezynsekcję budynku najlepiej zamówić przez [wspólnotę](/budynki-i-wspolnoty).",
     ],
     [
       "Pchły w domu i w piwnicy",
@@ -36,8 +36,7 @@ export const wiecej: TrescUslugi = {
 
 export const miasta: TrescMiast = {
   naglowek: "Dezynsekcja w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
-  tlo: "jasne",
-  uklad: "wiersze",
+  tlo: "zielen",
   teksty: [
     "Pluskwy, prusaki i pchły zwalczamy też w Zabrzu, Knurowie i Bytomiu. Z Bytomia jest najdłuższa z cytowanych opinii.",
     "W wieżowcu zapytaj sąsiadów z pionu, czy też mają owady. Przyjeżdżamy do Sosnowca, Chorzowa i Dąbrowy Górniczej.",

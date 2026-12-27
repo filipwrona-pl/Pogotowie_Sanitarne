@@ -21,16 +21,6 @@
     aspect-ratio: auto;
   }
 }
-.linki a {
-  font-weight: 600;
-  color: var(--color-zielony-ciemny);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-.linki a:hover {
-  text-decoration-thickness: 2px;
-}
 .linki strong {
   font-weight: 600;
   color: var(--color-czern);
@@ -94,18 +84,18 @@
   opacity: 0.55;
 }
 .struga {
-  stroke: var(--color-zielony-na-czarnym);
+  stroke: var(--color-tlo);
   stroke-width: 3;
   stroke-dasharray: 1;
 }
 .deszcz {
-  stroke: var(--color-zielony-na-czarnym);
+  stroke: var(--color-tlo);
   stroke-width: 2;
 }
 .kaluza,
 .poziom,
 .kropla {
-  fill: var(--color-zielony-na-czarnym);
+  fill: var(--color-tlo);
   transform-box: fill-box;
 }
 .kaluza {
@@ -122,7 +112,7 @@
   font-size: 14px;
   line-height: 1.4;
   white-space: nowrap;
-  color: var(--color-mieta-tekst);
+  color: var(--color-na-zielonym);
 }
 .twoje {
   background: #fff;
@@ -146,8 +136,8 @@
     transform 300ms var(--ease-miekki),
     background-color 300ms var(--ease-miekki);
 }
-.punkt[data-wybrany="true"]::before {
-  background: var(--color-zielony-na-czarnym);
+.punkt[data-jest]::before {
+  background: var(--color-tlo);
   transform: scale(1.2);
 }
 @media (hover: hover) {
@@ -172,26 +162,26 @@
   visibility: hidden;
   opacity: 0;
 }
-.opis[data-widoczny="true"] {
+.opis[data-jest] {
   visibility: visible;
   opacity: 1;
   transition: opacity 350ms var(--ease-miekki);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .rysunek[data-ruch="czeka"] :is(.struga, .kaluza, .poziom, .kropla, .deszcz) {
+  .rysunek[data-wejscie="czeka"] :is(.struga, .kaluza, .poziom, .kropla, .deszcz) {
     opacity: 0;
   }
-  .rysunek[data-ruch="graj"] .struga {
+  .rysunek[data-wejscie="graj"] .struga {
     animation: struga 700ms var(--ease-ruch) var(--od) backwards;
   }
-  .rysunek[data-ruch="graj"] .kaluza {
+  .rysunek[data-wejscie="graj"] .kaluza {
     animation: kaluza 700ms var(--ease-miekki) var(--od) backwards;
   }
-  .rysunek[data-ruch="graj"] .poziom {
+  .rysunek[data-wejscie="graj"] .poziom {
     animation: poziom 1000ms var(--ease-miekki) var(--od) backwards;
   }
-  .rysunek[data-ruch="graj"] :is(.kropla, .deszcz) {
+  .rysunek[data-wejscie="graj"] :is(.kropla, .deszcz) {
     animation: kropla 400ms var(--ease-miekki) 500ms backwards;
   }
 }
@@ -259,8 +249,8 @@
   }
   .zakladka[aria-selected="true"] {
     background: none;
-    border-color: var(--color-zielony-na-czarnym);
-    box-shadow: 0 1px 0 var(--color-zielony-na-czarnym);
+    border-color: var(--color-tlo);
+    box-shadow: 0 1px 0 var(--color-tlo);
     color: #fff;
   }
   @media (hover: hover) {
@@ -309,7 +299,7 @@
     background-size 450ms var(--ease-miekki),
     color 300ms var(--ease-miekki);
 }
-.rzecz[data-stracone="true"] .rzeczNazwa > span {
+.rzecz[data-jest] .rzeczNazwa > span {
   background-size: 100% 3px;
   color: var(--color-tekst-3);
 }
@@ -338,7 +328,7 @@
   font-weight: 600;
   color: var(--color-zielony-ciemny);
   text-decoration: underline;
-  text-decoration-color: var(--color-zielony);
+  text-decoration-color: var(--color-zielony-ciemny);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.16em;
 }
@@ -351,7 +341,21 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .rzeczNazwa > span,
-  .opis[data-widoczny="true"] {
+  .opis[data-jest] {
     transition: none;
+  }
+}
+
+/* Na telefonie nazwa i rada stoją w jednym wierszu. */
+@media (max-width: 639px) {
+  .rzecz {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 16px;
+    padding-block: 10px;
+  }
+  .rzeczNazwa {
+    font-size: 18px;
+    letter-spacing: -0.01em;
   }
 }

@@ -2,15 +2,12 @@
 
 import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
-import { firma, grupyUslug } from "@/lib/dane";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { bezSierot } from "@/lib/tekst";
+import { useWejscie } from "@/lib/uzyjWejscia";
 import { KROKI, PRZYKLAD, type Znak } from "./kroki";
 import s from "./style.module.css";
 
-const uslugi = grupyUslug.find((g) => g.slug === "sprzatanie-specjalistyczne")?.uslugi ?? [];
-const nazwa = (slug: string) => uslugi.find((u) => u.slug === slug)?.nazwa ?? "";
 const PRZYCISKI: Znak[] = ["zgon", "woda", "pozar", "rzeczy", "brud", "polisa"];
 const LAGODNIE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
@@ -23,10 +20,12 @@ const slowo = (i: number, ile: number) => {
 const spokojnie = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pismo = (el: Element) => parseFloat(getComputedStyle(el).fontSize);
 
-export function Kolejnosc() {
+// Kolejność pasków zależy od tego, co zaznaczono. `nazwy` to nazwy usług według adresu, a `children` stoi pod listą i przesuwa się razem z nią.
+export function Kolejnosc({ nazwy, children }: { nazwy: Record<string, string>; children: ReactNode }) {
   const [znaki, setZnaki] = useState<Znak[]>(PRZYKLAD);
   const [przyklad, setPrzyklad] = useState(true);
   const ref = useRef<HTMLDivElement>(null);
+  const lista = useRef<HTMLOListElement>(null);
   const przed = useRef<Map<Element, { y: number; pismo: number }> | null>(null);
 
   const jest = (z: Znak) => znaki.includes(z);
@@ -36,7 +35,7 @@ export function Kolejnosc() {
   const ruchome = () => [...(ref.current?.querySelectorAll("[data-ruch]") ?? [])];
 
   function zmien(nowe: Znak[]) {
-    delete ref.current?.querySelector("ol")?.dataset.wejscie;
+    delete lista.current?.dataset.wejscie;
     if (!spokojnie()) {
       przed.current = new Map(
         ruchome().map((el) => [el, { y: el.getBoundingClientRect().top, pismo: pismo(el.querySelector("h3") ?? el) }]),
@@ -73,24 +72,7 @@ export function Kolejnosc() {
   }, [znaki]);
 
   // Jedno wejście: wybrane paski dojeżdżają od dołu po kolei.
-  useEffect(() => {
-    const lista = ref.current?.querySelector("ol");
-    if (!lista || spokojnie() || lista.getBoundingClientRect().top < window.innerHeight) return;
-    lista.dataset.wejscie = "czeka";
-    const obserwator = new IntersectionObserver(
-      ([w]) => {
-        if (!w.isIntersecting && w.boundingClientRect.top > 0) return;
-        lista.dataset.wejscie = "graj";
-        obserwator.disconnect();
-      },
-      { rootMargin: "0px 0px -25% 0px" },
-    );
-    obserwator.observe(lista);
-    return () => {
-      obserwator.disconnect();
-      delete lista.dataset.wejscie;
-    };
-  }, []);
+  useWejscie(lista);
 
   return (
     <div ref={ref} data-bez-pojaw>
@@ -104,7 +86,7 @@ export function Kolejnosc() {
           </button>
         ))}
       </div>
-      <div className="mt-3 flex min-h-11 items-center justify-between gap-4 text-mieta-tekst">
+      <div className="mt-3 flex min-h-11 items-center justify-between gap-4 text-na-zielonym">
         <p>
           {przyklad
             ? bezSierot("To przykład: pożar, woda z gaszenia i polisa. Kliknij, co stało się u Ciebie.")
@@ -119,10 +101,10 @@ export function Kolejnosc() {
         )}
       </div>
       <p className="sr-only" role="status">
-        {!przyklad && wybrane.map((k, i) => `${slowo(i, wybrane.length)}: ${nazwa(k.slug)}.`).join(" ")}
+        {!przyklad && wybrane.map((k, i) => `${slowo(i, wybrane.length)}: ${nazwy[k.slug]}.`).join(" ")}
       </p>
 
-      <ol className={s.lista}>
+      <ol ref={lista} className={s.lista}>
         {[...wybrane, ...reszta].map((k, i) => {
           const wybrany = i < wybrane.length;
           return (
@@ -131,7 +113,7 @@ export function Kolejnosc() {
                 {wybrany && <p className={s.slowo}>{slowo(i, wybrane.length)}</p>}
                 <h3 className={s.nazwa}>
                   <Link href={`/${k.slug}`}>
-                    {bezSierot(nazwa(k.slug))}
+                    {bezSierot(nazwy[k.slug])}
                     <ArrowRight aria-hidden="true" />
                   </Link>
                 </h3>
@@ -144,14 +126,7 @@ export function Kolejnosc() {
         })}
       </ol>
 
-      <div data-ruch className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8 lg:mt-10">
-        <PrzyciskOdslon href={firma.telefonHref} className="shrink-0 max-sm:w-full">
-          Zadzwoń: <span className="liczby">{firma.telefon}</span>
-        </PrzyciskOdslon>
-        <p className="max-w-[34em] text-lg text-mieta-tekst">
-          {bezSierot("Nie musisz znać nazwy usługi. Opowiedz, co widzisz, a my potwierdzimy kolejność.")}
-        </p>
-      </div>
+      {children}
     </div>
   );
 }

@@ -1,12 +1,12 @@
-import { opinia, type Opinia, type TrescOkolic, type TrescOpinii, type TrescUslugi } from "./CzesciGrup";
+import { opinia, type Opinia, type TrescOkolic, type TrescOpinii } from "./CzesciGrup";
 
-// Opinie i dłuższe teksty podstron miast. Podpis opinii zawsze pokazuje, skąd ona jest.
-// Katowice mają opinie we własnej sekcji, Zakopane okolice na rysunku gór.
+// Opinie i opisy czterech głównych usług na podstronach miast. Podpis opinii zawsze pokazuje, skąd ona jest.
+// Katowice mają opinie we własnej sekcji, Zakopane własną listę miejscowości.
 type TrescMiasta = {
   start: Opinia;
   opinie?: TrescOpinii;
   okolice?: TrescOkolic;
-  wiecej: TrescUslugi;
+  uslugi: { naglowek: string; opisy: [nazwa: string, tekst: string][] };
 };
 
 export const trescMiast: Record<string, TrescMiasta> = {
@@ -15,24 +15,22 @@ export const trescMiast: Record<string, TrescMiasta> = {
     opinie: {
       naglowek: "Opinie z miast wokół Gliwic",
       duza: opinia("Jola", "Bytom"),
-      male: [opinia("Wojtek", "Katowice"), opinia("Ewa", "Chorzów"), opinia("Józek", "Katowice")],
+      male: [opinia("Ewa", "Chorzów"), opinia("Józek", "Katowice"), opinia("Aneta", "Katowice")],
       tlo: "czern",
-      uklad: "karta",
+      uklad: "obok",
     },
     okolice: {
       naglowek: "Sprzątanie po zgonie, zalaniu i pożarze w okolicach Gliwic",
       miejsca: [
         ["Zabrze i Ruda Śląska", "Sprzątamy mieszkania w blokach i familokach. Powiedz, czy budynkiem zarządza gmina, spółdzielnia czy wspólnota."],
-        ["Bytom i Tarnowskie Góry", "Z Bytomia mamy opinię o zwalczaniu owadów. Przyjeżdżamy też po zgonie, zalaniu i pożarze."],
-        ["Pyskowice i Knurów", "Oprócz sprzątania opróżniamy tam mieszkania, piwnice i garaże. Stare meble wywozimy."],
+        ["Bytom i Tarnowskie Góry", "Z Bytomia mamy opinię o [zwalczaniu owadów](/dezynsekcja). Przyjeżdżamy też po zgonie, zalaniu i pożarze."],
+        ["Pyskowice i Knurów", "Oprócz sprzątania [opróżniamy](/oproznianie-mieszkan-i-pustostanow) tam mieszkania, piwnice i garaże. Stare [meble wywozimy](/wywoz-odpadow)."],
         ["Rybnik i Mikołów", "Przy większym domu wyślij nam zdjęcia mailem. Łatwiej wtedy ustalić, ile osób i jakie auto przyjedzie."],
       ],
     },
-    wiecej: {
+    uslugi: {
       naglowek: "Sprzątanie specjalistyczne w Gliwicach",
-      tlo: "mieta",
-      uklad: "kolumny",
-      czesci: [
+      opisy: [
         [
           "Sprzątanie po zgonie w Gliwicach",
           "Zadzwoń, gdy służby zakończą pracę i można wejść do mieszkania. Powiedz, ile czasu minęło od śmierci i na którym piętrze to jest. Czyścimy i dezynfekujemy podłogę, ściany i meble, a materac i wykładzinę, których nie da się uratować, możemy zabrać. Więcej piszemy przy [sprzątaniu po zgonie](/sprzatanie-po-zgonie).",
@@ -63,11 +61,9 @@ export const trescMiast: Record<string, TrescMiasta> = {
         ["Mysłowice i Jaworzno", "Jeśli klucze ma ktoś z rodziny albo administrator, podaj nam jego numer. Nie musisz być na miejscu."],
       ],
     },
-    wiecej: {
-      naglowek: "Jak wygląda sprzątanie w Katowicach",
-      tlo: "mieta",
-      uklad: "wiersze",
-      czesci: [
+    uslugi: {
+      naglowek: "Sprzątanie specjalistyczne w Katowicach",
+      opisy: [
         [
           "Sprzątanie po zgonie w Katowicach",
           "W bloku zapach wychodzi na klatkę przez wentylację i szczelinę pod drzwiami. Najpierw usuwamy to, co go wydziela, potem dezynfekujemy pokój i zajmujemy się powietrzem. Na podstawie rocznej umowy robiliśmy to także w budynkach komunalnych. Przeczytaj, [co obejmuje sprzątanie po zgonie](/sprzatanie-po-zgonie).",
@@ -91,10 +87,11 @@ export const trescMiast: Record<string, TrescMiasta> = {
     start: opinia("Agnieszka", "Katowice"),
     opinie: {
       naglowek: "Co piszą o nas klienci",
-      duza: opinia("Wojtek", "Katowice"),
-      male: [opinia("Kasia", "Warszawa"), opinia("Józek", "Katowice"), opinia("Alicja", "Piotrków Trybunalski")],
-      tlo: "mieta",
-      uklad: "karta",
+      duza: opinia("Kasia", "Warszawa"),
+      male: [opinia("Józek", "Katowice"), opinia("Alicja", "Piotrków Trybunalski"), opinia("Bartłomiej", "Przemyśl")],
+      tlo: "jasne",
+      bezGory: true,
+      uklad: "obok",
     },
     okolice: {
       naglowek: "Sprzątanie po zgonie, zalaniu i pożarze w okolicach Wrocławia",
@@ -105,13 +102,9 @@ export const trescMiast: Record<string, TrescMiasta> = {
         ["Kąty Wrocławskie i Sobótka", "Po pożarze domu lub budynku gospodarczego poczekaj, aż straż pozwoli wejść, i zrób zdjęcia."],
       ],
     },
-    wiecej: {
+    uslugi: {
       naglowek: "Sprzątanie specjalistyczne we Wrocławiu",
-      tlo: "jasne",
-      uklad: "obok",
-      bezGory: true,
-      bezDolu: true,
-      czesci: [
+      opisy: [
         [
           "Sprzątanie po zgonie we Wrocławiu",
           "Dzwoni do nas rodzina, właściciel albo administrator. Zapytamy, czy służby zakończyły już pracę i kto ma klucze. Zaczynamy od miejsca zdarzenia, a dokumenty, zdjęcia i pamiątki odkładamy na bok. Cały przebieg opisujemy na stronie [sprzątanie po zgonie](/sprzatanie-po-zgonie).",
@@ -136,16 +129,18 @@ export const trescMiast: Record<string, TrescMiasta> = {
     opinie: {
       naglowek: "Tak oceniają nas klienci",
       duza: opinia("Alicja", "Piotrków Trybunalski"),
-      male: [opinia("Wojtek", "Katowice"), opinia("Ewa", "Chorzów"), opinia("Bartłomiej", "Przemyśl")],
-      tlo: "mieta",
+      male: [opinia("Ewa", "Chorzów"), opinia("Bartłomiej", "Przemyśl"), opinia("Agnieszka", "Katowice")],
+      tlo: "jasne",
+      bezGory: true,
       uklad: "szeroki",
     },
-    wiecej: {
-      naglowek: "Sprzątanie w Zakopanem, Nowym Targu i na Podhalu",
-      tlo: "jasne",
-      uklad: "kolumny",
-      bezDolu: true,
-      czesci: [
+    uslugi: {
+      naglowek: "Sprzątanie specjalistyczne w Zakopanem i na Podhalu",
+      opisy: [
+        [
+          "Sprzątanie po zgonie w Zakopanem",
+          "Gdy ktoś zmarł w pokoju na wynajem, zamknij go i nie wpuszczaj tam obsługi. [Po zgonie](/sprzatanie-po-zgonie) sprzątamy i dezynfekujemy pokój, a potem usuwamy zapach. Przez telefon ustalimy, o której godzinie najlepiej przyjechać.",
+        ],
         [
           "Sprzątanie po zalaniu w Zakopanem",
           "Zimą w nieogrzewanym domu pękają rury, a wiosną woda z topniejącego śniegu wchodzi do piwnic. Zbieramy ją, wynosimy mokre dywany i meble, sprzątamy i dezynfekujemy. Zobacz, jak wygląda [sprzątanie po zalaniu](/sprzatanie-po-zalaniu).",
@@ -155,14 +150,17 @@ export const trescMiast: Record<string, TrescMiasta> = {
           "W drewnianym domu dym wchodzi w bale, boazerię i szczeliny między deskami. Nie myj ich wodą na własną rękę, bo sadza wsiąknie głębiej. Przeczytaj, co robimy [po pożarze](/sprzatanie-po-pozarze).",
         ],
         [
-          "Sprzątanie po zgonie w Zakopanem",
-          "Gdy ktoś zmarł w pokoju na wynajem, zamknij go i nie wpuszczaj tam obsługi. [Po zgonie](/sprzatanie-po-zgonie) sprzątamy i dezynfekujemy pokój, a potem usuwamy zapach. Przez telefon ustalimy, o której godzinie najlepiej przyjechać.",
-        ],
-        [
           "Sprzątanie z ubezpieczenia w Zakopanem",
           "Jeśli wynajmujesz dom turystom, sprawdź, czy polisa to obejmuje. Zapytaj też, czy ubezpieczyciel chce obejrzeć szkodę na miejscu, czy wystarczą zdjęcia. Dalej poprowadzi Cię strona o [sprzątaniu z ubezpieczenia](/sprzatanie-z-ubezpieczenia).",
         ],
       ],
     },
   },
+};
+
+const ADRESY = ["/sprzatanie-po-zgonie", "/sprzatanie-po-zalaniu", "/sprzatanie-po-pozarze", "/sprzatanie-z-ubezpieczenia"];
+
+export const uslugiMiasta = (slug: string) => {
+  const { naglowek, opisy } = trescMiast[slug].uslugi;
+  return { naglowek, lista: opisy.map(([nazwa, opis], i) => ({ nazwa, opis, href: ADRESY[i] })) };
 };

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/Zdjecie";
 import Link from "next/link";
 import { bezSierot } from "@/lib/tekst";
 import { opinia, OpinieGrupy } from "@/podstrony/CzesciGrup";
@@ -7,7 +7,6 @@ import gabaryty from "@/zdjecia/wywoz-gabarytow.jpg";
 import korytarz from "@/zdjecia/pracownik-w-jasnym-korytarzu.jpg";
 import { zeZnacznikami } from "./artykuly/Czesci";
 import { PrzyciskOdslon } from "./PrzyciskOdslon";
-import { Radiostacja } from "./Radiostacja";
 
 // Sekcje, które ma tylko jedno miasto.
 
@@ -16,8 +15,8 @@ const LINK = "font-semibold underline decoration-1 underline-offset-4 hover:deco
 export function GliwiceLokale() {
   return (
     <section aria-labelledby="lokale-h2" className="px-3 sm:px-4">
-      <div className="overflow-hidden rounded-2xl bg-mieta-tlo">
-        <div className="wrap pt-14 sm:pt-20 lg:pt-24">
+      <div>
+        <div className="wrap pt-11 sm:pt-20 lg:pt-24">
           <div className="grid gap-5 lg:grid-cols-2 lg:gap-16">
             <h2 id="lokale-h2" className="naglowek-sekcji">
               Opróżniamy gliwickie lokale komunalne
@@ -41,7 +40,7 @@ export function GliwiceLokale() {
             alt="Dwie osoby ładują skrzynię z meblami do busa"
             sizes="(min-width: 1280px) 1176px, (min-width: 640px) 100vw, 135vw"
             placeholder="blur"
-            className="mt-8 aspect-[4/3] w-full rounded-t-xl object-cover sm:mt-12 sm:aspect-[2/1]"
+            className="mt-8 mb-14 aspect-[4/3] w-full rounded-xl object-cover sm:mt-12 sm:mb-20 lg:mb-28 sm:aspect-[2/1]"
           />
         </div>
       </div>
@@ -72,31 +71,27 @@ const dzielnice = [
 export function GliwiceDzielnice() {
   return (
     <section aria-labelledby="dzielnice-h2" className="px-3 pt-3 sm:px-4 sm:pt-4">
-      <div className="relative overflow-hidden rounded-2xl bg-zielony-ciemny text-white">
-        <div className="wrap pt-14 sm:pt-20 lg:py-24">
-          <div className="lg:w-[58%]">
+      <div className="rounded-2xl bg-zielony-ciemny py-11 text-white [--obwodka:#fff] sm:py-20 lg:py-24">
+        <div className="wrap">
+          <div className="grid gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
             <h2 id="dzielnice-h2" className="naglowek-sekcji">
               Przyjeżdżamy do każdej dzielnicy Gliwic
             </h2>
-            <p className="mt-5 max-w-[540px] text-lg text-mieta-tekst">
+            <p className="max-w-[500px] text-lg text-na-zielonym">
               Siedzibę mamy przy Tarnogórskiej, tej samej ulicy, przy której stoi radiostacja.
             </p>
-            <ul className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:mt-12">
-              {dzielnice.map(([nazwy, tekst]) => (
-                <li key={nazwy} className="border-t border-white/20 py-6">
-                  <h3 className="text-[22px] leading-[1.2]">{bezSierot(nazwy)}</h3>
-                  <p className="mt-3 text-mieta-tekst [&_a]:font-semibold [&_a]:text-white [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-4 [&_a:hover]:decoration-2">
-                    {zeZnacznikami(tekst)}
-                  </p>
-                </li>
-              ))}
-            </ul>
-            <p className="border-t border-white/20 pt-6 text-lg">
-              Poza Gliwicami: Zabrze, Bytom, Ruda Śląska, Tarnowskie Góry, Pyskowice, Knurów, Mikołów i&nbsp;Rybnik.
-            </p>
           </div>
+          <ul className="mt-8 grid gap-x-16 sm:grid-cols-2 lg:mt-14">
+            {dzielnice.map(([nazwy, tekst]) => (
+              <li key={nazwy} className="border-t border-white/20 py-6 lg:py-8">
+                <h3 className="text-[22px] leading-[1.2] lg:text-[28px]">{bezSierot(nazwy)}</h3>
+                <p className="mt-3 text-lg text-na-zielonym [&_a]:font-semibold [&_a]:text-white [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-4 [&_a:hover]:decoration-2">
+                  {zeZnacznikami(tekst)}
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
-        <Radiostacja />
       </div>
     </section>
   );
@@ -110,7 +105,7 @@ export function KatowiceOpinie() {
       duza={opinia("Wojtek", "Katowice")}
       male={[opinia("Józek", "Katowice"), opinia("Ewa", "Chorzów"), opinia("Aneta", "Katowice")]}
       tlo="czern"
-      uklad="karta"
+      uklad="obok"
     >
       <div className="mt-10 grid gap-5 rounded-xl border border-linia-czarna p-6 sm:p-8 lg:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 lg:p-10">
         <h3 className="text-[22px] leading-tight lg:text-[36px]">
@@ -143,7 +138,7 @@ const role = [
 export function WroclawNajem() {
   return (
     <section aria-labelledby="najem-h2" className="px-3 sm:px-4">
-      <div className="overflow-hidden rounded-2xl bg-zielony-ciemny text-white lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,34%)]">
+      <div className="overflow-clip rounded-2xl bg-zielony-ciemny text-white lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,34%)]">
         <div className="px-5 py-14 sm:px-8 sm:py-20 lg:pr-16 lg:pl-[max(32px,calc((100vw-1240px)/2+16px))]">
           <h2 id="najem-h2" className="naglowek-sekcji">
             Szkoda w&nbsp;wynajmowanym mieszkaniu
@@ -155,7 +150,7 @@ export function WroclawNajem() {
                 className="grid gap-2 border-t border-white/20 py-5 sm:grid-cols-[210px_minmax(0,1fr)] sm:gap-8 lg:py-7"
               >
                 <dt className="font-display text-[28px] leading-tight font-extrabold tracking-tight">{kto}</dt>
-                <dd className="text-lg text-mieta-tekst">{bezSierot(co)}</dd>
+                <dd className="text-lg text-na-zielonym">{bezSierot(co)}</dd>
               </div>
             ))}
           </dl>
@@ -167,12 +162,12 @@ export function WroclawNajem() {
             .
           </p>
         </div>
-        <div className="relative max-lg:aspect-[4/3]">
+        <div className="relative max-lg:aspect-[4/3] max-sm:aspect-[3/2]">
           <Image
             src={korytarz}
             alt="Pracownik firmy idzie z opryskiwaczem przez jasny korytarz"
             fill
-            sizes="(min-width: 1024px) 58vw, 100vw"
+            sizes="(min-width: 1440px) 860px, (min-width: 1280px) 61vw, (min-width: 1024px) 88vw, (min-width: 768px) 97vw, 96vw"
             placeholder="blur"
             className="object-cover object-[47%_50%]"
           />
@@ -191,7 +186,7 @@ const kroki = [
 export function ZakopaneDom() {
   return (
     <section aria-labelledby="dom-h2" className="px-3 sm:px-4">
-      <div className="rounded-2xl bg-czern py-14 text-tlo sm:py-20 lg:py-24">
+      <div className="rounded-2xl bg-czern py-11 text-tlo sm:py-20 lg:py-24">
         <div className="wrap">
           <div className="grid gap-5 lg:grid-cols-2 lg:gap-16">
             <h2 id="dom-h2" className="naglowek-sekcji">
@@ -201,19 +196,19 @@ export function ZakopaneDom() {
               Wiele domów na Podhalu przez część roku stoi pustych. Pierwsze trzy rzeczy załatwisz przez telefon.
             </p>
           </div>
-          <ol className="mt-8 grid gap-8 md:grid-cols-3 lg:mt-14 lg:gap-12">
+          <ol className="mt-8 grid gap-5 sm:gap-8 md:grid-cols-3 lg:mt-14 lg:gap-12">
             {kroki.map(([tytul, tekst], i) => (
-              <li key={tytul} className="border-t border-linia-czarna pt-5">
-                <span aria-hidden="true" className="liczby block font-display text-[56px] leading-none font-extrabold text-zielony-na-czarnym lg:text-[64px]">
+              <li key={tytul} className="border-t border-linia-czarna pt-5 max-sm:relative max-sm:pl-14">
+                <span aria-hidden="true" className="liczby block font-display text-[56px] leading-none font-extrabold text-tlo max-sm:absolute max-sm:top-3 max-sm:left-0 max-sm:text-[44px] lg:text-[64px]">
                   {i + 1}
                 </span>
-                <h3 className="mt-4 text-[22px] leading-tight lg:text-[28px]">{tytul}</h3>
-                <p className="mt-2 text-lg text-na-czarnym">{bezSierot(tekst)}</p>
+                <h3 className="text-[22px] sm:mt-4 leading-tight lg:text-[28px]">{tytul}</h3>
+                <p className="mt-2 text-na-czarnym sm:text-lg">{bezSierot(tekst)}</p>
               </li>
             ))}
           </ol>
           <div className="mt-10 grid overflow-hidden rounded-xl bg-zielony-ciemny text-white md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:mt-16">
-            <div className="relative max-md:aspect-[4/3] md:min-h-[380px]">
+            <div className="relative max-md:aspect-[4/3] max-sm:aspect-[2/1] md:min-h-[380px]">
               <Image
                 src={ciagnik}
                 alt="Ciągnik do odśnieżania na przyczepie firmy"
@@ -225,7 +220,7 @@ export function ZakopaneDom() {
             </div>
             <div className="flex flex-col items-start justify-center gap-4 p-6 sm:p-8 lg:p-12">
               <h3 className="text-[28px] leading-tight lg:text-[44px]">Zimą odśnieżamy dachy</h3>
-              <p className="max-w-[460px] text-lg text-mieta-tekst">
+              <p className="max-w-[460px] text-lg text-na-zielonym">
                 Zrzucamy śnieg, usuwamy sople i&nbsp;nawisy. Zadzwoń, gdy na dachu domu lub pensjonatu leży go za
                 dużo.
               </p>

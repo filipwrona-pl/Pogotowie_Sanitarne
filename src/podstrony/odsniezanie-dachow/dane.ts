@@ -3,7 +3,7 @@ import type { Podstrona } from "../typy";
 export const odsniezanieDachow: Podstrona = {
   slug: "odsniezanie-dachow",
   nazwa: "Odśnieżanie dachów",
-  tytul: "Odśnieżanie dachów i usuwanie sopli | Pogotowie Sanitarne",
+  tytul: "Odśnieżanie dachów płaskich i hal, usuwanie sopli i nawisów",
   opis: "Odśnieżanie dachów hal, sklepów i domów, usuwanie sopli i nawisów. Gliwice, Katowice, Wrocław, Zakopane i okolice. Tel. 508 924 141.",
   h1: "Odśnieżanie dachów i usuwanie sopli",
   hasla: [

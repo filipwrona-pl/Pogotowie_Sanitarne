@@ -15,7 +15,7 @@ export function Uslugi() {
             id="uslugi-h2"
             className="naglowek-sekcji"
           >
-            Wszystkie usługi
+            Usługi Pogotowia Sanitarnego
           </h2>
           <a
             href={firma.telefonHref}

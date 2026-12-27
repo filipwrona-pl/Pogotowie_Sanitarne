@@ -1,7 +1,10 @@
-import Image from "next/image";
+import { JednoOtwarte } from "@/components/klient/JednoOtwarte";
+import { Zwijany } from "@/components/Zwijane";
+import Image from "@/components/Zdjecie";
+import { KontaktHero } from "@/components/KontaktHero";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
-import { KontaktHero, Okruszki, PytaniaPodstrony } from "../Czesci";
+import { Okruszki, PytaniaPodstrony } from "../Czesci";
 import { MiastaGrupy, OpiniaHero, OpinieGrupy, WiecejOUsludze } from "../CzesciGrup";
 import { sprzatanieZUbezpieczenia as p } from "./dane";
 import { miasta, opinie, opiniaNaStart, wiecej } from "./tresc";
@@ -36,17 +39,17 @@ export function SprzatanieZUbezpieczenia() {
   return (
     <>
       <section aria-labelledby="h1" data-bez-pojaw className="px-3 pt-3 sm:px-4 sm:pt-4">
-        <div className="rounded-2xl bg-mieta-tlo overflow-hidden">
-          <div className="wrap grid gap-10 lg:min-h-[min(760px,calc(100svh-132px))] lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:items-center lg:gap-10">
-            <div className="pt-4 sm:pt-10 lg:py-14">
+        <div className="overflow-hidden">
+          <div className="wrap hero-kolej grid gap-10 lg:min-h-[min(760px,calc(100svh-132px))] lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:items-center lg:gap-10">
+            <div className="hero-rozpusc pt-4 sm:pt-10 lg:py-14">
               <Okruszki slug="sprzatanie-z-ubezpieczenia" nazwa={p.nazwa} />
               <h1
                 id="h1"
-                className="mt-1 text-[36px] leading-[1.06] sm:mt-4 sm:text-[52px] lg:text-[44px] xl:text-[64px] xl:leading-[1.03]"
+                className="mt-1 text-[clamp(36px,10.3vw,46px)] leading-[1.06] sm:mt-4 sm:text-[52px] lg:text-[44px] xl:text-[64px] xl:leading-[1.03]"
               >
                 {bezSierot(p.h1)}
               </h1>
-              <p className="mt-4 max-w-[520px] text-lg text-tekst-2 sm:mt-6 xl:text-[22px] xl:leading-normal">
+              <p className="mt-4 max-w-[520px] sm:text-lg text-tekst-2 sm:mt-6 xl:text-[22px] xl:leading-normal">
                 {bezSierot(
                   "Sprzątanie z ubezpieczenia zacznij od zdjęć i pytania do ubezpieczyciela, czy już wolno sprzątać. Potem zadzwoń do\u00a0nas.",
                 )}
@@ -60,14 +63,14 @@ export function SprzatanieZUbezpieczenia() {
       </section>
 
       <section aria-labelledby="tory-h2" className="px-3 pt-3 sm:px-4 sm:pt-4">
-        <div className={`${s.ciemna} rounded-2xl bg-zielony-ciemny py-14 text-white sm:py-20`}>
+        <div className={`${s.ciemna} rounded-2xl bg-zielony-ciemny py-11 text-white sm:py-20`}>
           <div className="wrap">
             <h2 id="tory-h2" className="naglowek-sekcji max-w-[900px]">
-              {bezSierot("Kto na kogo czeka po szkodzie")}
+              {bezSierot("Jak przebiega sprzątanie z ubezpieczenia?")}
             </h2>
-            <p className="mt-5 max-w-[640px] text-lg text-mieta-tekst">
+            <p className="mt-5 max-w-[640px] text-lg text-na-zielonym">
               {bezSierot(
-                "Wybierz, co się stało. Czas biegnie od szkody do posprzątanego mieszkania, a jego tempo zależy głównie od ubezpieczyciela.",
+                "Najpierw zgłaszasz szkodę, a sprzątanie zaczyna się po zgodzie ubezpieczyciela. Wybierz, co się stało, i zobacz kolejne kroki.",
               )}
             </p>
             <TrzyTory />
@@ -75,10 +78,47 @@ export function SprzatanieZUbezpieczenia() {
         </div>
       </section>
 
-      <section aria-labelledby="slowa-h2" className="py-14 sm:py-20 lg:py-28">
+      <WiecejOUsludze {...wiecej} />
+
+      <section aria-labelledby="karty-h2" className="px-3 sm:px-4">
+        <div className={`${s.ciemna} overflow-clip rounded-2xl bg-czern py-11 text-white sm:py-20`}>
+          <div className="wrap">
+            <h2 id="karty-h2" className="naglowek-sekcji max-w-[760px]">
+              {bezSierot("O co zapytać ubezpieczyciela, zanim ruszy sprzątanie")}
+            </h2>
+            <div className="mt-8 grid gap-8 lg:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+              <Image
+                src={pokoj}
+                alt="Zalany pokój z pianinem i komodą, cała podłoga pod brudną wodą"
+                placeholder="blur"
+                sizes="(min-width: 1280px) 672px, (min-width: 1024px) 53vw, 91vw"
+                className="aspect-[4/3] w-full rounded-xl object-cover object-[50%_70%] lg:aspect-[4/5]"
+              />
+              <div className="flex flex-col justify-between gap-8">
+                <JednoOtwarte start="0" tag="ul" className="zwijane grid gap-x-10 sm:grid-cols-2">
+                  {PYTANIA.map(([pytanie, po], i) => (
+                    <li key={pytanie} className="border-t border-white/20 py-6 lg:py-8">
+                      <Zwijany nr={i} tytul={bezSierot(pytanie)} className="text-[22px] leading-tight lg:text-[28px]">
+                        <p className="mt-3 text-na-czarnym sm:text-lg">{bezSierot(po)}</p>
+                      </Zwijany>
+                    </li>
+                  ))}
+                </JednoOtwarte>
+                <p className={`${s.odnosnik} max-w-[640px] text-lg text-na-czarnym`}>
+                  {zeZnacznikami(
+                    "Listę do odhaczania, tabelę i terminy wypłaty znajdziesz w poradniku [co zrobić przed sprzątaniem](/blog/ubezpieczenie-mieszkania-co-zrobic-przed-sprzataniem).",
+                  )}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="slowa-h2" className="jasna py-11 sm:py-20 lg:py-28">
         <div className="wrap">
           <h2 id="slowa-h2" className="naglowek-sekcji">
-            {bezSierot("Trzy pojęcia z Twojej polisy")}
+            {bezSierot("Szkoda, udział własny i OC: co znaczą w polisie")}
           </h2>
           <dl className={s.slowniczek}>
             {slowniczek.map((x) => (
@@ -91,61 +131,7 @@ export function SprzatanieZUbezpieczenia() {
         </div>
       </section>
 
-      <section aria-labelledby="karty-h2" className="px-3 sm:px-4">
-        <div className={`${s.ciemna} overflow-hidden rounded-2xl bg-czern py-14 text-white sm:py-20`}>
-          <div className="wrap">
-            <h2 id="karty-h2" className="naglowek-sekcji max-w-[760px]">
-              {bezSierot("O co zapytać ubezpieczyciela, zanim ruszy sprzątanie")}
-            </h2>
-            <div className="mt-8 grid gap-8 lg:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
-              <Image
-                src={pokoj}
-                alt="Zalany pokój z pianinem i komodą, cała podłoga pod brudną wodą"
-                placeholder="blur"
-                sizes="(min-width: 1240px) 470px, (min-width: 1024px) 40vw, 100vw"
-                className="aspect-[4/3] w-full rounded-xl object-cover object-[50%_70%] lg:aspect-[4/5]"
-              />
-              <div className="flex flex-col justify-between gap-8">
-                <ul className="grid gap-x-10 sm:grid-cols-2">
-                  {PYTANIA.map(([pytanie, po]) => (
-                    <li key={pytanie} className="border-t border-white/20 py-6 lg:py-8">
-                      <h3 className="text-[22px] leading-tight lg:text-[28px]">{bezSierot(pytanie)}</h3>
-                      <p className="mt-3 text-lg text-na-czarnym">{bezSierot(po)}</p>
-                    </li>
-                  ))}
-                </ul>
-                <p className={`${s.odnosnik} max-w-[640px] text-lg text-na-czarnym`}>
-                  {zeZnacznikami(
-                    "Listę do odhaczania, tabelę i terminy wypłaty znajdziesz w poradniku [co zrobić przed sprzątaniem](/blog/ubezpieczenie-mieszkania-co-zrobic-przed-sprzataniem).",
-                  )}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <OpinieGrupy {...opinie} />
-
-      <section aria-labelledby="telefon-h2" className="py-14 sm:py-20 lg:py-28">
-        <div className={`${s.rozmowa} mx-auto max-w-[840px] px-5 md:px-8`}>
-          <h2 id="telefon-h2" className="naglowek-sekcji">
-            {bezSierot("Co powiedzieć nam przez telefon")}
-          </h2>
-          <p className="mt-6 text-[22px] leading-[1.4] sm:mt-8 sm:text-[28px]">
-            {bezSierot(
-              "Powiedz, co się stało i kiedy, ile pokoi trzeba posprzątać i czy ubezpieczyciel już się na to zgodził.",
-            )}
-          </p>
-          <p className="mt-6 text-lg text-tekst-2">
-            {bezSierot(
-              "Cena zależy od powierzchni, zabrudzenia i ilości rzeczy do wywiezienia. Po zalaniu pytamy jeszcze, skąd wzięła się woda, a po pożarze, czy dym wszedł do szafek i na klatkę.",
-            )}
-          </p>
-        </div>
-      </section>
-
-      <WiecejOUsludze {...wiecej} />
 
       <MiastaGrupy {...miasta} />
 

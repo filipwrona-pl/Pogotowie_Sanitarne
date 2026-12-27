@@ -1,27 +1,21 @@
-import { opinia, type TrescMiast, type TrescOpinii, type TrescUslugi } from "../CzesciGrup";
+import { opinia, type TrescMiast, type TrescUslugi } from "../CzesciGrup";
 
 export const opiniaNaStart = opinia("Agnieszka", "Katowice");
 
-export const opinie: TrescOpinii = {
-  naglowek: "Opinie po naszych zleceniach",
-  duza: opinia("Wojtek", "Katowice"),
-  male: [opinia("Kasia", "Warszawa"), opinia("Alicja", "Piotrków Trybunalski")],
-  tlo: "czern",
-  uklad: "szeroki",
-};
+export const cytat = opinia("Kasia", "Warszawa");
 
 export const wiecej: TrescUslugi = {
   naglowek: "Sprzątanie mieszkań zaniedbanych i zagraconych",
-  tlo: "mieta",
+  tlo: "czern",
   uklad: "obok",
   czesci: [
     [
       "Zagracone mieszkanie po zmarłym",
-      "Po śmierci bliskiej osoby rodzina często pierwszy raz widzi, ile rzeczy zostało. Możemy zacząć od jednego pokoju i odkładać wszystko, co wygląda na ważne. Jeśli ktoś zmarł w tym mieszkaniu, powiedz o tym na początku.",
+      "Po śmierci bliskiej osoby rodzina często pierwszy raz widzi, ile rzeczy zostało. Możemy zacząć od jednego pokoju i odkładać wszystko, co wygląda na ważne. Jeśli ktoś zmarł w tym mieszkaniu, powiedz o tym na początku, bo zaczynamy wtedy od [sprzątania po zgonie](/sprzatanie-po-zgonie).",
     ],
     [
       "Zaniedbane mieszkanie po lokatorze",
-      "Najemca zostawił śmieci, stare meble i brud? Wynosimy wszystko, myjemy kuchnię, łazienkę i podłogi. Zanim zadzwonisz, upewnij się, że umowa najmu się skończyła, a rzeczy w środku nie są już jego.",
+      "Najemca zostawił śmieci, stare meble i brud? Wynosimy wszystko, myjemy kuchnię, łazienkę i podłogi, a najtrudniejsze miejsca [doczyszczamy](/specjalistyczne-doczyszczanie). Zanim zadzwonisz, upewnij się, że umowa najmu się skończyła, a rzeczy w środku nie są już jego.",
     ],
     [
       "Zapach w zaniedbanych pomieszczeniach",
@@ -37,7 +31,6 @@ export const wiecej: TrescUslugi = {
 export const miasta: TrescMiast = {
   naglowek: "Sprzątanie po zbieraczach w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
   tlo: "jasne",
-  uklad: "wiersze",
   teksty: [
     "Lokale opróżniamy tu także na podstawie umowy. Dojeżdżamy do Zabrza, Rybnika i Pyskowic.",
     "W bloku bez windy powiedz od razu, które to piętro. Sprzątamy też w Sosnowcu, Mysłowicach i Tychach.",

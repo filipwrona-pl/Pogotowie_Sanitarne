@@ -4,7 +4,7 @@ export const sprzatanieZUbezpieczenia: Podstrona = {
   slug: "sprzatanie-z-ubezpieczenia",
   nazwa: "Sprzątanie z ubezpieczenia",
   tytul: "Sprzątanie z ubezpieczenia po zalaniu, pożarze i zgonie",
-  opis: "Sprzątanie z ubezpieczenia po zalaniu, pożarze i zgonie: kiedy można zacząć. Gliwice, Katowice, Wrocław, Zakopane i okolice. Tel. 508 924 141.",
+  opis: "Sprzątanie z ubezpieczenia po zalaniu, pożarze i zgonie: kiedy można zacząć. Gliwice, Katowice, Wrocław, Zakopane. Pogotowie Sanitarne, tel. 508 924 141.",
   h1: "Sprzątanie z ubezpieczenia po zalaniu, pożarze i zgonie",
   hasla: [
     "Sprzątanie z ubezpieczenia",

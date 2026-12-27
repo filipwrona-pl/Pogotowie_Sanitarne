@@ -1,6 +1,4 @@
-"use client";
-
-import { useEffect, useRef, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 
 // Radiostacja w Gliwicach i fale z jej szczytu (.radiostacja w globals.css).
 // Wieża ma prawdziwe proporcje: 111 m wysokości, podstawa 20 m, szczyt 2,5 m, platformy na 40, 55, 80 i 110 m.
@@ -44,31 +42,8 @@ const MIEJSCA: { nazwa: string; krag: number; kat: number; miasto?: true }[] = [
 ];
 
 export function Radiostacja() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  // Fale rozchodzą się raz, gdy wieża wchodzi na ekran. Bez skryptu i przy ograniczonym ruchu po prostu są.
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
-    el.dataset.fale = "czeka";
-    const obserwator = new IntersectionObserver(
-      ([w]) => {
-        if (!w.isIntersecting && w.boundingClientRect.top > 0) return;
-        el.dataset.fale = "graj";
-        obserwator.disconnect();
-      },
-      { rootMargin: "0px 0px -35% 0px" },
-    );
-    obserwator.observe(el);
-    return () => {
-      obserwator.disconnect();
-      delete el.dataset.fale;
-    };
-  }, []);
-
   return (
-    <div ref={ref} data-bez-pojaw className="radiostacja" role="img" aria-label="Rysunek drewnianej wieży radiostacji w Gliwicach">
+    <div className="radiostacja" role="img" aria-label="Rysunek drewnianej wieży radiostacji w Gliwicach">
       <svg viewBox={`0 0 ${SZER} ${WYS}`} fill="none" aria-hidden="true">
         <g className="radiostacja-fale">
           {KREGI.map((r, i) => (

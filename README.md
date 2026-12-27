@@ -48,6 +48,10 @@ Strona działa na Cloudflare Workers przez adapter OpenNext. Ustawienia są w `w
 W Workers Builds: polecenie budowania `npm run cf:build`, wdrożenia `npm run cf:deploy`.
 Klucz `RESEND_API_KEY` dodaje się w panelu jako sekret Workera, a lokalnie w pliku `.dev.vars`.
 
+## Bezpieczeństwo
+
+`npm run build` zapisuje skróty skryptów każdej strony w `cloudflare/skroty-skryptow.json` (plik poza repozytorium), a Worker wstawia je do nagłówka Content-Security-Policy (`cloudflare/naglowki.mjs`). Nowy zewnętrzny skrypt trzeba dopisać w `next.config.ts`. Formularz przyjmuje zgłoszenia tylko z własnej strony i ma limity liczone na serwerze.
+
 ## Struktura
 
 | Ścieżka | Zawartość |

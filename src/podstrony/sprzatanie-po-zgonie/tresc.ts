@@ -4,11 +4,10 @@ export const opiniaNaStart = opinia("Kasia", "Warszawa");
 
 export const opinie: TrescOpinii = {
   naglowek: "Co piszą o nas klienci",
+  tlo: "czern",
+  uklad: "obok",
   duza: opinia("Wojtek", "Katowice"),
   male: [opinia("Agnieszka", "Katowice"), opinia("Jola", "Bytom")],
-  tlo: "jasne",
-  uklad: "karta",
-  bezDolu: true,
 };
 
 export const wiecej: TrescUslugi = {
@@ -26,19 +25,19 @@ export const wiecej: TrescUslugi = {
     ],
     [
       "Dezynfekcja mieszkania po zgonie",
-      "Krew i wydzieliny mogą przenosić choroby, nawet gdy plama dawno wyschła. Pracujemy w odzieży ochronnej, a zabrudzone rzeczy pakujemy jeszcze w pokoju, żeby nie roznieść niczego po klatce schodowej.",
+      "Krew i wydzieliny mogą przenosić choroby, nawet gdy plama dawno wyschła. Dlatego [dezynfekcję](/dezynfekcja) robimy w odzieży ochronnej, a zabrudzone rzeczy pakujemy jeszcze w pokoju, żeby nie roznieść niczego po klatce schodowej.",
     ],
     [
       "Usuwanie zapachu po zmarłym",
-      "Samo wietrzenie zwykle nie wystarcza. Wynosimy to, co nasiąkło, myjemy ściany i meble, które zostają, i sprawdzamy sąsiednie pokoje. Jeśli nadal coś czuć, ozonujemy mieszkanie.",
+      "Samo wietrzenie zwykle nie wystarcza. Wynosimy to, co nasiąkło, myjemy ściany i meble, które zostają, i sprawdzamy sąsiednie pokoje. Jeśli nadal coś czuć, robimy [ozonowanie](/ozonowanie-i-dezodoryzacja).",
     ],
     [
       "Mieszkanie po zmarłym do oddania",
-      "Wynajmowany albo komunalny lokal trzeba często zwrócić pusty. Po sprzątaniu możemy wynieść resztę rzeczy i wywieźć meble, więc nie szukasz do tego drugiej firmy.",
+      "Wynajmowany albo komunalny lokal trzeba często zwrócić pusty. Po sprzątaniu możemy [opróżnić mieszkanie](/oproznianie-mieszkan-i-pustostanow) i wywieźć meble, więc nie szukasz do tego drugiej firmy.",
     ],
     [
-      "Cena sprzątania po zgonie",
-      "Zależy od czasu, jaki minął od śmierci, liczby pomieszczeń i ilości rzeczy do wywiezienia. Jeden pokój do umycia to dużo mniej pracy niż zerwanie podłogi w całym mieszkaniu.",
+      "Od czego zależy cena sprzątania po zgonie",
+      "Od czasu, jaki minął od śmierci, liczby pomieszczeń, ilości rzeczy do wywiezienia i dojazdu. Najmniej pracy jest wtedy, gdy ciało odebrano po kilku godzinach i do umycia jest jeden pokój. Więcej, gdy płyny weszły pod podłogę albo zapach czuć w całym mieszkaniu.",
     ],
   ],
 };
@@ -46,8 +45,6 @@ export const wiecej: TrescUslugi = {
 export const miasta: TrescMiast = {
   naglowek: "Sprzątanie po zgonie w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
   tlo: "jasne",
-  uklad: "kolumny",
-  bezGory: true,
   teksty: [
     "Sprzątamy po zmarłych w blokach i w domach, także w Zabrzu, Bytomiu, Knurowie i Rybniku.",
     "Dezynfekowaliśmy tu po zgonach mieszkania w budynkach komunalnych. Dojeżdżamy też do Chorzowa, Sosnowca i Tychów.",

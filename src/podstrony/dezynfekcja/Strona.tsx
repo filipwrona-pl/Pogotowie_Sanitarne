@@ -1,11 +1,12 @@
-import Image from "next/image";
+import Image from "@/components/Zdjecie";
+import { KontaktHero } from "@/components/KontaktHero";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import korytarz from "@/zdjecia/pracownik-z-opryskiwaczem.jpg";
-import { KontaktHero, Okruszki, PytaniaPodstrony } from "../Czesci";
-import { MiastaGrupy, OpiniaHero, OpinieGrupy, WiecejOUsludze } from "../CzesciGrup";
+import { Okruszki, PytaniaPodstrony } from "../Czesci";
+import { Cytat, MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
 import { dezynfekcja as p } from "./dane";
-import { miasta, opinie, opiniaNaStart, wiecej } from "./tresc";
+import { cytat, miasta, opiniaNaStart, wiecej } from "./tresc";
 import { Korytarz } from "./Korytarz";
 import { Przekroj } from "./Przekroj";
 import { RysunekDrzwi } from "./Rysunki";
@@ -23,14 +24,14 @@ export function Dezynfekcja() {
   return (
     <>
       <section aria-labelledby="h1" data-bez-pojaw className="px-3 pt-3 sm:px-4 sm:pt-4">
-        <div className="overflow-hidden rounded-2xl bg-zielony-ciemny text-white">
-          <div className={`wrap ${s.hero}`}>
+        <div className="overflow-clip rounded-2xl bg-zielony-ciemny text-white">
+          <div className={`wrap hero-foto [--pod-zdjeciem:444px] ${s.hero}`}>
             <div className={s.heroTytul}>
-              <Okruszki slug="dezynfekcja" nazwa={p.nazwa} className="text-mieta-tekst [&_a]:text-white" />
+              <Okruszki slug="dezynfekcja" nazwa={p.nazwa} className="text-na-zielonym [&_a]:text-white" />
               <h1 id="h1" className={s.h1}>
-                <span>Dezynfekcja</span> {bezSierot("mieszkań i budynków")}
+                {bezSierot("Dezynfekcja mieszkań i budynków")}
               </h1>
-              <p className="mt-4 max-w-[540px] text-mieta-tekst sm:mt-6 sm:text-lg xl:text-[22px] xl:leading-normal">
+              <p className="mt-4 max-w-[540px] text-na-zielonym sm:mt-6 sm:text-lg xl:text-[22px] xl:leading-normal">
                 {bezSierot(
                   "Dezynfekcja pomieszczeń po zgonie, po zalaniu ściekami i po chorobie domownika. Jeden pokój, mieszkanie albo cały budynek.",
                 )}
@@ -40,13 +41,13 @@ export function Dezynfekcja() {
               <KontaktHero ciemne />
               <OpiniaHero o={opiniaNaStart} ciemne className="mt-5 border-t border-white/20 pt-5 sm:mt-6 sm:pt-6" />
             </div>
-            <div className={s.heroZdjecie}>
+            <div className={`hero-foto-obraz ${s.heroZdjecie}`}>
               <Image
                 src={korytarz}
                 alt="Pracownik w firmowej bluzie idzie długim korytarzem z opryskiwaczem w ręku"
                 fill
                 preload
-                sizes="(min-width: 1024px) 46vw, (min-width: 640px) 270px, 130px"
+                sizes="(min-width: 1500px) 35vw, (min-width: 1024px) 41vw, (min-width: 640px) 476px, 95vw"
                 placeholder="blur"
                 className="object-cover object-[52%_42%]"
               />
@@ -55,7 +56,7 @@ export function Dezynfekcja() {
         </div>
       </section>
 
-      <section aria-labelledby="miejsca-h2" className="pt-14 sm:pt-20 lg:pt-24">
+      <section aria-labelledby="miejsca-h2" className="jasna pt-11 sm:pt-20 lg:pt-24">
         <div className="wrap">
           <h2 id="miejsca-h2" className="naglowek-sekcji max-w-[900px]">
             {bezSierot("Co dezynfekujemy w mieszkaniu i na klatce")}
@@ -67,15 +68,17 @@ export function Dezynfekcja() {
         <Korytarz />
       </section>
 
-      <section aria-labelledby="mycie" className="px-3 pt-14 sm:px-4 sm:pt-20 lg:pt-28">
-        <div className="overflow-hidden rounded-2xl bg-czern pt-12 text-white sm:pt-16 lg:pt-24">
+      <WiecejOUsludze {...wiecej} className="pt-14 pb-3 sm:pt-20 sm:pb-4 lg:pt-28" />
+
+      <section aria-labelledby="mycie" className="px-3 sm:px-4">
+        <div className="overflow-clip rounded-2xl bg-czern pt-12 text-white sm:pt-16 lg:pt-24">
           <div className="wrap">
-            <p id="mycie" className={s.haslo}>
-              Najpierw mycie, <span>potem dezynfekcja</span>
-            </p>
-            <p className="mt-6 max-w-[620px] text-lg text-na-czarnym lg:mt-10 lg:ml-auto lg:text-[22px] lg:leading-normal">
+            <h2 id="mycie" className="naglowek-sekcji max-w-[14em]">
+              {bezSierot("Dlaczego przed dezynfekcją trzeba umyć")}
+            </h2>
+            <p className="mt-5 max-w-[620px] text-lg text-na-czarnym lg:mt-6 lg:text-[22px] lg:leading-normal">
               {bezSierot(
-                "Środek do dezynfekcji działa na to, czego dotknie. Krew, tłuszcz i szlam go osłabiają i zasłaniają bakterie pod spodem. Dlatego najpierw zmywamy wszystko, co da się zmyć.",
+                "Środek do dezynfekcji działa na to, czego dotknie. Krew, tłuszcz i szlam go osłabiają i zasłaniają bakterie pod spodem. Dlatego zaczynamy od zmycia wszystkiego, co da się zmyć.",
               )}
             </p>
           </div>
@@ -83,13 +86,13 @@ export function Dezynfekcja() {
         </div>
       </section>
 
-      <section aria-labelledby="umowy-h2" className="py-14 sm:py-20 lg:py-28">
+      <section aria-labelledby="umowy-h2" className="jasna py-11 sm:py-20 lg:py-28">
         <div className="wrap">
           <div className="max-w-[920px]">
             <h2 id="umowy-h2" className="naglowek-sekcji">
               {bezSierot("Gdzie już dezynfekowaliśmy")}
             </h2>
-            <div className={`${s.notatka} ${s.linki}`}>
+            <div className={`${s.notatka} linki-tekst`}>
               <p>
                 {zeZnacznikami(
                   "W listopadzie 2024 roku podpisaliśmy roczną umowę na dezynfekcję w budynkach komunalnych [w Katowicach](/katowice). Obejmowała mieszkania po zgonach i pomieszczenia zalane nieczystościami.",
@@ -101,14 +104,13 @@ export function Dezynfekcja() {
                 )}
               </p>
             </div>
+            <Cytat o={cytat} className="mt-10" />
           </div>
         </div>
       </section>
 
-      <OpinieGrupy {...opinie} />
-
       <section aria-labelledby="przed-h2" className="px-3 sm:px-4">
-        <div className="overflow-hidden rounded-2xl bg-mieta-tlo py-14 sm:py-20">
+        <div className="overflow-clip rounded-2xl wyspa-zielen py-11 sm:py-20">
           <div className="wrap">
             <h2 id="przed-h2" className="naglowek-sekcji lg:text-center">
               {bezSierot("Zanim przyjedziemy i zanim wrócisz")}
@@ -125,7 +127,7 @@ export function Dezynfekcja() {
                 </ul>
               </div>
               <RysunekDrzwi className={s.drzwiRysunek} />
-              <div className={s.linki}>
+              <div className="linki-tekst">
                 <h3 className="text-[22px] leading-tight lg:text-[28px]">{bezSierot("Kiedy można wejść z powrotem")}</h3>
                 <div className="mt-4 space-y-4 border-t border-linia-2 pt-4 text-lg text-tekst-2">
                   <p className="font-semibold text-czern">
@@ -148,11 +150,9 @@ export function Dezynfekcja() {
         </div>
       </section>
 
-      <WiecejOUsludze {...wiecej} />
-
       <MiastaGrupy {...miasta} />
 
-      <PytaniaPodstrony p={p} wyspa={false} />
+      <PytaniaPodstrony p={p} />
     </>
   );
 }

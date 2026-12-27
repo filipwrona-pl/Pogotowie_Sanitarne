@@ -2,9 +2,6 @@ import type { Pytanie } from "./dane";
 
 // Treść podstron miast. Każde miasto ma własny tekst, okolice i pytania.
 
-// odTabletu i szerokie: na mniejszych ekranach nazwa nachodziłaby na inną.
-export type Punkt = { nazwa: string; szer: number; dl: number; lewo?: true; odTabletu?: true; szerokie?: true };
-
 export type PodstronaMiasta = {
   slug: string;
   nazwa: string;
@@ -13,8 +10,6 @@ export type PodstronaMiasta = {
   opis: string;
   h1: string;
   wstep: string;
-  mapa: { srodek: [szer: number, dl: number]; punkty: Punkt[] };
-  uslugi: { naglowek: string; opisy: [zgon: string, zalanie: string, pozar: string, ubezpieczenie: string] };
   okolice: { naglowek: string; miejscowosci: string[]; tekst: string; biuro?: string };
   inne: { naglowek: string; slugi: string[] };
   pytania: { naglowek: string; lista: Pytanie[] };
@@ -26,34 +21,9 @@ export const gliwice: PodstronaMiasta = {
   wojewodztwo: "województwo śląskie",
   tytul: "Sprzątanie po zgonie, zalaniu i pożarze Gliwice i okolice",
   opis:
-    "Sprzątanie po zgonie, zalaniu i pożarze w Gliwicach, Zabrzu, Bytomiu i okolicach, także z ubezpieczenia. Siedziba w Gliwicach. Tel. 508 924 141.",
+    "Pogotowie Sanitarne z Gliwic: sprzątanie po zgonie, zalaniu, pożarze i z ubezpieczenia. Gliwice, Zabrze, Bytom i okolice. Tel. 508 924 141.",
   h1: "Sprzątanie po zgonie, zalaniu i pożarze w Gliwicach",
-  wstep: "W Gliwicach mamy siedzibę. Przyjeżdżamy do klientów w mieście i w całej okolicy.",
-  mapa: {
-    srodek: [50.6, 18.4],
-    punkty: [
-      { nazwa: "Katowice", szer: 50.264, dl: 19.024 },
-      { nazwa: "Częstochowa", szer: 50.811, dl: 19.12 },
-      { nazwa: "Opole", szer: 50.675, dl: 17.921 },
-      { nazwa: "Wrocław", szer: 51.108, dl: 17.038 },
-      { nazwa: "Bielsko-Biała", szer: 49.822, dl: 19.046 },
-      { nazwa: "Rybnik", szer: 50.097, dl: 18.542 },
-      { nazwa: "Kraków", szer: 50.062, dl: 19.938, odTabletu: true },
-      { nazwa: "Łódź", szer: 51.76, dl: 19.46, odTabletu: true },
-      { nazwa: "Kalisz", szer: 51.76, dl: 18.09, odTabletu: true },
-      { nazwa: "Kielce", szer: 50.866, dl: 20.629, szerokie: true },
-      { nazwa: "Zakopane", szer: 49.299, dl: 19.949, szerokie: true },
-    ],
-  },
-  uslugi: {
-    naglowek: "W czym pomagamy w Gliwicach",
-    opisy: [
-      "Sprzątamy i dezynfekujemy pokój albo całe mieszkanie, a potem usuwamy zapach. Rzeczy do wyrzucenia możemy od razu wywieźć.",
-      "Usuwamy wodę z mieszkań, piwnic i garaży. Potem sprzątamy i dezynfekujemy, także po ściekach.",
-      "Zbieramy sadzę ze ścian, podłóg i mebli i usuwamy zapach spalenizny.",
-      "Zrób zdjęcia, zgłoś szkodę i zapytaj, czy można już sprzątać. Potem ustalimy z Tobą zakres prac.",
-    ],
-  },
+  wstep: "Pogotowie Sanitarne ma siedzibę w Gliwicach. Przyjeżdżamy do klientów w mieście i w całej okolicy.",
   okolice: {
     naglowek: "Z Gliwic jeździmy też do sąsiednich miast",
     miejscowosci: ["Zabrze", "Bytom", "Ruda Śląska", "Tarnowskie Góry", "Pyskowice", "Knurów", "Mikołów", "Rybnik"],
@@ -62,7 +32,7 @@ export const gliwice: PodstronaMiasta = {
   },
   inne: {
     naglowek: "Inne usługi w Gliwicach",
-    slugi: ["oproznianie-mieszkan-i-pustostanow", "wywoz-odpadow", "sprzatanie-po-zbieraczach", "dezynsekcja", "deratyzacja", "dezynfekcja"],
+    slugi: ["oproznianie-mieszkan-i-pustostanow", "wywoz-odpadow", "sprzatanie-po-zbieraczach", "dezynsekcja", "deratyzacja", "dezynfekcja", "mycie-okien-nieotwieranych", "specjalistyczne-doczyszczanie"],
   },
   pytania: {
     naglowek: "Pytania z Gliwic i okolic",
@@ -110,34 +80,9 @@ export const katowice: PodstronaMiasta = {
   wojewodztwo: "województwo śląskie",
   tytul: "Sprzątanie po zgonie, zalaniu i pożarze Katowice i okolice",
   opis:
-    "Sprzątanie po zgonie, zalaniu i pożarze w Katowicach, Chorzowie, Sosnowcu i Tychach, także z ubezpieczenia. Ocena 4,9. Tel. 508 924 141.",
+    "Pogotowie Sanitarne: sprzątanie po zgonie, zalaniu, pożarze i z ubezpieczenia. Katowice, Chorzów, Sosnowiec, Tychy. Tel. 508 924 141.",
   h1: "Sprzątanie po zgonie, zalaniu i pożarze w Katowicach",
-  wstep: "Pracujemy w katowickich mieszkaniach i budynkach komunalnych. Przyjeżdżamy też do sąsiednich miast.",
-  mapa: {
-    srodek: [50.6, 18.7],
-    punkty: [
-      { nazwa: "Gliwice", szer: 50.294, dl: 18.668, lewo: true },
-      { nazwa: "Częstochowa", szer: 50.811, dl: 19.12 },
-      { nazwa: "Opole", szer: 50.675, dl: 17.921 },
-      { nazwa: "Bielsko-Biała", szer: 49.822, dl: 19.046 },
-      { nazwa: "Kraków", szer: 50.062, dl: 19.938 },
-      { nazwa: "Rybnik", szer: 50.097, dl: 18.542, lewo: true, odTabletu: true },
-      { nazwa: "Wrocław", szer: 51.108, dl: 17.038, odTabletu: true },
-      { nazwa: "Łódź", szer: 51.76, dl: 19.46, odTabletu: true },
-      { nazwa: "Kielce", szer: 50.866, dl: 20.629, szerokie: true },
-      { nazwa: "Tarnów", szer: 50.012, dl: 20.986, szerokie: true },
-      { nazwa: "Zakopane", szer: 49.299, dl: 19.949, szerokie: true },
-    ],
-  },
-  uslugi: {
-    naglowek: "Kiedy dzwonić do nas w Katowicach",
-    opisy: [
-      "Gdy ktoś zmarł w domu, a służby pozwoliły już wejść. Czyścimy skażone miejsca, dezynfekujemy i usuwamy zapach.",
-      "Gdy pękła rura, przeciekł dach albo wybiła kanalizacja. Zbieramy wodę, myjemy i dezynfekujemy.",
-      "Gdy straż zakończyła akcję, a w środku została sadza i zapach dymu. Oczyszczamy ściany, podłogi i sprzęty.",
-      "Gdy szkoda jest zgłoszona i możesz zacząć porządki. Powiedz nam, co ustaliłeś z ubezpieczycielem.",
-    ],
-  },
+  wstep: "Pogotowie Sanitarne pracuje w katowickich mieszkaniach i budynkach komunalnych. Przyjeżdżamy też do sąsiednich miast.",
   okolice: {
     naglowek: "Przyjeżdżamy też do miast wokół Katowic",
     miejscowosci: ["Chorzów", "Sosnowiec", "Tychy", "Mysłowice", "Dąbrowa Górnicza", "Siemianowice Śląskie", "Mikołów", "Jaworzno"],
@@ -145,7 +90,7 @@ export const katowice: PodstronaMiasta = {
   },
   inne: {
     naglowek: "Inne usługi w Katowicach",
-    slugi: ["zabezpieczenie-przed-ptactwem", "deratyzacja", "dezynfekcja", "czyszczenie-rynien", "odsniezanie-dachow", "oproznianie-mieszkan-i-pustostanow"],
+    slugi: ["zabezpieczenie-przed-ptactwem", "deratyzacja", "dezynfekcja", "czyszczenie-rynien", "odsniezanie-dachow", "oproznianie-mieszkan-i-pustostanow", "mycie-okien-nieotwieranych", "usuwanie-graffiti"],
   },
   pytania: {
     naglowek: "Pytania z Katowic i okolic",
@@ -186,31 +131,9 @@ export const wroclaw: PodstronaMiasta = {
   wojewodztwo: "województwo dolnośląskie",
   tytul: "Sprzątanie po zgonie, zalaniu i pożarze Wrocław i okolice",
   opis:
-    "Sprzątanie po zgonie, zalaniu i pożarze we Wrocławiu, Oleśnicy, Oławie i Trzebnicy, także z ubezpieczenia. Codziennie 8–20. Tel. 508 924 141.",
+    "Pogotowie Sanitarne: sprzątanie po zgonie, zalaniu, pożarze i z ubezpieczenia. Wrocław, Oleśnica, Oława, Trzebnica. Tel. 508 924 141.",
   h1: "Sprzątanie po zgonie, zalaniu i pożarze we Wrocławiu",
-  wstep: "Przyjeżdżamy do mieszkań, domów i lokali we Wrocławiu oraz w okolicznych miejscowościach.",
-  mapa: {
-    srodek: [51.1, 16.6],
-    punkty: [
-      { nazwa: "Legnica", szer: 51.207, dl: 16.155, lewo: true },
-      { nazwa: "Wałbrzych", szer: 50.771, dl: 16.284 },
-      { nazwa: "Kłodzko", szer: 50.435, dl: 16.654 },
-      { nazwa: "Leszno", szer: 51.84, dl: 16.575 },
-      { nazwa: "Opole", szer: 50.675, dl: 17.921 },
-      { nazwa: "Kalisz", szer: 51.76, dl: 18.09, odTabletu: true },
-      { nazwa: "Głogów", szer: 51.663, dl: 16.084, odTabletu: true },
-      { nazwa: "Gliwice", szer: 50.294, dl: 18.668, szerokie: true },
-    ],
-  },
-  uslugi: {
-    naglowek: "Co robimy we Wrocławiu",
-    opisy: [
-      "Dezynfekujemy miejsce zdarzenia, usuwamy zabrudzone rzeczy i likwidujemy zapach, żeby rodzina mogła spokojnie wejść do mieszkania.",
-      "Sprzątamy po awarii rury, pralki lub kanalizacji. Zaczynamy od zebrania wody, kończymy na dezynfekcji.",
-      "Czyścimy z sadzy mieszkanie, w którym się paliło, i sąsiednie, do których dostał się dym.",
-      "Sprzątamy szkody zgłoszone przez właściciela, najemcę lub wspólnotę. Zacznij od zdjęć i telefonu do ubezpieczyciela.",
-    ],
-  },
+  wstep: "Pogotowie Sanitarne przyjeżdża do mieszkań, domów i lokali we Wrocławiu i okolicy.",
   okolice: {
     naglowek: "Miejscowości wokół Wrocławia",
     miejscowosci: ["Oleśnica", "Oława", "Trzebnica", "Siechnice", "Długołęka", "Kąty Wrocławskie", "Brzeg Dolny", "Sobótka"],
@@ -219,7 +142,7 @@ export const wroclaw: PodstronaMiasta = {
   },
   inne: {
     naglowek: "Inne usługi we Wrocławiu",
-    slugi: ["ozonowanie-i-dezodoryzacja", "dezynsekcja", "deratyzacja", "oproznianie-mieszkan-i-pustostanow", "sprzatanie-po-zbieraczach", "usuwanie-graffiti"],
+    slugi: ["ozonowanie-i-dezodoryzacja", "dezynsekcja", "deratyzacja", "oproznianie-mieszkan-i-pustostanow", "sprzatanie-po-zbieraczach", "usuwanie-graffiti", "mycie-okien-nieotwieranych", "specjalistyczne-doczyszczanie"],
   },
   pytania: {
     naglowek: "Pytania z Wrocławia i okolic",
@@ -260,34 +183,11 @@ export const zakopane: PodstronaMiasta = {
   slug: "zakopane",
   nazwa: "Zakopane",
   wojewodztwo: "województwo małopolskie",
-  tytul: "Sprzątanie po zalaniu, pożarze i zgonie Zakopane i Podhale",
+  tytul: "Sprzątanie po zgonie, zalaniu i pożarze Zakopane i Podhale",
   opis:
-    "Sprzątanie po zalaniu, pożarze i zgonie w Zakopanem, Nowym Targu i na Podhalu, także z ubezpieczenia. Domy i pensjonaty. Tel. 508 924 141.",
-  h1: "Sprzątanie po zalaniu, pożarze i zgonie w Zakopanem",
-  wstep: "Przyjeżdżamy do domów, apartamentów i pensjonatów w Zakopanem i na całym Podhalu.",
-  mapa: {
-    srodek: [50.1, 19.55],
-    punkty: [
-      { nazwa: "Kraków", szer: 50.062, dl: 19.938 },
-      { nazwa: "Nowy Sącz", szer: 49.625, dl: 20.697, odTabletu: true },
-      { nazwa: "Bielsko-Biała", szer: 49.822, dl: 19.046 },
-      { nazwa: "Katowice", szer: 50.264, dl: 19.024 },
-      { nazwa: "Nowy Targ", szer: 49.478, dl: 20.032, szerokie: true },
-      { nazwa: "Częstochowa", szer: 50.811, dl: 19.12, odTabletu: true },
-      { nazwa: "Tarnów", szer: 50.012, dl: 20.986, odTabletu: true },
-      { nazwa: "Kielce", szer: 50.866, dl: 20.629, odTabletu: true },
-      { nazwa: "Rzeszów", szer: 50.041, dl: 22.0, szerokie: true },
-    ],
-  },
-  uslugi: {
-    naglowek: "Sprzątamy domy, apartamenty i pensjonaty",
-    opisy: [
-      "Dezynfekujemy pokój lub całe mieszkanie i usuwamy zapach. W pensjonacie zaczynamy od pokoju, w którym to się stało.",
-      "W pustym domu woda może stać wiele dni. Zbieramy ją, wynosimy zniszczone rzeczy, sprzątamy i dezynfekujemy.",
-      "Usuwamy sadzę i zapach dymu, także z drewnianych ścian i sufitów.",
-      "Przy drugim domu sprawdź w polisie, co mówi o czasie, gdy nikt w nim nie mieszka. Sprzątanie zacznij po zdjęciach.",
-    ],
-  },
+    "Pogotowie Sanitarne: sprzątanie po zgonie, zalaniu, pożarze i z ubezpieczenia w Zakopanem, Nowym Targu i na Podhalu. Tel. 508 924 141.",
+  h1: "Sprzątanie po zgonie, zalaniu i pożarze w Zakopanem",
+  wstep: "Pogotowie Sanitarne przyjeżdża do domów, apartamentów i pensjonatów w Zakopanem i na całym Podhalu.",
   okolice: {
     naglowek: "Dojeżdżamy na całe Podhale",
     miejscowosci: ["Kościelisko", "Poronin", "Bukowina Tatrzańska", "Białka Tatrzańska", "Biały Dunajec", "Czarny Dunajec", "Nowy Targ", "Rabka-Zdrój"],

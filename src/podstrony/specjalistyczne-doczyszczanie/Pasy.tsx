@@ -1,7 +1,6 @@
-"use client";
-
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { bezSierot } from "@/lib/tekst";
+import { Rozwijanie } from "./Rozwijanie";
 import s from "./style.module.css";
 
 export type Material = {
@@ -15,45 +14,15 @@ export type Material = {
   brud: ReactNode;
 };
 
-const KOMPUTER = "(min-width: 1024px)";
-
-// Pięć pasów materiałów. Na komputerze otwarty jest zawsze jeden, na telefonie każdy rozwija się osobno,
-// żeby zwijanie poprzedniego nie przesuwało strony.
+// Pięć pasów materiałów, na start otwarty pierwszy.
 export function Pasy({ materialy }: { materialy: Material[] }) {
-  const [otwarte, setOtwarte] = useState([0]);
-  const przyciski = useRef<(HTMLButtonElement | null)[]>([]);
-
-  useEffect(() => {
-    const mq = window.matchMedia(KOMPUTER);
-    const jeden = () => mq.matches && setOtwarte((o) => [o.at(-1) ?? 0]);
-    mq.addEventListener("change", jeden);
-    return () => mq.removeEventListener("change", jeden);
-  }, []);
-
-  function wybierz(i: number) {
-    if (window.matchMedia(KOMPUTER).matches) setOtwarte([i]);
-    else setOtwarte((o) => (o.includes(i) ? o.filter((n) => n !== i) : [...o, i]));
-  }
-
-  function klawisz(e: KeyboardEvent, i: number) {
-    const krok = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    if (!krok) return;
-    e.preventDefault();
-    const nowy = (i + krok + materialy.length) % materialy.length;
-    przyciski.current[nowy]?.focus();
-    if (window.matchMedia(KOMPUTER).matches) setOtwarte([nowy]);
-  }
-
   return (
-    <ul className={s.pasy} data-bez-pojaw>
-      {materialy.map((m, i) => {
-        const otwarty = otwarte.includes(i);
-        return (
+    <Rozwijanie className={s.pasy} data-bez-pojaw>
+      {materialy.map((m, i) => (
           <li
             key={m.nazwa}
             className={s.pas}
-            data-otwarty={otwarty || undefined}
-            data-za={i > (otwarte.at(-1) ?? 0) || undefined}
+            data-otwarty={i ? undefined : ""}
             style={{ "--i": i, "--srodek": m.srodek, "--gora": m.gora } as CSSProperties}
           >
             <div aria-hidden="true" className={s.obraz}>
@@ -71,14 +40,9 @@ export function Pasy({ materialy }: { materialy: Material[] }) {
             </div>
             <h3 className={s.tytul}>
               <button
-                ref={(el) => {
-                  przyciski.current[i] = el;
-                }}
                 type="button"
-                aria-expanded={otwarty}
+                aria-expanded={!i}
                 aria-controls={`material-${i}`}
-                onClick={() => wybierz(i)}
-                onKeyDown={(e) => klawisz(e, i)}
                 className={s.przycisk}
               >
                 <span className={s.etykieta}>
@@ -112,8 +76,7 @@ export function Pasy({ materialy }: { materialy: Material[] }) {
               </div>
             </div>
           </li>
-        );
-      })}
-    </ul>
+      ))}
+    </Rozwijanie>
   );
 }

@@ -1,23 +1,17 @@
-import { opinia, type TrescMiast, type TrescOpinii, type TrescUslugi } from "../CzesciGrup";
+import { opinia, type TrescMiast, type TrescUslugi } from "../CzesciGrup";
 
 export const opiniaNaStart = opinia("Ewa", "Chorzów");
 
-export const opinie: TrescOpinii = {
-  naglowek: "Opinie po pracach przy elewacjach i w domach",
-  duza: opinia("Józek", "Katowice"),
-  male: [opinia("Wojtek", "Katowice"), opinia("Alicja", "Piotrków Trybunalski")],
-  tlo: "mieta",
-  uklad: "szeroki",
-};
+export const cytat = opinia("Józek", "Katowice");
 
 export const wiecej: TrescUslugi = {
   naglowek: "Czyszczenie elewacji z graffiti na różnych budynkach",
-  tlo: "mieta",
+  tlo: "zielen",
   uklad: "wiersze",
   czesci: [
     [
       "Blok i wspólnota",
-      "Zrób zdjęcia wszystkich ścian, także garaży i wiaty śmietnikowej. Łatwiej ustalić jedną cenę i jeden przyjazd niż wzywać nas do każdego napisu osobno.",
+      "Zrób zdjęcia wszystkich ścian, także garaży i wiaty śmietnikowej. Łatwiej ustalić jedną cenę i jeden przyjazd niż wzywać nas do każdego napisu osobno. Możesz dołączyć [inne prace w budynku](/budynki-i-wspolnoty).",
     ],
     [
       "Kamienica",
@@ -25,7 +19,7 @@ export const wiecej: TrescUslugi = {
     ],
     [
       "Sklep i lokal usługowy",
-      "Napis na rolecie, drzwiach albo witrynie widzą wszyscy klienci. Podaj materiał i godziny otwarcia. Szybę umyjemy szybciej niż surowy mur.",
+      "Napis na rolecie, drzwiach albo witrynie widzą wszyscy klienci. Podaj materiał i godziny otwarcia. Szybę umyjemy szybciej niż surowy mur, a przy okazji możemy [umyć pozostałe okna](/mycie-okien-nieotwieranych).",
     ],
   ],
 };
@@ -33,7 +27,7 @@ export const wiecej: TrescUslugi = {
 export const miasta: TrescMiast = {
   naglowek: "Usuwanie graffiti w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
   tlo: "jasne",
-  uklad: "kolumny",
+  bezGory: true,
   teksty: [
     "Czyścimy elewacje bloków, kamienic i sklepów, także w Bytomiu, Zabrzu i Rudzie Śląskiej.",
     "W przejściach i na parterach napisy lubią wracać, więc sfotografuj też sąsiednie ściany. Jeździmy do Chorzowa i Sosnowca.",

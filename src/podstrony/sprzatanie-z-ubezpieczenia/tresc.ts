@@ -4,17 +4,16 @@ export const opiniaNaStart = opinia("Agnieszka", "Katowice");
 
 export const opinie: TrescOpinii = {
   naglowek: "Opinie klientów z Fixly",
-  duza: opinia("Wojtek", "Katowice"),
-  male: [opinia("Kasia", "Warszawa"), opinia("Alicja", "Piotrków Trybunalski")],
-  tlo: "jasne",
-  uklad: "karta",
-  bezDolu: true,
+  tlo: "zielen",
+  uklad: "szeroki",
+  duza: opinia("Alicja", "Piotrków Trybunalski"),
+  male: [opinia("Kasia", "Warszawa"), opinia("Józek", "Katowice")],
 };
 
 export const wiecej: TrescUslugi = {
   naglowek: "Sprzątanie po szkodzie: kto zgłasza i kiedy zacząć",
-  tlo: "mieta",
-  uklad: "wiersze",
+  tlo: "jasne",
+  uklad: "kolumny",
   czesci: [
     [
       "Zalanie z OC sąsiada",
@@ -36,13 +35,16 @@ export const wiecej: TrescUslugi = {
       "Kiedy działać od razu",
       "Woda na podłodze niszczy dalej, a umowy zwykle wymagają, żebyś ograniczał straty. Zrób zdjęcia, zakręć zawór i zbierz tyle, ile możesz bezpiecznie. O resztę zapytaj ubezpieczyciela jeszcze tego samego dnia.",
     ],
+    [
+      "Od czego zależy cena",
+      "Od powierzchni, zabrudzenia i ilości rzeczy do wywiezienia. Po zalaniu pytamy też, skąd wzięła się woda, a po pożarze, czy dym wszedł do szafek i na klatkę.",
+    ],
   ],
 };
 
 export const miasta: TrescMiast = {
   naglowek: "Sprzątanie z ubezpieczenia w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
   tlo: "jasne",
-  uklad: "kolumny",
   teksty: [
     "Po szkodach sprzątamy w całym mieście, a także w Bytomiu, Knurowie i Rudzie Śląskiej.",
     "Przez telefon powiedz, czy oględziny już były. Przyjeżdżamy również do Chorzowa, Jaworzna i Mikołowa.",

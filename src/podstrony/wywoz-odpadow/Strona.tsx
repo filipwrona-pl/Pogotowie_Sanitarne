@@ -1,10 +1,11 @@
-import Image from "next/image";
+import Image from "@/components/Zdjecie";
+import { KontaktHero } from "@/components/KontaktHero";
 import { Suwak } from "@/components/Suwak";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import gabaryty from "@/zdjecia/wywoz-gabarytow.jpg";
-import { KontaktHero, Okruszki, PytaniaPodstrony } from "../Czesci";
-import { MiastaGrupy, OpiniaHero, OpinieGrupy, WiecejOUsludze } from "../CzesciGrup";
+import { Okruszki, PytaniaPodstrony } from "../Czesci";
+import { Cytat, MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
 import { ZdjecieEtap } from "../ZdjecieEtap";
 import altanaPo from "./altana-po.jpg";
 import altanaPrzed from "./altana-przed.jpg";
@@ -15,7 +16,7 @@ import pojemnikiPrzed from "./pojemniki-przed.jpg";
 import ogrodzeniePo from "./wiata-po.jpg";
 import ogrodzeniePrzed from "./wiata-przed.jpg";
 import { wywozOdpadow as p } from "./dane";
-import { miasta, opinie, opiniaNaStart, wiecej } from "./tresc";
+import { cytat, miasta, opiniaNaStart, wiecej } from "./tresc";
 import { KlatkaSchodowa } from "./KlatkaSchodowa";
 import { SuwakWiaty } from "./SuwakWiaty";
 import s from "./style.module.css";
@@ -42,13 +43,13 @@ const cena = [
 export function WywozOdpadow() {
   return (
     <>
-      <section aria-labelledby="h1" data-bez-pojaw className={s.hero}>
-        <div className={s.heroTekst}>
+      <section aria-labelledby="h1" data-bez-pojaw className={`hero-kolej ${s.hero}`}>
+        <div className={`hero-rozpusc ${s.heroTekst}`}>
           <Okruszki slug="wywoz-odpadow" nazwa={p.nazwa} className="text-tekst-2" />
-          <h1 id="h1" className="mt-1 text-[36px] leading-[1.06] sm:mt-4 sm:text-[52px] lg:text-[44px] xl:text-[64px] xl:leading-[1.03]">
+          <h1 id="h1" className="mt-1 text-[clamp(36px,10.3vw,46px)] leading-[1.06] sm:mt-4 sm:text-[52px] lg:text-[44px] xl:text-[64px] xl:leading-[1.03]">
             {bezSierot(p.h1)}
           </h1>
-          <p className="mt-4 max-w-[500px] text-lg text-tekst-2 sm:mt-6 xl:text-[22px] xl:leading-normal">
+          <p className="mt-4 max-w-[500px] sm:text-lg text-tekst-2 sm:mt-6 xl:text-[22px] xl:leading-normal">
             {bezSierot(
               "Zabieramy kanapy, szafy, materace i inne odpady wielkogabarytowe z mieszkań, piwnic i wiat śmietnikowych.",
             )}
@@ -56,12 +57,14 @@ export function WywozOdpadow() {
           <KontaktHero className="mt-5 sm:mt-8" />
           <OpiniaHero o={opiniaNaStart} className="mt-5 border-t border-linia-2 pt-5 sm:mt-6 sm:pt-6" />
         </div>
-        <div className={s.heroSuwak}>
+        <div className={`${s.heroSuwak} max-sm:mt-5`}>
           <SuwakWiaty />
         </div>
       </section>
 
-      <section aria-labelledby="cena-h2" className="wrap py-14 sm:py-20 lg:py-28">
+      <WiecejOUsludze {...wiecej} className="pt-3 sm:pt-4" />
+
+      <section aria-labelledby="cena-h2" className="jasna wrap py-11 sm:py-20 lg:py-28">
         <h2 id="cena-h2" className="naglowek-sekcji max-w-[900px]">
           {bezSierot("Od czego zależy cena wywozu mebli")}
         </h2>
@@ -78,9 +81,35 @@ export function WywozOdpadow() {
         </div>
       </section>
 
-      <OpinieGrupy {...opinie} />
+      <section aria-labelledby="wspolnoty-h2" className="px-3 sm:px-4">
+        <div className={s.zielona}>
+          <div className="wrap">
+            <h2 id="wspolnoty-h2" className="naglowek-sekcji max-w-[900px]">
+              {bezSierot("Wiata pełna mebli? Zabierzemy je")}
+            </h2>
+            <div className={`mt-5 grid gap-5 text-lg text-na-zielonym lg:mt-8 lg:grid-cols-2 lg:gap-16 [&_a]:text-white ${LINKI}`}>
+              <p>
+                {bezSierot(
+                  "Zarządzasz wspólnotą albo budynkiem? Podaj adres wiaty, powiedz, co w niej leży i kto otworzy bramę. Jeśli meble stoją też w piwnicy albo na korytarzu, zgłoś wszystko od razu.",
+                )}
+              </p>
+              <p>
+                {zeZnacznikami(
+                  "Pojedynczego mieszkania też nie odsyłamy. Podaj miejscowość i liczbę mebli, a powiemy, co dalej.",
+                )}
+              </p>
+            </div>
+            <div className={s.umowa}>
+              <h3 className="text-[22px] leading-tight lg:text-[28px]">{bezSierot("Umowa w Gliwicach drugi rok z rzędu")}</h3>
+              <p className="mt-2 max-w-[620px] text-lg text-na-zielonym">
+                {bezSierot("Na jej podstawie wywozimy gabaryty i opróżniamy lokale. Najnowszą podpisaliśmy w grudniu 2026 roku.")}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <section aria-labelledby="osiedla-h2" className="wrap pt-14 sm:pt-20 lg:pt-28 pb-14 sm:pb-20 lg:pb-28">
+      <section aria-labelledby="osiedla-h2" className="jasna wrap pt-11 sm:pt-20 lg:pt-28 pb-11 sm:pb-20 lg:pb-28">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
           <h2 id="osiedla-h2" className="naglowek-sekcji">
             {bezSierot("Cztery miejsca przed wywozem i po nim")}
@@ -117,7 +146,7 @@ export function WywozOdpadow() {
             altPo="To samo przejście między pojemnikami, już bez śmieci"
             tytul="przejście między pojemnikami"
             ramka="aspect-[4/5]"
-            rozmiary="(min-width: 1240px) 380px, 32vw"
+            rozmiary="(min-width: 1240px) 380px, (min-width: 1024px) 31vw, 47vw"
           />
           <ZdjecieEtap
             src={czesciPrzed}
@@ -135,7 +164,7 @@ export function WywozOdpadow() {
         </div>
       </section>
 
-      <section aria-labelledby="cale-h2" className="wrap pb-14 sm:pb-20 lg:pb-28">
+      <section aria-labelledby="cale-h2" className="jasna wrap pb-11 sm:pb-20 lg:pb-28">
         <Image
           src={gabaryty}
           alt="Dwóch mężczyzn trzyma drewnianą skrzynię z napisem Meble przy otwartym białym busie"
@@ -158,43 +187,13 @@ export function WywozOdpadow() {
             )}
           </p>
         </div>
+        <Cytat o={cytat} className="mt-8 lg:mt-12" />
       </section>
-
-      <section aria-labelledby="wspolnoty-h2" className="px-3 pb-3 sm:px-4 sm:pb-4">
-        <div className={s.zielona}>
-          <div className="wrap">
-            <h2 id="wspolnoty-h2" className="naglowek-sekcji max-w-[900px]">
-              {bezSierot("Wiata pełna mebli? Zabierzemy je")}
-            </h2>
-            <div className={`mt-5 grid gap-5 text-lg text-mieta-tekst lg:mt-8 lg:grid-cols-2 lg:gap-16 [&_a]:text-white ${LINKI}`}>
-              <p>
-                {bezSierot(
-                  "Zarządzasz wspólnotą albo budynkiem? Podaj adres wiaty, powiedz, co w niej leży i kto otworzy bramę. Jeśli meble stoją też w piwnicy albo na korytarzu, zgłoś wszystko od razu.",
-                )}
-              </p>
-              <p>
-                {zeZnacznikami(
-                  "Pojedynczego mieszkania też nie odsyłamy. Podaj miejscowość i liczbę mebli, a powiemy, co dalej.",
-                )}
-              </p>
-            </div>
-            <div className={s.umowa}>
-              <p className={s.wielkie}>Drugi rok z&nbsp;rzędu</p>
-              <p className="max-w-[620px] text-lg text-mieta-tekst">
-                {bezSierot(
-                  "Tak długo wywozimy gabaryty i opróżniamy lokale w Gliwicach na podstawie umowy. Najnowszą podpisaliśmy w grudniu 2026 roku.",
-                )}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <WiecejOUsludze {...wiecej} />
 
       <MiastaGrupy {...miasta} />
 
-      <PytaniaPodstrony p={p} />
+      <PytaniaPodstrony p={p} linia={false} />
+
       <div className="h-3 sm:h-4" />
     </>
   );

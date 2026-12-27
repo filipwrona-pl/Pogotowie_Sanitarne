@@ -92,7 +92,7 @@
   stroke-linecap: round;
 }
 .tyl {
-  stroke: #9fb3a5;
+  stroke: #adaca5;
   stroke-width: 1.5;
 }
 .mur {
@@ -107,7 +107,7 @@
   stroke-width: 2;
 }
 .mebel {
-  fill: var(--color-zielony);
+  fill: var(--color-zielony-ciemny);
   stroke: var(--color-tlo);
   stroke-width: 2.5;
 }
@@ -160,19 +160,8 @@
   padding-top: 28px;
   border-top: 1px solid rgb(255 255 255 / 0.2);
 }
-.wielkie {
-  margin-bottom: 28px;
-  font-family: var(--font-display);
-  font-size: 72px;
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-}
 @media (min-width: 640px) {
   .zielona {
     padding-block: 80px;
-  }
-  .wielkie {
-    font-size: 12.2cqw;
   }
 }

@@ -1,14 +1,15 @@
-"use client";
-
-import { useEffect, useRef, type ReactNode } from "react";
-import Image, { type StaticImageData } from "next/image";
+import type { ReactNode } from "react";
+import Image from "@/components/Zdjecie";
+import type { StaticImageData } from "next/image";
+import { naMiejsce } from "@/lib/naKadr";
 import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
+import { ScenaPoczatku } from "@/components/klient/ScenaPoczatku";
 import { firma } from "@/lib/dane";
 import auto from "@/zdjecia/auto-dostawcze.jpg";
 import ciagnik from "@/zdjecia/ciagnik-na-lawecie.jpg";
 import ekipa from "@/zdjecia/ekipa-przy-aucie.jpg";
 import elewacja from "@/zdjecia/praca-z-podnosnika.jpg";
-import korytarz from "@/zdjecia/dezynfekcja-korytarza-opryskiwacz.jpg";
+import korytarz from "@/zdjecia/pracownik-z-opryskiwaczem.jpg";
 import podnosnik from "@/zdjecia/podnosnik-przy-bloku.jpg";
 import siatka from "@/zdjecia/montaz-siatki-na-balkonie.jpg";
 import szkolenie from "@/zdjecia/hero-szkolenie.jpg";
@@ -90,66 +91,7 @@ function Odnosnik({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
-const od0do1 = (x: number) => Math.min(1, Math.max(0, x));
-
 export function HistoriaFirmy() {
-  const scena = useRef<HTMLDivElement>(null);
-  const kadr = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const s = scena.current;
-    const k = kadr.current;
-    if (!s || !k) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const odTabletu = window.matchMedia("(min-width: 768px)");
-    let klatka = 0;
-    let p = -1;
-    let c = -1;
-    const licz = () => {
-      klatka = 0;
-      if (!odTabletu.matches) return;
-      const h = window.innerHeight;
-      const gora = s.getBoundingClientRect().top / h; // 1: scena zaraz pod ekranem, 0: kadr staje
-      const celP = od0do1((0.74 - gora) / 0.74);
-      const celC = od0do1((0.14 - gora) / 0.36);
-      // Lekka bezwładność zamiast skakania z kółkiem myszy.
-      p = p < 0 ? celP : p + (celP - p) * 0.16;
-      c = c < 0 ? celC : c + (celC - c) * 0.16;
-      if (Math.abs(celP - p) < 0.0008) p = celP;
-      if (Math.abs(celC - c) < 0.0008) c = celC;
-      if (p !== celP || c !== celC) klatka = requestAnimationFrame(licz);
-      k.style.setProperty("--p", (p * p * (3 - 2 * p)).toFixed(4));
-      k.style.setProperty("--c", c.toFixed(4));
-    };
-    const popros = () => {
-      if (!klatka) klatka = requestAnimationFrame(licz);
-    };
-    licz();
-    window.addEventListener("scroll", popros, { passive: true });
-    window.addEventListener("resize", popros);
-
-    // Linijki hasła wysuwają się spod maski, gdy wchodzą od dołu ekranu.
-    const linie = [...s.querySelectorAll<HTMLElement>(".poczatek-linia")];
-    const obserwator = new IntersectionObserver(
-      (wpisy) =>
-        wpisy.forEach((w) => {
-          const nizej = !w.isIntersecting && w.boundingClientRect.top > 0;
-          w.target.toggleAttribute("data-czeka", nizej);
-        }),
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.2 },
-    );
-    linie.forEach((l) => obserwator.observe(l));
-
-    return () => {
-      cancelAnimationFrame(klatka);
-      window.removeEventListener("scroll", popros);
-      window.removeEventListener("resize", popros);
-      obserwator.disconnect();
-      linie.forEach((l) => l.removeAttribute("data-czeka"));
-    };
-  }, []);
-
   return (
     <>
       <section aria-labelledby="h1" data-bez-pojaw className="poczatek">
@@ -177,14 +119,14 @@ export function HistoriaFirmy() {
           </div>
         </div>
 
-        <div ref={scena} className="poczatek-scena">
-          <div ref={kadr} className="poczatek-kadr">
+        <ScenaPoczatku>
+          <div className="poczatek-kadr">
             <div className="poczatek-zdjecie poczatek-zdjecie-1">
               <Image
                 src={ekipa}
                 alt="Ekipa Pogotowia Sanitarnego wyładowuje sprzęt z oklejonego auta firmy"
                 fill
-                sizes="(min-width: 1280px) 48vw, 80vw"
+                sizes="(min-width: 1024px) 49vw, (min-width: 768px) 82vw, 83vw"
                 placeholder="blur"
                 preload
                 className="object-cover object-[50%_60%]"
@@ -195,7 +137,7 @@ export function HistoriaFirmy() {
                 src={siatka}
                 alt="Pracownik w firmowej bluzie montuje siatkę przeciw ptakom na balkonie"
                 fill
-                sizes="(min-width: 1280px) 32vw, 56vw"
+                sizes="(min-width: 1024px) 32vw, (min-width: 768px) 56vw, 57vw"
                 placeholder="blur"
                 loading="eager"
                 className="object-cover object-[50%_35%]"
@@ -206,7 +148,7 @@ export function HistoriaFirmy() {
                 src={elewacja}
                 alt="Dwóch pracowników w koszu podnośnika przy elewacji kamienicy"
                 fill
-                sizes="(min-width: 1280px) 32vw, 55vw"
+                sizes="(min-width: 1024px) 32vw, 56vw"
                 placeholder="blur"
                 loading="eager"
                 className="object-cover"
@@ -220,7 +162,7 @@ export function HistoriaFirmy() {
               </span>
             ))}
           </p>
-        </div>
+        </ScenaPoczatku>
       </section>
 
       <section aria-labelledby="historia-h2" className="overflow-x-clip py-12 sm:py-20 lg:py-28">
@@ -253,7 +195,7 @@ export function HistoriaFirmy() {
                 <Image
                   src={r.src}
                   alt={r.alt}
-                  sizes="(min-width: 1024px) 380px, (min-width: 768px) 480px, 160px"
+                  sizes={`(min-width: 1024px) ${naMiejsce(r.src, 280, 280)}px, (min-width: 768px) 480px, ${naMiejsce(r.src, 104, 154)}px`}
                   placeholder="blur"
                   className="aspect-square h-auto w-full rounded-xl object-cover md:max-lg:aspect-[4/3] md:max-lg:max-w-[480px]"
                   style={{ objectPosition: r.kadr }}

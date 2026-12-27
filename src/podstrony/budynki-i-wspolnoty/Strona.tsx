@@ -1,11 +1,11 @@
-import Image from "next/image";
+import Image from "@/components/Zdjecie";
+import { KontaktHero } from "@/components/KontaktHero";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { grupyUslug } from "@/lib/dane";
 import { bezSierot } from "@/lib/tekst";
-import podnosnik from "@/zdjecia/podnosnik-przy-bloku.jpg";
 import wiezowiec from "@/zdjecia/wiezowiec-z-gory.jpg";
-import { KontaktHero, Okruszki, PytaniaPodstrony } from "../Czesci";
-import { MiastaGrupy, OpiniaHero, OpinieGrupy, opinia, OpisyUslug } from "../CzesciGrup";
+import { Okruszki, PytaniaPodstrony } from "../Czesci";
+import { Cytat, MiastaGrupy, OpiniaHero, opinia, OpisyUslug } from "../CzesciGrup";
 import { ZdjecieEtap } from "../ZdjecieEtap";
 import { budynkiIWspolnoty as p } from "./dane";
 import { Kamienica } from "./Kamienica";
@@ -53,38 +53,21 @@ const OPISY: [string, string][] = [
 export function BudynkiIWspolnoty() {
   return (
     <>
-      <section aria-labelledby="h1" data-bez-pojaw className={s.hero}>
-        <div className={s.heroTekst}>
-          <Okruszki nazwa={p.nazwa} className="text-tekst-2" />
-          <h1 id="h1" className="mt-1 text-[36px] leading-[1.06] sm:mt-3 sm:text-[52px] lg:text-[44px] xl:text-[64px] xl:leading-[1.03]">
-            {bezSierot(p.h1)}
-          </h1>
-          <p className="mt-4 max-w-[540px] text-lg text-tekst-2 sm:mt-6 xl:text-[22px] xl:leading-normal">
-            {bezSierot("Pracujemy dla wspólnot mieszkaniowych, administracji i właścicieli kamienic: od rynien i śniegu na dachu po\u00a0gołębie i graffiti.")}
-          </p>
-          <KontaktHero className="mt-5 sm:mt-8" />
-          <OpiniaHero o={opinia("Józek", "Katowice")} className="mt-5 border-t border-linia-2 pt-5 sm:mt-6 sm:pt-6" />
-        </div>
-        <Image
-          src={podnosnik}
-          alt="Pracownik w koszu podnośnika przy dachu żółtego bloku z balkonami"
-          placeholder="blur"
-          preload
-          sizes="(min-width: 1024px) 46vw, 100vw"
-          className={s.heroZdjecie}
-        />
-      </section>
-
-      <section aria-labelledby="rok-h2" data-bez-pojaw className="px-3 sm:px-4">
+      <section aria-labelledby="h1" data-bez-pojaw className="px-3 pt-3 sm:px-4 sm:pt-4">
         <div className={s.wyspa}>
           <Rok
             nazwy={nazwy}
             naglowek={
               <>
-                <h2 id="rok-h2" className="naglowek-sekcji">
-                  Co zlecić w&nbsp;budynku i&nbsp;kiedy
-                </h2>
-                <p className="mt-3 text-lg text-mieta-tekst sm:mt-4">{bezSierot("Przesuń suwak na swój miesiąc.")}</p>
+                <Okruszki nazwa={p.nazwa} className="text-na-zielonym [&_a]:text-white" />
+                <h1 id="h1" className="mt-1 text-[clamp(36px,10.3vw,46px)] leading-[1.06] sm:mt-3 sm:text-[52px] lg:text-[44px] xl:text-[64px] xl:leading-[1.03]">
+                  {bezSierot(p.h1)}
+                </h1>
+                <p className="mt-4 max-w-[540px] sm:text-lg text-na-zielonym sm:mt-6">
+                  {bezSierot("Pracujemy dla wspólnot mieszkaniowych, administracji i właścicieli kamienic: od rynien i śniegu na dachu po\u00a0gołębie i graffiti.")}
+                </p>
+                <KontaktHero ciemne className="mt-5 sm:mt-6" />
+                <OpiniaHero o={opinia("Józek", "Katowice")} ciemne className="mt-4 border-t border-white/20 pt-5" />
               </>
             }
           >
@@ -100,13 +83,7 @@ export function BudynkiIWspolnoty() {
         uklad="wiersze"
       />
 
-      <OpinieGrupy
-        naglowek="Opinie naszych klientów z Fixly"
-        duza={opinia("Alicja", "Piotrków Trybunalski")}
-        male={[opinia("Ewa", "Chorzów"), opinia("Wojtek", "Katowice")]}
-      />
-
-      <section aria-labelledby="lista-h2" className="wrap py-16 sm:py-20 lg:py-28">
+      <section aria-labelledby="lista-h2" className="jasna wrap py-16 sm:py-20 lg:py-28">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
           <h2 id="lista-h2" className="naglowek-sekcji">
             {bezSierot("Masz kilka budynków? Wyślij jedną listę")}
@@ -147,15 +124,14 @@ export function BudynkiIWspolnoty() {
         </div>
       </section>
 
-      <section
-        aria-labelledby="podrzucone-h2"
-        className="wrap grid gap-8 pb-16 sm:pb-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16 lg:pb-28"
-      >
+      <section aria-labelledby="podrzucone-h2" className="px-3 sm:px-4">
+        <div className="rounded-2xl bg-czern py-11 text-white [--obwodka:#fff] sm:py-20 lg:py-24">
+          <div className="wrap grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16">
         <div>
           <h2 id="podrzucone-h2" className="naglowek-sekcji">
             {bezSierot("Ktoś podrzucił śmieci pod wiatę?")}
           </h2>
-          <p className={`mt-5 text-lg text-tekst-2 lg:mt-6 ${s.proza}`}>
+          <p className={"mt-5 text-lg text-na-czarnym lg:mt-6 [&_a]:font-semibold [&_a]:text-white [&_a]:underline [&_a]:underline-offset-4"}>
             {zeZnacznikami(
               "Na zdjęciach jest trawnik obok osiedlowej wiaty, zanim przyjechaliśmy i po naszym sprzątaniu. Więcej takich miejsc pokazujemy na stronie o [wywozie odpadów](/wywoz-odpadow).",
             )}
@@ -166,24 +142,26 @@ export function BudynkiIWspolnoty() {
             src={smieciPrzed}
             alt="Worki, kartony i folie rozrzucone na trawniku obok wiaty śmietnikowej"
             etap="przed"
-            sizes="(min-width: 1240px) 320px, (min-width: 1024px) 27vw, 50vw"
+            sizes="(min-width: 1240px) 314px, (min-width: 1024px) 25vw, 45vw"
             className="object-[62%_50%]"
           />
           <ZdjecieEtap
             src={smieciPo}
             alt="Trawnik obok tej samej wiaty po zebraniu śmieci"
             etap="po"
-            sizes="(min-width: 1240px) 320px, (min-width: 1024px) 27vw, 50vw"
+            sizes="(min-width: 1240px) 314px, (min-width: 1024px) 25vw, 45vw"
           />
+        </div>
+          </div>
         </div>
       </section>
 
-      <section aria-labelledby="komunalne-h2" className={`wrap ${s.komunalne}`}>
+      <section aria-labelledby="komunalne-h2" className={`jasna wrap py-11 sm:py-20 lg:py-28 ${s.komunalne}`}>
         <Image
           src={wiezowiec}
           alt="Dwóch pracowników na podestach mocuje siatkę na narożniku wysokiego budynku, w dole ulice miasta"
           placeholder="blur"
-          sizes="(min-width: 1024px) 460px, 100vw"
+          sizes="(min-width: 1280px) 636px, (min-width: 1024px) 50vw, 95vw"
           className={s.komunalneZdjecie}
         />
         <div className={s.proza}>
@@ -198,10 +176,12 @@ export function BudynkiIWspolnoty() {
               "Dla wspólnot mieszkaniowych i zarządców robimy też sprzątanie [po\u00a0zgonie](/sprzatanie-po-zgonie), [po\u00a0zalaniu](/sprzatanie-po-zalaniu) i [po\u00a0pożarze](/sprzatanie-po-pozarze). Jeśli szkodę obejmuje polisa budynku, przeczytaj o [sprzątaniu z ubezpieczenia](/sprzatanie-z-ubezpieczenia). Gdy w piwnicy są myszy albo szczury, robimy [deratyzację](/deratyzacja).",
             )}
           </p>
+          <Cytat o={opinia("Ewa", "Chorzów")} className="mt-8" />
         </div>
       </section>
 
       <MiastaGrupy
+        tlo="zielen"
         naglowek="Przyjeżdżamy do budynków w Gliwicach, Katowicach, Wrocławiu i Zakopanem"
         teksty={[
           "Czyścimy rynny, odśnieżamy dachy i usuwamy graffiti. Pracujemy też w Zabrzu, Bytomiu i Rybniku.",
@@ -212,8 +192,7 @@ export function BudynkiIWspolnoty() {
         dalej="Zarządzasz budynkami w kilku miastach? Zapytaj o jeden wspólny zakres, pracujemy w [całej Polsce](/cala-polska)."
       />
 
-      <PytaniaPodstrony p={p} />
-      <div className="h-16 sm:h-20 lg:h-28" />
+      <PytaniaPodstrony p={p} linia={false} />
     </>
   );
 }

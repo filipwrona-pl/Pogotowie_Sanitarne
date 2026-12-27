@@ -1,18 +1,19 @@
 import type { MetadataRoute } from "next";
 import { artykuly } from "@/artykuly";
+import { ADRES } from "@/lib/daneStrukturalne";
 import { podstronyMiast } from "@/lib/podstronyMiast";
 import { podstrony } from "@/podstrony";
 
 // Tylko istniejące strony; podstrony dopisywać razem z ich dodaniem.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: "https://pogotowiesanitarne.pl/" },
-    ...podstronyMiast.map((m) => ({ url: `https://pogotowiesanitarne.pl/${m.slug}` })),
-    ...podstrony.map((p) => ({ url: `https://pogotowiesanitarne.pl/${p.slug}` })),
-    { url: "https://pogotowiesanitarne.pl/o-nas" },
-    { url: "https://pogotowiesanitarne.pl/kontakt" },
-    { url: "https://pogotowiesanitarne.pl/blog" },
-    { url: "https://pogotowiesanitarne.pl/polityka-prywatnosci" },
-    ...artykuly.map((a) => ({ url: `https://pogotowiesanitarne.pl/blog/${a.slug}`, lastModified: a.data })),
+    { url: `${ADRES}/` },
+    ...podstronyMiast.map((m) => ({ url: `${ADRES}/${m.slug}` })),
+    ...podstrony.map((p) => ({ url: `${ADRES}/${p.slug}` })),
+    { url: `${ADRES}/o-nas` },
+    { url: `${ADRES}/kontakt` },
+    { url: `${ADRES}/blog` },
+    { url: `${ADRES}/polityka-prywatnosci` },
+    ...artykuly.map((a) => ({ url: `${ADRES}/blog/${a.slug}`, lastModified: a.data })),
   ];
 }

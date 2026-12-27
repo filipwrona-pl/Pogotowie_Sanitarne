@@ -3,16 +3,6 @@
 }
 
 /* Linki w tekście */
-.proza a {
-  font-weight: 600;
-  color: var(--color-zielony-ciemny);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-.proza a:hover {
-  text-decoration-thickness: 2px;
-}
 .ciemna .proza a {
   color: #fff;
 }
@@ -48,7 +38,7 @@
   height: 52px;
 }
 .napis {
-  color: var(--color-zielony);
+  color: var(--color-zielony-ciemny);
 }
 .kadr {
   position: relative;
@@ -92,7 +82,7 @@
     clip-path: inset(-12% var(--prawy) -12% var(--lewy));
   }
 }
-.napis[data-czeka] .pas {
+.napis[data-wejscie="czeka"] .pas {
   animation-play-state: paused;
 }
 .odNowa {
@@ -193,11 +183,11 @@
   align-items: center;
   min-height: 48px;
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: 22px;
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.1;
   letter-spacing: -0.02em;
-  color: #8b948e;
+  color: var(--color-na-czarnym);
   transition: color 250ms var(--ease-miekki);
 }
 .nazwaTekst {
@@ -208,7 +198,7 @@
   left: 0;
   width: 0.72em;
   height: 0.72em;
-  color: var(--color-zielony-na-czarnym);
+  color: var(--color-tlo);
   opacity: 0;
   transform: translateX(-10px);
   transition:
@@ -246,7 +236,7 @@
 }
 .przekroj {
   aspect-ratio: 600 / 132;
-  background: #eef0ec;
+  background: #f0efea;
 }
 .przekrojOpis {
   display: flex;
@@ -261,19 +251,21 @@
   height: 100%;
 }
 .farba {
-  color: var(--color-zielony);
+  color: var(--color-zielony-ciemny);
 }
 .warstwa {
   position: absolute;
   inset: 0;
   visibility: hidden;
-  background: #eef0ec;
+  background: #f0efea;
 }
-.warstwa[data-stan] {
+.warstwa:is([data-jest], [data-bylo]) {
   visibility: visible;
 }
-.warstwa[data-stan="wchodzi"] {
+.warstwa[data-jest] {
   z-index: 1;
+}
+:has([data-bylo]) > .warstwa[data-jest] {
   animation: odslona 480ms var(--ease-miekki);
 }
 @keyframes odslona {
@@ -323,8 +315,8 @@
     min-width: 236px;
   }
   .nazwa {
-    min-height: 60px;
-    font-size: 44px;
+    min-height: 56px;
+    font-size: 28px;
   }
   .opisy {
     grid-column: 1 / -1;
@@ -372,12 +364,11 @@
     column-gap: 40px;
   }
   .nazwa {
-    min-height: 72px;
-    font-size: 56px;
+    min-height: 64px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .warstwa[data-stan="wchodzi"],
+  :has([data-bylo]) > .warstwa[data-jest],
   .opis {
     animation: none;
   }
@@ -425,21 +416,18 @@
   padding-block: 24px;
   border-top: 1px solid var(--color-linia-2);
 }
-.wielkie {
-  font-size: 72px;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: var(--color-zielony-ciemny);
+.temat {
+  font-size: 22px;
+  line-height: 1.2;
 }
 @media (min-width: 1024px) {
   .wiersz {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 32px;
-    align-items: center;
-    padding-block: 40px;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 64px;
+    padding-block: 32px;
   }
-  .wielkie {
-    font-size: clamp(120px, 12.5vw, 172px);
+  .temat {
+    font-size: 28px;
   }
 }
 .nadKadrem {

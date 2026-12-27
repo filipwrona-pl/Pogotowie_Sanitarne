@@ -25,7 +25,7 @@
   overflow: visible;
 }
 .kreska {
-  stroke: var(--color-mieta-tekst);
+  stroke: var(--color-na-zielonym);
   stroke-width: 2;
   stroke-linejoin: round;
   stroke-linecap: round;
@@ -222,7 +222,7 @@
   font-variant-numeric: tabular-nums;
 }
 .jednostka {
-  color: var(--color-zielony-na-czarnym);
+  color: var(--color-tlo);
 }
 .rysunek svg {
   display: block;
@@ -246,7 +246,7 @@
   stroke-width: 1;
 }
 .kreski {
-  stroke: #6f7d75;
+  stroke: #7a7972;
   stroke-width: 1.5;
   stroke-linejoin: round;
 }
@@ -260,24 +260,25 @@
   transition: fill 300ms var(--ease-miekki);
 }
 .slup {
+  transform: translateY(calc((80 - var(--cm)) * 2.4px));
   --gora: #ffffff;
-  --lewa: #e6efe9;
-  --prawa: #cfdcd4;
+  --lewa: #eeede6;
+  --prawa: #d9d8d1;
 }
-.slup[data-rodzaj="osiadly"] {
-  --gora: #f4f8f5;
-  --lewa: #d8e4dc;
-  --prawa: #bfd0c6;
+[data-rodzaj="osiadly"] .slup {
+  --gora: #f7f6f1;
+  --lewa: #e2e1da;
+  --prawa: #cccbc4;
 }
-.slup[data-rodzaj="mokry"] {
-  --gora: #dcebe2;
-  --lewa: #b9d3c4;
-  --prawa: #97b8a5;
+[data-rodzaj="mokry"] .slup {
+  --gora: #e8e7e0;
+  --lewa: #cccbc4;
+  --prawa: #aeada6;
 }
-.slup[data-rodzaj="lod"] {
-  --gora: #a9d9bb;
-  --lewa: #6fb48a;
-  --prawa: #4c9169;
+[data-rodzaj="lod"] .slup {
+  --gora: #c9c8c1;
+  --lewa: #9d9c95;
+  --prawa: #7a7972;
 }
 .gora {
   fill: var(--gora);
@@ -299,21 +300,24 @@
   fill: #fff;
 }
 .faktura[data-dla="osiadly"] {
-  stroke: #8fa598;
+  stroke: #9f9e97;
   stroke-width: 1.5;
 }
 .faktura[data-dla="mokry"] {
-  stroke: #f4faf6;
+  stroke: #f9f8f3;
   stroke-width: 3;
 }
 .faktura[data-dla="lod"] {
-  stroke: #e6f3ea;
+  stroke: #f0f1ec;
 }
-.slup[data-rodzaj="swiezy"] [data-dla="swiezy"],
-.slup[data-rodzaj="osiadly"] [data-dla="osiadly"],
-.slup[data-rodzaj="mokry"] [data-dla="mokry"],
-.slup[data-rodzaj="lod"] [data-dla="lod"] {
+[data-rodzaj="swiezy"] .slup [data-dla="swiezy"],
+[data-rodzaj="osiadly"] .slup [data-dla="osiadly"],
+[data-rodzaj="mokry"] .slup [data-dla="mokry"],
+[data-rodzaj="lod"] .slup [data-dla="lod"] {
   opacity: 1;
+}
+.miara {
+  transform: translateY(calc(var(--cm) * -2.4px));
 }
 .miara text {
   fill: #fff;
@@ -376,12 +380,12 @@
 .suwak::-webkit-slider-runnable-track {
   height: 8px;
   border-radius: 4px;
-  background: linear-gradient(to right, #fff var(--p), rgb(255 255 255 / 0.25) var(--p));
+  background: linear-gradient(to right, #fff calc((var(--cm) - 5) / 75 * 100%), rgb(255 255 255 / 0.25) calc((var(--cm) - 5) / 75 * 100%));
 }
 .suwak::-moz-range-track {
   height: 8px;
   border-radius: 4px;
-  background: linear-gradient(to right, #fff var(--p), rgb(255 255 255 / 0.25) var(--p));
+  background: linear-gradient(to right, #fff calc((var(--cm) - 5) / 75 * 100%), rgb(255 255 255 / 0.25) calc((var(--cm) - 5) / 75 * 100%));
 }
 .suwak::-webkit-slider-thumb {
   appearance: none;
@@ -390,14 +394,14 @@
   margin-top: -14px;
   border: 5px solid #fff;
   border-radius: 10px;
-  background: var(--color-zielony);
+  background: var(--color-zielony-ciemny);
 }
 .suwak::-moz-range-thumb {
   width: 26px;
   height: 26px;
   border: 5px solid #fff;
   border-radius: 10px;
-  background: var(--color-zielony);
+  background: var(--color-zielony-ciemny);
 }
 .powierzchnia {
   display: grid;
@@ -452,7 +456,7 @@
 }
 .numer {
   font-family: var(--font-display);
-  font-size: 88px;
+  font-size: 56px;
   font-weight: 800;
   line-height: 0.9;
   letter-spacing: -0.04em;
@@ -524,7 +528,7 @@
     grid-column: auto;
   }
   .numer {
-    font-size: 128px;
+    font-size: 64px;
   }
 }
 
@@ -533,7 +537,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 12px;
-  background: var(--color-mieta);
+  background: var(--color-tlo-2);
 }
 .okap svg {
   display: block;
@@ -552,10 +556,10 @@
   stroke-linejoin: round;
 }
 .strefa {
-  fill: var(--color-mieta-hover);
+  fill: var(--color-piasek);
 }
 .barierka {
-  stroke: var(--color-zielony);
+  stroke: var(--color-zielony-ciemny);
   stroke-width: 5;
   stroke-linejoin: round;
   stroke-linecap: round;
@@ -576,7 +580,7 @@
 /* Rozmowa */
 .rozmowa {
   margin-top: 24px;
-  color: var(--color-tekst-3);
+  color: var(--color-czern);
   font-family: var(--font-display);
   font-size: 28px;
   font-weight: 800;
@@ -597,16 +601,6 @@
 }
 .dopiski h3 {
   color: var(--color-czern);
-}
-.dopiski a {
-  color: var(--color-zielony-ciemny);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-.dopiski a:hover {
-  text-decoration-thickness: 2px;
 }
 @media (min-width: 768px) {
   .rozmowa {

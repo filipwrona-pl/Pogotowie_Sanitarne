@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import { Cyfry404 } from "@/components/Cyfry404";
+import { Dokument } from "@/components/Dokument";
 import { Naglowek } from "@/components/Naglowek";
 import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
 import { Stopka } from "@/components/Stopka";
 import { firma } from "@/lib/dane";
 
+export { viewport } from "./layout";
+
+// Osobny dokument, bo zwykłe not-found.tsx Next.js dołącza w całości do każdej podstrony.
 export const metadata: Metadata = {
   title: "Nie ma takiej strony | Pogotowie Sanitarne",
 };
@@ -18,11 +22,11 @@ const uslugi = [
 
 export default function NieMaStrony() {
   return (
-    <>
-      <Naglowek />
+    <Dokument>
+      <Naglowek sciezka="" />
       <main id="tresc">
         <section aria-labelledby="h1" data-bez-pojaw className="px-3 pt-3 pb-14 sm:px-4 sm:pt-4 lg:pb-24">
-          <div className="flex flex-col overflow-hidden rounded-2xl bg-zielony-ciemny text-white">
+          <div className="flex flex-col overflow-clip rounded-2xl bg-zielony-ciemny text-white">
             <div className="wrap pt-7 sm:pt-10 lg:order-last lg:pt-0">
               <Cyfry404 />
             </div>
@@ -31,7 +35,7 @@ export default function NieMaStrony() {
                 <h1 id="h1" className="text-[40px] leading-[1.03] sm:text-[52px] xl:text-[64px]">
                   Nie ma takiej strony
                 </h1>
-                <p className="mt-5 max-w-[480px] text-lg text-mieta-tekst">
+                <p className="mt-5 max-w-[480px] text-lg text-na-zielonym">
                   Adres jest błędny albo strona została przeniesiona. Jeśli potrzebujesz pomocy, zadzwoń, odbieramy
                   codziennie od 8 do&nbsp;20.
                 </p>
@@ -63,6 +67,6 @@ export default function NieMaStrony() {
         </section>
       </main>
       <Stopka />
-    </>
+    </Dokument>
   );
 }

@@ -125,7 +125,7 @@ function Cegla() {
         <rect key={`${c.x}-${c.y}`} x={c.x + 3} y={c.y + 3} width={CEGLA_W - 6} height={CEGLA_H - 6} rx="2" fill={ODCIENIE[Math.floor(los() * 4)]} />
       ))}
       <Farba mgla={0.8} rdzen={0.86} />
-      <path d={FUGI} stroke="#dbe0d5" strokeWidth="6" opacity="0.42" />
+      <path d={FUGI} stroke="#dfded7" strokeWidth="6" opacity="0.42" />
       <path d={FUGI} stroke="#0d100e" strokeWidth="1.2" opacity="0.28" transform="translate(0 3)" />
       <path d={kropki(21, 420)} stroke="#cdbfb0" strokeWidth="2.6" strokeLinecap="round" opacity="0.75" />
     </Plotno>
@@ -136,21 +136,21 @@ function Beton() {
   const los = losowe(31);
   return (
     <Plotno>
-      <rect width={B} height={B} fill="#d2d5d1" />
-      <path d="M0 0H250V250H0ZM250 250H500V500H250Z" fill="#cbcfca" />
+      <rect width={B} height={B} fill="#d5d4cf" />
+      <path d="M0 0H250V250H0ZM250 250H500V500H250Z" fill="#cecdc8" />
       <Farba mgla={0.9} rdzen={0.94} />
       <path d={`M250 0V${B}M0 250H${B}`} stroke="#0d100e" strokeWidth="2.5" opacity="0.34" />
       <path d={`M252 0V${B}M0 252H${B}`} stroke="#fff" strokeWidth="1.5" opacity="0.6" />
       {[60, 190, 310, 440].flatMap((x) =>
         [60, 190, 310, 440].map((y) => (
           <g key={`${x}-${y}`}>
-            <circle cx={x} cy={y} r="7" fill="#8d938e" />
-            <path d={`M${x - 6} ${y + 4}a7 7 0 0 0 12 0`} stroke="#eef0ec" strokeWidth="1.6" fill="none" />
+            <circle cx={x} cy={y} r="7" fill="#92918c" />
+            <path d={`M${x - 6} ${y + 4}a7 7 0 0 0 12 0`} stroke="#f0efea" strokeWidth="1.6" fill="none" />
           </g>
         )),
       )}
       {Array.from({ length: 90 }, (_, i) => (
-        <circle key={i} cx={n(los() * B)} cy={n(los() * B)} r={n(0.8 + los() * 2.4)} fill="#7f8680" />
+        <circle key={i} cx={n(los() * B)} cy={n(los() * B)} r={n(0.8 + los() * 2.4)} fill="#84837e" />
       ))}
     </Plotno>
   );
@@ -188,7 +188,7 @@ const ZEBRA = Array.from({ length: 7 }, (_, i) => i * 76 - 8);
 function Metal() {
   return (
     <Plotno>
-      <rect width={B} height={B} fill="#d9dedb" />
+      <rect width={B} height={B} fill="#dddcd7" />
       <Farba mgla={0.45} />
       {ZEBRA.map((x) => (
         <g key={x}>
@@ -197,7 +197,7 @@ function Metal() {
           <rect x={x + 38} width="10" height={B} fill="#fff" opacity="0.5" />
         </g>
       ))}
-      {ZEBRA.flatMap((x) => [70, 430].map((y) => <circle key={`${x}-${y}`} cx={x + 62} cy={y} r="4.5" fill="#6f7872" stroke="#f4f6f4" strokeWidth="1.5" />))}
+      {ZEBRA.flatMap((x) => [70, 430].map((y) => <circle key={`${x}-${y}`} cx={x + 62} cy={y} r="4.5" fill="#77766f" stroke="#f6f5f0" strokeWidth="1.5" />))}
     </Plotno>
   );
 }
@@ -205,7 +205,7 @@ function Metal() {
 function Szklo() {
   return (
     <Plotno>
-      <rect width={B} height={B} fill="#c9dcd2" />
+      <rect width={B} height={B} fill="#d7d6cf" />
       <path d="M0 330L210 0H330L0 520Z" fill="#fff" opacity="0.34" />
       <path d="M150 500L470 0H500V60L218 500Z" fill="#fff" opacity="0.24" />
       <g transform="translate(9 10)" opacity="0.2" style={{ color: "#0d100e" }}>
@@ -283,7 +283,7 @@ function Przekroj({ tlo, farba, children }: { tlo: string; farba: string; childr
     <svg viewBox={`0 0 ${PW} ${PH}`} preserveAspectRatio="xMidYMin slice" className={s.plotno} aria-hidden="true" focusable="false">
       <rect y={GORA} width={PW} height={PH} fill={tlo} />
       {children}
-      <path d={farba} fill="#00872f" stroke="#00872f" strokeWidth="2" strokeLinejoin="round" />
+      <path d={farba} fill="#004d20" stroke="#004d20" strokeWidth="2" strokeLinejoin="round" />
       <path d={`M0 ${GORA}H40M560 ${GORA}H${PW}`} stroke="#0d100e" strokeWidth="1.5" opacity="0.5" />
     </svg>
   );
@@ -306,16 +306,16 @@ export const rysunki: Record<string, { sciana: ReactNode; przekroj: ReactNode }>
       <Przekroj tlo="#c9baaa" farba={wsiakanie(8, 25, 11, 22)}>
         <path d={ziarna(62, 90)} stroke="#b3a290" strokeWidth="4" strokeLinecap="round" />
         <path d={`M190 ${GORA}V${PH}M410 ${GORA}V${PH}`} stroke="#ebe7de" strokeWidth="24" />
-        <path d={`M181 ${GORA}h18V88a9 9 0 0 1 -18 0ZM401 ${GORA}h18V80a9 9 0 0 1 -18 0Z`} fill="#00872f" />
+        <path d={`M181 ${GORA}h18V88a9 9 0 0 1 -18 0ZM401 ${GORA}h18V80a9 9 0 0 1 -18 0Z`} fill="#004d20" />
       </Przekroj>
     ),
   },
   beton: {
     sciana: <Beton />,
     przekroj: (
-      <Przekroj tlo="#c3c8c3" farba={wsiakanie(12, 12, 9, 34)}>
-        <path d={ziarna(63, 34)} stroke="#a3aaa4" strokeWidth="13" strokeLinecap="round" />
-        <path d={ziarna(64, 60)} stroke="#dfe2de" strokeWidth="5" strokeLinecap="round" />
+      <Przekroj tlo="#c7c6c1" farba={wsiakanie(12, 12, 9, 34)}>
+        <path d={ziarna(63, 34)} stroke="#a8a7a2" strokeWidth="13" strokeLinecap="round" />
+        <path d={ziarna(64, 60)} stroke="#e2e1dc" strokeWidth="5" strokeLinecap="round" />
       </Przekroj>
     ),
   },
@@ -331,16 +331,16 @@ export const rysunki: Record<string, { sciana: ReactNode; przekroj: ReactNode }>
     sciana: <Metal />,
     przekroj: (
       <Przekroj tlo="#2c332f" farba={NA_WIERZCHU}>
-        <rect y={GORA} width={PW} height="16" fill="#eef0ec" />
+        <rect y={GORA} width={PW} height="16" fill="#f0efea" />
         <path d={`M0 ${GORA + 16}H${PW}`} stroke="#0d100e" strokeWidth="1.5" />
-        <rect y={GORA + 16} width={PW} height="34" fill="#a9b1ac" />
+        <rect y={GORA + 16} width={PW} height="34" fill="#afaea9" />
       </Przekroj>
     ),
   },
   szklo: {
     sciana: <Szklo />,
     przekroj: (
-      <Przekroj tlo="#c9dcd2" farba={NA_WIERZCHU}>
+      <Przekroj tlo="#d7d6cf" farba={NA_WIERZCHU}>
         <path d={`M60 ${PH}L130 ${GORA}h34L94 ${PH}ZM300 ${PH}L370 ${GORA}h60L360 ${PH}Z`} fill="#fff" opacity="0.5" />
       </Przekroj>
     ),

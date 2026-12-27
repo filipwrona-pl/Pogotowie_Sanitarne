@@ -4,15 +4,15 @@ export const opiniaNaStart = opinia("Ewa", "Chorzów");
 
 export const opinie: TrescOpinii = {
   naglowek: "Opinia po montażu siatki i inne z Fixly",
-  duza: opinia("Józek", "Katowice"),
-  male: [opinia("Wojtek", "Katowice"), opinia("Agnieszka", "Katowice")],
   tlo: "czern",
-  uklad: "karta",
+  uklad: "obok",
+  duza: opinia("Józek", "Katowice"),
+  male: [opinia("Agnieszka", "Katowice"), opinia("Kasia", "Warszawa")],
 };
 
 export const wiecej: TrescUslugi = {
   naglowek: "Siatki na balkon, kolce i sprzątanie po gołębiach",
-  tlo: "mieta",
+  tlo: "zielen",
   uklad: "kolumny",
   czesci: [
     [
@@ -21,11 +21,11 @@ export const wiecej: TrescUslugi = {
     ],
     [
       "Montaż kolców na gołębie",
-      "Kolce pasują na wąskie miejsca: parapety, gzymsy, attyki i szyldy. Ptak nie może tam wygodnie usiąść. Długość policz w metrach, od krawędzi do krawędzi.",
+      "Kolce pasują na wąskie miejsca: parapety, gzymsy, attyki i szyldy. Ptak nie może tam wygodnie usiąść. Długość policz w metrach, od krawędzi do krawędzi. Przy okazji możemy zrobić [czyszczenie rynien](/czyszczenie-rynien), jeśli ptaki naniosły tam gałązek.",
     ],
     [
       "Osiatkowanie budynku",
-      "Wnęki, świetliki i podwórka kamienic osłaniamy większą siatką. Mocuje się ją do elewacji, czyli części wspólnej, dlatego takie prace zleca zwykle zarządca.",
+      "Wnęki, świetliki i podwórka kamienic osłaniamy większą siatką. Mocuje się ją do elewacji, czyli części wspólnej, dlatego takie [prace w budynku](/budynki-i-wspolnoty) zleca zwykle zarządca.",
     ],
     [
       "Czyszczenie z odchodów gołębi",
@@ -37,7 +37,6 @@ export const wiecej: TrescUslugi = {
 export const miasta: TrescMiast = {
   naglowek: "Siatki i kolce na gołębie w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
   tlo: "jasne",
-  uklad: "kolumny",
   teksty: [
     "Zabezpieczamy balkony, strychy i elewacje, także w Zabrzu, Bytomiu i Pyskowicach.",
     "Stąd jest opinia Józka o czyszczeniu balkonu i montażu siatki. Dojeżdżamy do Sosnowca, Chorzowa i Mikołowa.",

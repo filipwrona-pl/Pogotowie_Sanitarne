@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { Naglowek } from "@/components/Naglowek";
+import { Oprawa } from "@/components/Oprawa";
 import { Podziekowanie } from "@/components/Podziekowanie";
-import { Pojawianie } from "@/components/Pojawianie";
-import { Stopka } from "@/components/Stopka";
 import { Uslugi } from "@/components/Uslugi";
 
 export const metadata: Metadata = {
@@ -14,14 +12,9 @@ export const metadata: Metadata = {
 
 export default function Dziekujemy() {
   return (
-    <>
-      <Naglowek />
-      <main id="tresc">
-        <Podziekowanie />
-        <Uslugi />
-      </main>
-      <Stopka />
-      <Pojawianie />
-    </>
+    <Oprawa sciezka="/dziekujemy" pasek={false}>
+      <Podziekowanie />
+      <Uslugi />
+    </Oprawa>
   );
 }

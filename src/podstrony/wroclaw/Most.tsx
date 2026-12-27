@@ -8,16 +8,15 @@ const LUSTRO = -WODA * 10;
 const smugi = (glebokosc: number) =>
   Array.from({ length: Math.ceil(glebokosc / 7) }, (_, i) => `M-830 ${LUSTRO + i * 7}h1660v${(4.6 - i * 0.09).toFixed(1)}h-1660z`).join("");
 
-// Cały most albo jego połowa: na telefonie każdy brzeg ma swój pylon.
+// Cały most albo jego połowa na telefonie.
 const KADRY = {
   caly: { viewBox: "-830 -222 1660 462", opis: "Rysunek Mostu Grunwaldzkiego nad Odrą" },
   lewa: { viewBox: "-775 -222 775 372", opis: "Rysunek lewej połowy Mostu Grunwaldzkiego" },
-  prawa: { viewBox: "0 -222 775 372", opis: "Rysunek prawej połowy Mostu Grunwaldzkiego" },
 } as const;
 
 export function Most({ kadr = "caly", className = "" }: { kadr?: keyof typeof KADRY; className?: string }) {
   const id = useId();
-  const strony = rysunek.pylony.map((p, i) => ({ p, i })).filter(({ i }) => kadr === "caly" || (kadr === "lewa") === !i);
+  const strony = rysunek.pylony.map((p, i) => ({ p, i })).filter(({ i }) => kadr === "caly" || !i);
   const { viewBox, opis } = KADRY[kadr];
   const glebokosc = kadr === "caly" ? 165 : 88;
 
@@ -85,5 +84,15 @@ export function Most({ kadr = "caly", className = "" }: { kadr?: keyof typeof KA
         </g>
       ))}
     </svg>
+  );
+}
+
+// Most na pierwszym ekranie rysuje się raz po wczytaniu. Na telefonie mieści się jego połowa.
+export function MostHero() {
+  return (
+    <div data-rysuj="graj" className={s.przeslo}>
+      <Most className="max-sm:hidden!" />
+      <Most kadr="lewa" className="sm:hidden!" />
+    </div>
   );
 }

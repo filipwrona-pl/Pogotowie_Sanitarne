@@ -1,23 +1,17 @@
-import { opinia, type TrescMiast, type TrescOpinii, type TrescUslugi } from "../CzesciGrup";
+import { opinia, type TrescMiast, type TrescUslugi } from "../CzesciGrup";
 
 export const opiniaNaStart = opinia("Kasia", "Warszawa");
 
-export const opinie: TrescOpinii = {
-  naglowek: "Jak oceniają nas klienci na Fixly",
-  duza: opinia("Agnieszka", "Katowice"),
-  male: [opinia("Wojtek", "Katowice"), opinia("Jola", "Bytom")],
-  tlo: "czern",
-  uklad: "karta",
-};
+export const cytat = opinia("Agnieszka", "Katowice");
 
 export const wiecej: TrescUslugi = {
   naglowek: "Ozonowanie i dezodoryzacja pomieszczeń",
-  tlo: "mieta",
+  tlo: "zielen",
   uklad: "obok",
   czesci: [
     [
       "Mieszkanie po poprzednich właścicielach",
-      "Po zakupie zostaje często zapach papierosów, zwierząt albo kuchni. Ozonuj puste mieszkanie, po umyciu ścian i podłóg, a przed wniesieniem własnych mebli.",
+      "Po zakupie zostaje często zapach papierosów, zwierząt albo kuchni. Ozonuj puste mieszkanie, po umyciu ścian i podłóg albo po [doczyszczaniu](/specjalistyczne-doczyszczanie), a przed wniesieniem własnych mebli.",
     ],
     [
       "Ozonowanie po zgonie i po pożarze",
@@ -29,7 +23,7 @@ export const wiecej: TrescUslugi = {
     ],
     [
       "Dezodoryzacja",
-      "Tak nazywa się całe usuwanie zapachu: szukanie źródła, mycie, wyniesienie nasiąkniętych rzeczy i na końcu ozon. Czasem wystarczy sam początek i ozonować już nie trzeba.",
+      "Tak nazywa się całe usuwanie zapachu: szukanie źródła, mycie, wyniesienie nasiąkniętych rzeczy i na końcu ozon. W mieszkaniu [po zbieraczu](/sprzatanie-po-zbieraczach) większość zapachu znika razem z rzeczami. Czasem wystarczy sam początek i ozonować już nie trzeba.",
     ],
     [
       "Ozonowanie a dezynfekcja",
@@ -41,7 +35,6 @@ export const wiecej: TrescUslugi = {
 export const miasta: TrescMiast = {
   naglowek: "Ozonowanie w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
   tlo: "jasne",
-  uklad: "kolumny",
   teksty: [
     "Ozonujemy mieszkania, domy i piwnice, także w Zabrzu, Mikołowie i Rybniku.",
     "W bloku uprzedź domowników, że na czas zabiegu nikt nie może wejść do mieszkania. Jeździmy też do Sosnowca i Jaworzna.",

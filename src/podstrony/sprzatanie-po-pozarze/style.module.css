@@ -60,7 +60,7 @@
 .ramka:not([data-gotowe]) .znacznik {
   visibility: hidden;
 }
-.znacznik[data-odkryte] {
+.znacznik:is([data-odkryte], .ramka[data-czysto] *) {
   background: var(--color-zielony-ciemny);
 }
 .etykieta {
@@ -81,7 +81,7 @@
     opacity 250ms var(--ease-miekki),
     transform 250ms var(--ease-miekki);
 }
-.znacznik[data-odkryte] .etykieta {
+.znacznik:is([data-odkryte], .ramka[data-czysto] *) .etykieta {
   opacity: 1;
   transform: translate(-50%, 0);
 }
@@ -155,13 +155,16 @@
 }
 .pasmo:nth-child(2) {
   width: calc(100% - 20px);
+  border: 1px solid var(--color-linia-2);
+  border-top: 0;
   border-radius: 0 0 16px 0;
-  background: var(--color-mieta-tekst);
+  background: var(--color-karta);
 }
 .pasmo:nth-child(3) {
   width: calc(100% - 40px);
+  border: 1px solid var(--color-linia-2);
+  border-top: 0;
   border-radius: 0 0 16px 16px;
-  background: var(--color-mieta);
 }
 @media (min-width: 768px) {
   .pasmo {
@@ -233,7 +236,7 @@
   }
   .rzeczy tr > :last-child {
     padding-inline: 32px;
-    background: var(--color-mieta);
+    background: var(--color-tlo-2);
   }
   .rzeczy thead th:last-child {
     border-radius: 12px 12px 0 0;
@@ -264,19 +267,8 @@
     margin-top: 12px;
     padding: 12px 16px;
     border-radius: 8px;
-    background: var(--color-mieta);
+    background: var(--color-tlo-2);
   }
-}
-
-.linki a {
-  color: var(--color-zielony-ciemny);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-.linki a:hover {
-  text-decoration-thickness: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

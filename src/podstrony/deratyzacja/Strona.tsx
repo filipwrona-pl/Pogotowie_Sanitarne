@@ -1,9 +1,9 @@
-import Image from "next/image";
-import { zeZnacznikami } from "@/components/artykuly/Czesci";
+import Image from "@/components/Zdjecie";
+import { KontaktHero } from "@/components/KontaktHero";
 import { bezSierot } from "@/lib/tekst";
 import auto from "@/zdjecia/auto-dostawcze.jpg";
 import karmnik from "@/zdjecia/karmnik-deratyzacja.jpg";
-import { KontaktHero, Okruszki, PytaniaPodstrony } from "../Czesci";
+import { Okruszki, PytaniaPodstrony } from "../Czesci";
 import { MiastaGrupy, OpiniaHero, OpinieGrupy, WiecejOUsludze } from "../CzesciGrup";
 import { deratyzacja as p } from "./dane";
 import { miasta, opinie, opiniaNaStart, wiecej } from "./tresc";
@@ -36,16 +36,16 @@ export function Deratyzacja() {
     <>
       <section aria-labelledby="h1" data-bez-pojaw className="px-3 pt-3 sm:px-4 sm:pt-4">
         <div className="rounded-2xl bg-czern text-white">
-          <div className={`wrap ${s.hero}`}>
+          <div className={`wrap hero-foto [--pod-zdjeciem:446px] ${s.hero}`}>
             <div className="lg:py-6">
               <Okruszki slug="deratyzacja" nazwa={p.nazwa} className="text-na-czarnym [&_a]:text-white" />
               <h1
                 id="h1"
-                className="mt-1 text-[36px] leading-[1.06] sm:mt-4 sm:text-[52px] lg:text-[44px] xl:text-[64px] xl:leading-[1.03]"
+                className="mt-1 text-[clamp(36px,10.3vw,46px)] leading-[1.06] sm:mt-4 sm:text-[52px] lg:text-[44px] xl:text-[64px] xl:leading-[1.03]"
               >
                 {bezSierot(p.h1)}
               </h1>
-              <p className="mt-4 max-w-[500px] text-lg text-na-czarnym sm:mt-6">
+              <p className="mt-4 max-w-[500px] sm:text-lg text-na-czarnym sm:mt-6">
                 {bezSierot(
                   "Myszy w domu, szczury w piwnicy albo na podwórku. Na deratyzację przyjeżdżamy do mieszkań, wspólnot i firm.",
                 )}
@@ -53,46 +53,46 @@ export function Deratyzacja() {
               <KontaktHero ciemne className="mt-5 sm:mt-8" />
               <OpiniaHero o={opiniaNaStart} ciemne className="mt-5 border-t border-white/20 pt-5 sm:mt-6 sm:pt-6" />
             </div>
-            <div className={s.auto}>
+            <div className={`hero-foto-obraz ${s.auto}`}>
               <Image
                 src={auto}
                 alt="Biały bus firmy z wielkim szczurem namalowanym na boku"
                 placeholder="blur"
                 preload
-                sizes="(min-width: 1024px) 50vw, 92vw"
+                sizes="(min-width: 1280px) 48vw, (min-width: 1024px) 47vw, 91vw"
               />
             </div>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="otwory-h2" className="py-14 sm:py-20 lg:py-28">
-        <div className="wrap mb-10 sm:mb-16 lg:mb-20">
+      <section aria-labelledby="otwory-h2" className="jasna py-11 sm:py-20 lg:py-28">
+        <div className="wrap mb-6 sm:mb-16 lg:mb-20">
           <h2 id="otwory-h2" className="naglowek-sekcji">
-            Tyle wystarczy, żeby weszły
+            Przez jaki otwór wejdzie mysz i&nbsp;szczur
           </h2>
           <p className="mt-4 max-w-[560px] text-lg text-tekst-2">
-            {bezSierot("To fragment ściany przy podłodze w skali 1:1. Wymiary są przybliżone, a gryzonie potrafią otwór powiększyć zębami.")}
+            <span className="max-sm:hidden">{bezSierot("To fragment ściany przy podłodze w skali 1:1.")} </span>
+            {bezSierot("Wymiary są przybliżone, a gryzonie potrafią otwór powiększyć zębami.")}
           </p>
         </div>
         <Otwory />
       </section>
 
       <section aria-labelledby="dom-h2" className="px-3 sm:px-4">
-        <div className="overflow-hidden rounded-2xl bg-czern text-white">
-          <div className="wrap grid gap-x-14 pt-12 max-lg:pb-10 max-lg:[&>:nth-child(3)]:mt-8 sm:pt-16 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:pt-20 lg:[&>:nth-child(2)]:col-start-1 lg:[&>:nth-child(2)]:row-span-2 lg:[&>:nth-child(2)]:row-start-1 lg:[&>:nth-child(2)]:self-end lg:[&>:nth-child(3)]:col-start-2 lg:[&>:nth-child(3)]:pb-20">
+        <div className="overflow-clip rounded-2xl bg-czern text-white">
+          <Dom className="wrap grid gap-x-14 pt-12 max-lg:pb-10 max-lg:[&>:nth-child(3)]:mt-8 sm:pt-16 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:pt-20 lg:[&>:nth-child(2)]:col-start-1 lg:[&>:nth-child(2)]:row-span-2 lg:[&>:nth-child(2)]:row-start-1 lg:[&>:nth-child(2)]:self-end lg:[&>:nth-child(3)]:col-start-2 lg:[&>:nth-child(3)]:pb-20">
             <h2 id="dom-h2" className="naglowek-sekcji mb-6 lg:col-start-2 lg:mb-10">
-              {bezSierot("Pięć dróg do Twojej kuchni")}
+              {bezSierot("Którędy myszy i szczury wchodzą do domu")}
             </h2>
-            <Dom />
-          </div>
+          </Dom>
         </div>
       </section>
 
-      <section aria-labelledby="slady-h2" className="py-14 sm:py-20 lg:py-28">
+      <section aria-labelledby="slady-h2" className="jasna py-11 sm:py-20 lg:py-28">
         <div className="wrap">
-          <h2 id="slady-h2" className="naglowek-sekcji mb-10 max-w-[760px] sm:mb-16 lg:mb-20">
-            {bezSierot("Myszy i szczury zostawiają ślady")}
+          <h2 id="slady-h2" className="naglowek-sekcji mb-8 max-w-[760px] lg:mb-14">
+            {bezSierot("Jak rozpoznać ślady myszy i szczurów")}
           </h2>
           <div className={s.slady}>
             {SLADY.map((x) => (
@@ -105,8 +105,12 @@ export function Deratyzacja() {
         </div>
       </section>
 
+      <WiecejOUsludze {...wiecej} />
+
+      <OpinieGrupy {...opinie} />
+
       <section aria-labelledby="opieka-h2" className="px-3 sm:px-4">
-        <div className="overflow-hidden rounded-2xl bg-mieta-tlo lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="overflow-clip rounded-2xl wyspa-zielen lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <Image
             src={karmnik}
             alt="Czarny karmnik deratyzacyjny z napisem „Nie dotykać” przy ścianie w korytarzu piwnicy"
@@ -137,29 +141,9 @@ export function Deratyzacja() {
         </div>
       </section>
 
-      <OpinieGrupy {...opinie} />
-
-      <WiecejOUsludze {...wiecej} />
-
-      <section aria-labelledby="telefon-h2" className="py-14 sm:py-20 lg:py-28">
-        <div className="wrap grid gap-6 lg:grid-cols-2 lg:gap-20">
-          <h2 id="telefon-h2" className="naglowek-sekcji">
-            Co powiedzieć przez telefon
-          </h2>
-          <div className={`${s.linki} grid content-start gap-4 text-lg text-tekst-2`}>
-            <p>Podaj miejscowość, rodzaj budynku i&nbsp;miejsce, w&nbsp;którym widać ślady.</p>
-            <p>
-              {zeZnacznikami(
-                "Powiedz też, jeśli w budynku stało się coś więcej. Zajmujemy się [zalanymi piwnicami](/sprzatanie-po-zalaniu), [mieszkaniami po zgonie](/sprzatanie-po-zgonie) i [po pożarze](/sprzatanie-po-pozarze), także gdy [szkoda jest zgłoszona do ubezpieczyciela](/sprzatanie-z-ubezpieczenia).",
-              )}
-            </p>
-          </div>
-        </div>
-      </section>
-
       <MiastaGrupy {...miasta} />
 
-      <PytaniaPodstrony p={p} wyspa={false} />
+      <PytaniaPodstrony p={p} />
     </>
   );
 }

@@ -9,7 +9,7 @@ const rogi = (x: number, y: number, w: number, h: number, r: number) =>
 export function Elewacja() {
   return (
     <div className={s.elewacja} role="img" aria-label="Rysunek ściany budynku z napisem sprayem i zaznaczonymi trzema kadrami do zdjęć">
-      <svg viewBox="0 0 1240 560" fill="none" stroke="#bfe3cb" strokeWidth="1.5" aria-hidden="true" focusable="false">
+      <svg viewBox="0 0 1240 560" fill="none" stroke="#e6e5dd" strokeWidth="1.5" aria-hidden="true" focusable="false">
         <path d="M-600 526H1840M-600 470H172M298 470H1840M-600 76H1840M-600 88H1840" />
         <path d="M172 526V246H298V526M184 526V258H286V526M184 300H286M235 300V526" />
         <path d="M160 526V234H310V526" opacity="0.5" />
@@ -18,7 +18,7 @@ export function Elewacja() {
           <path key={x} d={`M${x} 0V44H${x + 130}V0M${x + 65} 0V44M${x - 10} 44H${x + 140}V54H${x - 10}Z`} />
         ))}
         <path d="M980 470V170H1140V470M980 320H1140M1060 170V470M970 470H1150" opacity="0.5" />
-        <g transform="translate(388 214) scale(0.31)" style={{ color: "#3dcb6e" }}>
+        <g transform="translate(388 214) scale(0.31)" style={{ color: "#fafaf7" }}>
           <use href="#graf-ostry" />
         </g>
         <path d={rogi(132, 118, 790, 424, 34)} stroke="#fff" strokeWidth="3" />

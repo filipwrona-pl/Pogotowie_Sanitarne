@@ -1,12 +1,15 @@
-import Image from "next/image";
+import { JednoOtwarte } from "@/components/klient/JednoOtwarte";
+import { Zwijany } from "@/components/Zwijane";
+import Image from "@/components/Zdjecie";
+import { KontaktHero } from "@/components/KontaktHero";
 import { Suwak } from "@/components/Suwak";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
-import { KontaktHero, Okruszki, PytaniaPodstrony } from "../Czesci";
-import { MiastaGrupy, OpiniaHero, OpinieGrupy, WiecejOUsludze } from "../CzesciGrup";
+import { Okruszki, PytaniaPodstrony } from "../Czesci";
+import { Cytat, MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
 import { DachHero } from "./DachHero";
 import { odsniezanieDachow as p } from "./dane";
-import { miasta, opinie, opiniaNaStart, wiecej } from "./tresc";
+import { cytat, miasta, opiniaNaStart, wiecej } from "./tresc";
 import ladowiskoPo from "./ladowisko-po.jpg";
 import ladowiskoPrzed from "./ladowisko-przed.jpg";
 import { Okap } from "./Okap";
@@ -29,14 +32,14 @@ export function OdsniezanieDachow() {
           <DachHero />
           <div className="wrap relative">
             <div className={s.podDachem}>
-              <Okruszki slug="odsniezanie-dachow" nazwa={p.nazwa} className="text-mieta-tekst [&_a]:text-white" />
+              <Okruszki slug="odsniezanie-dachow" nazwa={p.nazwa} className="text-na-zielonym [&_a]:text-white" />
               <h1
                 id="h1"
-                className="mt-1 text-[36px] leading-[1.06] sm:mt-3 sm:text-[52px] lg:text-[44px] xl:text-[64px] xl:leading-[1.03]"
+                className="mt-1 text-[clamp(36px,10.3vw,46px)] leading-[1.06] sm:mt-3 sm:text-[52px] lg:text-[44px] xl:text-[64px] xl:leading-[1.03]"
               >
                 {bezSierot(p.h1)}
               </h1>
-              <p className="mt-4 max-w-[540px] text-lg text-mieta-tekst sm:mt-6 xl:text-[22px] xl:leading-normal">
+              <p className="mt-4 max-w-[540px] sm:text-lg text-na-zielonym sm:mt-6 xl:text-[22px] xl:leading-normal">
                 {bezSierot("Odśnieżamy dachy hal, sklepów i domów. Usuwamy też sople i nawisy, które wiszą nad przejściem.")}
               </p>
               <KontaktHero ciemne className="mt-5 sm:mt-8" />
@@ -46,7 +49,7 @@ export function OdsniezanieDachow() {
         </div>
       </section>
 
-      <section aria-labelledby="ladowisko-h2" className="py-14 sm:py-20 lg:py-28">
+      <section aria-labelledby="ladowisko-h2" className="jasna py-11 sm:py-20 lg:py-28">
         <div className="wrap grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
           <Suwak
             przed={ladowiskoPrzed}
@@ -76,17 +79,18 @@ export function OdsniezanieDachow() {
                 src={snieg}
                 alt="Hałda śniegu zgarniętego na krawędź lądowiska, obok odsłonięte oznaczenia"
                 placeholder="blur"
-                sizes="(min-width: 1280px) 440px, (min-width: 1024px) 36vw, 100vw"
+                sizes="(min-width: 1280px) 464px, (min-width: 1024px) 38vw, (min-width: 768px) 94vw, 95vw"
                 className="aspect-[3/2] w-full rounded-xl object-cover"
               />
               <figcaption className="mt-3 text-base">{bezSierot("W trakcie pracy: śnieg zgarnięty na krawędź lądowiska.")}</figcaption>
             </figure>
+            <Cytat o={cytat} />
           </div>
         </div>
       </section>
 
       <section aria-labelledby="waga-h2" data-bez-pojaw className="px-3 sm:px-4">
-        <div className="rounded-2xl bg-czern py-14 text-tlo [--obwodka:#fff] sm:py-20 lg:py-24">
+        <div className="rounded-2xl bg-czern py-11 text-tlo [--obwodka:#fff] sm:py-20 lg:py-24">
           <div className="wrap">
             <h2 id="waga-h2" className="naglowek-sekcji">
               {bezSierot("Ile waży śnieg na dachu")}
@@ -106,7 +110,7 @@ export function OdsniezanieDachow() {
                   {bezSierot("Wyjdź z budynku, zabierz ludzi i zadzwoń pod 112. Nie wchodź na dach.")}
                 </p>
               </div>
-              <p className="text-mieta-tekst">
+              <p className="text-na-zielonym">
                 {bezSierot(
                   "Wynik powyżej to przybliżenie. Ile wytrzyma Twój dach, określa projekt budynku, a ocenia to zarządca lub konstruktor.",
                 )}
@@ -116,28 +120,29 @@ export function OdsniezanieDachow() {
         </div>
       </section>
 
-      <section aria-labelledby="okap-h2" className="py-14 sm:py-20 lg:py-28">
+      <section aria-labelledby="okap-h2" className="jasna py-11 sm:py-20 lg:py-28">
         <div className="wrap">
           <h2 id="okap-h2" className="naglowek-sekcji max-w-[900px]">
             {bezSierot("Sople i nawisy: co zrobić, zanim przyjedziemy")}
           </h2>
           <div className="mt-8 grid items-center gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:mt-14 lg:gap-20">
             <Okap />
-            <ul>
-              {podOkapem.map(([tytul, tekst]) => (
+            <JednoOtwarte start="0" tag="ul" className="zwijane">
+              {podOkapem.map(([tytul, tekst], i) => (
                 <li key={tytul} className="border-t border-linia-2 py-5 last:border-b lg:py-6">
-                  <h3 className="text-[22px] leading-tight lg:text-[28px]">{bezSierot(tytul)}</h3>
-                  <p className="mt-2 text-lg text-tekst-2">{bezSierot(tekst)}</p>
+                  <Zwijany nr={i} tytul={bezSierot(tytul)} className="text-[22px] leading-tight lg:text-[28px]">
+                    <p className="mt-2 text-tekst-2 sm:text-lg">{bezSierot(tekst)}</p>
+                  </Zwijany>
                 </li>
               ))}
-            </ul>
+            </JednoOtwarte>
           </div>
         </div>
       </section>
 
-      <OpinieGrupy {...opinie} />
+      <WiecejOUsludze {...wiecej} />
 
-      <section aria-labelledby="telefon-h2" className="pt-14 sm:pt-20 lg:pt-28 pb-14 sm:pb-20 lg:pb-28">
+      <section aria-labelledby="telefon-h2" className="jasna pt-11 sm:pt-20 lg:pt-28 pb-11 sm:pb-20 lg:pb-28">
         <div className="wrap">
           <h2 id="telefon-h2" className="naglowek-sekcji">
             {bezSierot("Co powiedzieć przez telefon")}
@@ -160,7 +165,7 @@ export function OdsniezanieDachow() {
           <p className="mt-6 max-w-[640px] text-lg text-tekst-2">
             {bezSierot("Z tych kilku zdań wiemy, jaki sprzęt zabrać, i możemy przygotować wycenę. Jeśli którejś liczby nie znasz, zadzwoń mimo to.")}
           </p>
-          <div className={s.dopiski}>
+          <div className={`linki-tekst ${s.dopiski}`}>
             <div>
               <h3 className="text-[22px] leading-tight">{bezSierot("Kto odpowiada za odśnieżanie dachu")}</h3>
               <p className="mt-3">
@@ -180,8 +185,6 @@ export function OdsniezanieDachow() {
           </div>
         </div>
       </section>
-
-      <WiecejOUsludze {...wiecej} />
 
       <MiastaGrupy {...miasta} />
 

@@ -4,11 +4,11 @@ export const opiniaNaStart = opinia("Agnieszka", "Katowice");
 
 export const opinie: TrescOpinii = {
   naglowek: "Tak oceniają nas klienci",
-  duza: opinia("Wojtek", "Katowice"),
-  male: [opinia("Kasia", "Warszawa"), opinia("Józek", "Katowice")],
   tlo: "jasne",
   uklad: "szeroki",
   bezDolu: true,
+  duza: opinia("Wojtek", "Katowice"),
+  male: [opinia("Kasia", "Warszawa"), opinia("Józek", "Katowice")],
 };
 
 export const wiecej: TrescUslugi = {
@@ -22,7 +22,7 @@ export const wiecej: TrescUslugi = {
     ],
     [
       "Sprzątanie po wybiciu kanalizacji",
-      "Po ściekach, fekaliach albo wylanym szambie zwykłe mycie nie wystarczy. Najpierw usuwamy nieczystości, potem myjemy i dezynfekujemy wszystko, czego dotknęły. Dzieci i zwierzęta trzymaj z dala od tych pomieszczeń, aż skończymy.",
+      "Po ściekach, fekaliach albo wylanym szambie zwykłe mycie nie wystarczy. Najpierw usuwamy nieczystości, a potem myjemy i dezynfekujemy wszystko, czego dotknęły. Dzieci i zwierzęta trzymaj z dala od tych pomieszczeń, aż skończymy.",
     ],
     [
       "Dezynfekcja po zalaniu",
@@ -30,7 +30,7 @@ export const wiecej: TrescUslugi = {
     ],
     [
       "Muł po ulewie i powodzi",
-      "W garażach i na parterach zostaje błoto. Gdy wyschnie, twardnieje i trudniej je zebrać, więc zadzwoń, jak tylko woda opadnie. Zabieramy też zniszczone meble i sprzęty.",
+      "W garażach i na parterach zostaje błoto. Gdy wyschnie, twardnieje i trudniej je zebrać, więc zadzwoń, jak tylko woda opadnie. Zabieramy też [zniszczone meble](/wywoz-odpadow) i sprzęty.",
     ],
     [
       "Zapach wilgoci po zalaniu",
@@ -46,8 +46,6 @@ export const wiecej: TrescUslugi = {
 export const miasta: TrescMiast = {
   naglowek: "Sprzątanie po zalaniu w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
   tlo: "jasne",
-  uklad: "kolumny",
-  bezGory: true,
   teksty: [
     "Piwnice, garaże i mieszkania po zalaniu sprzątamy też w Zabrzu, Pyskowicach i Mikołowie.",
     "W budynkach komunalnych dezynfekowaliśmy tu pomieszczenia zalane nieczystościami. Przyjeżdżamy też do Mysłowic, Jaworzna i Dąbrowy Górniczej.",

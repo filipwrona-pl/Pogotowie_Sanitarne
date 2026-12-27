@@ -29,7 +29,7 @@ function Link({ href, children }: { href: string; children: ReactNode }) {
   return (
     <a
       href={href}
-      className="group inline-flex min-h-11 items-center py-1 transition-colors duration-300 hover:text-zielony-na-czarnym lg:min-h-0 niski:py-0.5"
+      className="group inline-flex min-h-11 items-center py-1 transition-colors duration-300 hover:text-tlo lg:min-h-0 niski:py-0.5"
       {...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
     >
       <span className="podkreslenie">{children}</span>
@@ -50,7 +50,7 @@ function Kolumna({
 }) {
   return (
     <div className={className}>
-      <p className="text-[16px] leading-snug font-semibold text-zielony-na-czarnym">
+      <p className="text-[16px] leading-snug font-semibold text-tlo">
         {href ? (
           <NextLink href={href} className="group inline-block max-lg:-my-2.5 max-lg:py-2.5">
             <span className="podkreslenie">{tytul}</span>
@@ -142,7 +142,7 @@ export function Stopka() {
             </p>
             <p className="flex flex-wrap gap-x-6">
               <Link href="/polityka-prywatnosci">Polityka prywatności</Link>
-              {statystyki ? <UstawieniaStatystyk className="inline-flex min-h-11 cursor-pointer items-center py-1 transition-colors duration-300 hover:text-zielony-na-czarnym lg:min-h-0 niski:py-0.5" /> : null}
+              {statystyki ? <UstawieniaStatystyk className="inline-flex min-h-11 cursor-pointer items-center py-1 transition-colors duration-300 hover:text-tlo lg:min-h-0 niski:py-0.5" /> : null}
               <Link href="https://filipwrona.pl">Wykonanie: filipwrona.pl</Link>
             </p>
           </div>
@@ -159,8 +159,8 @@ export function Stopka() {
         <div className="wrap">
           {/* Litery z logo. Na komputerze jedna linia w proporcjach z logo. */}
           <div className="flex flex-col gap-3 md:flex-row md:justify-between md:gap-0">
-            <LiteryLogo slowo="pogotowie" className="w-full text-zielony-na-czarnym md:w-[48.73%]" />
-            <LiteryLogo slowo="sanitarne" className="w-full text-zielony md:w-[47.44%]" />
+            <LiteryLogo slowo="pogotowie" className="w-full text-logo-jasny md:w-[48.73%]" />
+            <LiteryLogo slowo="sanitarne" className="w-full text-logo md:w-[47.44%]" />
           </div>
         </div>
       </div>

@@ -1,16 +1,16 @@
-"use client";
-
 import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type KeyboardEvent as KlawiszWPanelu, type ReactNode } from "react";
-import Image from "next/image";
+import type { CSSProperties, ReactNode } from "react";
+import Image from "@/components/Zdjecie";
 import { ArrowRight, ArrowUpRight, ChevronDown, Phone } from "lucide-react";
 import { firma, grupyUslug, miasta } from "@/lib/dane";
+import { PoNajechaniu } from "@/components/klient/PoNajechaniu";
+import { RuchNaglowka } from "@/components/klient/RuchNaglowka";
+import { naStart } from "@/lib/wybor";
 import { Logo } from "./Logo";
-import { MapaRozciagnieta } from "./MapaRozciagnieta";
 
-type Panel = "uslugi" | "miasta" | null;
+const wybor = naStart("panel: menu: pozycja: grupa:0 mapa:");
+const PANEL = "panel:uslugi panel:miasta";
 
 const linkiProste = [
   ["O nas", "/o-nas"],
@@ -22,76 +22,49 @@ const linkiProste = [
 const biezaca = (sciezka: string, href: string) =>
   sciezka === href ? "page" : sciezka.startsWith(`${href}/`) ? "true" : undefined;
 
-// Grupa z najdłuższą listą usług wyznacza wysokość panelu mega menu.
-const najdluzsza = grupyUslug.reduce(
-  (m, g, i) => (g.uslugi.length > grupyUslug[m].uslugi.length ? i : m),
-  0,
-);
-
-// Tab z nazwy grupy przechodzi do jej usług, a z ostatniej usługi do następnej grupy.
-function tabPrzezGrupy(e: KlawiszWPanelu<HTMLElement>, grupa: number) {
-  if (e.key !== "Tab") return;
-  const nazwy = [...e.currentTarget.querySelectorAll<HTMLElement>("[data-grupa]")];
-  const linki = [...e.currentTarget.querySelectorAll<HTMLElement>("[data-uslugi-grupy] a")];
-  const teraz = document.activeElement as HTMLElement;
-  let cel: HTMLElement | undefined;
-  if (nazwy.includes(teraz)) cel = e.shiftKey ? undefined : linki[0];
-  else if (e.shiftKey) cel = teraz === linki[0] ? nazwy[grupa] : undefined;
-  else if (teraz === linki[linki.length - 1]) cel = nazwy[grupa + 1];
-  if (!cel) return;
-  e.preventDefault();
-  cel.focus();
-}
+// Przy wskazanym mieście pozostałe nazwy przygasają.
+const inneMiasta = (slug: string) =>
+  miasta.filter((m) => m.slug !== slug).map((m) => `mapa:${m.slug}`).join(" ");
 
 // Duża nazwa grupy w mega menu. Wskazanie pokazuje jej usługi, a kliknięcie otwiera stronę grupy, jeśli grupa ją ma.
 function NazwaGrupy({
   nazwa,
   href,
   biezaca,
-  wskazana,
-  wskaz,
+  nr,
 }: {
   nazwa: string;
   href?: string;
   biezaca?: "page" | "true";
-  wskazana: boolean;
-  wskaz: () => void;
+  nr: string;
 }) {
-  const klasa = `relative block text-left font-display text-[28px] leading-[1.15] font-extrabold tracking-tight transition-colors duration-300 xl:text-[36px] ${
-    wskazana ? "text-white" : "text-white/35 hover:text-white/70"
-  }`;
+  const wspolne = {
+    "data-grupa": "",
+    "data-najechanie": nr,
+    ...wybor.dla(nr),
+    className:
+      "group relative block text-left font-display text-[28px] leading-[1.15] font-extrabold tracking-tight transition-colors duration-300 xl:text-[36px] text-white/35 not-data-jest:hover:text-white/70 data-jest:text-white",
+  };
   const srodek = (
     <>
       {/* Zielona kreska wysuwa się, nazwa odsuwa się w prawo (transform, więc nic się nie przełamuje). */}
       <span
         aria-hidden="true"
-        className={`absolute top-[0.6em] left-0 h-[3px] w-6 origin-left rounded-full bg-zielony-na-czarnym transition-transform duration-500 ease-[var(--ease-miekki)] ${
-          wskazana ? "scale-x-100" : "scale-x-0"
-        }`}
+        className="absolute top-[0.6em] left-0 h-[3px] w-6 origin-left rounded-full bg-tlo transition-transform duration-500 ease-[var(--ease-miekki)] scale-x-0 group-data-jest:scale-x-100"
       />
-      <span
-        className={`block transition-transform duration-500 ease-[var(--ease-miekki)] ${wskazana ? "translate-x-9" : ""}`}
-      >
+      <span className="block transition-transform duration-500 ease-[var(--ease-miekki)] group-data-jest:translate-x-9">
         {nazwa}
       </span>
     </>
   );
   if (href)
     return (
-      <a href={href} aria-current={biezaca} data-grupa="" onMouseEnter={wskaz} onFocus={wskaz} className={klasa}>
+      <a href={href} aria-current={biezaca} {...wspolne}>
         {srodek}
       </a>
     );
   return (
-    <button
-      type="button"
-      data-grupa=""
-      aria-pressed={wskazana}
-      onMouseEnter={wskaz}
-      onFocus={wskaz}
-      onClick={wskaz}
-      className={klasa}
-    >
+    <button type="button" {...wybor.opcja(nr)} {...wspolne}>
       {srodek}
     </button>
   );
@@ -102,41 +75,36 @@ function PozycjaRozwijana({
   nazwa,
   id,
   kolejnosc,
-  otwarta,
-  przelacz,
   children,
 }: {
   nazwa: string;
   id: string;
   kolejnosc: number;
-  otwarta: boolean;
-  przelacz: () => void;
   children: ReactNode;
 }) {
   return (
     <li
       className="menu-pozycja flex flex-auto shrink-0 flex-col"
-      style={{ "--i": kolejnosc } as React.CSSProperties}
+      style={{ "--i": kolejnosc } as CSSProperties}
     >
       <button
         type="button"
-        aria-expanded={otwarta}
+        {...wybor.opcja(`pozycja:${id}`, "aria-expanded")}
         aria-controls={id}
-        onClick={przelacz}
-        className="menu-wiersz flex w-full flex-1 items-center justify-between text-left font-display text-[28px] sm:text-[36px] font-extrabold tracking-tight active:text-zielony-ciemny"
+        className="group menu-wiersz flex w-full flex-1 items-center justify-between text-left font-display text-[28px] sm:text-[36px] font-extrabold tracking-tight active:text-zielony-ciemny"
       >
         {nazwa}
         <ChevronDown
           aria-hidden="true"
-          className={`size-5 transition-transform duration-300 ease-[var(--ease-miekki)] ${otwarta ? "rotate-180" : ""}`}
+          className="size-5 transition-transform duration-300 ease-[var(--ease-miekki)] group-aria-expanded:rotate-180"
         />
       </button>
       <div
         id={id}
-        inert={!otwarta}
-        className={`grid transition-[grid-template-rows] duration-300 ease-[var(--ease-miekki)] motion-reduce:transition-none ${
-          otwarta ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-        }`}
+        {...wybor.dla(`pozycja:${id}`)}
+        data-wylacz=""
+        inert
+        className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-[var(--ease-miekki)] motion-reduce:transition-none data-jest:grid-rows-[1fr]"
       >
         <div className="overflow-hidden">
           <div className="pt-1">{children}</div>
@@ -146,151 +114,64 @@ function PozycjaRozwijana({
   );
 }
 
-export function Naglowek() {
-  const sciezka = usePathname();
+// Usługi jednej grupy w panelu menu.
+function ListaUslug({ grupa, sciezka }: { grupa: (typeof grupyUslug)[number]; sciezka: string }) {
+  return (
+    <>
+      <p className="menu-wejscie text-sm text-na-zielonym/70" style={{ "--d": "80ms" } as CSSProperties}>
+        {grupa.krotko}
+      </p>
+      <ul className="mt-4 space-y-1">
+        {grupa.uslugi.map((u, i) => (
+          <li key={u.slug} className="menu-wejscie" style={{ "--d": `${120 + i * 45}ms` } as CSSProperties}>
+            <a
+              href={`/${u.slug}`}
+              aria-current={biezaca(sciezka, `/${u.slug}`)}
+              className="group -mx-3 block rounded-lg px-3 py-2.5 transition-colors duration-300 hover:bg-white/[0.07]"
+            >
+              <span className="flex items-center gap-1.5 text-[16px] font-semibold">
+                {u.nazwa}
+                <ArrowRight
+                  aria-hidden="true"
+                  className="size-4 -translate-x-1 text-tlo opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+                />
+              </span>
+              <span className="block text-sm text-na-zielonym/80">{u.opis}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+export function Naglowek({ sciezka }: { sciezka: string }) {
   const wMiescie = miasta.some((m) => sciezka === `/${m.slug}`);
   const wUsludze = grupyUslug.some(
     (g) => sciezka === `/${g.slug}` || g.uslugi.some((u) => sciezka === `/${u.slug}`),
   );
-  const [panel, setPanel] = useState<Panel>(null);
-  const [menuMobilne, setMenuMobilne] = useState(false);
-  const [rozwinieta, setRozwinieta] = useState<Panel>(null);
-  const przyciskMenu = useRef<HTMLButtonElement>(null);
-  const [przewiniety, setPrzewiniety] = useState(false);
-  const [przyStopce, setPrzyStopce] = useState(false);
-  const [grupa, setGrupa] = useState(0);
-  // Zdjęcia i mapa w mega menu pobierają się dopiero, gdy kursor albo klawiatura wejdzie do nagłówka.
-  const [zdjeciaMenu, setZdjeciaMenu] = useState(false);
-  const [miasto, setMiasto] = useState<string | null>(null);
-  const naglowek = useRef<HTMLElement>(null);
-  const zamkniecie = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const otwartoNajechaniem = useRef(false);
-
-  // Nagłówek jest widoczny na całej stronie; po przewinięciu dostaje tło i cień.
-  // Na komputerze chowa się przy stopce, bo ona ma to samo logo i telefon. Na telefonie i tablecie zostaje.
-  useEffect(() => {
-    const komputer = window.matchMedia("(min-width: 1024px)");
-    let klatka = 0;
-    const licz = () => {
-      klatka = 0;
-      setPrzewiniety(window.scrollY > 8);
-      const stopka = document.querySelector("footer");
-      setPrzyStopce(komputer.matches && !!stopka && stopka.getBoundingClientRect().top < window.innerHeight * 0.6);
-    };
-    const naPrzewijanie = () => {
-      if (!klatka) klatka = requestAnimationFrame(licz);
-    };
-    licz();
-    window.addEventListener("scroll", naPrzewijanie, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", naPrzewijanie);
-      cancelAnimationFrame(klatka);
-    };
-  }, []);
-
-  useEffect(() => {
-    const klawisz = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        // Fokus z panelu wraca do przycisku, który go otworzył.
-        const mega = document.getElementById("mega-menu");
-        if (mega?.contains(document.activeElement))
-          naglowek.current?.querySelector<HTMLElement>('nav button[aria-expanded="true"]')?.focus();
-        setPanel(null);
-        setMenuMobilne(false);
-        const menu = document.getElementById("menu-mobilne");
-        if (menu?.contains(document.activeElement)) przyciskMenu.current?.focus();
-      }
-    };
-    const klik = (e: PointerEvent) => {
-      if (naglowek.current && !naglowek.current.contains(e.target as Node))
-        setPanel(null);
-    };
-    document.addEventListener("keydown", klawisz);
-    document.addEventListener("pointerdown", klik);
-    return () => {
-      document.removeEventListener("keydown", klawisz);
-      document.removeEventListener("pointerdown", klik);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!menuMobilne) return;
-    // Strona pod otwartym menu stoi i jest wyłączona z klawiatury oraz czytników ekranu.
-    const html = document.documentElement;
-    const reszta = document.querySelectorAll<HTMLElement>("main, footer");
-    const komputer = window.matchMedia("(min-width: 1024px)");
-    const zamknij = () => setMenuMobilne(false);
-    html.style.overflow = "hidden";
-    reszta.forEach((e) => (e.inert = true));
-    komputer.addEventListener("change", zamknij);
-    return () => {
-      html.style.overflow = "";
-      reszta.forEach((e) => (e.inert = false));
-      komputer.removeEventListener("change", zamknij);
-    };
-  }, [menuMobilne]);
-
-  const zamknijMenu = () => setMenuMobilne(false);
-  const przelaczPozycje = (p: Exclude<Panel, null>) =>
-    setRozwinieta(rozwinieta === p ? null : p);
-
-  const otworz = (p: Panel) => {
-    if (zamkniecie.current) clearTimeout(zamkniecie.current);
-    if (p !== panel) otwartoNajechaniem.current = true;
-    setPanel(p);
-  };
-  const zamknijPozniej = () => {
-    if (zamkniecie.current) clearTimeout(zamkniecie.current);
-    zamkniecie.current = setTimeout(() => {
-      setPanel(null);
-      otwartoNajechaniem.current = false;
-    }, 220);
-  };
-  // Panel otwarty najechaniem kliknięcie zostawia otwarty (zamyka go zjechanie kursorem albo Escape).
-  // Otwarty klawiaturą lub kliknięciem: kliknięcie przełącza.
-  const przelacz = (p: Exclude<Panel, null>) => {
-    if (panel === p && !otwartoNajechaniem.current) {
-      setPanel(null);
-      return;
-    }
-    if (panel !== p) otwartoNajechaniem.current = false;
-    setPanel(p);
-  };
-
-  const schowany = przyStopce && !panel && !menuMobilne;
 
   return (
-    <>
+    <RuchNaglowka>
       <a
         href="#tresc"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-czern focus:px-4 focus:py-3 focus:text-tlo"
       >
         Przejdź do treści
       </a>
-      <header
-        ref={naglowek}
-        onPointerEnter={(e) => e.pointerType === "mouse" && setZdjeciaMenu(true)}
-        onFocus={() => setZdjeciaMenu(true)}
-        onMouseLeave={zamknijPozniej}
-        className={`sticky top-0 z-50 h-[84px] ${schowany ? "pointer-events-none" : ""}`}
-      >
+      <header className="sticky top-0 z-50 h-[84px] has-data-schowany:pointer-events-none">
         {/* Czarna, pływająca wyspa: ten sam kształt co czarne sekcje (16 px).
             Mega menu rozwija się wewnątrz niej. */}
         <div
           data-naglowek
-          data-schowany={schowany || undefined}
-          className={`wyspa-szklo absolute inset-x-3 top-3 mx-auto max-w-[1240px] overflow-hidden rounded-2xl text-white sm:inset-x-4 ${
-            przewiniety || panel || menuMobilne
-              ? "shadow-[0_14px_36px_rgb(13_16_14/0.22)]"
-              : ""
-          }`}
+          {...wybor.dla(`${PANEL} menu:tak`)}
+          className="wyspa-szklo absolute inset-x-3 top-3 mx-auto max-w-[1240px] overflow-clip rounded-2xl text-white sm:inset-x-4 data-jest:shadow-[0_14px_36px_rgb(13_16_14/0.22)] data-przewiniety:shadow-[0_14px_36px_rgb(13_16_14/0.22)]"
         >
           <div className="wrap flex h-[72px] items-center justify-between gap-6">
             <Link
               href="/"
               aria-label="Pogotowie Sanitarne, strona główna"
               className="relative z-10 flex shrink-0"
-              onClick={() => setMenuMobilne(false)}
             >
               <Logo jasne />
             </Link>
@@ -301,21 +182,16 @@ export function Naglowek() {
                   <li key={p}>
                     <button
                       type="button"
-                      aria-expanded={panel === p}
+                      {...wybor.opcja(`panel:${p}`, "aria-expanded")}
+                      data-panel={p}
                       aria-controls={`panel-${p}`}
-                      onClick={() => przelacz(p)}
-                      onMouseEnter={() => otworz(p)}
                       data-biezace={(p === "miasta" ? wMiescie : wUsludze) || undefined}
-                      className={`relative inline-flex items-center gap-1.5 rounded-full px-4 py-2 transition-colors duration-300 after:absolute after:inset-x-4 after:bottom-1 after:h-0.5 after:rounded-full data-biezace:text-white data-biezace:after:bg-zielony-na-czarnym ${
-                        panel === p
-                          ? "bg-white/12 text-white"
-                          : "text-white/85 hover:bg-white/10 hover:text-white"
-                      }`}
+                      className="group relative inline-flex items-center gap-1.5 rounded-full px-4 py-2 transition-colors duration-300 after:absolute after:inset-x-4 after:bottom-1 after:h-0.5 after:rounded-full data-biezace:text-white data-biezace:after:bg-tlo text-white/85 not-aria-expanded:hover:bg-white/10 hover:text-white aria-expanded:bg-white/12 aria-expanded:text-white"
                     >
                       {p === "uslugi" ? "Usługi" : "Miasta"}
                       <ChevronDown
                         aria-hidden="true"
-                        className={`size-4 transition-transform duration-400 ease-[var(--ease-miekki)] ${panel === p ? "rotate-180" : ""}`}
+                        className="size-4 transition-transform duration-400 ease-[var(--ease-miekki)] group-aria-expanded:rotate-180"
                       />
                     </button>
                   </li>
@@ -325,8 +201,7 @@ export function Naglowek() {
                     <a
                       href={href}
                       aria-current={biezaca(sciezka, href)}
-                      onMouseEnter={zamknijPozniej}
-                      className="relative inline-flex rounded-full px-4 py-2 text-white/85 transition-colors duration-300 after:absolute after:inset-x-4 after:bottom-1 after:h-0.5 after:rounded-full hover:bg-white/10 hover:text-white aria-[current]:text-white aria-[current]:after:bg-zielony-na-czarnym"
+                      className="relative inline-flex rounded-full px-4 py-2 text-white/85 transition-colors duration-300 after:absolute after:inset-x-4 after:bottom-1 after:h-0.5 after:rounded-full hover:bg-white/10 hover:text-white aria-[current]:text-white aria-[current]:after:bg-tlo"
                     >
                       {nazwa}
                     </a>
@@ -359,32 +234,21 @@ export function Naglowek() {
                 <Phone aria-hidden="true" className="size-5" />
               </a>
               <button
-                ref={przyciskMenu}
                 type="button"
-                aria-expanded={menuMobilne}
+                {...wybor.opcja("menu:tak", "aria-expanded")}
                 aria-controls="menu-mobilne"
-                aria-label={menuMobilne ? "Zamknij menu" : "Otwórz menu"}
-                onClick={() => {
-                  if (!menuMobilne) setRozwinieta(null);
-                  setMenuMobilne(!menuMobilne);
-                }}
-                className="relative grid size-12 place-items-center rounded-lg border border-white/25 transition-[background-color,transform] duration-200 active:scale-95"
+                aria-label="Otwórz menu"
+                className="group relative grid size-12 place-items-center rounded-lg border border-white/25 transition-[background-color,transform] duration-200 active:scale-95"
               >
                 <span aria-hidden="true" className="relative block h-3.5 w-5">
                   <span
-                    className={`absolute left-0 block h-0.5 w-5 rounded-full bg-white transition-[top,rotate] duration-500 ease-[var(--ease-miekki)] ${
-                      menuMobilne ? "top-1.5 rotate-45" : "top-0"
-                    }`}
+                    className="absolute top-0 left-0 block h-0.5 w-5 rounded-full bg-white transition-[top,rotate] duration-500 ease-[var(--ease-miekki)] group-aria-expanded:top-1.5 group-aria-expanded:rotate-45"
                   />
                   <span
-                    className={`absolute top-1.5 left-0 block h-0.5 w-5 rounded-full bg-white transition-[scale,opacity] duration-300 ${
-                      menuMobilne ? "scale-x-0 opacity-0" : ""
-                    }`}
+                    className="absolute top-1.5 left-0 block h-0.5 w-5 rounded-full bg-white transition-[scale,opacity] duration-300 group-aria-expanded:scale-x-0 group-aria-expanded:opacity-0"
                   />
                   <span
-                    className={`absolute left-0 block h-0.5 w-5 rounded-full bg-white transition-[top,rotate] duration-500 ease-[var(--ease-miekki)] ${
-                      menuMobilne ? "top-1.5 -rotate-45" : "top-3"
-                    }`}
+                    className="absolute top-3 left-0 block h-0.5 w-5 rounded-full bg-white transition-[top,rotate] duration-500 ease-[var(--ease-miekki)] group-aria-expanded:top-1.5 group-aria-expanded:-rotate-45"
                   />
                 </span>
               </button>
@@ -396,12 +260,10 @@ export function Naglowek() {
             z grupy i jej zdjęcie (przy miastach: mapa z podświetlonym miastem). */}
           <div
             id="mega-menu"
-            inert={!panel}
-            className={`hidden lg:grid ${
-              panel
-                ? "grid-rows-[1fr] transition-[grid-template-rows] duration-500 ease-[var(--ease-miekki)]"
-                : "grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out"
-            }`}
+            {...wybor.dla(PANEL)}
+            data-wylacz=""
+            inert
+            className="hidden grid-rows-[0fr] transition-[grid-template-rows] duration-300 ease-out data-jest:grid-rows-[1fr] data-jest:duration-500 data-jest:ease-[var(--ease-miekki)] lg:grid"
           >
             <div className="overflow-hidden">
               {/* Oba panele leżą w tej samej komórce siatki, więc mają jedną wysokość (wyższego
@@ -409,17 +271,16 @@ export function Naglowek() {
               <div className="grid">
                 <div
                   id="panel-uslugi"
-                  onMouseEnter={() => otworz("uslugi")}
-                  onKeyDown={(e) => tabPrzezGrupy(e, grupa)}
-                  inert={panel !== "uslugi"}
-                  aria-hidden={panel !== "uslugi"}
-                  data-aktywny={panel === "uslugi" || undefined}
-                  className={`wrap grid grid-cols-[1.15fr_1fr_0.85fr] gap-12 border-t border-white/10 pt-10 pb-12 [grid-area:1/1] ${panel === "uslugi" ? "" : "invisible"}`}
+                  data-panel="uslugi"
+                  {...wybor.dla("panel:uslugi")}
+                  data-wylacz=""
+                  inert
+                  className="wrap grid grid-cols-[1.15fr_1fr_0.85fr] gap-12 border-t border-white/10 pt-10 pb-12 [grid-area:1/1] not-data-jest:invisible"
                 >
                   <div>
                     <p
-                      className="menu-wejscie text-sm text-mieta-tekst/70"
-                      style={{ "--d": "60ms" } as React.CSSProperties}
+                      className="menu-wejscie text-sm text-na-zielonym/70"
+                      style={{ "--d": "60ms" } as CSSProperties}
                     >
                       Usługi
                     </p>
@@ -431,143 +292,68 @@ export function Naglowek() {
                           style={
                             {
                               "--d": `${100 + i * 55}ms`,
-                            } as React.CSSProperties
+                            } as CSSProperties
                           }
                         >
                           <NazwaGrupy
                             nazwa={g.nazwa}
                             href={g.slug && `/${g.slug}`}
                             biezaca={biezaca(sciezka, `/${g.slug}`)}
-                            wskazana={grupa === i}
-                            wskaz={() => setGrupa(i)}
+                            nr={`grupa:${i}`}
                           />
                         </li>
                       ))}
                     </ul>
                   </div>
-                  {/* Stała wysokość panelu: niewidoczna najdłuższa lista trzyma miejsce, więc panel
-                    nie skacze przy zmianie grupy. */}
+                  {/* Listy wszystkich grup leżą w jednej komórce, więc najdłuższa trzyma wysokość panelu. */}
                   <div className="grid">
-                    <div
-                      aria-hidden="true"
-                      className="invisible [grid-area:1/1]"
-                    >
-                      <p
-                        className="text-sm text-mieta-tekst/70"
-                        style={{ "--d": "80ms" } as React.CSSProperties}
+                    {grupyUslug.map((g, i) => (
+                      <div
+                        key={g.nazwa}
+                        data-uslugi-grupy=""
+                        {...wybor.dla(`grupa:${i}`)}
+                        className="[grid-area:1/1] not-data-jest:invisible"
                       >
-                        {grupyUslug[najdluzsza].krotko}
-                      </p>
-                      <ul className="mt-4 space-y-1">
-                        {grupyUslug[najdluzsza].uslugi.map((u, i) => (
-                          <li
-                            key={u.slug}
-
-                            style={
-                              {
-                                "--d": `${120 + i * 45}ms`,
-                              } as React.CSSProperties
-                            }
-                          >
-                            <a
-                              href={`/${u.slug}`}
-                              aria-current={biezaca(sciezka, `/${u.slug}`)}
-                              className="group -mx-3 block rounded-lg px-3 py-2.5 transition-colors duration-300 hover:bg-white/[0.07]"
-                            >
-                              <span className="flex items-center gap-1.5 text-[16px] font-semibold">
-                                {u.nazwa}
-                                <ArrowRight
-                                  aria-hidden="true"
-                                  className="size-4 -translate-x-1 text-zielony-na-czarnym opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-x-0 group-hover:opacity-100"
-                                />
-                              </span>
-                              <span className="block text-sm text-mieta-tekst/80">
-                                {u.opis}
-                              </span>
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div key={grupa} data-uslugi-grupy="" className="[grid-area:1/1]">
-                      <p
-                        className="menu-wejscie text-sm text-mieta-tekst/70"
-                        style={{ "--d": "80ms" } as React.CSSProperties}
-                      >
-                        {grupyUslug[grupa].krotko}
-                      </p>
-                      <ul className="mt-4 space-y-1">
-                        {grupyUslug[grupa].uslugi.map((u, i) => (
-                          <li
-                            key={u.slug}
-                            className="menu-wejscie"
-                            style={
-                              {
-                                "--d": `${120 + i * 45}ms`,
-                              } as React.CSSProperties
-                            }
-                          >
-                            <a
-                              href={`/${u.slug}`}
-                              aria-current={biezaca(sciezka, `/${u.slug}`)}
-                              className="group -mx-3 block rounded-lg px-3 py-2.5 transition-colors duration-300 hover:bg-white/[0.07]"
-                            >
-                              <span className="flex items-center gap-1.5 text-[16px] font-semibold">
-                                {u.nazwa}
-                                <ArrowRight
-                                  aria-hidden="true"
-                                  className="size-4 -translate-x-1 text-zielony-na-czarnym opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-x-0 group-hover:opacity-100"
-                                />
-                              </span>
-                              <span className="block text-sm text-mieta-tekst/80">
-                                {u.opis}
-                              </span>
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                        <ListaUslug grupa={g} sciezka={sciezka} />
+                      </div>
+                    ))}
                   </div>
                   <div
                     className="menu-wejscie relative aspect-[4/5] max-h-[380px] self-start overflow-hidden rounded-xl"
-                    style={{ "--d": "160ms" } as React.CSSProperties}
+                    style={{ "--d": "160ms" } as CSSProperties}
                   >
-                    {(zdjeciaMenu ? grupyUslug : []).map((g, i) => (
-                      <Image
-                        key={g.nazwa}
-                        src={g.zdjecie}
-                        alt={i === grupa ? g.alt : ""}
-                        fill
-                        sizes={`${Math.max(320, Math.ceil((380 * g.zdjecie.width) / g.zdjecie.height))}px`}
-                        className={`object-cover transition-[opacity,scale] duration-700 ease-[var(--ease-miekki)] ${
-                          i === grupa
-                            ? "scale-100 opacity-100"
-                            : "scale-105 opacity-0"
-                        }`}
-                      />
-                    ))}
+                    <PoNajechaniu>
+                      {grupyUslug.map((g, i) => (
+                        <Image
+                          key={g.nazwa}
+                          src={{ ...g.zdjecie, blurDataURL: undefined }}
+                          alt={g.alt}
+                          {...wybor.dla(`grupa:${i}`)}
+                          fill
+                          sizes={`${Math.max(320, Math.ceil((380 * g.zdjecie.width) / g.zdjecie.height))}px`}
+                          className="scale-105 object-cover opacity-0 transition-[opacity,scale,visibility] duration-700 ease-[var(--ease-miekki)] not-data-jest:invisible data-jest:scale-100 data-jest:opacity-100"
+                        />
+                      ))}
+                    </PoNajechaniu>
                   </div>
                 </div>
 
                 <div
                   id="panel-miasta"
-                  onMouseEnter={() => otworz("miasta")}
-                  inert={panel !== "miasta"}
-                  aria-hidden={panel !== "miasta"}
-                  data-aktywny={panel === "miasta" || undefined}
-                  className={`wrap grid grid-cols-[1.15fr_1fr] gap-12 border-t border-white/10 pt-10 pb-12 [grid-area:1/1] ${panel === "miasta" ? "" : "invisible"}`}
+                  data-panel="miasta"
+                  {...wybor.dla("panel:miasta")}
+                  data-wylacz=""
+                  inert
+                  className="wrap grid grid-cols-[1.15fr_1fr] gap-12 border-t border-white/10 pt-10 pb-12 [grid-area:1/1] not-data-jest:invisible"
                 >
                   <div>
                     <p
-                      className="menu-wejscie text-sm text-mieta-tekst/70"
-                      style={{ "--d": "60ms" } as React.CSSProperties}
+                      className="menu-wejscie text-sm text-na-zielonym/70"
+                      style={{ "--d": "60ms" } as CSSProperties}
                     >
                       Miasta
                     </p>
-                    <ul
-                      className="mt-4 space-y-1"
-                      onMouseLeave={() => setMiasto(null)}
-                    >
+                    <ul data-miasta="" className="mt-4 space-y-1">
                       {miasta.map((m, i) => (
                         <li
                           key={m.slug}
@@ -575,25 +361,20 @@ export function Naglowek() {
                           style={
                             {
                               "--d": `${100 + i * 55}ms`,
-                            } as React.CSSProperties
+                            } as CSSProperties
                           }
                         >
                           <a
                             href={`/${m.slug}`}
                             aria-current={biezaca(sciezka, `/${m.slug}`)}
-                            onMouseEnter={() => setMiasto(m.nazwa)}
-                            onFocus={() => setMiasto(m.nazwa)}
-                            onBlur={() => setMiasto(null)}
-                            className={`group inline-flex items-center gap-3 font-display text-[28px] leading-[1.15] font-extrabold tracking-tight transition-colors duration-300 xl:text-[36px] ${
-                              miasto === null || miasto === m.nazwa
-                                ? "text-white"
-                                : "text-white/35"
-                            }`}
+                            data-najechanie={`mapa:${m.slug}`}
+                            {...wybor.dla(inneMiasta(m.slug))}
+                            className="group inline-flex items-center gap-3 font-display text-[28px] leading-[1.15] font-extrabold tracking-tight transition-colors duration-300 xl:text-[36px] data-jest:text-white/35"
                           >
                             {m.nazwa}
                             <ArrowUpRight
                               aria-hidden="true"
-                              className="strzalka strzalka-ukos size-6 text-zielony-na-czarnym"
+                              className="strzalka strzalka-ukos size-6 text-tlo"
                             />
                           </a>
                         </li>
@@ -602,15 +383,15 @@ export function Naglowek() {
                   </div>
                   <div
                     className="menu-wejscie relative isolate h-[380px] w-full overflow-hidden rounded-xl bg-zielony-ciemny"
-                    style={{ "--d": "160ms" } as React.CSSProperties}
+                    style={{ "--d": "160ms" } as CSSProperties}
                   >
-                    {zdjeciaMenu ? <MapaRozciagnieta aktywne={miasto} wMenu /> : null}
+                    <PoNajechaniu />
                   </div>
                 </div>
               </div>
 
               <div className="border-t border-white/10">
-                <div className="wrap flex items-center justify-between gap-4 py-4 text-[16px] text-mieta-tekst">
+                <div className="wrap flex items-center justify-between gap-4 py-4 text-[16px] text-na-zielonym">
                   <p>
                     Nie wiesz, której usługi potrzebujesz? Opisz sytuację,
                     doradzimy.
@@ -634,15 +415,16 @@ export function Naglowek() {
               Przewija się tylko karta z rozwiniętymi usługami. */}
           <div
             id="menu-mobilne"
-            inert={!menuMobilne}
-            data-otwarte={menuMobilne || undefined}
+            {...wybor.dla("menu:tak")}
+            data-wylacz=""
+            inert
             className="menu-mobilne lg:hidden"
           >
             <div className="overflow-hidden">
               <div className="p-2 pt-0">
                 <nav
                   aria-label="Menu"
-                  data-przewijana={rozwinieta === "uslugi" || undefined}
+                  {...wybor.dla("pozycja:menu-uslugi")}
                   className="menu-karta flex flex-col rounded-xl px-4 py-1 text-czern"
                 >
                   <ul className="flex flex-1 flex-col divide-y divide-linia">
@@ -650,8 +432,6 @@ export function Naglowek() {
                       nazwa="Usługi"
                       id="menu-uslugi"
                       kolejnosc={0}
-                      otwarta={rozwinieta === "uslugi"}
-                      przelacz={() => przelaczPozycje("uslugi")}
                     >
                       {grupyUslug.map((g) => (
                         <div key={g.nazwa} className="pt-4 pb-3 not-first:border-t not-first:border-linia-2 first:pt-1">
@@ -660,11 +440,10 @@ export function Naglowek() {
                               <a
                                 href={`/${g.slug}`}
                                 aria-current={biezaca(sciezka, `/${g.slug}`)}
-                                onClick={zamknijMenu}
                                 className="group flex min-h-11 items-center justify-between gap-3 aria-[current]:underline aria-[current]:decoration-2 aria-[current]:underline-offset-4"
                               >
                                 {g.nazwa}
-                                <ArrowRight aria-hidden="true" className="size-5 shrink-0 text-zielony" />
+                                <ArrowRight aria-hidden="true" className="size-5 shrink-0 text-zielony-ciemny" />
                               </a>
                             ) : (
                               g.nazwa
@@ -676,8 +455,7 @@ export function Naglowek() {
                                 <a
                                   href={`/${u.slug}`}
                                   aria-current={biezaca(sciezka, `/${u.slug}`)}
-                                  onClick={zamknijMenu}
-                                  className="-mx-2 flex min-h-11 items-center rounded-lg px-2 text-[16px] text-tekst-2 active:bg-mieta-tlo aria-[current]:font-semibold aria-[current]:text-zielony-ciemny"
+                                  className="-mx-2 flex min-h-11 items-center rounded-lg px-2 text-[16px] text-tekst-2 active:bg-tlo-2 aria-[current]:font-semibold aria-[current]:text-zielony-ciemny"
                                 >
                                   {u.nazwa}
                                 </a>
@@ -691,8 +469,6 @@ export function Naglowek() {
                       nazwa="Miasta"
                       id="menu-miasta"
                       kolejnosc={1}
-                      otwarta={rozwinieta === "miasta"}
-                      przelacz={() => przelaczPozycje("miasta")}
                     >
                       <ul className="grid grid-cols-2 gap-1.5 pb-2">
                         {miasta.map((m) => (
@@ -703,7 +479,6 @@ export function Naglowek() {
                             <a
                               href={`/${m.slug}`}
                               aria-current={biezaca(sciezka, `/${m.slug}`)}
-                              onClick={zamknijMenu}
                               className="flex min-h-11 items-center rounded-xl bg-zielony-ciemny px-4 font-display text-[18px] font-extrabold tracking-tight text-white transition-colors duration-200 active:bg-[#175d34] [@media(min-height:740px)]:min-h-16 [@media(min-height:740px)]:text-[20px]"
                             >
                               {m.nazwa}
@@ -716,13 +491,12 @@ export function Naglowek() {
                       <li
                         key={href}
                         className="menu-pozycja flex flex-auto shrink-0 flex-col"
-                        style={{ "--i": i + 2 } as React.CSSProperties}
+                        style={{ "--i": i + 2 } as CSSProperties}
                       >
                         <a
                           href={href}
                           aria-current={biezaca(sciezka, href)}
-                          onClick={zamknijMenu}
-                          className="menu-wiersz flex flex-1 items-center font-display text-[28px] sm:text-[36px] font-extrabold tracking-tight decoration-zielony decoration-3 underline-offset-6 active:text-zielony-ciemny aria-[current]:text-zielony-ciemny aria-[current]:underline"
+                          className="menu-wiersz flex flex-1 items-center font-display text-[28px] sm:text-[36px] font-extrabold tracking-tight decoration-zielony-ciemny decoration-3 underline-offset-6 active:text-zielony-ciemny aria-[current]:text-zielony-ciemny aria-[current]:underline"
                         >
                           {nazwa}
                         </a>
@@ -732,12 +506,12 @@ export function Naglowek() {
                 </nav>
                 <div
                   className="menu-pozycja mt-2"
-                  style={{ "--i": 5 } as React.CSSProperties}
+                  style={{ "--i": 5 } as CSSProperties}
                 >
                   <PrzyciskOdslon href={firma.telefonHref} className="w-full">
                     Zadzwoń: <span className="liczby">{firma.telefon}</span>
                   </PrzyciskOdslon>
-                  <p className="menu-godziny pt-2.5 pb-1.5 text-center text-sm text-mieta-tekst">
+                  <p className="menu-godziny pt-2.5 pb-1.5 text-center text-sm text-na-zielonym">
                     {firma.godziny}
                   </p>
                 </div>
@@ -750,23 +524,17 @@ export function Naglowek() {
       {/* Przyciemnienie strony pod otwartym mega menu. */}
       <div
         aria-hidden="true"
-        className={`fixed inset-0 z-40 hidden bg-czern/40 lg:block ${
-          panel
-            ? "visible opacity-100 transition-opacity duration-500"
-            : "invisible opacity-0 transition-[opacity,visibility] duration-300"
-        }`}
+        {...wybor.dla(PANEL)}
+        className="fixed inset-0 z-40 hidden bg-czern/40 lg:block invisible opacity-0 transition-[opacity,visibility] duration-300 data-jest:visible data-jest:opacity-100 data-jest:transition-opacity data-jest:duration-500"
       />
 
       {/* Przyciemnienie strony pod otwartym menu na telefonie; dotknięcie zamyka menu. */}
       <div
         aria-hidden="true"
-        onClick={() => setMenuMobilne(false)}
-        className={`fixed inset-0 z-[45] bg-czern/50 lg:hidden ${
-          menuMobilne
-            ? "visible opacity-100 transition-opacity duration-400"
-            : "invisible opacity-0 transition-[opacity,visibility] duration-200"
-        }`}
+        data-zamyka-menu=""
+        {...wybor.dla("menu:tak")}
+        className="fixed inset-0 z-[45] bg-czern/50 lg:hidden invisible opacity-0 transition-[opacity,visibility] duration-200 data-jest:visible data-jest:opacity-100 data-jest:transition-opacity data-jest:duration-400"
       />
-    </>
+    </RuchNaglowka>
   );
 }

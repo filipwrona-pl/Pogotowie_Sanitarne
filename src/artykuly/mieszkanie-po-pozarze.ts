@@ -81,7 +81,7 @@ export const mieszkaniePoPozarze: Artykul = {
       id: "zapach",
       tytul: "Jak pozbyć się zapachu spalenizny",
       bloki: [
-        { typ: "tekst", tekst: "Najpierw usuwa się spalone rzeczy i sadzę, także zza szafek, z kratek wentylacyjnych i z wnętrza szuflad. Potem pierze się tkaniny i myje pokój. Ozonowanie robi się na końcu, bo nie usunie zapachu, dopóki sadza zostaje na miejscu." },
+        { typ: "tekst", tekst: "Najpierw usuwa się spalone rzeczy i sadzę, także zza szafek, z kratek wentylacyjnych i z wnętrza szuflad. Potem pierze się tkaniny i myje pokój. [Ozonowanie](/ozonowanie-i-dezodoryzacja) robi się na końcu, bo nie usunie zapachu, dopóki sadza zostaje na miejscu." },
       ],
     },
     {

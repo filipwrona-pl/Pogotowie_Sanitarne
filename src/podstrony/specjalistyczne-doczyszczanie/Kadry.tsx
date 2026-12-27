@@ -6,7 +6,7 @@ const PLAMA = "M0 24C-4 8 18-6 40 2s26 4 44 12 14 34-6 42-30-2-48 2S4 44 0 24Z";
 export function Kadry() {
   return (
     <div className={s.kadry} role="img" aria-label="Rysunek: łazienka widziana od progu i plama na podłodze z bliska, obok niej moneta">
-      <svg viewBox="0 0 660 560" fill="none" stroke="#bfe3cb" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+      <svg viewBox="0 0 660 560" fill="none" stroke="#e6e5dd" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
         <defs>
           <clipPath id="kadr-a">
             <rect x="1" y="1" width="560" height="420" rx="12" />
@@ -29,7 +29,7 @@ export function Kadry() {
           <path d="M312 192h92v14a26 26 0 0 1-26 26h-40a26 26 0 0 1-26-26ZM350 232v38M366 232v38M358 192v-16h-12" fill="#004d20" />
           <rect x="322" y="84" width="72" height="78" rx="6" fill="#004d20" />
           <path d="M336 122l24-24M340 142l40-40" opacity=".55" />
-          <path d={PLAMA} transform="translate(238 314) scale(.62 .36)" fill="#bfe3cb" stroke="none" opacity=".9" />
+          <path d={PLAMA} transform="translate(238 314) scale(.62 .36)" fill="#e6e5dd" stroke="none" opacity=".9" />
         </g>
         <rect x="1" y="1" width="560" height="420" rx="12" />
         <path d="M222 304v-12h14M294 292h14v12M222 334v12h14M294 346h14v-12" stroke="#fff" strokeWidth="3" />
@@ -37,10 +37,10 @@ export function Kadry() {
         <rect x="318" y="238" width="342" height="322" rx="18" fill="#004d20" stroke="none" />
         <g clipPath="url(#kadr-b)">
           <rect x="330" y="250" width="330" height="310" fill="#fafaf7" stroke="none" />
-          <path d="M452 240V570M330 372H670M584 240V570M330 504H670" stroke="#c5ccc4" strokeWidth="8" />
-          <path d={PLAMA} transform="translate(382 330) scale(1.9)" fill="#6f7a60" stroke="none" opacity=".42" />
+          <path d="M452 240V570M330 372H670M584 240V570M330 504H670" stroke="#cbcac3" strokeWidth="8" />
+          <path d={PLAMA} transform="translate(382 330) scale(1.9)" fill="#76756e" stroke="none" opacity=".42" />
           <path d={PLAMA} transform="translate(404 344) scale(1.4)" fill="#4c573f" stroke="none" opacity=".5" />
-          <circle cx="602" cy="410" r="27" fill="#d6dcd5" stroke="#4a524d" />
+          <circle cx="602" cy="410" r="27" fill="#dad9d4" stroke="#4a524d" />
           <circle cx="602" cy="410" r="20" stroke="#4a524d" strokeDasharray="1 5" />
           <path d="M597 402l7-4v24" stroke="#4a524d" strokeWidth="4" />
         </g>

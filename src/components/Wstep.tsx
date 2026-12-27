@@ -1,4 +1,6 @@
-import Image, { getImageProps } from "next/image";
+import Image from "@/components/Zdjecie";
+import { getImageProps } from "next/image";
+import { zestawy } from "@/lib/zestawy";
 import { rozmiarSerii, seria } from "@/lib/seria";
 import { WstepRuch } from "./WstepRuch";
 import { Logo } from "./Logo";
@@ -15,20 +17,26 @@ import { SkryptWstepny } from "./SkryptWstepny";
 const skrypt = `try{var h=document.documentElement;if(!/[?&]wstep(=|&|$)/.test(location.search)&&(((performance.getEntriesByType("navigation")[0]||{}).type||"navigate")!=="navigate"||document.referrer.indexOf(location.origin+"/")===0)||matchMedia("(max-width: 1023px), (prefers-reduced-motion: reduce)").matches){}else{h.setAttribute("data-wstep","")}}catch(e){}`;
 
 // Serię pobiera z wyprzedzeniem tylko komputer.
-const zestawy = seria.slice(0, -1).map(
-  (z, i) => getImageProps({ src: z.src, alt: "", fill: true, sizes: rozmiarSerii(i), quality: 85 }).props.srcSet,
+const zestawySerii = seria.slice(0, -1).map(
+  (z, i) =>
+    zestawy(
+      getImageProps({ src: z.src, alt: "", fill: true, sizes: rozmiarSerii(i), quality: 85 }).props.srcSet,
+      z.src.width,
+      rozmiarSerii(i),
+    ),
 );
 
 export function Wstep() {
   return (
     <>
-      {zestawy.map((zestaw, i) => (
+      {zestawySerii.map(({ avif, webp }, i) => (
         <link
-          key={zestaw}
+          key={webp}
           rel="preload"
           as="image"
           media="(min-width: 1024px)"
-          imageSrcSet={zestaw}
+          type={avif && "image/avif"}
+          imageSrcSet={avif ?? webp}
           imageSizes={rozmiarSerii(i)}
         />
       ))}

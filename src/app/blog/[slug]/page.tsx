@@ -2,13 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { artykuly } from "@/artykuly";
 import { ArtykulStrona } from "@/components/ArtykulStrona";
-import { Naglowek } from "@/components/Naglowek";
-import { PasekMobilny } from "@/components/PasekMobilny";
-import { Pojawianie } from "@/components/Pojawianie";
-import { Stopka } from "@/components/Stopka";
+import { Oprawa } from "@/components/Oprawa";
 import { firma } from "@/lib/dane";
-
-const ADRES = "https://pogotowiesanitarne.pl";
+import { ADRES, okruszkiDane, pytaniaDane } from "@/lib/daneStrukturalne";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => artykuly.map((a) => ({ slug: a.slug }));
@@ -61,38 +57,17 @@ export default async function StronaArtykulu({ params }: Props) {
         isPartOf: { "@id": `${ADRES}/blog#blog` },
         about: { "@id": `${ADRES}/#${a.usluga.slug}` },
       },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Strona główna", item: `${ADRES}/` },
-          { "@type": "ListItem", position: 2, name: "Blog", item: `${ADRES}/blog` },
-          { "@type": "ListItem", position: 3, name: a.tytul, item: url },
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: a.pytania.map((p) => ({
-          "@type": "Question",
-          name: p.pytanie,
-          acceptedAnswer: { "@type": "Answer", text: p.odpowiedz },
-        })),
-      },
+      okruszkiDane([
+        { name: "Blog", item: `${ADRES}/blog` },
+        { name: a.tytul, item: url },
+      ]),
+      pytaniaDane(a.pytania),
     ],
   };
 
   return (
-    <>
-      <Naglowek />
-      <main id="tresc">
-        <ArtykulStrona artykul={a} />
-      </main>
-      <Stopka />
-      <PasekMobilny />
-      <Pojawianie />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(daneStrukturalne).replace(/</g, "\\u003c") }}
-      />
-    </>
+    <Oprawa sciezka={`/blog/${a.slug}`} dane={daneStrukturalne}>
+      <ArtykulStrona artykul={a} />
+    </Oprawa>
   );
 }

@@ -1,29 +1,39 @@
-import { podstronyMiast } from "@/lib/podstronyMiast";
-import { Spodek } from "./Spodek";
+import { JednoOtwarte } from "@/components/klient/JednoOtwarte";
+import { Zwijany } from "@/components/Zwijane";
+import { bezSierot } from "@/lib/tekst";
+import { czesci } from "./tresc";
 
-const miejscowosci = podstronyMiast.find((m) => m.slug === "katowice")!.okolice.miejscowosci;
-
+// Pięć części miasta: dzielnice i sprawy, z którymi ludzie dzwonią.
 export function KatowiceDzielnice() {
   return (
     <section aria-labelledby="dzielnice-h2" className="px-3 pt-3 sm:px-4 sm:pt-4">
-      <div className="overflow-hidden rounded-2xl bg-zielony-ciemny py-14 text-white sm:py-20 lg:py-24">
-        <div className="wrap grid gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
-          <h2 id="dzielnice-h2" className="naglowek-sekcji">
+      <div className="rounded-2xl bg-zielony-ciemny py-11 text-white [--obwodka:#fff] sm:py-20 lg:py-24">
+        <div className="wrap">
+          <h2 id="dzielnice-h2" className="naglowek-sekcji max-w-[17em]">
             Dojeżdżamy do wszystkich 22&nbsp;dzielnic Katowic
           </h2>
-          <p className="max-w-[500px] text-lg text-mieta-tekst">
-            Przyjeżdżamy z&nbsp;Gliwic. Kopuła Spodka to śródmieście, a&nbsp;światła na obwodzie to pozostałe strony
-            miasta. Wybierz swoją.
-          </p>
-        </div>
-        <Spodek />
-        <div className="wrap">
-          <div className="mt-8 border-t border-white/20 pt-6 lg:mt-14 lg:grid lg:grid-cols-2 lg:gap-16 lg:pt-8">
-            <h3 className="text-[22px] leading-tight lg:text-[28px]">Poza Katowicami</h3>
-            <p className="mt-2 text-lg text-mieta-tekst lg:mt-0 lg:text-[22px] lg:leading-normal">
-              {miejscowosci.slice(0, -1).join(", ")} i&nbsp;{miejscowosci.at(-1)}.
-            </p>
-          </div>
+          <JednoOtwarte start="0" tag="ul" className="zwijane mt-8 border-b border-white/20 lg:mt-14">
+            {czesci.map((c, i) => (
+              <li
+                key={c.nazwa}
+                className="border-t border-white/20 py-7 lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:py-8"
+              >
+                <Zwijany nr={i} tytul={c.nazwa} className="text-[28px] leading-tight">
+                  <p className="mt-2 max-w-[420px] text-na-zielonym">{bezSierot(c.dzielnice.join(", "))}</p>
+                  <ul className="grid gap-x-8 gap-y-4 sm:mt-5 sm:grid-cols-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0">
+                    {c.sprawy.map(([sytuacja, usluga, slug]) => (
+                      <li key={sytuacja} className="flex flex-col">
+                        <p className="text-lg leading-snug">{bezSierot(sytuacja)}</p>
+                        <a href={`/${slug}`} className="group inline-flex min-h-11 items-center font-semibold">
+                          <span className="underline decoration-1 underline-offset-4 group-hover:decoration-2">{usluga}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </Zwijany>
+              </li>
+            ))}
+          </JednoOtwarte>
         </div>
       </div>
     </section>

@@ -4,8 +4,8 @@ export const sprzataniePoZalaniu: Podstrona = {
   slug: "sprzatanie-po-zalaniu",
   nazwa: "Sprzątanie po zalaniu",
   tytul: "Sprzątanie po zalaniu mieszkania i piwnicy, dezynfekcja",
-  opis: "Sprzątanie po zalaniu mieszkania i piwnicy, też po ściekach, z dezynfekcją. Gliwice, Katowice, Wrocław, Zakopane i okolice. Tel. 508 924 141.",
-  h1: "Sprzątanie po zalaniu",
+  opis: "Sprzątanie po zalaniu mieszkania i piwnicy, dezynfekcja po ściekach. Gliwice, Katowice, Wrocław, Zakopane i okolice. Pogotowie Sanitarne, tel. 508 924 141.",
+  h1: "Sprzątanie po zalaniu mieszkania i piwnicy",
   hasla: [
     "Sprzątanie po zalaniu mieszkania",
     "Sprzątanie zalanej piwnicy",

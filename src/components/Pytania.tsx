@@ -1,10 +1,11 @@
-"use client";
-
-import { useEffect, useId, useRef, useState } from "react";
+import { useId } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
+import { JednoOtwarte } from "@/components/klient/JednoOtwarte";
+import { Zwijany } from "@/components/Zwijane";
 import { firma, grupyPytan, grupyUslug, type Pytanie } from "@/lib/dane";
 import { bezSierot } from "@/lib/tekst";
+import { naStart } from "@/lib/wybor";
 
 // Pytania i odpowiedzi w czterech grupach.
 // Po lewej nagłówek jedzie razem z ekranem, aż dojdzie do przycisku telefonu na dole kolumny.
@@ -20,40 +21,8 @@ const nazwyUslug = new Map<string, string>([
   ["cala-polska", "Zlecenia w całej Polsce"],
 ]);
 
-// Otwarte jest najwyżej jedno pytanie. Strona się nie przewija, chyba że zwijana wyżej odpowiedź
-// wciągnęłaby kliknięty wiersz pod nagłówek strony: wtedy wiersz zatrzymuje się tuż pod nim.
-const POD_NAGLOWKIEM = 104;
-
-function useJednoOtwarte(naStart?: string) {
-  const [otwarte, setOtwarte] = useState<string | undefined>(naStart);
-  const przerwij = useRef<(() => void) | undefined>(undefined);
-  useEffect(() => () => przerwij.current?.(), []);
-
-  function przelacz(pytanie: string, przycisk: HTMLElement) {
-    przerwij.current?.();
-    setOtwarte(otwarte === pytanie ? undefined : pytanie);
-
-    const granica = Math.min(przycisk.getBoundingClientRect().top, POD_NAGLOWKIEM);
-    const koniec = performance.now() + 650;
-    let klatka = 0;
-    const zdarzenia = ["wheel", "touchmove", "keydown"] as const;
-    const stop = () => {
-      cancelAnimationFrame(klatka);
-      zdarzenia.forEach((z) => window.removeEventListener(z, stop));
-    };
-    const trzymaj = () => {
-      const roznica = przycisk.getBoundingClientRect().top - granica;
-      if (roznica <= -1) window.scrollBy({ top: roznica, behavior: "instant" });
-      if (performance.now() < koniec) klatka = requestAnimationFrame(trzymaj);
-      else stop();
-    };
-    zdarzenia.forEach((z) => window.addEventListener(z, stop, { passive: true }));
-    klatka = requestAnimationFrame(trzymaj);
-    przerwij.current = stop;
-  }
-
-  return { otwarte, przelacz };
-}
+// Otwarte jest najwyżej jedno pytanie, na start pierwsze. Numer pytania: grupa i miejsce w grupie.
+const wybor = naStart("0-0");
 
 // Numery telefonów i adresy e-mail w odpowiedziach są linkami.
 function zKontaktem(tekst: string) {
@@ -74,13 +43,11 @@ function zKontaktem(tekst: string) {
 
 function Wiersz({
   p,
-  otwarty,
-  przelacz,
+  nr,
   poziom: Naglowek = "h4",
 }: {
   p: Pytanie;
-  otwarty: boolean;
-  przelacz: (pytanie: string, przycisk: HTMLElement) => void;
+  nr: string;
   poziom?: "h3" | "h4";
 }) {
   const id = useId();
@@ -92,9 +59,9 @@ function Wiersz({
         <button
           type="button"
           id={`${id}-p`}
-          aria-expanded={otwarty}
+          {...wybor.opcja(nr, "aria-expanded")}
+          data-odznacz=""
           aria-controls={`${id}-o`}
-          onClick={(e) => przelacz(p.pytanie, e.currentTarget)}
           className="pytanie"
         >
           <span className="pytanie-tekst">{bezSierot(p.pytanie)}</span>
@@ -109,17 +76,13 @@ function Wiersz({
         id={`${id}-o`}
         role="region"
         aria-labelledby={`${id}-p`}
-        inert={!otwarty}
-        className={`grid transition-[grid-template-rows] duration-500 ease-[var(--ease-miekki)] ${
-          otwarty ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-        }`}
+        {...wybor.dla(nr)}
+        data-wylacz=""
+        inert={nr !== "0-0"}
+        className="group/odpowiedz grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-[var(--ease-miekki)] data-jest:grid-rows-[1fr]"
       >
         <div className="overflow-hidden">
-          <div
-            className={`max-w-[620px] pt-4 pb-7 transition-opacity duration-500 ease-[var(--ease-miekki)] ${
-              otwarty ? "opacity-100" : "opacity-0"
-            }`}
-          >
+          <div className="max-w-[620px] pt-4 pb-7 opacity-0 transition-opacity duration-500 ease-[var(--ease-miekki)] group-data-jest/odpowiedz:opacity-100">
             <p className="text-tekst-2">{zKontaktem(p.odpowiedz)}</p>
             {usluga && (
               <a
@@ -139,45 +102,49 @@ function Wiersz({
 
 // Krótka lista pytań na podstronę, bez podziału na grupy.
 export function ListaPytan({ lista }: { lista: Pytanie[] }) {
-  const { otwarte, przelacz } = useJednoOtwarte(lista[0]?.pytanie);
   return (
-    <ul className="border-b border-linia-2">
-      {lista.map((p) => (
-        <Wiersz key={p.pytanie} p={p} otwarty={otwarte === p.pytanie} przelacz={przelacz} poziom="h3" />
-      ))}
-    </ul>
+    <JednoOtwarte start="0-0">
+      <ul className="border-b border-linia-2">
+        {lista.map((p, i) => (
+          <Wiersz key={p.pytanie} p={p} nr={`0-${i}`} poziom="h3" />
+        ))}
+      </ul>
+    </JednoOtwarte>
   );
 }
 
 export function Pytania() {
-  const { otwarte, przelacz } = useJednoOtwarte(grupy[0]?.pytania[0]?.pytanie);
   return (
     <section
       id="pytania"
       aria-labelledby="pytania-h2"
-      className="pt-20 pb-14 md:pb-20 lg:py-28"
+      className="pt-14 pb-11 sm:pt-20 sm:pb-14 md:pb-20 lg:py-28"
     >
-      <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:grid-rows-[1fr_auto] lg:gap-x-16 lg:gap-y-12">
+      <div className="wrap grid gap-6 sm:gap-10 lg:grid-cols-[1fr_1.4fr] lg:grid-rows-[1fr_auto] lg:gap-x-16 lg:gap-y-12">
         <div>
           <h2 id="pytania-h2" className="naglowek-sekcji lg:sticky lg:top-28">
             Pytania o&nbsp;cenę, dojazd i&nbsp;sprzątanie
           </h2>
         </div>
 
-        <div className="space-y-12 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:space-y-14">
-          {grupy.map((g) => (
+        <JednoOtwarte start="grupa:0 0-0" className="zwijane space-y-12 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:space-y-14">
+          {grupy.map((g, i) => (
             <div key={g.nazwa}>
-              <h3 className="mb-4 text-[22px] leading-[1.15] text-zielony-ciemny lg:text-[28px]">
-                {g.nazwa}
-              </h3>
-              <ul className="border-b border-linia-2">
-                {g.pytania.map((p) => (
-                  <Wiersz key={p.pytanie} p={p} otwarty={otwarte === p.pytanie} przelacz={przelacz} />
-                ))}
-              </ul>
+              <Zwijany
+                nr={i}
+                grupa="grupa:"
+                tytul={g.nazwa}
+                className="mb-4 text-[22px] leading-[1.15] text-zielony-ciemny lg:text-[28px]"
+              >
+                <ul className="border-linia-2 sm:border-b">
+                  {g.pytania.map((p, j) => (
+                    <Wiersz key={p.pytanie} p={p} nr={`${i}-${j}`} />
+                  ))}
+                </ul>
+              </Zwijany>
             </div>
           ))}
-        </div>
+        </JednoOtwarte>
 
         {/* Na telefonie ukryte: zaraz niżej jest kontakt z tym samym numerem. */}
         <div className="max-md:hidden lg:col-start-1 lg:row-start-2">

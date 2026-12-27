@@ -1,23 +1,17 @@
-import { opinia, type TrescMiast, type TrescOpinii, type TrescUslugi } from "../CzesciGrup";
+import { opinia, type TrescMiast, type TrescUslugi } from "../CzesciGrup";
 
 export const opiniaNaStart = opinia("Kasia", "Warszawa");
 
-export const opinie: TrescOpinii = {
-  naglowek: "Opinie o sprzątaniu z Fixly",
-  duza: opinia("Agnieszka", "Katowice"),
-  male: [opinia("Wojtek", "Katowice"), opinia("Józek", "Katowice")],
-  tlo: "czern",
-  uklad: "karta",
-};
+export const cytat = opinia("Agnieszka", "Katowice");
 
 export const wiecej: TrescUslugi = {
   naglowek: "Kiedy zamówić specjalistyczne doczyszczanie",
-  tlo: "mieta",
+  tlo: "czern",
   uklad: "kolumny",
   czesci: [
     [
       "Przed sprzedażą albo wynajmem",
-      "Kupujący zaglądają do łazienki i kuchni. Czyste fugi, kabina i okap robią lepsze wrażenie niż świeża farba na brudnej ścianie. Najlepiej umówić się, gdy mieszkanie jest już puste.",
+      "Kupujący zaglądają do łazienki i kuchni. Czyste fugi, kabina i okap robią lepsze wrażenie niż świeża farba na brudnej ścianie. Najlepiej umówić się, gdy mieszkanie jest już puste. Jeśli jest zagracone, zacznij od [sprzątania po zbieraczach](/sprzatanie-po-zbieraczach).",
     ],
     [
       "Doczyszczanie łazienki",
@@ -45,10 +39,10 @@ export const wiecej: TrescUslugi = {
 export const miasta: TrescMiast = {
   naglowek: "Doczyszczanie w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
   tlo: "jasne",
-  uklad: "kolumny",
+  bezGory: true,
   teksty: [
     "Doczyszczamy mieszkania, domy i lokale, także w Mikołowie, Knurowie i Tarnowskich Górach.",
-    "Trzy z cytowanych tu opinii napisali klienci z Katowic. Jeździmy też do Chorzowa i Siemianowic Śląskich.",
+    "Przed myciem podłogi w bloku zapytamy o piętro i windę. Jeździmy też do Chorzowa i Siemianowic Śląskich.",
     "Stare deski i płytki w kamienicach czyści się ostrożniej niż nowe. Dojeżdżamy do Długołęki i Kątów Wrocławskich.",
     "Pensjonat najlepiej doczyścić między sezonami, gdy pokoje są wolne. Przyjeżdżamy też do Białki Tatrzańskiej i Nowego Targu.",
   ],

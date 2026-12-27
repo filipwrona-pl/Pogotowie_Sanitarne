@@ -1,26 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Red_Hat_Display, Red_Hat_Text } from "next/font/google";
-import { Zgoda } from "@/components/Zgoda";
-import { pomiar, statystyki } from "@/lib/pomiar";
-import "./globals.css";
-
-const display = Red_Hat_Display({
-  variable: "--font-rh-display",
-  subsets: ["latin", "latin-ext"],
-  weight: ["800"],
-});
-
-const tekst = Red_Hat_Text({
-  variable: "--font-rh-text",
-  subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600"],
-});
+import { Dokument } from "@/components/Dokument";
+import { ADRES } from "@/lib/daneStrukturalne";
+import { pomiar } from "@/lib/pomiar";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://pogotowiesanitarne.pl"),
-  title: "Sprzątanie po zgonie, zalaniu i pożarze | Gliwice, Katowice",
+  metadataBase: new URL(ADRES),
+  title: "Sprzątanie po zgonie, zalaniu i pożarze | Pogotowie Sanitarne",
   description:
-    "Sprzątanie po zgonie, zalaniu i pożarze, także z ubezpieczenia. Gliwice, Katowice, Wrocław, Zakopane i cała Polska. Od 2009 roku. Tel. 508 924 141.",
+    "Pogotowie Sanitarne: sprzątanie po zgonie, zalaniu i pożarze, także z ubezpieczenia. Gliwice, Katowice, Wrocław, Zakopane i okolice. Tel. 508 924 141.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -41,17 +28,5 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  return (
-    <html
-      lang="pl"
-      data-scroll-behavior="smooth"
-      suppressHydrationWarning
-      className={`${display.variable} ${tekst.variable} antialiased`}
-    >
-      <body className="min-h-screen">
-        {children}
-        {statystyki ? <Zgoda /> : null}
-      </body>
-    </html>
-  );
+  return <Dokument>{children}</Dokument>;
 }

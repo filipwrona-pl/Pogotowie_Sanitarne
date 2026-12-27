@@ -1,6 +1,5 @@
-"use client";
-
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { Wejscie } from "./klient/Wejscie";
 
 // Zdjęcie wyskakuje raz, gdy czytelnik jest już przy tekście.
 // Miejsce na nie jest zarezerwowane od początku, więc tekst się nie przesuwa.
@@ -14,40 +13,14 @@ export function ZdjecieNagle({
   kat?: number; // przechylenie na komputerze, w stopniach
   className?: string;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // Już na ekranie albo nad nim (np. odświeżenie w połowie strony): nic nie chowamy.
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
-
-    el.dataset.nagle = "czeka";
-    const obserwator = new IntersectionObserver(
-      ([w]) => {
-        // Przy szybkim przewinięciu zdjęcie może od razu znaleźć się nad ekranem.
-        if (!w.isIntersecting && w.boundingClientRect.top > 0) return;
-        el.dataset.nagle = "jest";
-        obserwator.disconnect();
-      },
-      { rootMargin: "0px 0px -42% 0px" },
-    );
-    obserwator.observe(el);
-    return () => {
-      obserwator.disconnect();
-      delete el.dataset.nagle;
-    };
-  }, []);
-
   return (
-    <div
-      ref={ref}
+    <Wejscie
+      dol={42}
       data-bez-pojaw
       className={`zdjecie-nagle ${className}`}
       style={{ "--kat": `${kat}deg` } as CSSProperties}
     >
       {children}
-    </div>
+    </Wejscie>
   );
 }

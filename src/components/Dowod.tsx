@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/Zdjecie";
 import { OpinieKaruzela } from "./OpinieKaruzela";
 import { Opowiesc } from "./Opowiesc";
 import { ZdjecieNagle } from "./ZdjecieNagle";
@@ -10,7 +10,7 @@ export function Dowod() {
     <section
       id="o-firmie"
       aria-labelledby="dowod-h2"
-      className="overflow-x-clip pt-16 pb-16 sm:pt-20 sm:pb-28 lg:pt-28 lg:pb-[max(11rem,24vh)]"
+      className="jasna overflow-x-clip pt-11 pb-11 sm:pt-20 sm:pb-28 lg:pt-28 lg:pb-[max(11rem,24vh)]"
     >
       <div className="wrap">
         {/* Krótka opowieść o firmie. Słowa ciemnieją w trakcie
@@ -34,8 +34,9 @@ export function Dowod() {
             <Image
               src={pickup}
               alt="Oznakowany samochód terenowy Pogotowia Sanitarnego w hali"
+              quality={70}
               sizes="(min-width: 1280px) 380px, (min-width: 1024px) 320px, 100vw"
-              className="aspect-[4/3] h-auto w-full rounded-xl object-cover lg:aspect-[4/5]"
+              className="aspect-[4/3] h-auto w-full rounded-xl object-cover max-sm:aspect-[16/10] lg:aspect-[4/5]"
               placeholder="blur"
             />
           </ZdjecieNagle>
@@ -46,8 +47,9 @@ export function Dowod() {
             <Image
               src={ekipa}
               alt="Ekipa Pogotowia Sanitarnego wyładowuje sprzęt z oklejonego auta firmy"
+              quality={70}
               sizes="(min-width: 1280px) 500px, (min-width: 1024px) 400px, 100vw"
-              className="h-auto w-full rounded-xl"
+              className="h-auto w-full rounded-xl max-sm:aspect-[16/10] max-sm:object-cover"
               placeholder="blur"
             />
           </ZdjecieNagle>
@@ -60,7 +62,7 @@ export function Dowod() {
           </div>
         </div>
 
-        <div id="opinie" className="mt-14 sm:mt-20 lg:mt-28">
+        <div id="opinie" className="mt-10 sm:mt-20 lg:mt-28">
           <OpinieKaruzela />
         </div>
       </div>

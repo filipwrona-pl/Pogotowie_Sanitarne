@@ -46,7 +46,7 @@
   display: grid;
   overflow: hidden;
   border-radius: 12px;
-  background: var(--color-mieta);
+  background: var(--color-tlo-2);
 }
 .plansza {
   display: contents;
@@ -180,12 +180,16 @@
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     align-items: center;
     width: calc(100cqw - 5 * 80px);
-    background: var(--color-mieta);
+    background: var(--color-tlo-2);
+    --przesun: 0;
     transform: translateX(calc(var(--i) * 80px + var(--przesun) * (100cqw - 5 * 80px - 72px)));
     clip-path: inset(0 calc(100cqw - 5 * 80px - 72px) 0 0 round 12px);
     transition:
       transform 500ms var(--ease-miekki),
       clip-path 500ms var(--ease-miekki);
+  }
+  .plansza[data-jest] ~ .plansza {
+    --przesun: 1;
   }
   .plansza[data-jest] {
     clip-path: inset(0 0 0 0 round 12px);
@@ -255,7 +259,7 @@
     content: "";
     position: absolute;
     inset: 6px;
-    border: 3px solid var(--color-zielony);
+    border: 3px solid var(--color-zielony-ciemny);
     border-radius: 8px;
     pointer-events: none;
   }
@@ -285,7 +289,7 @@
 }
 @media (min-width: 1024px) and (hover: hover) {
   .pas:hover {
-    background: var(--color-zielony-hover);
+    background: var(--color-zielony-glebia);
   }
   .pas:hover .maly {
     transform: translateY(4px) scale(1.06);
@@ -308,7 +312,7 @@
     width: auto;
     padding-block: 28px;
     border-radius: 12px;
-    background: var(--color-mieta);
+    background: var(--color-tlo-2);
     margin-bottom: 12px;
     transform: none;
     clip-path: none;
@@ -354,17 +358,17 @@
   stroke-linecap: butt;
 }
 .rury {
-  stroke: #8fbd9d;
+  stroke: #aeada6;
   stroke-width: 9;
   stroke-linecap: butt;
 }
 .trasy {
-  stroke: var(--color-zielony);
+  stroke: var(--color-zielony-ciemny);
   stroke-width: 4;
   stroke-dasharray: 1 10;
 }
 .trasyJasne {
-  stroke: var(--color-zielony-na-czarnym);
+  stroke: var(--color-tlo);
 }
 .owadzikJasny {
   fill: #fff;
@@ -394,10 +398,10 @@
     clip-path 500ms var(--ease-miekki),
     opacity 400ms var(--ease-miekki) 400ms;
 }
-.pion[data-trasy="czeka"] .trasy {
+.pion[data-wejscie="czeka"] .trasy {
   clip-path: inset(50% 50%);
 }
-.pion[data-trasy="czeka"] .trasyOwady {
+.pion[data-wejscie="czeka"] .trasyOwady {
   opacity: 0;
 }
 @media (min-width: 640px) {
@@ -419,17 +423,6 @@
   .etykieta {
     font-size: 16px;
   }
-}
-
-.linki a {
-  font-weight: 600;
-  color: var(--color-zielony-ciemny);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-.linki a:hover {
-  text-decoration-thickness: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

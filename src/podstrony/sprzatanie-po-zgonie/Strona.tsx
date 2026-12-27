@@ -1,8 +1,9 @@
-import Image from "next/image";
+import Image from "@/components/Zdjecie";
+import { KontaktHero } from "@/components/KontaktHero";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import korytarz from "@/zdjecia/pracownik-w-jasnym-korytarzu.jpg";
-import { KontaktHero, Okruszki, PytaniaPodstrony } from "../Czesci";
+import { Okruszki, PytaniaPodstrony } from "../Czesci";
 import { MiastaGrupy, OpiniaHero, OpinieGrupy, WiecejOUsludze } from "../CzesciGrup";
 import { sprzataniePoZgonie as p } from "./dane";
 import { miasta, opinie, opiniaNaStart, wiecej } from "./tresc";
@@ -53,17 +54,17 @@ export function SprzataniePoZgonie() {
   return (
     <>
       <section aria-labelledby="h1" data-bez-pojaw className="px-3 pt-3 sm:px-4 sm:pt-4">
-        <div className={`${s.wyspa} relative isolate overflow-hidden rounded-2xl bg-zielony-ciemny text-white`}>
-          <div className="wrap lg:flex lg:min-h-[min(760px,calc(100svh-132px))] lg:items-center">
-            <div className="relative z-10 pt-4 sm:pt-10 lg:w-[56%] lg:py-14">
-              <Okruszki slug="sprzatanie-po-zgonie" nazwa={p.nazwa} className="text-mieta-tekst [&_a]:text-white" />
+        <div className={`${s.wyspa} hero-kolej relative isolate overflow-clip rounded-2xl bg-zielony-ciemny text-white`}>
+          <div className="wrap hero-rozpusc lg:flex lg:min-h-[min(760px,calc(100svh-132px))] lg:items-center">
+            <div className="hero-rozpusc relative z-10 pt-4 sm:pt-10 lg:w-[56%] lg:py-14">
+              <Okruszki slug="sprzatanie-po-zgonie" nazwa={p.nazwa} className="text-na-zielonym [&_a]:text-white" />
               <h1
                 id="h1"
-                className="mt-1 text-[36px] leading-[1.06] sm:mt-4 sm:text-[52px] lg:text-[44px] xl:text-[64px] xl:leading-[1.03]"
+                className="mt-1 text-[clamp(36px,10.3vw,46px)] leading-[1.06] sm:mt-4 sm:text-[52px] lg:text-[44px] xl:text-[64px] xl:leading-[1.03]"
               >
                 {bezSierot(p.h1)}
               </h1>
-              <p className="mt-4 max-w-[520px] text-lg text-mieta-tekst sm:mt-6 xl:text-[22px] xl:leading-normal">
+              <p className="mt-4 max-w-[520px] sm:text-lg text-na-zielonym sm:mt-6 xl:text-[22px] xl:leading-normal">
                 {bezSierot(
                   "Sprzątanie po zgonie możesz zostawić nam. Usuniemy też zapach, a jeśli chcesz, opróżnimy mieszkanie. Powiedz tylko tyle, ile potrafisz.",
                 )}
@@ -76,12 +77,12 @@ export function SprzataniePoZgonie() {
         </div>
       </section>
 
-      <section aria-labelledby="plan-h2" className="wrap py-14 sm:py-20 lg:py-28">
+      <section aria-labelledby="plan-h2" className="jasna wrap py-11 sm:py-20 lg:py-28">
         <h2 id="plan-h2" className="naglowek-sekcji">
-          Ile czasu minęło od śmierci?
+          {bezSierot("Od czego zależy zakres sprzątania po zgonie?")}
         </h2>
         <p className="mt-4 max-w-[640px] text-lg text-tekst-2 lg:mt-6">
-          {bezSierot("Od tego najbardziej zależy, ile trzeba zrobić. Wybierz odpowiedź, a na planie zobaczysz, jakiej części mieszkania zwykle to dotyczy.")}
+          {bezSierot("Najbardziej od tego, ile czasu minęło od śmierci. Wybierz odpowiedź, a na planie zobaczysz, jakiej części mieszkania zwykle to dotyczy.")}
         </p>
         <PlanMieszkania />
         <p className="mt-8 max-w-[640px] text-tekst-2 lg:mt-10">
@@ -90,22 +91,24 @@ export function SprzataniePoZgonie() {
       </section>
 
       <section aria-labelledby="zakres-h2" className="px-3 sm:px-4">
-        <div className="rounded-2xl bg-mieta-tlo py-14 sm:py-20 lg:py-28">
+        <div className="rounded-2xl wyspa-zielen py-11 sm:py-20 lg:py-28">
           <div className="wrap">
             <h2 id="zakres-h2" className="sr-only">
               Co robimy po zgonie
             </h2>
             <Zdanie
               czesci={ZDANIE}
-              szczegoly={SZCZEGOLY.map((x) => ({ fraza: x.fraza, tresc: <p className={s.linki}>{zeZnacznikami(x.tekst)}</p> }))}
+              szczegoly={SZCZEGOLY.map((x) => ({ fraza: x.fraza, tresc: <p className={`linki-tekst ${s.linki}`}>{zeZnacznikami(x.tekst)}</p> }))}
             />
           </div>
         </div>
       </section>
 
+      <WiecejOUsludze {...wiecej} />
+
       <OpinieGrupy {...opinie} />
 
-      <section aria-labelledby="sluzby-h2" className="wrap py-14 sm:py-20 lg:py-28">
+      <section aria-labelledby="sluzby-h2" className="jasna wrap py-11 sm:py-20 lg:py-28">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-24">
           <div className="relative overflow-hidden rounded-xl max-lg:aspect-[4/3] lg:aspect-[4/5]">
             <Image
@@ -119,12 +122,12 @@ export function SprzataniePoZgonie() {
           </div>
           <div>
             <h2 id="sluzby-h2" className="naglowek-sekcji">
-              {bezSierot("Poczekaj, aż służby zwolnią mieszkanie")}
+              {bezSierot("Kiedy można zacząć sprzątanie po zgonie?")}
             </h2>
-            <div className={`${s.linki} mt-6 max-w-[540px] space-y-4 lg:mt-8`}>
+            <div className={`linki-tekst ${s.linki} mt-6 max-w-[540px] space-y-4 lg:mt-8`}>
               <p>
                 {bezSierot(
-                  "Jeśli była policja albo prokurator, zaczniemy dopiero, gdy pozwolą wejść. Zadzwonić możesz wcześniej, żeby wszystko umówić.",
+                  "Gdy służby zwolnią mieszkanie. Jeśli była policja albo prokurator, zaczniemy dopiero, gdy pozwolą wejść. Zadzwonić możesz wcześniej, żeby wszystko umówić.",
                 )}
               </p>
               <p>
@@ -148,12 +151,12 @@ export function SprzataniePoZgonie() {
       </section>
 
       <section aria-labelledby="rzeczy-h2" className="px-3 sm:px-4">
-        <div className="overflow-hidden rounded-2xl bg-zielony-ciemny pt-14 pb-10 text-white sm:pt-20 lg:pt-24 lg:pb-14">
+        <div className="overflow-clip rounded-2xl bg-zielony-ciemny pt-14 pb-10 text-white sm:pt-20 lg:pt-24 lg:pb-14">
           <div className="wrap text-center">
             <h2 id="rzeczy-h2" className="naglowek-sekcji mx-auto max-w-[860px]">
               {bezSierot("Powiedz, które rzeczy zmarłego mają zostać")}
             </h2>
-            <p className="mx-auto mt-5 max-w-[600px] text-lg text-mieta-tekst lg:mt-6">
+            <p className="mx-auto mt-5 max-w-[600px] text-lg text-na-zielonym lg:mt-6">
               {bezSierot(
                 "Zrób listę, zanim zaczniemy opróżniać mieszkanie. Możesz ją podać przez telefon, jeśli nie chcesz tam wchodzić. Pomyśl zwłaszcza o tych rzeczach:",
               )}
@@ -162,9 +165,6 @@ export function SprzataniePoZgonie() {
           <Polka />
         </div>
       </section>
-
-      <div className="h-3 sm:h-4" />
-      <WiecejOUsludze {...wiecej} />
 
       <MiastaGrupy {...miasta} />
 

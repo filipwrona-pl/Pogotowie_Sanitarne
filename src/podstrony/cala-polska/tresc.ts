@@ -1,18 +1,11 @@
-import { opinia, type TrescMiast, type TrescOpinii, type TrescUslugi } from "../CzesciGrup";
+import { opinia, type TrescMiast, type TrescUslugi } from "../CzesciGrup";
 
-export const opinie: TrescOpinii = {
-  naglowek: "Opinie klientów z Katowic",
-  duza: opinia("Wojtek", "Katowice"),
-  male: [opinia("Józek", "Katowice"), opinia("Aneta", "Katowice")],
-  tlo: "mieta",
-  uklad: "karta",
-};
+export const cytat = opinia("Józek", "Katowice");
 
 export const wiecej: TrescUslugi = {
   naglowek: "Jak zlecić sprzątanie w innym mieście",
   tlo: "jasne",
   uklad: "wiersze",
-  bezGory: true,
   czesci: [
     [
       "Sprzątanie po zgonie w całej Polsce",
@@ -35,12 +28,10 @@ export const wiecej: TrescUslugi = {
 
 export const miasta: TrescMiast = {
   naglowek: "Sprzątanie w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
-  tlo: "jasne",
-  uklad: "kolumny",
-  bezGory: true,
+  tlo: "zielen",
   teksty: [
     "Tu mamy siedzibę. Przyjeżdżamy też do Zabrza, Bytomia, Rudy Śląskiej i Rybnika.",
-    "Stąd pochodzi kilka opinii na tej stronie. Obsługujemy też Chorzów, Sosnowiec i Tychy.",
+    "Przyjeżdżamy do mieszkań i budynków komunalnych. Obsługujemy też Chorzów, Sosnowiec i Tychy.",
     "Dojeżdżamy na oba brzegi Odry oraz do Oleśnicy, Oławy i Trzebnicy.",
     "Przyjeżdżamy na całe Podhale, od Rabki-Zdroju po Kościelisko.",
   ],

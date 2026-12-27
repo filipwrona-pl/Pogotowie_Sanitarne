@@ -28,14 +28,14 @@
     opacity 250ms var(--ease-miekki);
 }
 .luk {
-  stroke: var(--color-zielony-na-czarnym);
+  stroke: var(--color-tlo);
   stroke-width: 1.5;
   stroke-linecap: round;
 }
 .daleki {
   stroke-width: 2.5;
 }
-.lukWybrany {
+.luk[data-jest] {
   stroke: #fff;
   stroke-width: 3.5;
 }
@@ -45,7 +45,7 @@
   stroke-width: 1;
   opacity: 0.35;
 }
-.odnosnikWybrany {
+.odnosnik[data-jest] {
   opacity: 1;
 }
 
@@ -63,7 +63,7 @@
   height: 10px;
   margin: -5px 0 0 -5px;
 }
-.kropkaWybrana {
+.kropka[data-jest] {
   scale: 1.4;
 }
 
@@ -85,7 +85,7 @@
     background-color 200ms var(--ease-miekki),
     color 200ms var(--ease-miekki);
 }
-.nazwaWybrana > span {
+.nazwa:is([data-jest], [aria-pressed="true"]) > span {
   background: #fff;
   color: var(--color-zielony-ciemny);
 }
@@ -116,7 +116,7 @@
   opacity: 0;
   transform: translateY(8px);
 }
-.opiniaWybrana {
+.opinia[data-jest] {
   visibility: visible;
   opacity: 1;
   transform: none;
@@ -147,11 +147,11 @@
   .luki {
     animation: luki 1100ms var(--ease-ruch) 350ms backwards;
   }
-  .ramka[data-luki="czeka"] .luki {
+  .ramka[data-wejscie="czeka"] .luki {
     animation: none;
     clip-path: circle(0 at 45.2% 77.4%);
   }
-  .ramka[data-luki="graj"] .luki {
+  .ramka[data-wejscie="graj"] .luki {
     animation: luki 1100ms var(--ease-ruch) backwards;
   }
 }
@@ -160,7 +160,7 @@
   .odnosnik,
   .kropka,
   .nazwa > span,
-  .opiniaWybrana {
+  .opinia[data-jest] {
     transition: none;
   }
 }
@@ -263,7 +263,7 @@
 }
 .my {
   padding-left: 24px;
-  color: var(--color-zielony);
+  color: var(--color-zielony-ciemny);
 }
 @media (min-width: 768px) {
   .rozmowa {
@@ -301,31 +301,19 @@
 .kraj a {
   color: #fff;
   text-decoration: underline;
-  text-decoration-color: var(--color-zielony-na-czarnym);
+  text-decoration-color: var(--color-tlo);
   text-decoration-thickness: 3px;
   text-underline-offset: 0.16em;
   transition: color 250ms var(--ease-miekki);
 }
 @media (hover: hover) {
   .kraj a:hover {
-    color: var(--color-zielony-na-czarnym);
+    color: var(--color-tlo);
   }
 }
 @media (min-width: 768px) {
   .kraj {
     font-size: 44px;
     line-height: 1.2;
-  }
-}
-.sprawy a {
-  font-weight: 600;
-  color: var(--color-zielony-ciemny);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-@media (hover: hover) {
-  .sprawy a:hover {
-    text-decoration-thickness: 2px;
   }
 }

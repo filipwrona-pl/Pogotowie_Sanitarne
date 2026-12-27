@@ -1,9 +1,7 @@
-import type { Metadata } from "next";
-import { Naglowek } from "@/components/Naglowek";
-import { Pojawianie } from "@/components/Pojawianie";
+import { Oprawa } from "@/components/Oprawa";
 import { Polityka } from "@/components/Polityka";
-import { Stopka } from "@/components/Stopka";
-import { ADRES } from "@/lib/daneStrukturalne";
+import { ADRES, okruszkiDane } from "@/lib/daneStrukturalne";
+import { metadaneStrony } from "@/lib/metadane";
 import { statystyki } from "@/lib/pomiar";
 import { aktualizacja } from "@/lib/polityka";
 
@@ -13,20 +11,7 @@ const opis = `Jakie dane zbiera Pogotowie Sanitarne z Gliwic, po co, jak długo 
 }`;
 const url = `${ADRES}/polityka-prywatnosci`;
 
-export const metadata: Metadata = {
-  title: tytul,
-  description: opis,
-  alternates: { canonical: "/polityka-prywatnosci" },
-  openGraph: {
-    type: "website",
-    locale: "pl_PL",
-    siteName: "Pogotowie Sanitarne",
-    url: "/polityka-prywatnosci",
-    title: tytul,
-    description: opis,
-    images: "/opengraph-image.jpg",
-  },
-};
+export const metadata = metadaneStrony("/polityka-prywatnosci", tytul, opis);
 
 const daneStrukturalne = {
   "@context": "https://schema.org",
@@ -43,30 +28,14 @@ const daneStrukturalne = {
       publisher: { "@id": `${ADRES}/#firma` },
       breadcrumb: { "@id": `${url}#okruszki` },
     },
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${url}#okruszki`,
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Strona główna", item: `${ADRES}/` },
-        { "@type": "ListItem", position: 2, name: "Polityka prywatności", item: url },
-      ],
-    },
+    okruszkiDane([{ name: "Polityka prywatności", item: url }], `${url}#okruszki`),
   ],
 };
 
 export default function StronaPolityki() {
   return (
-    <>
-      <Naglowek />
-      <main id="tresc">
-        <Polityka />
-      </main>
-      <Stopka />
-      <Pojawianie />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(daneStrukturalne).replace(/</g, "\\u003c") }}
-      />
-    </>
+    <Oprawa sciezka="/polityka-prywatnosci" dane={daneStrukturalne} pasek={false}>
+      <Polityka />
+    </Oprawa>
   );
 }

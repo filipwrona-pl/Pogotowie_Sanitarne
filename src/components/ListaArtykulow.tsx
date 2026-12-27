@@ -1,7 +1,7 @@
-"use client";
-
-import Image, { type StaticImageData } from "next/image";
-import { useState } from "react";
+import Image from "@/components/Zdjecie";
+import type { StaticImageData } from "next/image";
+import { Wybor } from "@/components/klient/Wybor";
+import { naStart } from "@/lib/wybor";
 
 export type PozycjaListy = {
   slug: string;
@@ -15,37 +15,33 @@ export type PozycjaListy = {
   kadr?: string;
 };
 
-const WSZYSTKIE = "Wszystkie";
+const wybor = naStart("0");
 
 // Filtry i szerokie wiersze. Temat ma filtr dopiero wtedy, gdy jest w nim artykuł.
 // Wszystkie artykuły są w HTML, filtr tylko je ukrywa.
 export function ListaArtykulow({ artykuly }: { artykuly: PozycjaListy[] }) {
-  const [wybrany, setWybrany] = useState(WSZYSTKIE);
-  const tematy = [WSZYSTKIE, ...new Set(artykuly.map((a) => a.temat))];
-
-  const widoczne = artykuly.filter((a) => wybrany === WSZYSTKIE || a.temat === wybrany).length;
+  const tematy = [...new Set(artykuly.map((a) => a.temat))];
+  const ile = (temat: string) => artykuly.filter((a) => a.temat === temat).length;
 
   return (
-    <>
-      <p aria-live="polite" className="sr-only">
-        {wybrany === WSZYSTKIE ? "" : `Temat ${wybrany}, liczba artykułów: ${widoczne}`}
-      </p>
+    <Wybor start="0" className="contents">
+      <p aria-live="polite" data-opisany className="sr-only" />
       <div role="group" aria-label="Temat artykułów" className="blog-filtry">
-        {tematy.map((t) => (
-          <button key={t} type="button" aria-pressed={wybrany === t} onClick={() => setWybrany(t)}>
+        {["Wszystkie", ...tematy].map((t, i) => (
+          <button key={t} type="button" {...wybor.opcja(`${i}`)} data-opis={i ? `Temat ${t}, liczba artykułów: ${ile(t)}` : ""}>
             {t}
           </button>
         ))}
       </div>
       <ul data-bez-pojaw className="mt-6 border-b border-linia-2 lg:mt-10">
         {artykuly.map((a) => (
-          <li key={a.slug} hidden={wybrany !== WSZYSTKIE && wybrany !== a.temat} className="border-t border-linia-2">
+          <li key={a.slug} {...wybor.dla(`0 ${tematy.indexOf(a.temat) + 1}`)} className="tylko-wybrane border-t border-linia-2">
             <article className="blog-wiersz">
               <div className="blog-wiersz-zdjecie">
                 <Image
                   src={a.zdjecie}
                   alt={a.alt}
-                  sizes="(min-width: 1024px) 480px, (min-width: 640px) 38vw, 160px"
+                  sizes="(min-width: 1280px) 446px, (min-width: 1024px) 36vw, (min-width: 640px) 37vw, 160px"
                   placeholder="blur"
                   style={{ objectPosition: a.kadr }}
                 />
@@ -63,6 +59,6 @@ export function ListaArtykulow({ artykuly }: { artykuly: PozycjaListy[] }) {
           </li>
         ))}
       </ul>
-    </>
+    </Wybor>
   );
 }

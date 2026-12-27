@@ -85,14 +85,14 @@
     font-size: 28px;
     font-weight: 800;
     letter-spacing: -0.02em;
-    color: var(--color-mieta-tekst);
+    color: var(--color-na-zielonym);
     opacity: 0.72;
     transition: opacity 250ms var(--ease-miekki);
   }
   .zrodlo[aria-pressed="true"] {
     background: none;
-    border-color: var(--color-zielony-na-czarnym);
-    box-shadow: 0 1px 0 var(--color-zielony-na-czarnym);
+    border-color: var(--color-tlo);
+    box-shadow: 0 1px 0 var(--color-tlo);
     color: #fff;
     opacity: 1;
   }
@@ -118,7 +118,7 @@
     opacity 150ms ease-out,
     visibility 0s 150ms;
 }
-.panel[data-widoczny="true"] {
+.panel[data-jest] {
   opacity: 1;
   visibility: visible;
   transition: opacity 300ms ease-out 120ms;
@@ -133,32 +133,6 @@
     gap: 40px;
     padding-top: 12px;
   }
-}
-
-/* Duże hasło na szerokość treści */
-.haslo {
-  font-family: var(--font-display);
-  font-size: clamp(44px, 10.2vw, 124px);
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-}
-.haslo span {
-  display: block;
-}
-.haslo span + span {
-  color: var(--color-zielony-ciemny);
-  text-align: right;
-}
-.tekst a {
-  font-weight: 600;
-  color: var(--color-zielony-ciemny);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-.tekst a:hover {
-  text-decoration-thickness: 2px;
 }
 
 /* Pokój w dniu zabiegu */
@@ -205,33 +179,33 @@
 .zaslona {
   transform-origin: 50% 0;
 }
-.pokoj:not([data-stan="2"]) .drzwi {
+[data-stan]:not([data-stan="2"]) .pokoj .drzwi {
   transform: scaleX(0.2) skewY(-10deg);
 }
-.pokoj[data-stan="3"] .lewe {
+[data-stan="3"] .pokoj .lewe {
   transform: scaleX(0.24) skewY(10deg);
 }
-.pokoj[data-stan="3"] .prawe {
+[data-stan="3"] .pokoj .prawe {
   transform: scaleX(0.24) skewY(-10deg);
 }
-.pokoj[data-stan="3"] .zaslona {
+[data-stan="3"] .pokoj .zaslona {
   transform: skewX(9deg);
 }
-.pokoj:is([data-stan="0"], [data-stan="3"]) .wPokoju,
-.pokoj:is([data-stan="1"], [data-stan="2"]) .zaDrzwiami,
-.pokoj[data-stan="2"] :is(.zabieg, .kartka),
-.pokoj[data-stan="3"] .przeciag {
+:is([data-stan="0"], [data-stan="3"]) .pokoj .wPokoju,
+:is([data-stan="1"], [data-stan="2"]) .pokoj .zaDrzwiami,
+[data-stan="2"] .pokoj :is(.zabieg, .kartka),
+[data-stan="3"] .pokoj .przeciag {
   opacity: 1;
 }
 .klamka {
   transition: opacity 200ms ease-out;
 }
-.pokoj[data-stan="3"] .klamka {
+[data-stan="3"] .pokoj .klamka {
   opacity: 0;
 }
 .przeciag {
   fill: none;
-  stroke: var(--color-zielony);
+  stroke: var(--color-zielony-ciemny);
   stroke-width: 2;
   stroke-linecap: round;
 }
@@ -264,6 +238,15 @@
   background: var(--color-zielony-ciemny);
   transition: transform 450ms var(--ease-miekki);
 }
+[data-stan="1"] .suwak {
+  transform: translateX(100%);
+}
+[data-stan="2"] .suwak {
+  transform: translateX(200%);
+}
+[data-stan="3"] .suwak {
+  transform: translateX(300%);
+}
 @media (min-width: 640px) {
   .pora {
     min-height: 72px;
@@ -276,21 +259,9 @@
   }
 }
 
-@media (min-width: 1024px) {
-  .schodek:nth-child(1) {
-    margin-left: 25%;
-  }
-  .schodek:nth-child(2) {
-    margin-left: 37.5%;
-  }
-  .schodek:nth-child(3) {
-    margin-left: 50%;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .panel,
-  .panel[data-widoczny="true"],
+  .panel[data-jest],
   .suwak,
   .zrodlo,
   .pokoj * {

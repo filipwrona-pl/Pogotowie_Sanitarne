@@ -1,13 +1,9 @@
-export type Czesc = "srodmiescie" | "polnoc" | "wschod" | "poludnie" | "zachod";
-
 export const czesci: {
-  id: Czesc;
   nazwa: string;
   dzielnice: string[];
   sprawy: [sytuacja: string, usluga: string, slug: string][];
 }[] = [
   {
-    id: "srodmiescie",
     nazwa: "Śródmieście",
     dzielnice: ["Śródmieście", "Koszutka", "Bogucice", "Osiedle Paderewskiego-Muchowiec"],
     sprawy: [
@@ -17,7 +13,6 @@ export const czesci: {
     ],
   },
   {
-    id: "polnoc",
     nazwa: "Północ",
     dzielnice: ["Załęże", "Dąb", "Wełnowiec-Józefowiec", "Osiedle Witosa", "Osiedle Tysiąclecia"],
     sprawy: [
@@ -27,7 +22,6 @@ export const czesci: {
     ],
   },
   {
-    id: "wschod",
     nazwa: "Wschód",
     dzielnice: ["Zawodzie", "Dąbrówka Mała", "Szopienice-Burowiec", "Janów-Nikiszowiec", "Giszowiec"],
     sprawy: [
@@ -37,7 +31,6 @@ export const czesci: {
     ],
   },
   {
-    id: "poludnie",
     nazwa: "Południe",
     dzielnice: ["Piotrowice-Ochojec", "Zarzecze", "Kostuchna", "Podlesie", "Murcki"],
     sprawy: [
@@ -47,7 +40,6 @@ export const czesci: {
     ],
   },
   {
-    id: "zachod",
     nazwa: "Zachód",
     dzielnice: ["Ligota-Panewniki", "Załęska Hałda-Brynów", "Brynów-Osiedle Zgrzebnioka"],
     sprawy: [

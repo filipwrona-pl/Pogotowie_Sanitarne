@@ -1,7 +1,7 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
+import { Wejscie } from "@/components/klient/Wejscie";
+import { Wybor } from "@/components/klient/Wybor";
+import { naStart } from "@/lib/wybor";
 import { Stoi } from "./Golab";
 import { miejsca, type Miejsce } from "./miejsca";
 import s from "./style.module.css";
@@ -49,42 +49,13 @@ const POLA: Record<Id, [number, number, number, number]> = {
 const okno = (x: number, y: number, w: number, h: number) =>
   `M${x} ${y}h${w}v${h}h${-w}ZM${x + 9} ${y + 9}h${w - 18}v${h - 9}M${x + 9} ${y + h}V${y + 9}M${x + w / 2} ${y + 9}V${y + h}M${x + 9} ${y + 48}h${w - 18}`;
 
+const wybor = naStart("balkon");
+
+// Siatka na balkonie rozpina się raz, gdy rysunek wchodzi na ekran. Raz założone zabezpieczenia zostają.
 export function Elewacja() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [wybrane, setWybrane] = useState<Id>("balkon");
-  const [gotowe, setGotowe] = useState<Id[]>(["balkon"]);
-
-  // Siatka na balkonie rozpina się raz, gdy rysunek wchodzi na ekran.
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
-    el.dataset.czeka = "";
-    const obserwator = new IntersectionObserver(
-      ([w]) => {
-        if (!w.isIntersecting && w.boundingClientRect.top > 0) return;
-        delete el.dataset.czeka;
-        obserwator.disconnect();
-      },
-      { threshold: 0.55 },
-    );
-    obserwator.observe(el);
-    return () => {
-      obserwator.disconnect();
-      delete el.dataset.czeka;
-    };
-  }, []);
-
-  const wybierz = (id: Id) => {
-    if (ref.current) delete ref.current.dataset.czeka;
-    setWybrane(id);
-    setGotowe((g) => (g.includes(id) ? g : [...g, id]));
-  };
-  const jest = (id: Id) => (gotowe.includes(id) ? "tak" : "nie");
-
   return (
-    <>
-      <div ref={ref} data-bez-pojaw className={s.elewacja}>
+    <Wybor start="balkon" className="contents">
+      <Wejscie dol={0} prog={0.55} data-bez-pojaw className={s.elewacja}>
         <svg viewBox="0 0 720 860" fill="none" aria-hidden="true" focusable="false">
           <defs>
             <pattern id="oczka" width="13" height="13" patternUnits="userSpaceOnUse">
@@ -119,7 +90,7 @@ export function Elewacja() {
             const d = KOLCE[id];
             const r = SIATKI[id];
             return (
-              <g key={id} data-jest={jest(id)} data-miejsce={id} className={s.ochrona}>
+              <g key={id} {...wybor.dla(id)} data-zostaje data-miejsce={id} className={s.ochrona}>
                 {d && <path d={d} className={s.kolce} />}
                 {r && (
                   <g className={s.siatka}>
@@ -138,7 +109,7 @@ export function Elewacja() {
 
           {PTAKI.map((p) => (
             <g key={`${p.id}${p.x}`} transform={`translate(${p.x} ${p.y})`} className={s.goscie}>
-              <g data-jest={jest(p.id)} data-miejsce={p.id} data-lewo={p.lewo} className={s.gosc}>
+              <g {...wybor.dla(p.id)} data-zostaje data-miejsce={p.id} data-lewo={p.lewo} className={s.gosc}>
                 <g transform={`${p.lewo ? "scale(-1 1) translate(-60 0)" : ""} scale(0.6) translate(0 -97)`}>
                   <Stoi />
                 </g>
@@ -148,26 +119,25 @@ export function Elewacja() {
 
           {miejsca.map(({ id }) => {
             const [x, y, width, height] = POLA[id];
-            return <rect key={id} x={x} y={y} width={width} height={height} className={s.pole} onClick={() => wybierz(id)} />;
+            return <rect key={id} x={x} y={y} width={width} height={height} className={s.pole} data-wybor={id} />;
           })}
         </svg>
         {miejsca.map((m) => (
           <button
             key={m.id}
             type="button"
-            aria-pressed={wybrane === m.id}
-            onClick={() => wybierz(m.id)}
+            {...wybor.opcja(m.id)}
             className={s.miejsce}
             style={{ left: `${m.x}%`, top: `${m.y}%` }}
           >
             <span>{m.nazwa}</span>
           </button>
         ))}
-      </div>
+      </Wejscie>
 
       <div className={s.opisy} aria-live="polite">
         {miejsca.map((m) => (
-          <div key={m.id} data-wybrane={wybrane === m.id} className={s.opis}>
+          <div key={m.id} {...wybor.dla(m.id)} className={s.opis}>
             <h3 className="text-[28px] leading-tight font-extrabold text-white">{m.nazwa}</h3>
             <dl className="mt-4">
               {(
@@ -179,7 +149,7 @@ export function Elewacja() {
               ).map(([tytul, tekst]) => (
                 <div key={tytul} className="border-t border-white/20 py-3.5">
                   <dt className="font-semibold text-white">{tytul}</dt>
-                  <dd className="mt-0.5 text-mieta-tekst [&_a]:font-semibold [&_a]:text-white [&_a]:underline [&_a]:underline-offset-4">
+                  <dd className="mt-0.5 text-na-zielonym [&_a]:font-semibold [&_a]:text-white [&_a]:underline [&_a]:underline-offset-4">
                     {zeZnacznikami(tekst)}
                   </dd>
                 </div>
@@ -191,6 +161,6 @@ export function Elewacja() {
       <noscript>
         <style>{`.${s.opis}{visibility:visible!important;opacity:1!important;grid-area:auto!important}`}</style>
       </noscript>
-    </>
+    </Wybor>
   );
 }

@@ -1,7 +1,7 @@
-"use client";
-
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { Wybor } from "@/components/klient/Wybor";
 import { bezSierot } from "@/lib/tekst";
+import { naStart } from "@/lib/wybor";
 import { Lisc } from "./Lisc";
 import s from "./style.module.css";
 
@@ -30,8 +30,12 @@ const ETYKIETY = [
   { nazwa: "Rura przy ziemi", x: 376, y: 586 },
 ];
 
-function Rysunek({ stan }: { stan: number }) {
-  const warstwa = (i: number) => `${s.warstwa} ${i === stan ? s.widac : ""}`;
+const START = "0";
+const wybor = naStart(START);
+const opis = (i: number) => `Przekrój rynny i rury spustowej. Zaznaczone miejsce: ${ETYKIETY[i].nazwa.toLowerCase()}.`;
+const warstwa = (i: number, klasy: string) => ({ ...wybor.dla(`${i}`), className: `${klasy} ${s.warstwa}` });
+
+function Rysunek() {
   return (
     <svg viewBox="0 0 640 720" fill="none" aria-hidden="true">
       {/* dach i ściana */}
@@ -49,7 +53,7 @@ function Rysunek({ stan }: { stan: number }) {
       </g>
 
       {/* mokra ściana przy kolanku */}
-      <g className={`${warstwa(1)} ${s.plama}`}>
+      <g {...warstwa(1, s.plama)}>
         <path d="M322 262C292 268 276 296 280 330C284 368 268 392 276 424C284 458 312 448 316 420C320 400 324 392 324 372V300Z" />
         <path d="M356 306C376 318 386 340 380 366C376 390 384 408 374 426C364 440 356 428 356 410Z" />
         <path className={s.krople} d="M292 474V488M306 462V474M368 446V460" />
@@ -59,22 +63,22 @@ function Rysunek({ stan }: { stan: number }) {
       <path d={CALA} className={s.obrys} />
       <path d={CALA} className={s.wnetrze} />
       <path d="M398 140H462L446 186H414Z" className={s.lejRys} />
-      {WODA.map((d, i) => d && <path key={i} d={d} className={`${s.slup} ${warstwa(i)}`} />)}
+      {WODA.map((d, i) => d && <path key={i} d={d} {...warstwa(i, s.slup)} />)}
 
       {/* rynna i poziom wody w każdym stanie */}
       <path d="M-20 90V140H476V90" className={s.obrysLinia} />
-      <path d="M-20 94H476" className={`${s.lustro} ${warstwa(0)}`} />
-      <path d="M-20 95H474V139H-20Z" className={`${s.ton} ${warstwa(0)}`} />
-      <path d="M-20 112H474V139H-20Z" className={`${s.ton} ${warstwa(1)}`} />
-      <path d="M-20 124H474V139H-20Z" className={`${s.ton} ${warstwa(2)}`} />
+      <path d="M-20 94H476" {...warstwa(0, s.lustro)} />
+      <path d="M-20 95H474V139H-20Z" {...warstwa(0, s.ton)} />
+      <path d="M-20 112H474V139H-20Z" {...warstwa(1, s.ton)} />
+      <path d="M-20 124H474V139H-20Z" {...warstwa(2, s.ton)} />
       <path d="M-20 86H-10M470 86H482" className={s.obrysLinia} />
 
       {/* przelewanie */}
-      <g className={`${s.struga} ${warstwa(0)}`}>
+      <g {...warstwa(0, s.struga)}>
         <path d="M160 92V236M184 92V204M208 92V286M300 92V232M322 92V196" />
       </g>
       {/* bąble i cienka strużka */}
-      <g className={`${s.bable} ${warstwa(2)}`}>
+      <g {...warstwa(2, s.bable)}>
         <path d="M430 190V214L340 284V640" />
         <circle cx="430" cy="204" r="6" />
         <circle cx="398" cy="240" r="8" />
@@ -84,7 +88,7 @@ function Rysunek({ stan }: { stan: number }) {
         <circle cx="337" cy="402" r="6" />
       </g>
       {/* kałuża */}
-      <g className={`${s.kaluza} ${warstwa(3)}`}>
+      <g {...warstwa(3, s.kaluza)}>
         <path d="M120 668C132 650 214 648 262 650C300 640 388 640 430 650C500 648 566 652 584 668Z" />
         <path d="M322 566C300 580 296 620 292 648M358 566C378 580 384 620 390 648" />
       </g>
@@ -101,10 +105,10 @@ function Rysunek({ stan }: { stan: number }) {
       />
 
       {MIEJSCE.map((d, i) => (
-        <path key={i} d={d} className={`${s.miejsce} ${i === 1 || i === 3 ? s.miejsceRura : ""} ${warstwa(i)}`} />
+        <path key={i} d={d} {...warstwa(i, `${s.miejsce} ${i === 1 || i === 3 ? s.miejsceRura : ""}`)} />
       ))}
       {LISCIE.map((grupa, i) => (
-        <g key={i} className={`${s.zator} ${warstwa(i)}`}>
+        <g key={i} {...warstwa(i, s.zator)}>
           {grupa.map(([x, y, kat, skala, pelny]) => (
             <Lisc key={`${x}-${y}`} x={x} y={y} kat={kat} skala={skala} pelny={pelny} />
           ))}
@@ -115,22 +119,23 @@ function Rysunek({ stan }: { stan: number }) {
 }
 
 export function Zator({ objawy, children }: { objawy: Objaw[]; children: ReactNode }) {
-  const [stan, setStan] = useState(0);
   return (
-    <div className={s.zatorUklad}>
+    <Wybor start={START} className={s.zatorUklad}>
       <div className={s.zatorNaglowek}>{children}</div>
       <div
         data-bez-pojaw
         className={s.rysunek}
         role="img"
-        aria-label={`Przekrój rynny i rury spustowej. Zaznaczone miejsce: ${ETYKIETY[stan].nazwa.toLowerCase()}.`}
+        aria-label={opis(0)}
+        data-opisany
       >
-        <Rysunek stan={stan} />
+        <Rysunek />
         {ETYKIETY.map((e, i) => (
           <span
             key={e.nazwa}
             aria-hidden="true"
-            className={`${s.etykieta} ${i === stan ? s.etykietaWybrana : ""}`}
+            {...wybor.dla(`${i}`)}
+            className={s.etykieta}
             style={{ left: `${(e.x / 640) * 100}%`, top: `${(e.y / 720) * 100}%` }}
           >
             {e.nazwa}
@@ -140,16 +145,16 @@ export function Zator({ objawy, children }: { objawy: Objaw[]; children: ReactNo
       <div data-bez-pojaw className={s.wybor}>
         <div role="group" aria-label="Co widzisz przy rynnie?" className={s.przyciski}>
           {objawy.map((o, i) => (
-            <button key={o.objaw} type="button" aria-pressed={i === stan} aria-controls="zator-wynik" onClick={() => setStan(i)}>
+            <button key={o.objaw} type="button" {...wybor.opcja(`${i}`)} data-opis={opis(i)} aria-controls="zator-wynik">
               {bezSierot(o.objaw)}
             </button>
           ))}
         </div>
         <div id="zator-wynik" aria-live="polite" className={s.wyniki}>
           {objawy.map((o, i) => (
-            <div key={o.objaw} className={`${s.wynik} ${i === stan ? s.wynikWidac : ""}`}>
+            <div key={o.objaw} {...wybor.dla(`${i}`)} className={s.wynik}>
               <h3 className="text-[22px] leading-[1.2] sm:text-[28px]">{o.miejsce}</h3>
-              <p className="mt-3 text-mieta-tekst sm:text-lg">{o.znaczy}</p>
+              <p className="mt-3 text-na-zielonym sm:text-lg">{o.znaczy}</p>
               <p className="mt-3 sm:text-lg">{o.robimy}</p>
             </div>
           ))}
@@ -158,6 +163,6 @@ export function Zator({ objawy, children }: { objawy: Objaw[]; children: ReactNo
       <noscript>
         <style>{`.${s.wynik}{visibility:visible!important;opacity:1!important;grid-area:auto!important;margin-bottom:24px}`}</style>
       </noscript>
-    </div>
+    </Wybor>
   );
 }

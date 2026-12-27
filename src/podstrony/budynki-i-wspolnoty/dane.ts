@@ -4,7 +4,7 @@ export const budynkiIWspolnoty: Podstrona = {
   slug: "budynki-i-wspolnoty",
   nazwa: "Budynki i wspólnoty",
   tytul: "Usługi dla wspólnot mieszkaniowych i zarządców budynków",
-  opis: "Zabezpieczenie przed gołębiami, czyszczenie rynien, mycie okien, odśnieżanie dachów i usuwanie graffiti dla wspólnot i zarządców. Tel. 508 924 141.",
+  opis: "Dla wspólnot i zarządców: rynny, gołębie, mycie okien, odśnieżanie dachów, graffiti. Gliwice, Katowice, Wrocław, Zakopane. Tel. 508 924 141.",
   h1: "Usługi dla wspólnot mieszkaniowych i zarządców",
   hasla: [
     "Zabezpieczenie przed gołębiami",

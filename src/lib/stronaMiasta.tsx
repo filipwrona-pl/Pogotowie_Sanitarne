@@ -1,42 +1,28 @@
-import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { MiastoStrona } from "@/components/MiastoStrona";
-import { Naglowek } from "@/components/Naglowek";
-import { PasekMobilny } from "@/components/PasekMobilny";
-import { Pojawianie } from "@/components/Pojawianie";
-import { Stopka } from "@/components/Stopka";
+import { Oprawa } from "@/components/Oprawa";
 import { grupyUslug } from "./dane";
-import { ADRES, dostawca, kanal, katalog } from "./daneStrukturalne";
+import { ADRES, dostawca, kanal, katalog, okruszkiDane, pytaniaDane } from "./daneStrukturalne";
+import { metadaneStrony } from "./metadane";
 import type { PodstronaMiasta } from "./podstronyMiast";
 
 const GLOWNE = ["sprzatanie-po-zgonie", "sprzatanie-po-zalaniu", "sprzatanie-po-pozarze", "sprzatanie-z-ubezpieczenia"];
 
-export function metadaneMiasta(m: PodstronaMiasta): Metadata {
-  return {
-    title: m.tytul,
-    description: m.opis,
-    alternates: { canonical: `/${m.slug}` },
-    openGraph: {
-      type: "website",
-      locale: "pl_PL",
-      siteName: "Pogotowie Sanitarne",
-      url: `/${m.slug}`,
-      title: m.tytul,
-      description: m.opis,
-      images: "/opengraph-image.jpg",
-    },
-  };
-}
+export const metadaneMiasta = (m: PodstronaMiasta) => metadaneStrony(`/${m.slug}`, m.tytul, m.opis);
 
 export function StronaMiasta({
   m,
+  rysunek,
+  panorama,
   uslugi,
   dzielnice,
   children,
 }: {
   m: PodstronaMiasta;
+  rysunek: ReactNode;
+  panorama?: boolean;
   uslugi?: ReactNode;
-  dzielnice?: ReactNode;
+  dzielnice: ReactNode;
   children: ReactNode;
 }) {
   const url = `${ADRES}/${m.slug}`;
@@ -71,43 +57,16 @@ export function StronaMiasta({
         ],
         hasOfferCatalog: katalog(`${m.nazwa}: usługi`, uslugiMiasta),
       },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${url}#okruszki`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Strona główna", item: `${ADRES}/` },
-          { "@type": "ListItem", position: 2, name: m.nazwa, item: url },
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${url}#pytania`,
-        mainEntity: m.pytania.lista
-          .filter((p) => !p.szkic)
-          .map((p) => ({
-            "@type": "Question",
-            name: p.pytanie,
-            acceptedAnswer: { "@type": "Answer", text: p.odpowiedz },
-          })),
-      },
+      okruszkiDane([{ name: m.nazwa, item: url }], `${url}#okruszki`),
+      pytaniaDane(m.pytania.lista, `${url}#pytania`),
     ],
   };
 
   return (
-    <>
-      <Naglowek />
-      <main id="tresc">
-        <MiastoStrona m={m} uslugi={uslugi} dzielnice={dzielnice}>
-          {children}
-        </MiastoStrona>
-      </main>
-      <Stopka />
-      <PasekMobilny />
-      <Pojawianie />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(dane).replace(/</g, "\\u003c") }}
-      />
-    </>
+    <Oprawa sciezka={`/${m.slug}`} dane={dane}>
+      <MiastoStrona m={m} rysunek={rysunek} panorama={panorama} uslugi={uslugi} dzielnice={dzielnice}>
+        {children}
+      </MiastoStrona>
+    </Oprawa>
   );
 }

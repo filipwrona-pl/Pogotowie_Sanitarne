@@ -1,14 +1,29 @@
-"use client";
-
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { bezSierot } from "@/lib/tekst";
-import { MIESIACE, PRACE } from "./terminy";
+import { naStart } from "@/lib/wybor";
+import { SuwakRoku } from "./SuwakRoku";
+import { MIESIACE, PRACE, type Termin } from "./terminy";
 import s from "./style.module.css";
 
-const bezZmian = () => () => {};
-const biezacy = () => new Date().getMonth() + 1;
-const naSerwerze = () => 12;
+const START = "12";
+const wybor = naStart(START);
+const NUMERY = MIESIACE.map((_, i) => i + 1);
+
+// Każda praca ma kilka różnych terminów, każdy z listą miesięcy, w których obowiązuje.
+const TERMINY = PRACE.map(({ slug, termin }) => {
+  const wersje = new Map<string, Termin & { miesiace: string }>();
+  for (const m of NUMERY) {
+    const t = termin(m);
+    const klucz = JSON.stringify(t);
+    wersje.set(klucz, { ...t, miesiace: `${wersje.get(klucz)?.miesiace ?? ""} ${m}`.trim() });
+  }
+  return {
+    slug,
+    wersje: [...wersje.values()],
+    teraz: NUMERY.filter((m) => termin(m).teraz).join(" "),
+  };
+});
 
 const PODPISY = [
   ["odsniezanie-dachow", "Śnieg i sople", s.pSnieg],
@@ -18,59 +33,28 @@ const PODPISY = [
   ["usuwanie-graffiti", "Graffiti", s.pNapis],
 ] as const;
 
-// Suwak miesięcy steruje rysunkiem i terminami. Na start bieżący miesiąc.
+// Suwak miesięcy steruje rysunkiem i terminami.
 export function Rok({ nazwy, naglowek, children }: { nazwy: Record<string, string>; naglowek: ReactNode; children: ReactNode }) {
-  const dzis = useSyncExternalStore(bezZmian, biezacy, naSerwerze);
-  const [wybrany, setWybrany] = useState<number | null>(null);
-  const ref = useRef<HTMLDivElement>(null);
-  const zegar = useRef(0);
-  const m = wybrany ?? dzis;
-
-  // Raz, gdy rysunek wchodzi na ekran, rok przesuwa się od stycznia do bieżącego miesiąca.
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
-    const cel = biezacy();
-    const obserwator = new IntersectionObserver(
-      ([w]) => {
-        if (!w.isIntersecting) return;
-        obserwator.disconnect();
-        let i = 1;
-        setWybrany(1);
-        zegar.current = window.setInterval(() => {
-          i += 1;
-          if (i > cel) return window.clearInterval(zegar.current);
-          setWybrany(i);
-        }, 130);
-      },
-      { threshold: 0.45 },
-    );
-    obserwator.observe(el);
-    return () => {
-      obserwator.disconnect();
-      window.clearInterval(zegar.current);
-    };
-  }, []);
-
-  const terminy = PRACE.map((praca) => ({ ...praca, ...praca.termin(m) }));
-
   return (
-    <div className={`wrap ${s.rok}`}>
-      <div className={s.rokNaglowek}>{naglowek}</div>
+    <SuwakRoku start={START} className={`wrap hero-kolej ${s.rok}`}>
+      <div className={`hero-rozpusc ${s.rokNaglowek}`}>{naglowek}</div>
 
-      <div ref={ref} className={s.rysunek}>
-        <p aria-hidden="true" className={s.miesiac}>
-          <span key={m}>{MIESIACE[m - 1]}</span>
+      <div data-rysunek className={s.rysunek}>
+        <p aria-hidden="true" data-miesiac className={s.miesiac}>
+          {MIESIACE.map((nazwa, i) => (
+            <span key={nazwa} {...wybor.dla(`${i + 1}`)} className="tylko-wybrane">
+              {nazwa}
+            </span>
+          ))}
         </p>
-        <div className={s.scena} data-mies={m}>
+        <div className={s.scena}>
           {children}
           {PODPISY.map(([slug, napis, klasa]) => (
             <span
               key={slug}
               aria-hidden="true"
               className={`${s.podpis} ${klasa}`}
-              data-widac={terminy.find((t) => t.slug === slug)?.teraz || undefined}
+              {...wybor.dla(TERMINY.find((t) => t.slug === slug)?.teraz ?? "")}
             >
               {napis}
             </span>
@@ -79,7 +63,7 @@ export function Rok({ nazwy, naglowek, children }: { nazwy: Record<string, strin
         <div className={s.suwak}>
           <div aria-hidden="true" className={s.skala}>
             {MIESIACE.map((nazwa, i) => (
-              <span key={nazwa} data-wybrany={i + 1 === m || undefined}>
+              <span key={nazwa} {...wybor.dla(`${i + 1}`)}>
                 <span className="max-md:hidden">{nazwa.slice(0, 3).toLowerCase()}</span>
                 <span className="md:hidden">{nazwa[0]}</span>
               </span>
@@ -90,31 +74,39 @@ export function Rok({ nazwy, naglowek, children }: { nazwy: Record<string, strin
             min={1}
             max={12}
             step={1}
-            value={m}
+            defaultValue={START}
+            autoComplete="off"
             aria-label="Miesiąc"
-            aria-valuetext={MIESIACE[m - 1]}
-            onPointerDown={() => window.clearInterval(zegar.current)}
-            onChange={(e) => {
-              window.clearInterval(zegar.current);
-              setWybrany(Number(e.target.value));
-            }}
+            aria-valuetext={MIESIACE[11]}
           />
         </div>
       </div>
 
-      <ul className={s.terminy}>
-        {terminy.map((t) => (
-          <li key={t.slug} data-teraz={t.teraz || undefined}>
+      <div className={s.kiedyZlecic}>
+        <h2 className="naglowek-sekcji">Co zlecić w&nbsp;budynku i&nbsp;kiedy</h2>
+        <p className="mt-3 mb-6 text-lg text-na-zielonym lg:mb-10">{bezSierot("Przesuń suwak pod rysunkiem na swój miesiąc.")}</p>
+        <ul className={s.terminy}>
+        {TERMINY.map((t) => (
+          <li key={t.slug} {...wybor.dla(t.teraz)}>
             <h3>
               <Link href={`/${t.slug}`} className="group">
                 <span className="podkreslenie">{nazwy[t.slug]}</span>
               </Link>
             </h3>
-            <p className={s.kiedy}>{bezSierot(t.kiedy)}</p>
-            <p className={s.opis}>{bezSierot(t.opis)}</p>
+            {t.wersje.map((w) => (
+              <Fragment key={w.miesiace}>
+                <p {...wybor.dla(w.miesiace)} className={`${s.kiedy} tylko-wybrane`}>
+                  {bezSierot(w.kiedy)}
+                </p>
+                <p {...wybor.dla(w.miesiace)} className={`${s.opis} tylko-wybrane`}>
+                  {bezSierot(w.opis)}
+                </p>
+              </Fragment>
+            ))}
           </li>
         ))}
-      </ul>
-    </div>
+        </ul>
+      </div>
+    </SuwakRoku>
   );
 }

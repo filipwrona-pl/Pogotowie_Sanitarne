@@ -1,10 +1,12 @@
-"use client";
-
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import Image from "next/image";
+import type { CSSProperties, ReactNode } from "react";
+import Image from "@/components/Zdjecie";
+import { Wejscie } from "@/components/klient/Wejscie";
+import { Wybor } from "@/components/klient/Wybor";
+import { OBRAZ, x, y } from "@/lib/planMapy";
 import { bezSierot } from "@/lib/tekst";
+import { naStart } from "@/lib/wybor";
 import teren from "@/zdjecia/mapa-teren.webp";
-import { GLIWICE, OBRAZ, orientacja, x, y, type Miejsce } from "./miejsca";
+import { GLIWICE, orientacja, type Miejsce } from "./miejsca";
 import s from "./style.module.css";
 
 const poz = (m: { szer: number; dl: number }): CSSProperties => ({ left: `${x(m.dl)}%`, top: `${y(m.szer)}%` });
@@ -19,6 +21,14 @@ const wielkosc = (tresc: string) =>
       ? "text-[22px] sm:text-[28px] xl:text-[36px]"
       : "text-[18px] sm:text-[22px] lg:text-[28px]";
 
+const wybor = naStart("0");
+const przycisk = (i: number) => ({
+  type: "button" as const,
+  ...wybor.opcja(`${i}`),
+  "aria-controls": "opinia-z-mapy",
+  "data-najechanie": "",
+});
+
 // Pierwszy ekran: z Gliwic biegną łuki do miast, z których są opinie. Wybrane miasto pokazuje opinię i odległość.
 export function MapaOpinii({
   miejsca,
@@ -29,45 +39,15 @@ export function MapaOpinii({
   children: ReactNode;
   zrodlo: ReactNode;
 }) {
-  const [wybrane, setWybrane] = useState(0);
-  const mapa = useRef<HTMLDivElement>(null);
-
-  // Na telefonie mapa leży pod pierwszym ekranem: łuki czekają, aż się pojawi.
-  useEffect(() => {
-    const el = mapa.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.6) return;
-    el.dataset.luki = "czeka";
-    const obserwator = new IntersectionObserver(
-      ([w]) => {
-        if (!w.isIntersecting && w.boundingClientRect.top > 0) return;
-        el.dataset.luki = "graj";
-        obserwator.disconnect();
-      },
-      { rootMargin: "0px 0px -35% 0px" },
-    );
-    obserwator.observe(el);
-    return () => {
-      obserwator.disconnect();
-      delete el.dataset.luki;
-    };
-  }, []);
-
-  const przycisk = (i: number) => ({
-    type: "button" as const,
-    "aria-pressed": i === wybrane,
-    "aria-controls": "opinia-z-mapy",
-    onClick: () => setWybrane(i),
-    onPointerEnter: (e: React.PointerEvent) => e.pointerType === "mouse" && setWybrane(i),
-  });
   const slupek = miejsca.map((m, i) => ({ m, i })).filter(({ m }) => m.podpis === "lista").reverse();
 
   return (
-    <div className="relative isolate overflow-hidden rounded-2xl bg-zielony-ciemny text-white [--obwodka:#fff]">
+    <Wybor start="0" className="relative isolate overflow-clip rounded-2xl bg-zielony-ciemny text-white [--obwodka:#fff]">
       <div className="wrap relative lg:min-h-[600px]">
         <div className="relative z-10 pt-4 sm:pt-10 lg:w-[44%] lg:pt-7 lg:pb-6 xl:w-[46%]">{children}</div>
 
-        <div ref={mapa} className={s.ramka}>
+        {/* Na telefonie mapa leży pod pierwszym ekranem: łuki czekają, aż się pojawi. */}
+        <Wejscie start={0.6} dol={35} className={s.ramka}>
           <div className={s.plan}>
             <div
               className="absolute"
@@ -83,6 +63,7 @@ export function MapaOpinii({
                 alt="Mapa Polski z zaznaczonymi miastami, z których pochodzą opinie"
                 fill
                 preload
+                placeholder="blur"
                 quality={85}
                 sizes="(min-width: 1280px) 1160px, (min-width: 1024px) 890px, (min-width: 640px) 960px, 640px"
                 className="max-w-none"
@@ -93,7 +74,7 @@ export function MapaOpinii({
               <span
                 key={m.nazwa}
                 aria-hidden="true"
-                className="absolute size-0 text-[14px] text-mieta-tekst max-sm:hidden"
+                className="absolute size-0 text-[14px] text-na-zielonym max-sm:hidden"
                 style={poz(m)}
               >
                 <span className="absolute -top-[2px] -left-[2px] size-1 rounded-full bg-current" />
@@ -108,14 +89,16 @@ export function MapaOpinii({
                 <path
                   key={m.nazwa}
                   d={`M${SLUPEK.x * 1.05 + 1} ${SLUPEK.y + w * SLUPEK.krok}L${x(m.dl) * 1.05} ${y(m.szer)}`}
-                  className={`${s.odnosnik} ${i === wybrane ? s.odnosnikWybrany : ""}`}
+                  {...wybor.dla(`${i}`)}
+                  className={s.odnosnik}
                 />
               ))}
               {miejsca.map((m, i) => (
                 <path
                   key={m.nazwa}
                   d={m.luk}
-                  className={`${s.luk} ${m.km > 100 ? s.daleki : ""} ${i === wybrane ? s.lukWybrany : ""}`}
+                  {...wybor.dla(`${i}`)}
+                  className={`${s.luk} ${m.km > 100 ? s.daleki : ""}`}
                 />
               ))}
             </svg>
@@ -129,7 +112,8 @@ export function MapaOpinii({
               <span
                 key={m.nazwa}
                 aria-hidden="true"
-                className={`${s.kropka} ${m.km > 100 ? s.kropkaDaleka : ""} ${i === wybrane ? s.kropkaWybrana : ""}`}
+                {...wybor.dla(`${i}`)}
+                className={`${s.kropka} ${m.km > 100 ? s.kropkaDaleka : ""}`}
                 style={poz(m)}
               />
             ))}
@@ -137,13 +121,13 @@ export function MapaOpinii({
             {/* Nazwy na mapie: od 1024 px przyciski, niżej same podpisy, bo wybiera się z listy pod mapą. */}
             {miejsca.map((m, i) => {
               if (m.podpis === "lista") return null;
-              const klasy = `${s.nazwa} ${m.podpis === "pod" ? s.pod : s.prawo} ${i === wybrane ? s.nazwaWybrana : ""}`;
+              const klasy = `${s.nazwa} ${m.podpis === "pod" ? s.pod : s.prawo}`;
               return (
                 <span key={m.nazwa} className="absolute size-0" style={poz(m)}>
                   <button {...przycisk(i)} className={`${klasy} ${s.odKomputera}`}>
                     <span>{m.nazwa}</span>
                   </button>
-                  <span aria-hidden="true" className={`${klasy} ${s.doTabletu}`}>
+                  <span aria-hidden="true" {...wybor.dla(`${i}`)} className={`${klasy} ${s.doTabletu}`}>
                     <span>{m.nazwa.replace(" Trybunalski", "")}</span>
                   </span>
                 </span>
@@ -155,13 +139,13 @@ export function MapaOpinii({
                 className="absolute size-0 max-lg:hidden"
                 style={{ left: `${SLUPEK.x}%`, top: `${SLUPEK.y + w * SLUPEK.krok}%` }}
               >
-                <button {...przycisk(i)} className={`${s.nazwa} ${s.wSlupku} ${i === wybrane ? s.nazwaWybrana : ""}`}>
+                <button {...przycisk(i)} className={`${s.nazwa} ${s.wSlupku}`}>
                   <span>{m.nazwa}</span>
                 </button>
               </span>
             ))}
           </div>
-        </div>
+        </Wejscie>
       </div>
 
       <div className="wrap relative z-10 pb-8 lg:pb-10">
@@ -170,13 +154,9 @@ export function MapaOpinii({
             <li key={m.nazwa} className={`border-t border-white/20 ${m.km > 100 ? "col-span-2" : ""}`}>
               <button
                 {...przycisk(i)}
-                className={`flex min-h-12 w-full items-center justify-between gap-2 text-left text-[16px] leading-tight ${
-                  i === wybrane ? "font-semibold text-white" : "text-mieta-tekst"
-                }`}
+                className="group flex min-h-12 w-full items-center justify-between gap-2 text-left text-[16px] leading-tight text-na-zielonym aria-pressed:font-semibold aria-pressed:text-white"
               >
-                <span className={i === wybrane ? "underline decoration-2 underline-offset-4" : ""}>
-                  {m.nazwa}
-                </span>
+                <span className="decoration-2 underline-offset-4 group-aria-pressed:underline">{m.nazwa}</span>
                 <span className="liczby shrink-0">{m.km} km</span>
               </button>
             </li>
@@ -186,12 +166,12 @@ export function MapaOpinii({
         <h2 className="sr-only">Opinie klientów z różnych miast</h2>
         <div id="opinia-z-mapy" aria-live="polite" className="grid border-t border-white/20 pt-6 lg:pt-8">
           {miejsca.map((m, i) => (
-            <figure key={m.nazwa} className={`${s.opinia} ${i === wybrane ? s.opiniaWybrana : ""}`}>
+            <figure key={m.nazwa} {...wybor.dla(`${i}`)} className={s.opinia}>
               <p>
                 <span className={s.kilometry}>
                   <span className="liczby">{m.km}</span> km
                 </span>
-                <span className="mt-1 block text-mieta-tekst sm:mt-2">od Gliwic w&nbsp;linii prostej, w&nbsp;przybliżeniu</span>
+                <span className="mt-1 block text-na-zielonym sm:mt-2">od Gliwic w&nbsp;linii prostej, w&nbsp;przybliżeniu</span>
               </p>
               <div>
                 <blockquote
@@ -199,7 +179,7 @@ export function MapaOpinii({
                 >
                   <p>„{bezSierot(m.opinia.tresc)}”</p>
                 </blockquote>
-                <figcaption className="mt-4 text-[16px] text-mieta-tekst sm:text-[18px]">
+                <figcaption className="mt-4 text-[16px] text-na-zielonym sm:text-[18px]">
                   <span className="font-semibold text-white">
                     {m.opinia.autor}, {m.nazwa}
                   </span>
@@ -212,6 +192,6 @@ export function MapaOpinii({
         </div>
         {zrodlo}
       </div>
-    </div>
+    </Wybor>
   );
 }

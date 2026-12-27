@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/Zdjecie";
 import tarcza from "@/zdjecia/logo-tarcza.png";
 import { LiteryLogo } from "./LiteryLogo";
 
@@ -20,11 +20,11 @@ export function Logo({ jasne = false }: { jasne?: boolean }) {
       <span className="flex w-[78px] flex-col gap-[3px] sm:w-24 sm:gap-1">
         <LiteryLogo
           slowo="pogotowie"
-          className={`w-full ${jasne ? "text-zielony-na-czarnym" : "text-zielony"}`}
+          className={`w-full ${jasne ? "text-logo-jasny" : "text-logo"}`}
         />
         <LiteryLogo
           slowo="sanitarne"
-          className={`w-full ${jasne ? "text-zielony" : "text-zielony-ciemny"}`}
+          className={`w-full ${jasne ? "text-logo" : "text-zielony-ciemny"}`}
         />
       </span>
     </span>

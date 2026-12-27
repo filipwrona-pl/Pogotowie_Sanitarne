@@ -1,7 +1,8 @@
-"use client";
-
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { Wejscie } from "@/components/klient/Wejscie";
+import { Wybor } from "@/components/klient/Wybor";
 import { bezSierot } from "@/lib/tekst";
+import { naStart } from "@/lib/wybor";
 import s from "./style.module.css";
 
 // Przekrój domu nocą. Każde wejście ma własną trasę do kuchni; widać jedną, resztę tylko zaznaczają punkty.
@@ -89,90 +90,71 @@ function Rysunek() {
   );
 }
 
-export function Dom() {
-  const [wybrane, setWybrane] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-  const w = WEJSCIA[wybrane];
+const START = WEJSCIA[0].id;
+const wybor = naStart(START);
+const opis = (nazwa: string) => `Przekrój domu: trasa gryzonia do kuchni. Wejście: ${nazwa}.`;
 
-  // Pierwsza trasa rysuje się, gdy dom wchodzi na ekran. Bez skryptu i przy ograniczonym ruchu od razu jest cała.
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight) {
-      el.dataset.trasa = "graj";
-      return;
-    }
-    el.dataset.trasa = "czeka";
-    const obserwator = new IntersectionObserver(
-      ([z]) => {
-        if (!z.isIntersecting && z.boundingClientRect.top > 0) return;
-        el.dataset.trasa = "graj";
-        obserwator.disconnect();
-      },
-      { rootMargin: "0px 0px -45% 0px" },
-    );
-    obserwator.observe(el);
-    return () => {
-      obserwator.disconnect();
-      delete el.dataset.trasa;
-    };
-  }, []);
-
+// `children` to nagłówek w tej samej siatce. Trasa rysuje się, gdy dom wchodzi na ekran, i po każdym wyborze. Bez skryptu i przy ograniczonym ruchu od razu jest cała.
+export function Dom({ className, children }: { className: string; children: ReactNode }) {
   return (
-    <>
-      <div ref={ref} data-bez-pojaw className={s.dom}>
-        <svg viewBox="10 64 780 536" fill="none" role="img" aria-label={`Przekrój domu: trasa gryzonia do kuchni. Wejście: ${w.nazwa}.`}>
+    <Wybor start={START} className={className}>
+      {children}
+      <Wejscie start={0} dol={45} data-graj data-bez-pojaw className={s.dom}>
+        <svg viewBox="10 64 780 536" fill="none" role="img" aria-label={opis(WEJSCIA[0].nazwa)} data-opisany>
           <defs>
             <linearGradient id="ziemia" gradientUnits="userSpaceOnUse" x1="620" y1="0" x2="800" y2="0">
               <stop stopColor="#fff" stopOpacity="0.07" />
               <stop offset="1" stopColor="#fff" stopOpacity="0" />
             </linearGradient>
             <mask id="odslona" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="600">
-              <path key={w.id} d={w.trasa} pathLength={1} className={s.odslona} />
+              {WEJSCIA.map((w) => (
+                <path key={w.id} d={w.trasa} pathLength={1} {...wybor.dla(w.id)} className={`${s.odslona} tylko-wybrane`} />
+              ))}
             </mask>
+            <g id="gryzon">
+              <path d="M-9 0C-16-5-20 5-29 0" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
+              <circle cx="4" cy="-5.4" r="3.4" />
+              <circle cx="4" cy="5.4" r="3.4" />
+              <path d="M14 0C9-6.5 2-7-4-6.5-12-5.5-12 5.5-4 6.5 2 7 9 6.5 14 0Z" />
+            </g>
           </defs>
-          <path d="M446 250H620V430H446Z" fill="#3dcb6e" fillOpacity="0.1" />
+          <path d="M446 250H620V430H446Z" fill="#fafaf7" fillOpacity="0.1" />
           <Rysunek />
-          <path d={w.trasa} mask="url(#odslona)" className={s.trasa} />
-          <g key={w.id} className={s.mysz} style={{ offsetPath: `path("${w.trasa}")` } as CSSProperties}>
-            <path d="M-9 0C-16-5-20 5-29 0" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" />
-            <circle cx="4" cy="-5.4" r="3.4" />
-            <circle cx="4" cy="5.4" r="3.4" />
-            <path d="M14 0C9-6.5 2-7-4-6.5-12-5.5-12 5.5-4 6.5 2 7 9 6.5 14 0Z" />
-          </g>
+          {WEJSCIA.map((w) => (
+            <g key={w.id} {...wybor.dla(w.id)} className="tylko-wybrane">
+              <path d={w.trasa} mask="url(#odslona)" className={s.trasa} />
+              <use href="#gryzon" className={s.mysz} style={{ offsetPath: `path("${w.trasa}")` } as CSSProperties} />
+            </g>
+          ))}
         </svg>
         <span className={s.pokoj} style={{ left: "67%", top: "37%" }} aria-hidden="true">
           Kuchnia
         </span>
-        {WEJSCIA.map((v, i) => (
+        {WEJSCIA.map((v) => (
           <button
             key={v.id}
             type="button"
             tabIndex={-1}
             aria-hidden="true"
-            data-wybrane={i === wybrane}
-            onClick={() => setWybrane(i)}
+            data-wybor={v.id}
+            data-opis={opis(v.nazwa)}
+            {...wybor.dla(v.id)}
             className={s.punkt}
             style={{ left: `${((v.x - 10) / 780) * 100}%`, top: `${((v.y - 64) / 536) * 100}%` }}
           />
         ))}
-      </div>
+      </Wejscie>
 
       <div className={s.lista}>
-        {WEJSCIA.map((v, i) => (
-          <details key={v.id} open={i === wybrane} className={s.wejscie}>
-            <summary
-              onClick={(e) => {
-                e.preventDefault();
-                setWybrane(i);
-              }}
-            >
+        {WEJSCIA.map((v) => (
+          <details key={v.id} open={v.id === START} {...wybor.dla(v.id)} className={s.wejscie}>
+            <summary data-wybor={v.id} data-opis={opis(v.nazwa)}>
               {v.nazwa}
             </summary>
             <p>{bezSierot(v.opis)}</p>
           </details>
         ))}
       </div>
-    </>
+    </Wybor>
   );
 }

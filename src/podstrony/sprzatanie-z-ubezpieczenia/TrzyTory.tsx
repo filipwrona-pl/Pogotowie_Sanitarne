@@ -1,8 +1,9 @@
-"use client";
-
 import { ArrowRight } from "lucide-react";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
+import { Wejscie } from "@/components/klient/Wejscie";
+import { Wybor } from "@/components/klient/Wybor";
 import { bezSierot } from "@/lib/tekst";
+import { naStart } from "@/lib/wybor";
 import { sprawy, TORY, type Sprawa } from "./sprawy";
 import s from "./style.module.css";
 
@@ -61,56 +62,30 @@ function Rozklad({ sprawa }: { sprawa: Sprawa }) {
   );
 }
 
+const wybor = naStart(sprawy[0].id);
+
+// Tory rysują się od lewej, gdy rozkład wchodzi na ekran, i przy każdej zmianie sprawy.
 export function TrzyTory() {
-  const [wybrana, setWybrana] = useState(sprawy[0].id);
-  const ref = useRef<HTMLDivElement>(null);
-
-  // Tory rysują się od lewej, gdy rozkład wchodzi na ekran, i przy każdej zmianie sprawy.
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
-    el.dataset.ruch = "czeka";
-    const obserwator = new IntersectionObserver(
-      ([w]) => {
-        if (!w.isIntersecting && w.boundingClientRect.top > 0) return;
-        el.dataset.ruch = "graj";
-        obserwator.disconnect();
-      },
-      { rootMargin: "0px 0px -30% 0px" },
-    );
-    obserwator.observe(el);
-    return () => {
-      obserwator.disconnect();
-      delete el.dataset.ruch;
-    };
-  }, []);
-
-  const wybierz = (id: string) => {
-    if (ref.current) ref.current.dataset.ruch = "graj";
-    setWybrana(id);
-  };
-
   return (
-    <div>
+    <Wybor start={sprawy[0].id}>
       <noscript>
         <style>{`[data-sprawa]{display:block!important}`}</style>
       </noscript>
       <div role="group" aria-label="Rodzaj szkody" className={s.wybor}>
         {sprawy.map((x) => (
-          <button key={x.id} type="button" aria-pressed={x.id === wybrana} onClick={() => wybierz(x.id)}>
+          <button key={x.id} type="button" {...wybor.opcja(x.id)}>
             {x.nazwa}
           </button>
         ))}
       </div>
-      <div ref={ref} data-bez-pojaw className={s.scena}>
+      <Wejscie dol={30} data-graj data-bez-pojaw className={s.scena}>
         {sprawy.map((x) => (
-          <div key={x.id} data-sprawa={x.id} data-ukryta={x.id !== wybrana ? "" : undefined}>
+          <div key={x.id} data-sprawa {...wybor.dla(x.id)} className="tylko-wybrane">
             <Rozklad sprawa={x} />
             <div className={s.polisa}>
               <h3 className="text-[22px] leading-tight xl:text-[28px]">{bezSierot(x.polisa.pytanie)}</h3>
               <div>
-                <p className="text-lg text-mieta-tekst">{bezSierot(x.polisa.tekst)}</p>
+                <p className="text-lg text-na-zielonym">{bezSierot(x.polisa.tekst)}</p>
                 <a href={x.link.href} className="group mt-2 inline-flex min-h-11 items-center gap-2 font-semibold">
                   <span className="podkreslenie">{bezSierot(x.link.nazwa)}</span>
                   <ArrowRight aria-hidden="true" className="strzalka size-5 shrink-0" />
@@ -119,7 +94,7 @@ export function TrzyTory() {
             </div>
           </div>
         ))}
-      </div>
-    </div>
+      </Wejscie>
+    </Wybor>
   );
 }

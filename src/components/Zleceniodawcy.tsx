@@ -1,6 +1,5 @@
-"use client";
-
-import { useState } from "react";
+import { Wybor } from "@/components/klient/Wybor";
+import { naStart } from "@/lib/wybor";
 
 // Rodzaje instytucji i zakres prac z umów w Centralnym Rejestrze Umów i Biuletynie Zamówień Publicznych.
 const zleceniodawcy = [
@@ -13,17 +12,18 @@ const zleceniodawcy = [
   ["Zarząd dróg", "Usunięcie ptasich gniazd i zabezpieczenie okien przed kolejnymi."],
 ] as const;
 
+const wybor = naStart("0");
+
 // Wskazany wiersz się rozjaśnia, na telefonie zakres prac stoi pod nazwą (.zlecenia w globals.css).
 export function Zleceniodawcy() {
-  const [aktywny, setAktywny] = useState(0);
   return (
-    <ul className="zlecenia" data-bez-pojaw>
+    <Wybor tag="ul" start="0" className="zlecenia" data-bez-pojaw>
       {zleceniodawcy.map(([nazwa, praca], i) => (
-        <li key={nazwa} data-aktywny={i === aktywny || undefined} onPointerEnter={() => setAktywny(i)}>
+        <li key={nazwa} data-wybor={i} data-najechanie="" {...wybor.dla(`${i}`)}>
           <h3 className="zlecenia-nazwa">{nazwa}</h3>
           <p className="zlecenia-praca">{praca}</p>
         </li>
       ))}
-    </ul>
+    </Wybor>
   );
 }

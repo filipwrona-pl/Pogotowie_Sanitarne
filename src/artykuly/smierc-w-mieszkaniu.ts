@@ -102,7 +102,7 @@ export const smiercWMieszkaniu: Artykul = {
       tytul: "Co powiedzieć firmie sprzątającej",
       kiedy: "Gdy potrzebujesz pomocy",
       bloki: [
-        { typ: "tekst", tekst: "Nie musisz opisywać wszystkiego ze szczegółami. Wystarczy miejscowość, przybliżony czas od śmierci, wielkość pokoju i to, czy ma zostać też opróżnione całe mieszkanie. Na tej podstawie firma powie, co trzeba zrobić i jakiego kosztu się spodziewać." },
+        { typ: "tekst", tekst: "Nie musisz opisywać wszystkiego ze szczegółami. Wystarczy miejscowość, przybliżony czas od śmierci, wielkość pokoju i to, czy ma zostać też [opróżnione całe mieszkanie](/oproznianie-mieszkan-i-pustostanow). Na tej podstawie firma powie, co trzeba zrobić i jakiego kosztu się spodziewać." },
       ],
     },
   ],

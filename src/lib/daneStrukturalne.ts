@@ -1,12 +1,12 @@
-import { firma } from "./dane";
+import { firma, type Pytanie } from "./dane";
 
-// Części danych strukturalnych wspólne dla podstron usług i miast.
+// Części danych strukturalnych wspólne dla wszystkich stron.
 export const ADRES = "https://pogotowiesanitarne.pl";
 
 export const dostawca = {
   "@type": "LocalBusiness",
   "@id": `${ADRES}/#firma`,
-  name: "Pogotowie Sanitarne",
+  name: firma.nazwa,
   url: `${ADRES}/`,
   telephone: "+48508924141",
   email: firma.email,
@@ -45,5 +45,28 @@ export const katalog = (name: string, uslugi: { slug: string; nazwa: string; opi
       description: u.opis,
       url: `${ADRES}/${u.slug}`,
     },
+  })),
+});
+
+export const pytaniaDane = (lista: Pytanie[], id?: string) => ({
+  "@type": "FAQPage",
+  ...(id && { "@id": id }),
+  mainEntity: lista
+    .filter((p) => !p.szkic)
+    .map((p) => ({
+      "@type": "Question",
+      name: p.pytanie,
+      acceptedAnswer: { "@type": "Answer", text: p.odpowiedz },
+    })),
+});
+
+// Pierwsza pozycja, strona główna, dopisuje się sama.
+export const okruszkiDane = (pozycje: { name: string; item: string }[], id?: string) => ({
+  "@type": "BreadcrumbList",
+  ...(id && { "@id": id }),
+  itemListElement: [{ name: "Strona główna", item: `${ADRES}/` }, ...pozycje].map((o, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    ...o,
   })),
 });

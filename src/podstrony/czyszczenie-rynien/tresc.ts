@@ -1,23 +1,17 @@
-import { opinia, type TrescMiast, type TrescOpinii, type TrescUslugi } from "../CzesciGrup";
+import { opinia, type TrescMiast, type TrescUslugi } from "../CzesciGrup";
 
 export const opiniaNaStart = opinia("Ewa", "Chorzów");
 
-export const opinie: TrescOpinii = {
-  naglowek: "Opinie o pracach przy budynkach",
-  duza: opinia("Alicja", "Piotrków Trybunalski"),
-  male: [opinia("Józek", "Katowice"), opinia("Wojtek", "Katowice")],
-  tlo: "jasne",
-  uklad: "karta",
-};
+export const cytat = opinia("Józek", "Katowice");
 
 export const wiecej: TrescUslugi = {
   naglowek: "Czyszczenie i udrażnianie rynien krok dalej",
-  tlo: "mieta",
+  tlo: "jasne",
   uklad: "wiersze",
   czesci: [
     [
       "Rynny w domu jednorodzinnym",
-      "Powiedz, ile dom ma pięter i czy pod okapem zmieści się podnośnik. Po czyszczeniu popatrz przy najbliższym deszczu, czy woda leci rurą do samego dołu.",
+      "Powiedz, ile dom ma pięter i czy pod okapem zmieści się podnośnik. Z kosza możemy też [umyć okna z zewnątrz](/mycie-okien-nieotwieranych). Po czyszczeniu popatrz przy najbliższym deszczu, czy woda leci rurą do samego dołu.",
     ],
     [
       "Udrażnianie rur spustowych",
@@ -29,15 +23,14 @@ export const wiecej: TrescUslugi = {
     ],
     [
       "Czym grozi pełna rynna",
-      "Woda spływa po elewacji, moczy tynk i wsiąka przy fundamencie. Zimą zamarza, a ciężar lodu wygina haki i może oberwać całą rynnę.",
+      "Woda spływa po elewacji, moczy tynk i wsiąka przy fundamencie. Zimą zamarza, a ciężar lodu wygina haki i może oberwać całą rynnę. Sople nad chodnikiem zgłoś od razu, usuwamy je przy [odśnieżaniu dachów](/odsniezanie-dachow).",
     ],
   ],
 };
 
 export const miasta: TrescMiast = {
   naglowek: "Czyszczenie rynien w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
-  tlo: "jasne",
-  uklad: "wiersze",
+  tlo: "zielen",
   teksty: [
     "Czyścimy rynny na domach, blokach i halach, także w Knurowie, Mikołowie i Rybniku.",
     "Przy bloku sprawdź, gdzie pod ścianą może stanąć podnośnik. Jeździmy też do Jaworzna i Siemianowic Śląskich.",

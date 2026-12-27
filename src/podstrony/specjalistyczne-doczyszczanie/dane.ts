@@ -5,7 +5,7 @@ export const specjalistyczneDoczyszczanie: Podstrona = {
   nazwa: "Specjalistyczne doczyszczanie",
   tytul: "Specjalistyczne doczyszczanie podłóg, płytek i łazienek",
   opis: "Doczyszczanie podłóg, fug, łazienek i kuchni z mocnego brudu. Gliwice, Katowice, Wrocław, Zakopane i okolice. Zadzwoń: tel. 508 924 141.",
-  h1: "Specjalistyczne doczyszczanie",
+  h1: "Specjalistyczne doczyszczanie podłóg i łazienek",
   hasla: ["Specjalistyczne doczyszczanie", "Doczyszczanie podłogi", "Doczyszczanie płytek i fug", "Doczyszczanie łazienki"],
   pytania: {
     naglowek: "Pytania o doczyszczanie",

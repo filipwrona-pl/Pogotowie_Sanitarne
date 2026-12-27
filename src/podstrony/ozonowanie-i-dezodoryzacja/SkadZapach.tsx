@@ -1,24 +1,24 @@
-"use client";
-
-import { useState } from "react";
+import { Wybor } from "@/components/klient/Wybor";
 import { bezSierot } from "@/lib/tekst";
+import { naStart } from "@/lib/wybor";
 import s from "./style.module.css";
 import { zrodla } from "./zrodla";
 
+const START = "0";
+const wybor = naStart(START);
+
 // Wybór źródła zapachu. Opisy leżą w jednej komórce siatki, więc wysokość sekcji się nie zmienia.
 export function SkadZapach() {
-  const [wybrane, setWybrane] = useState(0);
   return (
-    <div data-bez-pojaw>
+    <Wybor start={START} data-bez-pojaw>
       <div className={`wrap ${s.zrodla}`}>
         <div role="group" aria-label="Źródło zapachu" className={s.lista}>
           {zrodla.map((z, i) => (
             <button
               key={z.nazwa}
               type="button"
-              aria-pressed={i === wybrane}
+              {...wybor.opcja(`${i}`)}
               aria-controls={`zrodlo-${i}`}
-              onClick={() => setWybrane(i)}
               className={s.zrodlo}
             >
               <span>{bezSierot(z.nazwa)}</span>
@@ -27,10 +27,10 @@ export function SkadZapach() {
         </div>
         <div className={s.stos} aria-live="polite">
           {zrodla.map((z, i) => (
-            <div key={z.nazwa} id={`zrodlo-${i}`} data-widoczny={i === wybrane} className={`${s.panel} ${s.opis}`}>
+            <div key={z.nazwa} id={`zrodlo-${i}`} {...wybor.dla(`${i}`)} className={`${s.panel} ${s.opis}`}>
               <h3 className="sr-only">{z.nazwa}</h3>
               <div>
-                <h4 className="font-semibold text-zielony-na-czarnym">Co usunąć najpierw</h4>
+                <h4 className="font-semibold text-tlo">Co usunąć najpierw</h4>
                 <p className="mt-2 max-w-[620px] font-display text-[22px] leading-[1.25] font-extrabold tracking-[-0.02em] sm:text-[28px]">
                   {bezSierot(z.najpierw)}
                 </p>
@@ -43,7 +43,7 @@ export function SkadZapach() {
                   </a>
                 )}
               </div>
-              <div className="grid gap-5 text-mieta-tekst sm:grid-cols-2 sm:gap-8">
+              <div className="grid gap-5 text-na-zielonym sm:grid-cols-2 sm:gap-8">
                 <div>
                   <h4 className="font-semibold text-white">Gdzie siedzi zapach</h4>
                   <p className="mt-1">{bezSierot(z.gdzie)}</p>
@@ -57,6 +57,6 @@ export function SkadZapach() {
           ))}
         </div>
       </div>
-    </div>
+    </Wybor>
   );
 }

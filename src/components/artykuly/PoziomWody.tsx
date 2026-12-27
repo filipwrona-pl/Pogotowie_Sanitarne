@@ -1,8 +1,9 @@
-import Image from "next/image";
+import Image from "@/components/Zdjecie";
 import type { Artykul } from "@/artykuly/typy";
 import { bezSierot } from "@/lib/tekst";
 import osuszacz from "@/zdjecia/osuszacz-w-piwnicy.jpg";
-import { Bloki, Okruszki, Podpis, podziel, rozdzial, Telefon, Tytul, ZeSpisem } from "./Czesci";
+import { KontaktHero } from "../KontaktHero";
+import { Bloki, Okruszki, Podpis, podziel, rozdzial, Tytul, ZeSpisem } from "./Czesci";
 import { TestWody } from "./TestWody";
 
 // Pod tytułem test na całą szerokość, niżej kolumna do czytania ze spisem treści po prawej.
@@ -22,7 +23,7 @@ export function PoziomWody({ a }: { a: Artykul }) {
         <div className="mt-5 lg:mt-7 lg:grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-16">
           <p className="max-w-[640px] text-lg text-tekst-2">{bezSierot(a.skrot)}</p>
           <div className="lg:justify-self-end">
-            <Telefon a={a} className="max-lg:mt-7" />
+            <KontaktHero sprawa={a.podTelefonem} className="max-lg:mt-7" />
             <Podpis a={a} className="mt-4 text-tekst-2" />
           </div>
         </div>
@@ -56,7 +57,7 @@ export function PoziomWody({ a }: { a: Artykul }) {
         </section>
 
         <div className="wybory">
-          <section aria-labelledby={wietrzyc.id} className="wybor bg-mieta">
+          <section aria-labelledby={wietrzyc.id} className="wybor border border-linia-2 bg-karta">
             <Tytul r={wietrzyc} />
             <Bloki bloki={wietrzyc.bloki} />
           </section>
@@ -72,7 +73,7 @@ export function PoziomWody({ a }: { a: Artykul }) {
           <Image
             src={osuszacz}
             alt="Żółto-czarny osuszacz powietrza pracuje w betonowej piwnicy"
-            sizes="(min-width: 1024px) 860px, 100vw"
+            sizes="(min-width: 1280px) 854px, (min-width: 1024px) 68vw, 95vw"
             placeholder="blur"
             className="mt-8 aspect-[4/3] w-full rounded-xl object-cover object-[50%_30%]"
           />

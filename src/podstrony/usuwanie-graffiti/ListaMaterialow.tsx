@@ -1,10 +1,10 @@
-"use client";
-
 import { ArrowRight } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { Wybor } from "@/components/klient/Wybor";
 import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
 import { firma } from "@/lib/dane";
 import { bezSierot } from "@/lib/tekst";
+import { naStart } from "@/lib/wybor";
 import { materialy } from "./opisy";
 import s from "./style.module.css";
 
@@ -14,27 +14,20 @@ const PUNKTY = [
   ["zdjecie", "Co sfotografować"],
 ] as const;
 
+const wybor = naStart(materialy[0].id);
+const opis = (nazwa: string) => `Napis sprayem na materiale: ${nazwa.toLowerCase()}`;
+
 // Lista nazw i ściana, która zmienia materiał. Nowa ściana odsłania się od dołu na poprzedniej.
 export function ListaMaterialow({ rysunki }: { rysunki: Record<string, { sciana: ReactNode; przekroj: ReactNode }> }) {
-  const [wybrany, setWybrany] = useState(0);
-  const [poprzedni, setPoprzedni] = useState<number | null>(null);
-
-  const wybierz = (i: number) => {
-    if (i === wybrany) return;
-    setPoprzedni(wybrany);
-    setWybrany(i);
-  };
-  const stan = (i: number) => (i === wybrany ? (poprzedni === null ? "jest" : "wchodzi") : i === poprzedni ? "pod" : undefined);
-
   return (
-    <div data-bez-pojaw className={s.materialy}>
+    <Wybor start={materialy[0].id} data-bez-pojaw className={s.materialy}>
       <noscript>
-        <style>{`[data-material][hidden]{display:block!important}`}</style>
+        <style>{`[data-material]{display:block!important}`}</style>
       </noscript>
       <ul className={s.nazwy}>
-        {materialy.map((m, i) => (
+        {materialy.map((m) => (
           <li key={m.id}>
-            <button type="button" aria-pressed={i === wybrany} onClick={() => wybierz(i)} className={s.nazwa}>
+            <button type="button" {...wybor.opcja(m.id)} data-opis={opis(m.nazwa)} className={s.nazwa}>
               <ArrowRight aria-hidden="true" className={s.nazwaStrzalka} />
               <span className={s.nazwaTekst}>{m.nazwa}</span>
             </button>
@@ -43,20 +36,24 @@ export function ListaMaterialow({ rysunki }: { rysunki: Record<string, { sciana:
       </ul>
 
       <div className={s.probka}>
-        <div className={s.sciana} role="img" aria-label={`Napis sprayem na materiale: ${materialy[wybrany].nazwa.toLowerCase()}`}>
-          {materialy.map((m, i) => (
-            <div key={m.id} data-stan={stan(i)} className={s.warstwa}>
+        <div className={s.sciana} role="img" aria-label={opis(materialy[0].nazwa)} data-opisany>
+          {materialy.map((m) => (
+            <div key={m.id} {...wybor.dla(m.id)} className={s.warstwa}>
               {rysunki[m.id].sciana}
             </div>
           ))}
         </div>
         <p className={s.przekrojOpis}>
           <span className="text-na-czarnym">Przekrój</span>
-          <span className="font-semibold">{materialy[wybrany].przekroj}</span>
+          {materialy.map((m) => (
+            <span key={m.id} {...wybor.dla(m.id)} className="tylko-wybrane font-semibold">
+              {m.przekroj}
+            </span>
+          ))}
         </p>
         <div className={s.przekroj} aria-hidden="true">
-          {materialy.map((m, i) => (
-            <div key={m.id} data-stan={stan(i)} className={s.warstwa}>
+          {materialy.map((m) => (
+            <div key={m.id} {...wybor.dla(m.id)} className={s.warstwa}>
               {rysunki[m.id].przekroj}
             </div>
           ))}
@@ -65,8 +62,8 @@ export function ListaMaterialow({ rysunki }: { rysunki: Record<string, { sciana:
 
       <div className={s.opisy}>
         <div aria-live="polite">
-          {materialy.map((m, i) => (
-            <div key={m.id} data-material hidden={i !== wybrany} className={s.opis}>
+          {materialy.map((m) => (
+            <div key={m.id} data-material {...wybor.dla(m.id)} className={`${s.opis} tylko-wybrane`}>
               <h3 className="sr-only">{m.nazwa}</h3>
               <dl>
                 {PUNKTY.map(([klucz, etykieta]) => (
@@ -83,6 +80,6 @@ export function ListaMaterialow({ rysunki }: { rysunki: Record<string, { sciana:
           Zadzwoń: <span className="liczby">{firma.telefon}</span>
         </PrzyciskOdslon>
       </div>
-    </div>
+    </Wybor>
   );
 }

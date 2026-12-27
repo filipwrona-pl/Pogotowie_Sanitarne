@@ -1,7 +1,8 @@
-import Image from "next/image";
+import Image from "@/components/Zdjecie";
 import type { Artykul } from "@/artykuly/typy";
 import { bezSierot } from "@/lib/tekst";
-import { Bloki, Okruszki, Podpis, podziel, rozdzial, Telefon, Tytul, ZeSpisem } from "./Czesci";
+import { KontaktHero } from "../KontaktHero";
+import { Bloki, Okruszki, Podpis, podziel, rozdzial, Tytul, ZeSpisem } from "./Czesci";
 import { KopiujPytania } from "./KopiujPytania";
 import { ListaKrokow } from "./ListaKrokow";
 
@@ -22,13 +23,13 @@ export function KartaSzkody({ a }: { a: Artykul }) {
   return (
     <article data-bez-pojaw>
       <header className="px-3 pt-3 sm:px-4 sm:pt-4">
-        <div className="rounded-2xl bg-mieta pt-5 pb-5 sm:pt-10 sm:pb-12 lg:pt-14 lg:pb-16">
+        <div className="pt-5 pb-5 sm:pt-10 sm:pb-12 lg:pt-14 lg:pb-16">
           <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,6fr)] xl:grid-cols-[minmax(0,8fr)_minmax(0,6fr)] lg:items-center lg:gap-16">
             <div>
               <Okruszki a={a} />
               <h1 className="mt-2 text-[36px] leading-[1.05] sm:text-[44px] xl:text-[64px]">{bezSierot(a.tytul)}</h1>
               <p className="mt-5 max-w-[560px] text-lg text-tekst-2">{bezSierot(a.skrot)}</p>
-              <Telefon a={a} className="mt-7" />
+              <KontaktHero sprawa={a.podTelefonem} className="mt-7" />
               <Podpis a={a} className="mt-5 text-tekst-2" />
             </div>
             <ListaKrokow />
@@ -99,7 +100,7 @@ export function KartaSzkody({ a }: { a: Artykul }) {
           <Image
             src={a.zdjecie}
             alt={a.alt}
-            sizes="(min-width: 1024px) 860px, 100vw"
+            sizes="(min-width: 1280px) 854px, (min-width: 1024px) 68vw, 95vw"
             placeholder="blur"
             className="mt-8 aspect-[3/2] w-full rounded-xl object-cover"
             style={{ objectPosition: a.kadr }}

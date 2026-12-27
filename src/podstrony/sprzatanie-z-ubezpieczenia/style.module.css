@@ -101,13 +101,13 @@
   fill: #fff;
 }
 .woda {
-  fill: var(--color-mieta-hover);
+  fill: var(--color-piasek);
 }
 .linijka {
   stroke: var(--color-linia-2);
 }
 .dlugopis {
-  stroke: var(--color-zielony);
+  stroke: var(--color-zielony-ciemny);
 }
 @keyframes wysun {
   from {
@@ -166,9 +166,6 @@
 .scena {
   margin-top: 36px;
 }
-.scena [data-ukryta] {
-  display: none;
-}
 .tor,
 .przesiadka,
 .postoj {
@@ -180,10 +177,10 @@
   padding: 0 0 24px 40px;
 }
 .krok[data-tor="1"] {
-  --kolor: var(--color-mieta-tekst);
+  --kolor: var(--color-na-zielonym);
 }
 .krok[data-tor="2"] {
-  --kolor: var(--color-zielony-na-czarnym);
+  --kolor: var(--color-tlo);
 }
 .krok::before {
   content: "";
@@ -226,7 +223,7 @@
 }
 .czeka {
   margin-top: 4px;
-  color: var(--color-mieta-tekst);
+  color: var(--color-na-zielonym);
 }
 .start {
   position: relative;
@@ -383,7 +380,7 @@
     display: block;
     position: relative;
     padding: 28px 16px 0 12px;
-    color: var(--color-mieta-tekst);
+    color: var(--color-na-zielonym);
     line-height: 1.45;
   }
   .postoj::before {
@@ -391,7 +388,7 @@
     position: absolute;
     inset: 6px 12px auto;
     height: 8px;
-    background: repeating-linear-gradient(90deg, var(--color-mieta-tekst) 0 3px, var(--color-zielony-ciemny) 3px 12px);
+    background: repeating-linear-gradient(90deg, var(--color-na-zielonym) 0 3px, var(--color-zielony-ciemny) 3px 12px);
   }
   .przesiadka {
     display: block;
@@ -423,21 +420,21 @@
     margin-top: 40px;
     padding-top: 36px;
   }
-  [data-ruch="czeka"] .rozklad :is(.pasek, .opis, .postoj, .przesiadka, .start, .krok::after) {
+  [data-wejscie="czeka"] .rozklad :is(.pasek, .opis, .postoj, .przesiadka, .start, .krok::after) {
     opacity: 0;
   }
-  [data-ruch="graj"] .pasek {
+  [data-wejscie="graj"] .pasek {
     animation: tor 420ms var(--ease-miekki) calc(var(--od) * 110ms) both;
   }
-  [data-ruch="graj"] :is(.opis, .postoj, .przesiadka, .start) {
+  [data-wejscie="graj"] :is(.opis, .postoj, .przesiadka, .start) {
     animation: zjawia 420ms var(--ease-miekki) calc(var(--od) * 110ms + 60ms) both;
   }
-  [data-ruch="graj"] .krok::after {
+  [data-wejscie="graj"] .krok::after {
     animation: zjawia 200ms var(--ease-miekki) calc(var(--od) * 110ms) both;
   }
 }
 @media (max-width: 1279px) {
-  [data-ruch="graj"] .rozklad {
+  [data-wejscie="graj"] .rozklad {
     animation: zjawia 350ms var(--ease-miekki) both;
   }
 }
@@ -452,73 +449,43 @@
   }
 }
 
-/* Słowniczek: duże hasła, objaśnienia przesunięte w prawo */
+/* Słowniczek */
 .slowniczek {
+  display: grid;
+  gap: 24px 48px;
   margin-top: 32px;
 }
 .slowniczek > div {
-  padding-block: 24px 28px;
+  padding-top: 20px;
   border-top: 1px solid var(--color-linia-2);
 }
 .slowniczek dt {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 44px;
-  line-height: 1;
-  letter-spacing: -0.035em;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--color-zielony-ciemny);
 }
 .slowniczek dd {
-  margin-top: 14px;
+  margin-top: 8px;
   font-size: 18px;
   color: var(--color-tekst-2);
 }
 @media (min-width: 768px) {
-  .slowniczek dt {
-    font-size: 72px;
-  }
-  .slowniczek dd {
-    margin: 20px 0 0 40%;
-    max-width: 520px;
+  .slowniczek {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 56px;
   }
 }
 @media (min-width: 1280px) {
-  .slowniczek {
-    margin-top: 56px;
-  }
-  .slowniczek > div {
-    padding-block: 32px 44px;
-  }
   .slowniczek dt {
-    font-size: 112px;
-  }
-  .slowniczek dd {
-    margin-left: 50%;
+    font-size: 28px;
   }
 }
 
 /* Zdjęcie rozkładane na cztery karty */
-.rozloz {
-  flex-shrink: 0;
-  min-height: 48px;
-  padding: 10px 22px;
-  border-radius: 8px;
-  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.32);
-  font-weight: 600;
-  transition:
-    box-shadow 250ms var(--ease-miekki),
-    transform 160ms var(--ease-miekki);
-}
-.rozloz:active {
-  transform: scale(0.97);
-}
-@media (hover: hover) {
-  .rozloz:hover {
-    box-shadow: inset 0 0 0 1.5px #fff;
-  }
-}
-.odnosnik a,
-.rozmowa a {
+.odnosnik a {
   font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
@@ -526,9 +493,6 @@
 }
 .odnosnik a {
   color: #fff;
-}
-.rozmowa a {
-  color: var(--color-zielony-ciemny);
 }
 @media (prefers-reduced-motion: reduce) {
   .kartka,

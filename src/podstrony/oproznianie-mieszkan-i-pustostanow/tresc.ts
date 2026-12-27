@@ -1,27 +1,21 @@
-import { opinia, type TrescMiast, type TrescOpinii, type TrescUslugi } from "../CzesciGrup";
+import { opinia, type TrescMiast, type TrescUslugi } from "../CzesciGrup";
 
 export const opiniaNaStart = opinia("Kasia", "Warszawa");
 
-export const opinie: TrescOpinii = {
-  naglowek: "Opinie o naszej ekipie",
-  duza: opinia("Wojtek", "Katowice"),
-  male: [opinia("Agnieszka", "Katowice"), opinia("Alicja", "Piotrków Trybunalski")],
-  tlo: "mieta",
-  uklad: "karta",
-};
+export const cytat = opinia("Agnieszka", "Katowice");
 
 export const wiecej: TrescUslugi = {
   naglowek: "Opróżnianie mieszkania po zmarłym, przed sprzedażą i remontem",
-  tlo: "jasne",
-  uklad: "obok",
+  tlo: "zielen",
+  uklad: "kolumny",
   czesci: [
     [
       "Likwidacja mieszkania po zmarłym",
-      "Rodzina zabiera to, co chce zachować, a my wynosimy meble, ubrania, naczynia i sprzęty. Możesz być przy tym albo zostawić nam listę. Jeśli śmierć nastąpiła w tym mieszkaniu, najpierw potrzebne jest sprzątanie i dezynfekcja.",
+      "Rodzina zabiera to, co chce zachować, a my wynosimy meble, ubrania, naczynia i sprzęty. Możesz być przy tym albo zostawić nam listę. Jeśli śmierć nastąpiła w tym mieszkaniu, najpierw potrzebne jest [sprzątanie po zgonie](/sprzatanie-po-zgonie).",
     ],
     [
       "Opróżnianie piwnicy i strychu",
-      "Cena zależy tu głównie od drogi: schodów, szerokości drzwi i odległości do auta. Zajrzyj za pierwszą warstwę rzeczy, bo z tyłu często stoją najcięższe.",
+      "Cena zależy tu głównie od drogi: schodów, szerokości drzwi i odległości do auta. Zajrzyj za pierwszą warstwę rzeczy, bo z tyłu często stoją najcięższe. Mieszkanie pełne po sufit to zwykle [sprzątanie po zbieraczach](/sprzatanie-po-zbieraczach).",
     ],
     [
       "Mieszkanie przed sprzedażą lub wynajmem",
@@ -40,8 +34,7 @@ export const wiecej: TrescUslugi = {
 
 export const miasta: TrescMiast = {
   naglowek: "Opróżnianie mieszkań w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
-  tlo: "mieta",
-  uklad: "wiersze",
+  tlo: "jasne",
   teksty: [
     "Opróżniamy lokale komunalne i prywatne, także w Rudzie Śląskiej, Rybniku i Tarnowskich Górach.",
     "Sprawdź, czy winda działa i czy można ją zająć na dłużej. Jeździmy też do Tychów i Dąbrowy Górniczej.",

@@ -4,9 +4,9 @@ import styl from "./style.module.css";
 // Rysunek pokoju po sprzątaniu. Ten sam zestaw mebli w dwóch układach: szeroki i na telefon.
 // Meble mają własne współrzędne, a linie zachowują grubość przy każdej skali.
 const L = "#004d20";
-const ZIELONY = "#00872f";
-const MIETA = "#bfe3cb";
-const JASNA = "#e6f3ea";
+const ZIELONY = "#004d20";
+const TON = "#e6e5dd";
+const JASNA = "#f0f1ec";
 
 const Okno = () => (
   <>
@@ -14,7 +14,7 @@ const Okno = () => (
     <rect width="230" height="190" fill="#fff" />
     <rect x="12" y="12" width="97" height="166" fill={JASNA} />
     <rect x="121" y="12" width="97" height="166" fill={JASNA} />
-    <path d="M12 128l38 -30 30 22 29 -26V178H12ZM121 118l34 -22 30 26 33 -20V178H121Z" fill={MIETA} stroke="none" />
+    <path d="M12 128l38 -30 30 22 29 -26V178H12ZM121 118l34 -22 30 26 33 -20V178H121Z" fill={TON} stroke="none" />
     <path d="M12 128l38 -30 30 22 29 -26M121 118l34 -22 30 26 33 -20M115 86v18" />
     <path d="M-28 -14H22C22 70 6 130 -8 214H-28ZM258 -14H208C208 70 224 130 238 214H258Z" fill="#fff" />
     <path d="M-14 -14C-12 70 -16 140 -20 214M4 -14C2 66 -8 140 -14 214M244 -14C242 70 246 140 250 214M226 -14C228 66 238 140 244 214" />
@@ -53,7 +53,7 @@ const Stol = () => (
     <path d="M40 0H250L290 34H0Z" fill="#fff" />
     <path d="M0 34H290V46H0Z" fill="#fff" />
     <path d="M14 46V158M276 46V158" strokeWidth="6" strokeLinecap="round" />
-    <path d="M108 -2H176C174 14 162 20 142 20S110 14 108 -2Z" fill={MIETA} />
+    <path d="M108 -2H176C174 14 162 20 142 20S110 14 108 -2Z" fill={TON} />
     <path d="M196 -8h24v24a4 4 0 0 1 -4 4h-16a4 4 0 0 1 -4 -4ZM220 -3c12 -2 12 14 0 13" fill="#fff" />
   </>
 );
@@ -69,9 +69,9 @@ const Szafka = () => (
     <path d="M88 48V66M147 31H167M147 83H167" strokeWidth="3" strokeLinecap="round" />
     {/* wazon z gałązką i książki */}
     <path d="M40 -10C26 -20 30 -36 37 -42V-50H51V-42C58 -36 62 -20 48 -10Z" fill={L} />
-    <path d="M44 -50C42 -72 48 -88 58 -100M45 -68C34 -72 28 -80 28 -90C38 -88 44 -80 45 -68ZM49 -80C60 -80 68 -86 72 -96C60 -98 52 -92 49 -80Z" fill={MIETA} />
+    <path d="M44 -50C42 -72 48 -88 58 -100M45 -68C34 -72 28 -80 28 -90C38 -88 44 -80 45 -68ZM49 -80C60 -80 68 -86 72 -96C60 -98 52 -92 49 -80Z" fill={TON} />
     <path d="M136 -9V-46H148V-9ZM148 -9V-54H162V-9ZM162 -9L172 -48L184 -45L174 -9Z" fill="#fff" />
-    <path d="M148 -9V-54H162V-9Z" fill={MIETA} />
+    <path d="M148 -9V-54H162V-9Z" fill={TON} />
   </>
 );
 
@@ -106,11 +106,11 @@ function Bryla({ w, h, x1, x2, y1, y2, px, py, deska, id }: Record<"w" | "h" | "
     <>
       <rect width={w} height={h} fill={JASNA} stroke="none" />
       <polygon points={`0,0 ${w},0 ${x2},${y1} ${x1},${y1}`} fill="#fff" stroke="none" />
-      <rect x={x1} y={y1} width={x2 - x1} height={y2 - y1} fill="#f6fbf7" />
+      <rect x={x1} y={y1} width={x2 - x1} height={y2 - y1} fill="#faf9f4" />
       <clipPath id={id}>
         <polygon points={podloga} />
       </clipPath>
-      <polygon points={podloga} fill="#d5eadc" />
+      <polygon points={podloga} fill="#e9e8e0" />
       <path d={deski.join("")} clipPath={`url(#${id})`} strokeOpacity="0.28" strokeWidth="1.2" />
       <path d={`M${x1} ${y2 - 12}H${x2}M${x1} ${y1}L0 ${doBoku(y1, x1, 0)}M${x2} ${y1}L${w} ${doBoku(y1, x2, w)}`} />
     </>
@@ -132,7 +132,7 @@ export function Pokoj() {
         <G x={884} y={76}><Kratka /></G>
         <G x={1024} y={150}><Obraz /></G>
         <G x={972} y={300}><Szafka /></G>
-        <path d="M562 474H908L990 582H480Z" fill={MIETA} />
+        <path d="M562 474H908L990 582H480Z" fill={TON} />
         <path d="M576 484H894L962 572H508Z" strokeOpacity="0.5" />
         <G x={500} y={356}><Krzeslo /></G>
         <G x={960} y={356}><g transform="scale(-1 1)"><Krzeslo /></g></G>
@@ -146,7 +146,7 @@ export function Pokoj() {
         <G x={270} y={56} s={0.6}><Kratka /></G>
         <G x={258} y={138} s={0.58}><Obraz /></G>
         <G x={222} y={246} s={0.49}><Szafka /></G>
-        <path d="M106 366H284L322 424H68Z" fill={MIETA} />
+        <path d="M106 366H284L322 424H68Z" fill={TON} />
         <G x={76} y={296} s={0.6}><Krzeslo /></G>
         <G x={118} y={318} s={0.6}><Stol /></G>
         <G x={210} y={108} s={0.5}><Lampa kabel={160} /></G>

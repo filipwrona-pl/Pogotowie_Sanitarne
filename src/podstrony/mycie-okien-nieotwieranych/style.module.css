@@ -81,7 +81,7 @@
   background:
     repeating-linear-gradient(90deg, rgb(255 255 255 / 0.035) 0 3px, transparent 3px 11px, rgb(0 40 16 / 0.09) 11px 13px, transparent 13px 29px),
     repeating-linear-gradient(90deg, transparent 0 41px, rgb(255 255 255 / 0.04) 41px 47px, transparent 47px 71px),
-    linear-gradient(to bottom, rgb(45 104 70 / 0.95), rgb(62 121 87 / 0.9));
+    linear-gradient(to bottom, rgb(0 61 25 / 0.95), rgb(10 78 38 / 0.92));
 }
 .okno[data-czyste] .brud {
   animation: zmyj 500ms var(--ease-ruch) var(--d) both;
@@ -197,7 +197,7 @@
 }
 @media (hover: hover) {
   .rodzaj[aria-pressed="false"]:hover {
-    background: var(--color-mieta);
+    background: var(--color-tlo-2);
   }
 }
 .scena {
@@ -205,7 +205,7 @@
   overflow: hidden;
   height: 390px;
   border-radius: 12px;
-  background: var(--color-mieta-tlo);
+  background: var(--color-tlo);
   container-type: size;
 }
 /* Rysunek ma wysokość sceny i przesuwa się w bok, żeby wybrane okno było na środku. */
@@ -216,6 +216,21 @@
   width: max(var(--pw), 100cqw);
   transform: translateX(clamp(100cqw - var(--pw), 50cqw - var(--fx) * var(--pw), 0px));
   transition: transform 500ms var(--ease-miekki);
+}
+[data-stan="klatka"] .plan {
+  --fx: var(--klatka);
+}
+[data-stan="witryna"] .plan {
+  --fx: var(--witryna);
+}
+[data-stan="fasada"] .plan {
+  --fx: var(--fasada);
+}
+[data-stan="swietlik"] .plan {
+  --fx: var(--swietlik);
+}
+[data-stan="wejscie"] .plan {
+  --fx: var(--wejscie);
 }
 .budynek {
   display: block;
@@ -229,7 +244,7 @@
   opacity: 0;
   transition: opacity 350ms var(--ease-miekki);
 }
-.wybor[data-wybrane] .czystaSzyba {
+.wybor[data-jest] .czystaSzyba {
   opacity: 1;
 }
 .rama {
@@ -239,7 +254,7 @@
   stroke-linejoin: round;
   transition: stroke 300ms var(--ease-miekki);
 }
-.wybor[data-wybrane] .rama {
+.wybor[data-jest] .rama {
   stroke: var(--color-zielony-ciemny);
   stroke-width: 4;
 }
@@ -254,8 +269,8 @@
   pointer-events: none;
   transition: opacity 150ms ease-out;
 }
-.kadry[data-wybrane],
-.podpis[data-wybrane] {
+.kadry[data-jest],
+.podpis[data-jest] {
   opacity: 1;
   transition: opacity 300ms var(--ease-miekki) 220ms;
 }
@@ -393,7 +408,7 @@
   letter-spacing: -0.03em;
 }
 .pietra2 li > div .slowo {
-  color: var(--color-zielony-na-czarnym);
+  color: var(--color-tlo);
 }
 .pietra2 a .slowo {
   width: fit-content;
@@ -432,7 +447,7 @@
     padding-left: 28px;
   }
   .slowo {
-    font-size: 80px;
+    font-size: 44px;
   }
   .pietra2 a .slowo {
     background-size: 0 4px;
@@ -460,24 +475,14 @@
     gap: 24px;
   }
   .slowo {
-    font-size: 104px;
+    font-size: 56px;
   }
 }
-.prace[data-czeka] {
+.prace[data-wejscie="czeka"] {
   --a: 1.9deg;
 }
 
 /* Cena */
-.zLinkami a {
-  font-weight: 600;
-  color: var(--color-zielony-ciemny);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-.zLinkami a:hover {
-  text-decoration-thickness: 2px;
-}
 .klatka {
   max-width: 460px;
   position: relative;
@@ -491,4 +496,17 @@
   font-size: 14px;
   font-weight: 600;
   white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .zdjecieWysokie {
+    height: 300px;
+  }
+  .lista > div {
+    grid-template-columns: 84px minmax(0, 1fr);
+    padding-block: 9px;
+  }
+  .lista dd {
+    font-size: 16px;
+  }
 }

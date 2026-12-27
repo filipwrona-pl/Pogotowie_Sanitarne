@@ -1,12 +1,16 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
-import { pelnyNumer } from "@/lib/telefon";
+import { pelnyEmail, pelnyNumer } from "@/lib/telefon";
 
 // Zgłoszenia z formularza kontaktowego. Wysyłka przez Resend wymaga klucza
 // RESEND_API_KEY w zmiennych środowiska. Bez niego w trybie deweloperskim zgłoszenie
 // trafia tylko do logu serwera, a na produkcji formularz zwraca błąd i odsyła do telefonu.
 
+// Znaki sterujące i odwracające kierunek pisma mogłyby zafałszować treść maila.
+const NIEWIDOCZNE = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g;
+
 function tekst(dane: FormData, pole: string, max: number) {
-  return String(dane.get(pole) ?? "").trim().slice(0, max);
+  const wartosc = dane.get(pole);
+  return typeof wartosc === "string" ? wartosc.replace(NIEWIDOCZNE, "").trim().slice(0, max) : "";
 }
 
 // Pola jednowierszowe: bez znaków nowej linii, bo trafiają do tematu i nagłówków maila.
@@ -90,8 +94,17 @@ async function zaDuzoZgloszen(ip: string | null) {
   return przekroczonyLimit(klucz, limit) || przekroczonyLimit("razem", LIMIT_LACZNY);
 }
 
+// Formularz wysyła tylko nasza strona. Sec-Fetch-Site i Origin ustawia przeglądarka.
+function zObcejStrony(request: Request) {
+  const skad = request.headers.get("sec-fetch-site");
+  if (skad && skad !== "same-origin") return true;
+  const origin = request.headers.get("origin");
+  if (!origin) return false;
+  return !URL.canParse(origin) || new URL(origin).host !== request.headers.get("host");
+}
+
 export async function POST(request: Request) {
-  if (request.headers.get("sec-fetch-site") === "cross-site") {
+  if (zObcejStrony(request)) {
     return Response.json({ ok: false }, { status: 403 });
   }
   const rozmiar = Number(request.headers.get("content-length"));
@@ -123,7 +136,7 @@ export async function POST(request: Request) {
     !zgloszenie.imie && "imie",
     !zgloszenie.nazwisko && "nazwisko",
     !pelnyNumer(zgloszenie.telefon) && "telefon",
-    zgloszenie.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(zgloszenie.email) && "email",
+    zgloszenie.email && !pelnyEmail(zgloszenie.email) && "email",
   ].filter(Boolean);
   if (bledne.length) {
     return Response.json({ ok: false, bledne }, { status: 400 });

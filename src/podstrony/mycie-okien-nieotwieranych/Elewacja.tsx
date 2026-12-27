@@ -1,6 +1,5 @@
-"use client";
-
-import { useEffect, useRef, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
+import { MycieSzyb } from "./MycieSzyb";
 import s from "./style.module.css";
 
 // Siatka okien wokół pola z tekstem. Linie siatki (k, r) są w style.module.css.
@@ -45,27 +44,8 @@ const MALA: Okno[] = [
 ];
 
 export function Elewacja({ mala = false }: { mala?: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const umyj = (cel: Element | null) => {
-      const okno = cel?.closest<HTMLElement>("[data-okno]");
-      if (okno && el.contains(okno)) okno.dataset.czyste = "";
-    };
-    // Palec po dotknięciu trzyma pierwsze okno, dlatego okno pod nim wyznacza położenie.
-    const ruch = (e: PointerEvent) => umyj(document.elementFromPoint(e.clientX, e.clientY));
-    el.addEventListener("pointermove", ruch, { passive: true });
-    el.addEventListener("pointerdown", ruch, { passive: true });
-    return () => {
-      el.removeEventListener("pointermove", ruch);
-      el.removeEventListener("pointerdown", ruch);
-    };
-  }, []);
-
   return (
-    <div ref={ref} aria-hidden="true" className={`${s.elewacja} ${mala ? s.elewacjaMala : s.elewacjaDuza}`}>
+    <MycieSzyb aria-hidden="true" className={`${s.elewacja} ${mala ? s.elewacjaMala : s.elewacjaDuza}`}>
       <div className={s.siatka}>
         {(mala ? MALA : DUZA).map(([x1, x2, y1, y2, podzial, samo]) => (
           <div
@@ -89,6 +69,6 @@ export function Elewacja({ mala = false }: { mala?: boolean }) {
           </div>
         ))}
       </div>
-    </div>
+    </MycieSzyb>
   );
 }

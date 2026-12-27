@@ -4,7 +4,7 @@ export const sprzataniePoZgonie: Podstrona = {
   slug: "sprzatanie-po-zgonie",
   nazwa: "Sprzątanie po zgonie",
   tytul: "Sprzątanie po zgonie, dezynfekcja i usuwanie zapachu",
-  opis: "Sprzątanie po zgonie i samobójstwie, dezynfekcja, usuwanie zapachu. Gliwice, Katowice, Wrocław, Zakopane i okolice. Tel. 508 924 141.",
+  opis: "Sprzątanie po zgonie i samobójstwie, dezynfekcja, usuwanie zapachu. Gliwice, Katowice, Wrocław, Zakopane i okolice. Pogotowie Sanitarne, tel. 508 924 141.",
   h1: "Sprzątanie po zgonie i dezynfekcja mieszkania",
   hasla: [
     "Sprzątanie po zgonach",

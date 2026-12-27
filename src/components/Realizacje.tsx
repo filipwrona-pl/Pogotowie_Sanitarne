@@ -1,12 +1,23 @@
-"use client";
-
 import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import Image from "next/image";
+import type { ReactNode } from "react";
+import Image from "@/components/Zdjecie";
 import { ArrowRight } from "lucide-react";
+import { ScenaRealizacji } from "@/components/klient/ScenaRealizacji";
+import { Wybor } from "@/components/klient/Wybor";
 import { grupyUslug, realizacje } from "@/lib/dane";
+import type { StaticImageData } from "next/image";
 import { naKadr } from "@/lib/naKadr";
+import { naStart } from "@/lib/wybor";
 import { Suwak } from "./Suwak";
+
+// Ramka ma stałą szerokość i prawie całą wysokość okna, więc na wyższych ekranach zdjęcie jest mocniej
+// przycięte po bokach i potrzebuje szerszego pliku.
+const rozmiaryKadru = (zdjecie: StaticImageData) =>
+  [
+    naKadr("(min-width: 2200px) 701px", zdjecie, 0.54),
+    naKadr("(min-width: 1800px) 701px", zdjecie, 0.74),
+    naKadr("(min-width: 1280px) 701px, 56vw", zdjecie, 0.9),
+  ].join(", ");
 
 // Na komputerze sekcja stoi przypięta (lista i opis aktywnej realizacji), a po prawej
 // kolejne zdjęcia „Przed” i „Po” wjeżdżają od dołu na poprzednie. Na telefonie jeden suwak i wybór
@@ -24,7 +35,7 @@ export function Realizacje() {
           <Lista />
         </div>
         <div className="hidden lg:motion-safe:block">
-          <Wybor />
+          <Scena />
         </div>
       </div>
     </section>
@@ -62,56 +73,42 @@ function Lista() {
 // Realizacje leżą jedna na drugiej, więc wysokość jest stała, a zdjęcia pobierają się razem,
 // gdy sekcja się zbliża, i zmiana jest natychmiastowa.
 function WyborNaTelefonie() {
-  const [aktywna, setAktywna] = useState(0);
+  const wybor = naStart("0");
   return (
-    <div className="mt-7 md:hidden" data-bez-pojaw>
+    <Wybor start="0" className="mt-7 md:hidden" data-bez-pojaw>
       <div role="group" aria-label="Wybierz realizację" className="grid grid-cols-3 gap-2">
         {realizacje.map((r, i) => (
           <button
             key={r.tytul}
             type="button"
-            aria-pressed={i === aktywna}
-            onClick={() => setAktywna(i)}
-            className={`h-12 rounded-lg border px-1 font-display text-base font-extrabold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97] ${
-              i === aktywna
-                ? "border-tlo bg-tlo text-czern"
-                : "border-white/20 text-tlo active:bg-white/10"
-            }`}
+            {...wybor.opcja(`${i}`)}
+            className="h-12 rounded-lg border px-1 font-display text-base font-extrabold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97] border-white/20 text-tlo not-aria-pressed:active:bg-white/10 aria-pressed:border-tlo aria-pressed:bg-tlo aria-pressed:text-czern"
           >
             {r.krotko}
           </button>
         ))}
       </div>
       <div className="mt-3 grid">
-        {realizacje.map((r, i) => {
-          const ta = i === aktywna;
-          return (
-            <div
-              key={r.tytul}
-              inert={!ta}
-              className={`[grid-area:1/1] ${ta ? "z-10" : ""}`}
-            >
-              {/* Poprzednie zdjęcie znika dopiero, gdy nowe je zakryje, więc nic nie prześwituje. */}
-              <div
-                className={`transition-opacity motion-reduce:transition-none ${
-                  ta ? "opacity-100 duration-300" : "opacity-0 delay-300 duration-0"
-                }`}
-              >
-                <Suwak {...r} ramka="aspect-[4/5]" />
-              </div>
-              <div
-                className={`transition-opacity motion-reduce:transition-none ${
-                  ta ? "opacity-100 delay-100 duration-200" : "opacity-0 duration-100"
-                }`}
-              >
-                <h3 className="mt-4 text-[22px]">{r.tytul}</h3>
-                <p className="mt-1 text-na-czarnym">{r.opis}</p>
-              </div>
+        {realizacje.map((r, i) => (
+          <div
+            key={r.tytul}
+            {...wybor.dla(`${i}`)}
+            data-wylacz=""
+            inert={i > 0}
+            className="group [grid-area:1/1] data-jest:z-10"
+          >
+            {/* Poprzednie zdjęcie znika dopiero, gdy nowe je zakryje, więc nic nie prześwituje. */}
+            <div className="opacity-0 transition-opacity delay-300 duration-0 group-data-jest:opacity-100 group-data-jest:delay-0 group-data-jest:duration-300 motion-reduce:transition-none">
+              <Suwak {...r} ramka="aspect-[4/5]" />
             </div>
-          );
-        })}
+            <div className="opacity-0 transition-opacity duration-100 group-data-jest:opacity-100 group-data-jest:delay-100 group-data-jest:duration-200 motion-reduce:transition-none">
+              <h3 className="mt-4 text-[22px]">{r.tytul}</h3>
+              <p className="mt-1 text-na-czarnym">{r.opis}</p>
+            </div>
+          </div>
+        ))}
       </div>
-    </div>
+    </Wybor>
   );
 }
 
@@ -140,17 +137,18 @@ const kadry = realizacje.flatMap((r, nr) => [
 // żeby było je widać w całości, zanim strona pojedzie dalej.
 const NA_ZDJECIE = 30;
 const POSTOJ = 30;
-// Ile zdjęć odsłona może być najwyżej za przewijaniem.
-const MAX_OPOZNIENIE = 0.6;
+const DROGA = (kadry.length - 1) * NA_ZDJECIE + POSTOJ;
+
+// Stan sceny: aktywna realizacja i aktywne zdjęcie.
+const stan = (k: number) => `nr:${kadry[k].nr} kadr:${k}`;
+const scena = naStart(stan(0));
 
 // Treść wszystkich realizacji w jednym miejscu, widać tylko aktywną. Stara znika, zanim
 // pojawi się nowa, i nic się nie przesuwa, więc teksty się nie nakładają.
 function Warstwy({
-  aktywna,
   doPrawej = false,
   children,
 }: {
-  aktywna: number;
   doPrawej?: boolean;
   children: (r: (typeof realizacje)[number], i: number) => ReactNode;
 }) {
@@ -159,13 +157,10 @@ function Warstwy({
       {realizacje.map((r, i) => (
         <div
           key={r.tytul}
-          aria-hidden={i !== aktywna}
-          inert={i !== aktywna}
-          className={`col-start-1 row-start-1 transition-opacity ${
-            i === aktywna
-              ? "opacity-100 delay-120 duration-300 ease-out"
-              : "pointer-events-none opacity-0 duration-120 ease-in"
-          }`}
+          {...scena.dla(`nr:${i}`)}
+          data-wylacz=""
+          inert={i > 0}
+          className="pointer-events-none col-start-1 row-start-1 opacity-0 transition-opacity duration-120 ease-in data-jest:pointer-events-auto data-jest:opacity-100 data-jest:delay-120 data-jest:duration-300 data-jest:ease-out"
         >
           {children(r, i)}
         </div>
@@ -174,89 +169,7 @@ function Warstwy({
   );
 }
 
-// Droga przewijania, na której odsłaniają się zdjęcia (bez postoju na końcu).
-const zakresZdjec = (tor: HTMLElement, n: number) =>
-  ((tor.offsetHeight - window.innerHeight) * n * NA_ZDJECIE) /
-  (n * NA_ZDJECIE + POSTOJ);
-
-function Wybor() {
-  const [kadr, setKadr] = useState(0);
-  const aktywna = kadry[kadr].nr;
-  const tor = useRef<HTMLDivElement>(null);
-  const zdjecia = useRef<(HTMLDivElement | null)[]>([]);
-
-  // Scena przypięta: blok stoi,
-  // a każde kolejne zdjęcie odsłania się od dołu na poprzednim. Zdjęcia się nie
-  // przesuwają, jedzie tylko krawędź odsłony (clip-path), równo z przewijaniem.
-  useEffect(() => {
-    const el = tor.current;
-    if (!el) return;
-    let klatka = 0;
-    let teraz = Number.NaN;
-    let poprzedniCzas = 0;
-    let ostatniaAktywna = -1;
-    // Prawie liniowo, tylko z miękkim początkiem i końcem.
-    const krzywa = (t: number) => 0.5 - Math.cos(Math.PI * t) / 2;
-    // Liczba zdjęć liczona na bieżąco z elementów na stronie.
-    const ostatnie = () => Math.max(1, zdjecia.current.filter(Boolean).length - 1);
-    const rysuj = (p: number) => {
-      zdjecia.current.forEach((z, k) => {
-        if (!z || k === 0) return;
-        const t = krzywa(Math.min(1, Math.max(0, (p - (k - 1)) / 0.9)));
-        z.style.clipPath = `inset(${((1 - t) * 100).toFixed(3)}% 0 0 0)`;
-      });
-      const nr = Math.min(ostatnie(), Math.round(p));
-      if (nr !== ostatniaAktywna) {
-        ostatniaAktywna = nr;
-        setKadr(nr);
-      }
-    };
-    const licz = () => {
-      klatka = 0;
-      const n = ostatnie();
-      const zakres = zakresZdjec(el, n);
-      const cel =
-        Math.min(1, Math.max(0, -el.getBoundingClientRect().top / zakres)) *
-        n;
-      // Bezwładność: odsłona dogania przewinięcie, więc kółko myszy nie szarpie.
-      // Liczona z czasu, więc działa tak samo przy każdej liczbie klatek na sekundę.
-      const czas = performance.now();
-      const dt = Math.min(64, czas - poprzedniCzas);
-      poprzedniCzas = czas;
-      teraz = Number.isNaN(teraz)
-        ? cel
-        : teraz + (cel - teraz) * (1 - Math.exp(-dt / 160));
-      teraz = Math.min(cel + MAX_OPOZNIENIE, Math.max(cel - MAX_OPOZNIENIE, teraz));
-      if (Math.abs(cel - teraz) < 0.0005) teraz = cel;
-      else klatka = requestAnimationFrame(licz);
-      rysuj(teraz);
-    };
-    const naPrzewijanie = () => {
-      if (klatka) return;
-      poprzedniCzas = performance.now();
-      klatka = requestAnimationFrame(licz);
-    };
-    licz();
-    window.addEventListener("scroll", naPrzewijanie, { passive: true });
-    window.addEventListener("resize", naPrzewijanie);
-    return () => {
-      cancelAnimationFrame(klatka);
-      window.removeEventListener("scroll", naPrzewijanie);
-      window.removeEventListener("resize", naPrzewijanie);
-    };
-  }, []);
-
-  const przewin = (k: number) => {
-    const el = tor.current;
-    if (!el) return;
-    const zakres = zakresZdjec(el, kadry.length - 1);
-    const gora = el.getBoundingClientRect().top + window.scrollY;
-    window.scrollTo({
-      top: gora + (k / (kadry.length - 1)) * zakres + 2,
-      behavior: "smooth",
-    });
-  };
-
+function Scena() {
   return (
     <div className="pb-16">
       <div className="wrap pb-4">
@@ -264,10 +177,7 @@ function Wybor() {
       </div>
 
       {/* Tor: przy 3 realizacjach razem ok. 1,8 ekranu przewijania. */}
-      <div
-        ref={tor}
-        style={{ height: `calc(100svh + ${(kadry.length - 1) * NA_ZDJECIE + POSTOJ}svh)` }}
-      >
+      <ScenaRealizacji postoj={POSTOJ / DROGA} start={stan(0)} style={{ height: `calc(100svh + ${DROGA}svh)` }}>
         <div className="sticky top-0 h-svh pt-28 pb-8">
           <div className="wrap grid h-full w-full grid-cols-[0.8fr_1.2fr] gap-2">
             {/* Karta po lewej: lista u góry, opis aktywnej realizacji na dole. */}
@@ -277,20 +187,13 @@ function Wybor() {
                   <li key={r.tytul}>
                     <button
                       type="button"
-                      onClick={() => przewin(i * 2)}
-                      aria-current={i === aktywna ? "true" : undefined}
-                      className={`relative flex items-center gap-2 py-2 [@media(max-height:999px)]:py-1 [@media(max-height:859px)]:py-0.5 text-left font-display text-[22px] [@media(max-height:859px)]:text-[18px] font-extrabold tracking-tight transition-[opacity,padding] duration-500 ease-[var(--ease-miekki)] ${
-                        i === aktywna
-                          ? "pl-5 text-tlo opacity-100"
-                          : "pl-0 opacity-45 hover:opacity-80"
-                      }`}
+                      data-przewin={i * 2}
+                      {...scena.opcja(`nr:${i}`)}
+                      className="group relative flex items-center gap-2 py-2 [@media(max-height:999px)]:py-1 [@media(max-height:859px)]:py-0.5 text-left font-display text-[22px] [@media(max-height:859px)]:text-[18px] font-extrabold tracking-tight transition-[opacity,padding] duration-500 ease-[var(--ease-miekki)] pl-0 opacity-45 not-aria-pressed:hover:opacity-80 aria-pressed:pl-5 aria-pressed:text-tlo aria-pressed:opacity-100"
                     >
                       <span
                         aria-hidden="true"
-                        className="absolute top-1/2 left-0 h-2 w-3.5 origin-left -translate-y-1/2 rounded-[2px] bg-zielony-na-czarnym transition-transform duration-500 ease-[var(--ease-miekki)]"
-                        style={{
-                          transform: `translateY(-50%) scaleX(${i === aktywna ? 1 : 0})`,
-                        }}
+                        className="absolute top-1/2 left-0 h-2 w-3.5 origin-left translate-y-[-50%] scale-x-0 rounded-[2px] bg-tlo transition-[scale] duration-500 ease-[var(--ease-miekki)] group-aria-pressed:scale-x-100"
                       />
                       {r.tytul}
                     </button>
@@ -300,7 +203,7 @@ function Wybor() {
 
               {/* Linie i podpisy wierszy stoją nieruchomo, zmienia się tylko treść. */}
               <div className="mt-auto">
-                <Warstwy aktywna={aktywna}>
+                <Warstwy>
                   {(r) => (
                     <>
                       <h3 className="text-[22px] leading-[1.08] whitespace-nowrap xl:text-[28px]">
@@ -316,11 +219,11 @@ function Wybor() {
                   <div className="flex items-center justify-between gap-4 py-3 [@media(max-height:859px)]:py-2">
                     <dt className="text-base text-na-czarnym">Usługa</dt>
                     <dd>
-                      <Warstwy aktywna={aktywna} doPrawej>
+                      <Warstwy doPrawej>
                         {(r) => (
 <a
                             href={`/${r.usluga}`}
-                            className="group inline-flex items-center gap-1.5 text-[16px] leading-6 font-semibold whitespace-nowrap text-zielony-na-czarnym xl:text-base"
+                            className="group inline-flex items-center gap-1.5 text-[16px] leading-6 font-semibold whitespace-nowrap text-tlo xl:text-base"
                           >
                             <span className="podkreslenie">
                               {nazwaUslugi(r.usluga)}
@@ -337,25 +240,20 @@ function Wybor() {
                   <div className="flex items-center justify-between gap-4 py-3 [@media(max-height:859px)]:py-2 [@media(max-height:719px)]:hidden">
                     <dt className="text-base text-na-czarnym">Zdjęcia</dt>
                     <dd>
-                      <Warstwy aktywna={aktywna} doPrawej>
+                      <Warstwy doPrawej>
                         {(r, i) => (
                           <div className="flex gap-2">
 {(["przed", "po"] as const).map((etap, e) => {
                             const k = i * 2 + e;
-                            const wl = k === kadr;
                             return (
                               <button
                                 key={etap}
                                 type="button"
-                                onClick={() => przewin(k)}
-                                aria-pressed={wl}
+                                data-przewin={k}
+                                {...scena.opcja(`kadr:${k}`)}
                                 aria-label={`Pokaż zdjęcie ${etap === "przed" ? "przed" : "po"}: ${r.tytul}`}
-                                className={`relative h-16 w-14 [@media(max-height:859px)]:h-12 [@media(max-height:859px)]:w-11 overflow-hidden rounded-md ring-2 ring-offset-2 ring-offset-[#191c1a] transition-[box-shadow,opacity] duration-300 ${
-                                  wl
-                                    ? etap === "po"
-                                      ? "ring-zielony opacity-100"
-                                      : "ring-white opacity-100"
-                                    : "ring-transparent opacity-55 hover:opacity-90"
+                                className={`relative h-16 w-14 [@media(max-height:859px)]:h-12 [@media(max-height:859px)]:w-11 overflow-hidden rounded-md ring-2 ring-offset-2 ring-offset-[#191c1a] transition-[box-shadow,opacity] duration-300 opacity-55 ring-transparent hover:opacity-90 aria-pressed:opacity-100 ${
+                                  etap === "po" ? "aria-pressed:ring-zielony-ciemny" : "aria-pressed:ring-white"
                                 }`}
                               >
                                 <Image
@@ -363,6 +261,7 @@ function Wybor() {
                                   alt=""
                                   fill
                                   sizes={naKadr("56px", r[etap], 0.85)}
+                                  placeholder="blur"
                                   className="object-cover"
                                 />
                               </button>
@@ -392,9 +291,7 @@ function Wybor() {
               {kadry.map((k, i) => (
                 <div
                   key={`${k.nr}-${k.etykieta}`}
-                  ref={(el) => {
-                    zdjecia.current[i] = el;
-                  }}
+                  data-kadr={stan(i)}
                   className="absolute inset-0"
                   style={{
                     clipPath: i === 0 ? undefined : "inset(100% 0 0 0)",
@@ -404,14 +301,14 @@ function Wybor() {
                     src={k.zdjecie}
                     alt={k.alt}
                     fill
-                    sizes={naKadr("(min-width: 1280px) 720px, 58vw", k.zdjecie, 0.8)}
+                    sizes={rozmiaryKadru(k.zdjecie)}
                     placeholder="blur"
                     className="object-cover"
                   />
                   <span
                     className={`absolute bottom-0 left-0 rounded-tr-xl px-5 py-2.5 font-display text-xl font-extrabold tracking-tight ${
                       k.etykieta === "Po"
-                        ? "bg-zielony text-white"
+                        ? "bg-zielony-ciemny text-white"
                         : "bg-white text-czern"
                     }`}
                   >
@@ -422,7 +319,7 @@ function Wybor() {
             </div>
           </div>
         </div>
-      </div>
+      </ScenaRealizacji>
     </div>
   );
 }

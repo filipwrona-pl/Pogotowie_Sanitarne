@@ -1,3 +1,5 @@
+import { naStart } from "@/lib/wybor";
+
 // Miejsca na rysunku i sytuacje, w których się zapalają. x i y w jednostkach rysunku (720 × 392 na każdą połowę).
 
 export type Miejsce = {
@@ -161,3 +163,11 @@ export const sytuacje: Sytuacja[] = [
       "Ustalamy klatki i piętra, porę pracy i to, jak uprzedzić mieszkańców. Potem zajmujemy się miejscami, których dotyka każdy.",
   },
 ];
+
+export const start = `sytuacja:${sytuacje[0].id} miejsce:${sytuacje[0].miejsca[0]}`;
+export const wybor = naStart(start);
+export const wSytuacjach = (id: string) =>
+  sytuacje
+    .filter((x) => x.miejsca.includes(id))
+    .map((x) => `sytuacja:${x.id}`)
+    .join(" ");

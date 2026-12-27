@@ -1,7 +1,6 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
+import { Kopiowanie } from "@/components/klient/Kopiowanie";
+import { naStart } from "@/lib/wybor";
 
 // Kopiowanie numeru albo maila.
 // Z okrągłego przycisku wypływa dymek z podpowiedzią i odrywa się jak kropla, po zjechaniu
@@ -17,27 +16,7 @@ export function FiltrPlynu() {
   );
 }
 
-// Zapas, gdy przeglądarka odmówi dostępu do schowka.
-function kopiujStaro(tekst: string) {
-  const aktywny = document.activeElement as HTMLElement | null;
-  const pole = document.createElement("textarea");
-  pole.value = tekst;
-  pole.style.cssText = "position:fixed;top:0;opacity:0";
-  document.body.append(pole);
-  pole.select();
-  const ok = document.execCommand("copy");
-  pole.remove();
-  aktywny?.focus({ preventScroll: true });
-  return ok;
-}
-
-export const zapiszWSchowku = (tekst: string) =>
-  navigator.clipboard.writeText(tekst).then(
-    () => true,
-    () => kopiujStaro(tekst),
-  );
-
-type Stan = "gotowy" | "skopiowano" | "blad";
+const wybor = naStart("gotowy");
 
 export function Kopiuj({
   wartosc,
@@ -48,25 +27,14 @@ export function Kopiuj({
   podpowiedz: string;
   className?: string;
 }) {
-  const [stan, setStan] = useState<Stan>("gotowy");
-  const zegar = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(zegar.current), []);
-
-  async function kopiuj() {
-    const udaloSie = await zapiszWSchowku(wartosc);
-    setStan(udaloSie ? "skopiowano" : "blad");
-    window.clearTimeout(zegar.current);
-    zegar.current = window.setTimeout(() => setStan("gotowy"), 1800);
-  }
-
-  const napisy: [Stan, string][] = [
+  const napisy = [
     ["gotowy", podpowiedz],
     ["skopiowano", "Skopiowano"],
     ["blad", "Nie udało się"],
   ];
 
   return (
-    <span className={`plyn ${className}`} data-stan={stan}>
+    <Kopiowanie tekst={wartosc} className={`plyn ${className}`}>
       <span className="plyn-ksztalt" aria-hidden="true">
         <span className="plyn-kolo" />
         <span className="plyn-dymek">
@@ -77,18 +45,22 @@ export function Kopiuj({
       </span>
       <span className="plyn-napis" aria-hidden="true">
         {napisy.map(([s, n]) => (
-          <span key={s} data-widoczny={s === stan}>
+          <span key={s} {...wybor.dla(s)}>
             {n}
           </span>
         ))}
       </span>
-      <button type="button" onClick={kopiuj} aria-label={`${podpowiedz}: ${wartosc}`}>
-        <Copy aria-hidden="true" data-widoczny={stan !== "skopiowano"} />
-        <Check aria-hidden="true" data-widoczny={stan === "skopiowano"} strokeWidth={2.4} />
+      <button type="button" aria-label={`${podpowiedz}: ${wartosc}`}>
+        <Copy aria-hidden="true" {...wybor.dla("gotowy blad")} />
+        <Check aria-hidden="true" {...wybor.dla("skopiowano")} strokeWidth={2.4} />
       </button>
       <span role="status" className="sr-only">
-        {stan === "gotowy" ? "" : napisy.find(([s]) => s === stan)?.[1]}
+        {napisy.slice(1).map(([s, n]) => (
+          <span key={s} {...wybor.dla(s)} className="tylko-wybrane">
+            {n}
+          </span>
+        ))}
       </span>
-    </span>
+    </Kopiowanie>
   );
 }

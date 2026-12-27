@@ -9,3 +9,7 @@ export function naKadr(sizes: string, zdjecie: StaticImageData, proporcjeRamki: 
     .map((czesc) => czesc.replace(/([\d.]+)(px|vw)\s*$/, (_, ile, jedn) => `${Math.ceil(ile * razy)}${jedn}`))
     .join(",");
 }
+
+// Szerokość pliku, który w całości zakryje miejsce o podanych wymiarach w px.
+export const naMiejsce = (zdjecie: StaticImageData, szerokosc: number, wysokosc: number) =>
+  Math.ceil(Math.max(szerokosc, (wysokosc * zdjecie.width) / zdjecie.height));

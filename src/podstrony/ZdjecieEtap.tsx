@@ -1,9 +1,10 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "@/components/Zdjecie";
+import type { StaticImageData } from "next/image";
 import { naKadr } from "@/lib/naKadr";
 
 const WYGLAD = {
   przed: "bg-white text-czern",
-  po: "bg-zielony text-white",
+  po: "bg-zielony-ciemny text-white",
 };
 
 // Zdjęcie z etykietą etapu w dolnym lewym rogu, do par przed i po robionych z różnych miejsc.

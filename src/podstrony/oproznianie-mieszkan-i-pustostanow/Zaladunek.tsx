@@ -1,11 +1,12 @@
-"use client";
-
 import { Check } from "lucide-react";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
+import { Wejscie } from "@/components/klient/Wejscie";
 import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
 import { firma } from "@/lib/dane";
+import { Ladowanie } from "./Ladowanie";
 import { J, Rzecz, type Rysunek } from "./Rzeczy";
 import s from "./style.module.css";
+import { zdanie } from "./zdanie";
 
 // Rzeczy z jednego miejsca tworzą blok o pełnej wysokości skrzyni (10 jednostek), więc bloki
 // zawsze stoją obok siebie bez dziur. Pozycje liczone od lewej krawędzi bloku i od sufitu skrzyni.
@@ -70,47 +71,31 @@ const miejsca: Miejsce[] = [
   },
 ];
 
-const wyliczenie = (l: string[]) => (l.length < 2 ? l.join("") : `${l.slice(0, -1).join(", ")} i\u00a0${l.at(-1)}`);
+const START = miejsca[0];
 
-// Ładujemy od kabiny do tyłu. Blok, który nie mieści się w pierwszym aucie, trafia do drugiego.
-function uloz(wybrane: string[]) {
-  const wolne = [DLUGOSC, DLUGOSC];
-  const gdzie = new Map<string, { auto: number; x: number }>();
-  for (const id of wybrane) {
-    const m = miejsca.find((x) => x.id === id)!;
-    const auto = wolne[0] >= m.szer ? 0 : 1;
-    wolne[auto] -= m.szer;
-    gdzie.set(id, { auto, x: wolne[auto] });
-  }
-  return gdzie;
-}
-
-function Auto({ nr, gdzie }: { nr: number; gdzie: ReturnType<typeof uloz> }) {
+function Auto({ nr }: { nr: number }) {
   return (
     <svg viewBox="0 0 780 330" fill="none" className={s.auto}>
       {/* wnętrze skrzyni i stelaż plandeki */}
       <path className={s.wnetrze} d="M34 34h562v204H34z" />
       <path className={s.stelaz} d="M146 34v204M258 34v204M370 34v204M482 34v204" />
       <g transform="translate(34 36)">
-        {miejsca.flatMap((m) => {
-          const p = gdzie.get(m.id);
-          const jest = p?.auto === nr;
-          return m.blok.map(([co, x, y], i) => (
+        {miejsca.map((m) => {
+          const jest = m === START && nr === 0;
+          return (
             <g
-              key={`${m.id}-${i}`}
-              className={s.rzecz}
-              data-jest={jest}
-              style={
-                {
-                  "--x": `${((jest ? p.x : -8) + x) * J}px`,
-                  "--y": `${y * J}px`,
-                  "--i": i,
-                } as CSSProperties
-              }
+              key={m.id}
+              data-blok={`${m.id} ${nr}`}
+              data-jest={jest ? "" : undefined}
+              style={jest ? ({ "--od": DLUGOSC - m.szer } as CSSProperties) : undefined}
             >
-              <Rzecz co={co} />
+              {m.blok.map(([co, x, y], i) => (
+                <g key={i} className={s.rzecz} style={{ "--x": x, "--y": `${y * J}px`, "--i": i } as CSSProperties}>
+                  <Rzecz co={co} />
+                </g>
+              ))}
             </g>
-          ));
+          );
         })}
       </g>
       {/* dach, przednia ściana i podłoga skrzyni */}
@@ -145,45 +130,18 @@ function Auto({ nr, gdzie }: { nr: number; gdzie: ReturnType<typeof uloz> }) {
 }
 
 export function Zaladunek() {
-  const [wybrane, setWybrane] = useState<string[]>(["mieszkanie"]);
-  const ref = useRef<HTMLDivElement>(null);
-  const gdzie = uloz(wybrane);
-  const dwa = [...gdzie.values()].some((p) => p.auto === 1);
-  const lista = wybrane.map((id) => miejsca.find((m) => m.id === id)!);
-
-  // Pierwszy załadunek raz, gdy auto wchodzi na ekran. Bez skryptu skrzynia jest już załadowana.
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.8) return;
-    el.dataset.pusta = "";
-    const obserwator = new IntersectionObserver(
-      ([w]) => {
-        if (!w.isIntersecting && w.boundingClientRect.top > 0) return;
-        delete el.dataset.pusta;
-        obserwator.disconnect();
-      },
-      { rootMargin: "0px 0px -45% 0px" },
-    );
-    obserwator.observe(el);
-    return () => {
-      obserwator.disconnect();
-      delete el.dataset.pusta;
-    };
-  }, []);
-
-  const przelacz = (id: string) =>
-    setWybrane((w) => (w.includes(id) ? w.filter((x) => x !== id) : [...w, id]));
-
   return (
-    <div data-bez-pojaw className={s.uklad}>
+    <Ladowanie dlugosc={DLUGOSC} start={START.id} data-bez-pojaw className={s.uklad}>
       <div role="group" aria-label="Miejsca do opróżnienia" className={s.miejsca}>
         {miejsca.map((m) => (
           <button
             key={m.id}
             type="button"
-            aria-pressed={wybrane.includes(m.id)}
-            onClick={() => przelacz(m.id)}
+            id={m.id}
+            data-biernik={m.biernik}
+            data-rzeczy={m.rzeczy.join("|")}
+            data-szer={m.szer}
+            aria-pressed={m === START}
             className={s.miejsce}
           >
             <span className={s.kratka} aria-hidden="true">
@@ -194,29 +152,27 @@ export function Zaladunek() {
         ))}
       </div>
 
-      <div
-        ref={ref}
+      {/* Pierwszy załadunek raz, gdy auto wchodzi na ekran. Bez skryptu skrzynia jest już załadowana. */}
+      <Wejscie
+        start={0.8}
+        dol={45}
         role="img"
         aria-label="Rysunek auta z otwartą skrzynią, w której układają się rzeczy z zaznaczonych miejsc"
-        data-dwa={dwa}
+        data-dwa="false"
         className={s.scena}
       >
         <div className={s.pierwsze}>
-          <Auto nr={0} gdzie={gdzie} />
+          <Auto nr={0} />
         </div>
         <div className={s.drugie}>
-          <Auto nr={1} gdzie={gdzie} />
+          <Auto nr={1} />
         </div>
-      </div>
+      </Wejscie>
 
       <div className={s.opis}>
         <h3 className="text-[22px] leading-tight">Tak możesz zacząć rozmowę</h3>
         <p aria-live="polite" className={s.zdanie}>
-          {lista.length
-            ? `„Dzień dobry, mam do opróżnienia ${wyliczenie(lista.map((m) => m.biernik))}. Są tam między innymi ${wyliczenie(
-                lista.flatMap((m) => (lista.length > 3 ? m.rzeczy.slice(0, 1) : m.rzeczy)),
-              )}.”`
-            : "Zaznacz choć jedno miejsce, a tutaj pojawi się gotowe zdanie."}
+          {zdanie([START])}
         </p>
         <p className="mt-3 text-tekst-2 lg:mb-6">
           Dodaj jeszcze miejscowość, piętro i&nbsp;to, czy jest winda.
@@ -229,6 +185,6 @@ export function Zaladunek() {
       <p className={s.uwaga}>
         Rysunek jest umowny. Liczbę kursów i&nbsp;cenę ustalimy, gdy poznamy szczegóły.
       </p>
-    </div>
+    </Ladowanie>
   );
 }

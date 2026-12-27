@@ -1,5 +1,6 @@
 import { ArrowUpRight, Star } from "lucide-react";
 import { firma, opinie, pytaniaONas } from "@/lib/dane";
+import { FaktyOFirmie } from "./FaktyOFirmie";
 import { HistoriaFirmy } from "./HistoriaFirmy";
 import { Kontakt } from "./Kontakt";
 import { ListaPytan } from "./Pytania";
@@ -13,14 +14,14 @@ const opinia = opinie.find((o) => o.autor === "Alicja") ?? opinie[0];
 // Dwa publiczne rejestry obok karty z opiniami.
 const rejestry = [
   {
-    kolor: "bg-zielony text-white",
+    kolor: "bg-zielony-ciemny text-white",
     liczba: "19",
     nazwa: "Centralny Rejestr Umów",
     opis: "Tyle umów z\u00a0instytucjami podpisaliśmy w\u00a0drugiej połowie 2026 roku.",
     href: "https://rejestrumow.gov.pl",
   },
   {
-    kolor: "bg-mieta text-zielony-ciemny",
+    kolor: "border border-linia-2 bg-karta text-zielony-ciemny",
     liczba: String(firma.odRoku),
     nazwa: "Rejestr firm CEIDG",
     opis: `Od tego roku działa firma. Wpisz w\u00a0wyszukiwarkę NIP ${firma.nip.replaceAll(" ", "\u00a0")}.`,
@@ -53,7 +54,7 @@ export function ONas() {
               <h2 id="zlecenia-h2" className="naglowek-sekcji">
                 Pracujemy dla rodzin i&nbsp;dla instytucji
               </h2>
-              <p className="text-lg text-mieta-tekst lg:self-end">
+              <p className="text-lg text-na-zielonym lg:self-end">
                 Dzwonią do nas rodziny, właściciele mieszkań i&nbsp;wspólnoty. Instytucje zamawiają u&nbsp;nas
                 takie prace:
               </p>
@@ -63,7 +64,7 @@ export function ONas() {
         </div>
       </section>
 
-      <section aria-labelledby="sprawdz-h2" className="pt-12 sm:pt-20 lg:pt-28">
+      <section aria-labelledby="sprawdz-h2" className="jasna pt-12 sm:pt-20 lg:pt-28">
         <div className="wrap">
           <h2 id="sprawdz-h2" className="naglowek-sekcji">
             Sprawdź nas, zanim zadzwonisz
@@ -75,7 +76,7 @@ export function ONas() {
                   <span className="sprawdzenie-liczba liczby">{firma.fixlyOcena}</span>
                   <span className="flex gap-1 lg:pb-1" aria-hidden="true">
                     {[0, 1, 2, 3, 4].map((i) => (
-                      <Star key={i} className="size-6 fill-zielony-na-czarnym text-zielony-na-czarnym lg:size-7" />
+                      <Star key={i} className="size-6 fill-tlo text-tlo lg:size-7" />
                     ))}
                   </span>
                 </span>
@@ -105,7 +106,9 @@ export function ONas() {
         </div>
       </section>
 
-      <section aria-labelledby="pytania-h2" className="py-12 sm:py-20 lg:py-28">
+      <FaktyOFirmie />
+
+      <section aria-labelledby="pytania-h2" className="jasna py-12 sm:py-20 lg:py-28">
         <div className="wrap grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <h2 id="pytania-h2" className="naglowek-sekcji">
             Pytania o&nbsp;naszą firmę

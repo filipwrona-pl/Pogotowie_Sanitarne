@@ -1,23 +1,17 @@
-import { opinia, type TrescMiast, type TrescOpinii, type TrescUslugi } from "../CzesciGrup";
+import { opinia, type TrescMiast, type TrescUslugi } from "../CzesciGrup";
 
 export const opiniaNaStart = opinia("Agnieszka", "Katowice");
 
-export const opinie: TrescOpinii = {
-  naglowek: "Co klienci piszą o naszej pracy",
-  duza: opinia("Wojtek", "Katowice"),
-  male: [opinia("Alicja", "Piotrków Trybunalski"), opinia("Kasia", "Warszawa")],
-  tlo: "mieta",
-  uklad: "szeroki",
-};
+export const cytat = opinia("Alicja", "Piotrków Trybunalski");
 
 export const wiecej: TrescUslugi = {
   naglowek: "Jakie stare meble i gabaryty zabieramy",
-  tlo: "jasne",
+  tlo: "czern",
   uklad: "wiersze",
   czesci: [
     [
       "Meble z mieszkania",
-      "Szafy, meblościanki, kanapy, łóżka, stoły i krzesła. Opróżnij je, zanim przyjedziemy, a szyby i lustra odłóż osobno, żeby nikt się nie skaleczył przy wynoszeniu.",
+      "Szafy, meblościanki, kanapy, łóżka, stoły i krzesła, także [po zalaniu](/sprzatanie-po-zalaniu) i [po pożarze](/sprzatanie-po-pozarze). Opróżnij je, zanim przyjedziemy, a szyby i lustra odłóż osobno, żeby nikt się nie skaleczył przy wynoszeniu.",
     ],
     [
       "Materace i dywany",
@@ -36,9 +30,7 @@ export const wiecej: TrescUslugi = {
 
 export const miasta: TrescMiast = {
   naglowek: "Wywóz mebli w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
-  tlo: "jasne",
-  uklad: "kolumny",
-  bezGory: true,
+  tlo: "zielen",
   teksty: [
     "Gabaryty wywozimy tu także na podstawie umowy. Zadzwoń również z Knurowa, Zabrza i Bytomia.",
     "Na osiedlu sprawdź, jak blisko klatki może stanąć auto. O wywóz możesz pytać też w Chorzowie i Mysłowicach.",

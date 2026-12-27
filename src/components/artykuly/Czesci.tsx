@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/Zdjecie";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { artykuly, dataSlownie } from "@/artykuly";
@@ -6,7 +6,6 @@ import type { Artykul, Blok, Rozdzial } from "@/artykuly/typy";
 import { firma } from "@/lib/dane";
 import { bezSierot } from "@/lib/tekst";
 import { Kontakt } from "../Kontakt";
-import { OcenaFixly } from "../OcenaFixly";
 import { PrzyciskOdslon } from "../PrzyciskOdslon";
 import { ListaPytan } from "../Pytania";
 import { SpisTresci } from "../SpisTresci";
@@ -125,24 +124,6 @@ export function Okruszki({ a, ciemne = false }: { a: Artykul; ciemne?: boolean }
   );
 }
 
-// Drugi przycisk dopiero od 640 px, na telefonie wypchnąłby numer z pierwszego ekranu.
-export function Telefon({ a, ciemne = false, className = "" }: { a: Artykul; ciemne?: boolean; className?: string }) {
-  return (
-    <div className={className}>
-      <div data-hero-kontakt className="flex flex-wrap gap-3">
-        <PrzyciskOdslon href={firma.telefonHref} className="w-full sm:w-auto">
-          Zadzwoń: <span className="liczby">{firma.telefon}</span>
-        </PrzyciskOdslon>
-        <PrzyciskOdslon href="#kontakt" wariant={ciemne ? "jasny" : "obrys"} className="max-sm:hidden!">
-          Poproś o kontakt
-        </PrzyciskOdslon>
-      </div>
-      <p className="mt-3 text-base">{bezSierot(a.podTelefonem)} {firma.godziny}.</p>
-      <OcenaFixly className="text-base" />
-    </div>
-  );
-}
-
 export function Podpis({ a, className = "text-tekst-2" }: { a: Artykul; className?: string }) {
   return (
     <p className={`text-base ${className}`}>
@@ -188,7 +169,7 @@ export function Zakonczenie({ a }: { a: Artykul }) {
                   Poproś o kontakt
                 </PrzyciskOdslon>
               </div>
-              <p className="mt-6 text-base text-mieta-tekst sm:mt-8 [&_a]:font-semibold [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-4 [&_a:hover]:decoration-2">
+              <p className="mt-6 text-base text-na-zielonym sm:mt-8 [&_a]:font-semibold [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-4 [&_a:hover]:decoration-2">
                 {zeZnacznikami(a.usluga.lokalnie)}
               </p>
             </div>
@@ -215,7 +196,7 @@ export function Zakonczenie({ a }: { a: Artykul }) {
             <Image
               src={nastepny.zdjecie}
               alt=""
-              sizes="(min-width: 1024px) 480px, 100vw"
+              sizes="(min-width: 1280px) 463px, (min-width: 1024px) 38vw, 95vw"
               placeholder="blur"
               style={{ objectPosition: nastepny.kadr }}
             />

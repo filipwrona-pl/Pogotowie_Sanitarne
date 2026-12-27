@@ -1,6 +1,4 @@
-"use client";
-
-import { useEffect, useRef } from "react";
+import { Wejscie } from "@/components/klient/Wejscie";
 import { bezSierot } from "@/lib/tekst";
 import s from "./style.module.css";
 
@@ -15,32 +13,10 @@ const PRACE = [
   { nazwa: "Graffiti", opis: "Usuwamy napisy z elewacji.", href: "/usuwanie-graffiti" },
 ];
 
+// Kosz podjeżdża do okien raz, gdy sekcja wchodzi na ekran.
 export function Podnosnik() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  // Kosz podjeżdża do okien raz, gdy sekcja wchodzi na ekran.
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
-    el.dataset.czeka = "";
-    const obserwator = new IntersectionObserver(
-      ([w]) => {
-        if (!w.isIntersecting && w.boundingClientRect.top > 0) return;
-        delete el.dataset.czeka;
-        obserwator.disconnect();
-      },
-      { rootMargin: "0px 0px -40% 0px" },
-    );
-    obserwator.observe(el);
-    return () => {
-      obserwator.disconnect();
-      delete el.dataset.czeka;
-    };
-  }, []);
-
   return (
-    <div ref={ref} data-bez-pojaw className={s.prace}>
+    <Wejscie dol={40} data-bez-pojaw className={s.prace}>
       <svg viewBox="0 0 480 560" fill="none" aria-hidden="true" className={s.podnosnik}>
         {/* auto */}
         <g stroke="#fff" strokeWidth="2.5" strokeLinejoin="round">
@@ -71,7 +47,7 @@ export function Podnosnik() {
                       <circle cx="1" cy="-86" r="8" />
                       <path d="M-10-70Q0-77 10-70L36-86Q41-87 40-81L14-58L10-6H-10Z" />
                     </g>
-                    <path d="M12 0H112V-14H12ZM18-14V-48M106-14V-48M12-48H112M12-31H112" stroke="#3dcb6e" strokeWidth="4" />
+                    <path d="M12 0H112V-14H12ZM18-14V-48M106-14V-48M12-48H112M12-31H112" stroke="#fafaf7" strokeWidth="4" />
                   </g>
                 </g>
               </g>
@@ -97,6 +73,6 @@ export function Podnosnik() {
           </li>
         ))}
       </ul>
-    </div>
+    </Wejscie>
   );
 }

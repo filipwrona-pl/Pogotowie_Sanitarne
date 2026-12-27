@@ -1,18 +1,19 @@
-import Image from "next/image";
+import { PostepTasmy } from "@/components/klient/PostepTasmy";
+import { JednoOtwarte } from "@/components/klient/JednoOtwarte";
+import { Zwijany } from "@/components/Zwijane";
+import Image from "@/components/Zdjecie";
+import { KontaktHero } from "@/components/KontaktHero";
 import { Suwak } from "@/components/Suwak";
-import { ZdjecieNagle } from "@/components/ZdjecieNagle";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { realizacje } from "@/lib/dane";
 import { bezSierot } from "@/lib/tekst";
 import montaz from "@/zdjecia/montaz-siatki-na-balkonie.jpg";
-import { KontaktHero, Okruszki, PytaniaPodstrony } from "../Czesci";
+import { Okruszki, PytaniaPodstrony } from "../Czesci";
 import { MiastaGrupy, OpiniaHero, OpinieGrupy, WiecejOUsludze } from "../CzesciGrup";
 import balkonPo from "./balkon-po.jpg";
 import balkonPrzed from "./balkon-przed.jpg";
 import kolce from "./kolce-na-gzymsie.jpg";
 import kolceRynna from "./kolce-pod-rynna.jpg";
-import balkonDzien from "./siatka-balkon-dzien.jpg";
-import balkonWieczor from "./siatka-balkon-wieczor.jpg";
 import siatka from "./siatka-na-balkonie.jpg";
 import wneka from "./siatka-na-wnece-bloku.jpg";
 import strychPo from "./strych-po.jpg";
@@ -27,9 +28,10 @@ import s from "./style.module.css";
 const parapet = realizacje.find((r) => r.usluga === p.slug);
 
 const NASZE = [
+  { src: montaz, alt: "Pracownik w bluzie Pogotowia Sanitarnego mocuje siatkę do balustrady balkonu", podpis: "Montaż siatki na balkonie" },
+  { src: siatka, alt: "Balkon w bloku osłonięty siatką przeciw gołębiom, za nią osiedle zimą", podpis: "Siatka od balustrady po zadaszenie" },
   { src: wneka, alt: "Siatka rozpięta na wnęce bloku z oknami, od góry do daszku", podpis: "Wnęka bloku z oknami" },
-  { src: balkonDzien, alt: "Balkon z grafitową balustradą osłonięty cienką siatką, za nim drzewa", podpis: "Balkon z cienką siatką" },
-  { src: balkonWieczor, alt: "Balkon osłonięty białą siatką od balustrady po sufit, wieczorem", podpis: "Siatka od balustrady po sufit" },
+  { src: kolce, alt: "Rząd kolców przeciw gołębiom na gzymsie ceglanej kamienicy", podpis: "Kolce na gzymsie kamienicy" },
   { src: kolceRynna, alt: "Dwa rzędy przezroczystych kolców pod rynną nad zadaszeniem", podpis: "Kolce pod rynną" },
 ];
 
@@ -56,13 +58,12 @@ export function ZabezpieczeniePrzedPtactwem() {
       <section aria-labelledby="h1" data-bez-pojaw className={s.hero}>
         <div className="wrap">
           <Okruszki slug="zabezpieczenie-przed-ptactwem" nazwa="Siatki i kolce na gołębie" className="text-tekst-2" />
-          <h1 id="h1" className={s.tytul}>
-            Zabezpieczenie <br />
-            przed gołębiami
+          <h1 id="h1" className="mt-1 text-[clamp(36px,10.3vw,46px)] leading-[1.06] sm:mt-3 sm:text-[52px] lg:text-[44px] xl:text-[64px] xl:leading-[1.03]">
+            Zabezpieczenie przed&nbsp;gołębiami
           </h1>
         </div>
-        <div className="wrap grid gap-6 pt-5 sm:pt-8 lg:pt-14 xl:grid-cols-[minmax(0,1fr)_540px] xl:gap-16">
-          <p className="max-w-[34em] text-lg leading-relaxed text-tekst-2 lg:text-[22px]">
+        <div className="wrap grid gap-6 pt-5 sm:pt-6 xl:grid-cols-[minmax(0,1fr)_540px] xl:gap-16">
+          <p className="max-w-[34em] sm:text-lg leading-relaxed text-tekst-2 lg:text-[22px]">
             {bezSierot(
               "Zabezpieczenie przed gołębiami zaczynamy od czyszczenia. Usuwamy odchody, dezynfekujemy, a potem zakładamy siatkę na balkon albo kolce na parapet i gzyms.",
             )}
@@ -75,20 +76,20 @@ export function ZabezpieczeniePrzedPtactwem() {
       </section>
 
       <section aria-labelledby="miejsca-h2" className="px-3 sm:px-4">
-        <div className="overflow-hidden rounded-2xl bg-zielony-ciemny [--obwodka:#fff]">
+        <div className="overflow-clip rounded-2xl bg-zielony-ciemny [--obwodka:#fff]">
           <div className={`wrap ${s.budynek}`}>
             <div className={s.budynekNaglowek}>
               <h2 id="miejsca-h2" className="naglowek-sekcji text-white">
                 Gdzie siadają u&nbsp;Ciebie gołębie?
               </h2>
-              <p className="mt-4 text-lg text-mieta-tekst">{bezSierot("Kliknij miejsce na budynku. Pokażemy, czym je zabezpieczyć.")}</p>
+              <p className="mt-4 text-lg text-na-zielonym">{bezSierot("Kliknij miejsce na budynku. Pokażemy, czym je zabezpieczyć.")}</p>
             </div>
             <Elewacja />
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="balkon-h2" className="wrap py-16 sm:py-24 lg:py-28">
+      <section aria-labelledby="balkon-h2" className="jasna wrap py-11 sm:py-24 lg:py-28">
         <div className="grid grid-cols-[minmax(0,0.72fr)_minmax(0,1fr)] items-end gap-3 sm:gap-6 lg:grid-cols-12">
           <h2 id="balkon-h2" className="naglowek-sekcji col-span-2 mb-4 lg:col-span-12 lg:mb-8">
             {bezSierot("Siatkę zakładamy dopiero na czysty balkon")}
@@ -97,14 +98,14 @@ export function ZabezpieczeniePrzedPtactwem() {
             src={balkonPrzed}
             alt="Balkon z podłogą pokrytą odchodami gołębi, obok łopata i resztki śniegu"
             placeholder="blur"
-            sizes="(min-width: 1024px) 280px, 42vw"
+            sizes="(min-width: 1280px) 276px, (min-width: 1024px) 23vw, 54vw"
             className="rounded-xl lg:col-span-3"
           />
           <Image
             src={balkonPo}
             alt="Czysty balkon z jasnymi płytkami i metalową balustradą"
             placeholder="blur"
-            sizes="(min-width: 1024px) 480px, 58vw"
+            sizes="(min-width: 1280px) 476px, (min-width: 1024px) 39vw, 54vw"
             className="rounded-xl lg:col-span-5"
           />
           <div className="col-span-2 mt-4 lg:col-span-4 lg:mt-0 lg:pl-6">
@@ -118,19 +119,16 @@ export function ZabezpieczeniePrzedPtactwem() {
       </section>
 
       <section aria-labelledby="sucho-h2" className="px-3 sm:px-4">
-        <div className="overflow-hidden rounded-2xl bg-mieta-tlo py-14 sm:py-20 lg:py-24">
+        <div className="overflow-clip rounded-2xl wyspa-czern py-11 sm:py-20 lg:py-24">
           <div className="wrap">
-            <p className={s.wielki}>
-              Nie na <span className="whitespace-nowrap">sucho.</span>
-            </p>
-            <div className="mt-8 grid gap-8 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+            <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
               <div>
                 <h2 id="sucho-h2" className="naglowek-sekcji">
-                  {bezSierot("Zanim sięgniesz po miotłę")}
+                  {bezSierot("Jak posprzątać odchody gołębi")}
                 </h2>
                 <p className="mt-5 text-lg leading-relaxed text-tekst-2">
                   {bezSierot(
-                    "Wyschnięte odchody kruszą się pod miotłą i pylą. Z pyłem wdychasz bakterie i grzyby, które w nich są. Domowy odkurzacz rozdmucha go po mieszkaniu.",
+                    "Nie zamiataj ich na sucho. Wyschnięte odchody kruszą się pod miotłą i pylą. Z pyłem wdychasz bakterie i grzyby, które w nich są. Domowy odkurzacz rozdmucha go po mieszkaniu.",
                   )}
                 </p>
               </div>
@@ -150,7 +148,7 @@ export function ZabezpieczeniePrzedPtactwem() {
         </div>
       </section>
 
-      <section aria-labelledby="kolce-h2" className="wrap py-16 sm:py-24 lg:py-28">
+      <section aria-labelledby="kolce-h2" className="jasna wrap py-11 sm:py-24 lg:py-28">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-10">
           {parapet && (
             <div className="lg:col-span-7">
@@ -161,7 +159,7 @@ export function ZabezpieczeniePrzedPtactwem() {
                 altPo={parapet.altPo}
                 tytul="parapet z odchodami i parapet z kolcami"
                 ramka="aspect-[4/3]"
-                rozmiary="(min-width: 1024px) 680px, 100vw"
+                rozmiary="(min-width: 1280px) 676px, (min-width: 1024px) 55vw, 95vw"
               />
             </div>
           )}
@@ -171,80 +169,38 @@ export function ZabezpieczeniePrzedPtactwem() {
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-tekst-2">
               {bezSierot(
-                "Na tym zdjęciu wystarczyło umyć parapet i założyć kolce. Wysokie okna, gzymsy i osiatkowanie budynku robimy z własnego podnośnika koszowego.",
+                "Na tym zdjęciu wystarczyło umyć parapet i założyć kolce. Wysokie okna, gzymsy i osiatkowanie budynku robimy z własnego podnośnika koszowego. Cena zależy od piętra, długości balkonu lub gzymsu i od tego, czy jest tam gniazdo.",
               )}
             </p>
-          </div>
-          <ZdjecieNagle kat={-2} className="max-lg:mx-auto max-lg:w-[72%] lg:col-span-4 lg:-mt-44">
-            <Image
-              src={montaz}
-              alt="Pracownik w bluzie Pogotowia Sanitarnego mocuje siatkę do balustrady balkonu"
-              placeholder="blur"
-              sizes="(min-width: 1024px) 380px, 72vw"
-              className="rounded-xl"
-            />
-          </ZdjecieNagle>
-          <div className={`self-center text-lg leading-relaxed lg:col-span-6 lg:col-start-7 ${s.tekstLinki}`}>
-            <p className="text-[22px] leading-snug font-bold lg:text-[28px]">
-              {bezSierot("Przez telefon powiedz, które to piętro, jak długi jest balkon lub gzyms i czy widać gniazdo.")}
-            </p>
-            <p className="mt-5 text-tekst-2">
-              {zeZnacznikami(
-                "Siatki i kolce zakładamy u właścicieli mieszkań, we wspólnotach i dla zarządców budynków.",
-              )}
-            </p>
-            <p className="mt-4 text-tekst-2">
+            <p className={`mt-4 text-lg leading-relaxed text-tekst-2 linki-tekst`}>
               {zeZnacznikami(
                 "W tym samym budynku pomożemy też [po zgonie lokatora](/sprzatanie-po-zgonie), [zalaniu piwnicy](/sprzatanie-po-zalaniu) czy [pożarze mieszkania](/sprzatanie-po-pozarze), także przy [szkodzie z polisy](/sprzatanie-z-ubezpieczenia).",
               )}
             </p>
           </div>
-          <div className="grid gap-6 sm:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:col-span-12 lg:mt-6">
-            <figure className="flex flex-col">
-              <Image
-                src={siatka}
-                alt="Balkon w bloku osłonięty siatką przeciw gołębiom, za nią osiedle zimą"
-                placeholder="blur"
-                sizes="(min-width: 1240px) 680px, (min-width: 640px) 58vw, 100vw"
-                className="aspect-[4/3] w-full rounded-xl object-cover object-[50%_55%] sm:aspect-auto sm:h-[420px] lg:h-[560px]"
-              />
-              <figcaption className="mt-3 text-tekst-2">{bezSierot("Siatka osłania balkon od balustrady po zadaszenie.")}</figcaption>
-            </figure>
-            <figure className="flex flex-col">
-              <Image
-                src={kolce}
-                alt="Rząd kolców przeciw gołębiom na gzymsie ceglanej kamienicy"
-                placeholder="blur"
-                sizes="(min-width: 1240px) 480px, (min-width: 640px) 42vw, 100vw"
-                className="aspect-[4/3] w-full rounded-xl object-cover object-[50%_70%] sm:aspect-auto sm:h-[420px] lg:h-[560px]"
-              />
-              <figcaption className="mt-3 text-tekst-2">{bezSierot("Kolce na gzymsie ceglanej kamienicy.")}</figcaption>
-            </figure>
-          </div>
         </div>
       </section>
 
-      <OpinieGrupy {...opinie} />
-
-      <section aria-labelledby="nasze-h2" className="wrap pt-16 sm:pt-24 lg:pt-28 pb-16 sm:pb-24 lg:pb-28">
+      <section aria-labelledby="nasze-h2" className="jasna wrap pb-11 sm:pb-24 lg:pb-28">
         <h2 id="nasze-h2" className="naglowek-sekcji">
           {bezSierot("Siatki i kolce z naszych zleceń")}
         </h2>
-        <ul className="mt-8 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 lg:mt-12 lg:grid-cols-4 lg:gap-x-6">
-          {NASZE.map((z) => (
-            <li key={z.podpis}>
+        <ul className="tasma tasma-zdjecia mt-8 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 lg:mt-12 lg:grid-cols-6 lg:gap-x-6 lg:gap-y-10">
+          {NASZE.map((z, i) => (
+            <li key={z.podpis} className={i < 2 ? "lg:col-span-3" : i === 4 ? "max-lg:col-span-2 lg:col-span-2" : "lg:col-span-2"}>
               <Image
                 src={z.src}
                 alt={z.alt}
                 placeholder="blur"
-                sizes="(min-width: 1240px) 340px, (min-width: 1024px) 28vw, 60vw"
-                className="aspect-[3/4] w-full rounded-xl object-cover"
+                sizes={`(min-width: 1240px) ${i < 2 ? "576px, (min-width: 1024px) 47vw" : "376px, (min-width: 1024px) 31vw"}, ${i === 4 ? "95vw" : "47vw"}`}
+                className={`w-full rounded-xl object-cover ${i === 4 ? "aspect-[3/2] lg:aspect-square" : i < 2 ? "aspect-square lg:aspect-[4/3]" : "aspect-square"}`}
               />
               <p className="mt-3 text-tekst-2">{bezSierot(z.podpis)}</p>
             </li>
           ))}
         </ul>
-        <div className="mt-14 grid gap-7 border-t border-linia-2 pt-10 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-center lg:gap-16 lg:pt-14">
+        <PostepTasmy ile={NASZE.length} />
+        <div className="mt-8 grid gap-6 sm:mt-14 sm:gap-7 border-t border-linia-2 pt-10 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-center lg:gap-16 lg:pt-14">
           <div>
             <h3 className="text-[28px] leading-tight lg:text-[36px]">{bezSierot("Sprzątamy też strychy po gołębiach")}</h3>
             <p className="mt-4 text-lg text-tekst-2">
@@ -271,7 +227,9 @@ export function ZabezpieczeniePrzedPtactwem() {
         </div>
       </section>
 
-      <section aria-labelledby="gniazdo-h2" className="wrap pb-16 sm:pb-24 lg:pb-28">
+      <WiecejOUsludze {...wiecej} />
+
+      <section aria-labelledby="gniazdo-h2" className="jasna wrap py-11 sm:py-20 lg:py-28">
         <div className={s.gniazdoGora}>
           <div>
             <h2 id="gniazdo-h2" className="naglowek-sekcji">
@@ -291,15 +249,16 @@ export function ZabezpieczeniePrzedPtactwem() {
             />
           </svg>
         </div>
-        <dl className="border-b border-linia-2">
-          {GNIAZDA.map(([co, tekst]) => (
+        <JednoOtwarte start="0" className="zwijane border-b border-linia-2">
+          {GNIAZDA.map(([co, tekst], i) => (
             <div key={co} className="grid gap-1.5 border-t border-linia-2 py-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16 lg:py-7">
-              <dt className="text-[22px] leading-tight font-bold lg:text-[28px]">{bezSierot(co)}</dt>
-              <dd className="text-lg text-tekst-2">{bezSierot(tekst)}</dd>
+              <Zwijany nr={i} tytul={bezSierot(co)} className="font-sans text-[22px] leading-tight font-bold tracking-normal lg:text-[28px]">
+                <p className="text-tekst-2 sm:text-lg">{bezSierot(tekst)}</p>
+              </Zwijany>
             </div>
           ))}
-        </dl>
-        <p className={`mt-4 text-tekst-2 ${s.tekstLinki}`}>
+        </JednoOtwarte>
+        <p className={`mt-4 text-tekst-2 linki-tekst`}>
           Podstawa:{" "}
           <a href="https://eli.gov.pl/eli/DU/2022/2380/ogl" target="_blank" rel="noopener">
             rozporządzenie w&nbsp;sprawie ochrony gatunkowej zwierząt
@@ -308,7 +267,7 @@ export function ZabezpieczeniePrzedPtactwem() {
         </p>
       </section>
 
-      <WiecejOUsludze {...wiecej} />
+      <OpinieGrupy {...opinie} />
 
       <MiastaGrupy {...miasta} />
 

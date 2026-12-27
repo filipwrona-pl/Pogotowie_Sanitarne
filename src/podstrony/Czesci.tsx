@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { OcenaFixly } from "@/components/OcenaFixly";
 import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
 import { ListaPytan } from "@/components/Pytania";
 import { firma, grupyUslug } from "@/lib/dane";
@@ -18,7 +17,7 @@ export function Okruszki({ nazwa, slug, className = "" }: { nazwa: string; slug?
     </span>
   );
   return (
-    <nav aria-label="Ścieżka" className={`flex items-center whitespace-nowrap ${className}`}>
+    <nav aria-label="Ścieżka" className={`flex items-center whitespace-nowrap max-[359px]:text-sm ${className}`}>
       <span className={grupa ? "contents max-sm:hidden" : "contents"}>
         <Link href="/" className="group inline-flex min-h-11 items-center font-semibold">
           <span className="podkreslenie">Strona główna</span>
@@ -43,31 +42,12 @@ export function Okruszki({ nazwa, slug, className = "" }: { nazwa: string; slug?
   );
 }
 
-// Telefon, formularz, godziny i ocena na pierwszym ekranie. Atrybut data-hero-kontakt steruje dolnym paskiem na telefonie.
-export function KontaktHero({ ciemne = false, className = "" }: { ciemne?: boolean; className?: string }) {
-  const drobne = ciemne ? "text-mieta-tekst" : "text-tekst-2";
+// Pytania na tle strony. Linia u góry oddziela je od poprzedniej jasnej sekcji, po ciemnej wyspie jest zbędna.
+export function PytaniaPodstrony({ p, linia = true }: { p: Podstrona; linia?: boolean }) {
   return (
-    <div className={className}>
-      <div data-hero-kontakt className="flex flex-wrap gap-3">
-        <PrzyciskOdslon href={firma.telefonHref} className="w-full sm:w-auto">
-          Zadzwoń: <span className="liczby">{firma.telefon}</span>
-        </PrzyciskOdslon>
-        <PrzyciskOdslon href="#kontakt" wariant={ciemne ? "jasny" : "obrys"} className="max-sm:hidden!">
-          Poproś o kontakt
-        </PrzyciskOdslon>
-      </div>
-      <p className={`mt-3 ${drobne}`}>{firma.godziny}</p>
-      <OcenaFixly className={`-mt-1 ${drobne}`} />
-    </div>
-  );
-}
-
-// Pytania na miętowej wyspie albo wprost na tle strony.
-export function PytaniaPodstrony({ p, wyspa = true }: { p: Podstrona; wyspa?: boolean }) {
-  return (
-    <section aria-labelledby="pytania-h2" className={wyspa ? "px-3 sm:px-4" : ""}>
-      <div className={wyspa ? "rounded-2xl bg-mieta-tlo py-14 sm:py-20" : "py-14 sm:py-20 lg:py-28"}>
-        <div className="wrap grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
+    <section aria-labelledby="pytania-h2" className="wrap">
+      <div className={`py-11 sm:py-20 lg:py-28 ${linia ? "border-t border-linia-2" : ""}`}>
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
           <div className="flex flex-col items-start gap-6 lg:gap-10">
             <div className="flex-1">
               <h2 id="pytania-h2" className="naglowek-sekcji lg:sticky lg:top-28">
@@ -78,13 +58,7 @@ export function PytaniaPodstrony({ p, wyspa = true }: { p: Podstrona; wyspa?: bo
               Zadzwoń: <span className="liczby">{firma.telefon}</span>
             </PrzyciskOdslon>
           </div>
-          <div
-            className={
-              wyspa
-                ? "lista-pelna rounded-xl bg-karta px-5 py-3 sm:px-8 sm:py-6 [&>ul]:border-b-0 [&>ul>li:first-child]:border-t-0"
-                : ""
-            }
-          >
+          <div>
             <ListaPytan lista={p.pytania.lista.filter((q) => !q.szkic)} />
           </div>
         </div>

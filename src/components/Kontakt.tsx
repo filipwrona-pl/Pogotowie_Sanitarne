@@ -9,7 +9,7 @@ export function Kontakt({ sytuacja }: { sytuacja?: string }) {
       aria-labelledby="kontakt-h2"
       className="px-3 pt-3 pb-10 sm:px-4 sm:pb-16 sm:pt-4 lg:pb-24"
     >
-      <div className="relative overflow-hidden rounded-2xl bg-czern pt-14 pb-10 sm:pt-20 sm:pb-16 text-tlo lg:pt-28 lg:pb-20">
+      <div className="relative overflow-clip rounded-2xl bg-czern pt-11 pb-8 sm:pt-20 sm:pb-16 text-tlo lg:pt-28 lg:pb-20">
         <FiltrPlynu />
         <div className="wrap relative grid grid-cols-[minmax(0,1fr)] gap-8 sm:gap-12 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-16">
           <div>
@@ -40,7 +40,7 @@ export function Kontakt({ sytuacja }: { sytuacja?: string }) {
           </div>
           <dl className="grid gap-x-10 gap-y-3 border-t border-linia-czarna pt-6 sm:gap-y-6 sm:pt-8 sm:grid-cols-[auto_1fr] lg:gap-x-6 lg:self-end xl:gap-x-10">
             <div>
-              <dt className="font-semibold text-zielony-na-czarnym">
+              <dt className="font-semibold text-tlo">
                 Biuro obsługi klienta
               </dt>
               <dd className="mt-1 max-sm:flex max-sm:flex-wrap max-sm:gap-x-4">
@@ -58,7 +58,7 @@ export function Kontakt({ sytuacja }: { sytuacja?: string }) {
               </dd>
             </div>
             <div>
-              <dt className="font-semibold text-zielony-na-czarnym">
+              <dt className="font-semibold text-tlo">
                 E-mail
               </dt>
               <dd className="mt-1">
@@ -84,7 +84,7 @@ export function Kontakt({ sytuacja }: { sytuacja?: string }) {
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-5 sm:mt-6 sm:grid-cols-3 sm:gap-6">
               {firma.biura.map((b) => (
                 <li key={b.nazwa} className="max-sm:last:col-span-2">
-                  <p className="font-semibold text-zielony-na-czarnym">{b.nazwa}</p>
+                  <p className="font-semibold text-tlo">{b.nazwa}</p>
                   <address className="mt-1 not-italic text-tlo">
                     {b.ulica}
                     <br />

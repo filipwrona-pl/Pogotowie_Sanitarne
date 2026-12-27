@@ -1,7 +1,7 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
+import { Wejscie } from "@/components/klient/Wejscie";
+import { Wybor } from "@/components/klient/Wybor";
 import { bezSierot } from "@/lib/tekst";
+import { naStart } from "@/lib/wybor";
 import s from "./style.module.css";
 
 const STANY = [
@@ -34,49 +34,24 @@ const POKOJE = [
   { nazwa: "Drugi pokój", x: 605, y: 408 },
 ];
 
+const START = 1;
+const wybor = naStart(`${START}`);
+const opis = (x: (typeof STANY)[number]) => `Plan mieszkania z góry. ${x.nazwa} od śmierci: ${x.zakres.toLowerCase()}.`;
+
+// Zaznaczenie raz rozchodzi się od łóżka, gdy plan wchodzi na ekran.
 export function PlanMieszkania() {
-  const [stan, setStan] = useState(1);
-  const plan = useRef<HTMLDivElement>(null);
-
-  // Zaznaczenie raz rozchodzi się od łóżka, gdy plan wchodzi na ekran.
-  useEffect(() => {
-    const el = plan.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
-    el.dataset.czeka = "";
-    const obserwator = new IntersectionObserver(
-      ([w]) => {
-        if (!w.isIntersecting && w.boundingClientRect.top > 0) return;
-        delete el.dataset.czeka;
-        obserwator.disconnect();
-      },
-      { rootMargin: "0px 0px -35% 0px" },
-    );
-    obserwator.observe(el);
-    return () => {
-      obserwator.disconnect();
-      delete el.dataset.czeka;
-    };
-  }, []);
-
   return (
-    <div data-bez-pojaw className={s.planUklad}>
+    <Wybor start={`${START}`} data-bez-pojaw className={s.planUklad}>
       <div role="group" aria-labelledby="plan-h2" className={s.stany}>
         {STANY.map((x, i) => (
-          <button key={x.nazwa} type="button" aria-pressed={i === stan} onClick={() => setStan(i)} className={s.stan}>
+          <button key={x.nazwa} type="button" {...wybor.opcja(`${i}`)} data-opis={opis(x)} className={s.stan}>
             {x.nazwa}
           </button>
         ))}
       </div>
 
       <div className={s.planKolumna}>
-        <div
-          ref={plan}
-          data-stan={stan}
-          role="img"
-          aria-label={`Plan mieszkania z góry. ${STANY[stan].nazwa} od śmierci: ${STANY[stan].zakres.toLowerCase()}.`}
-          className={s.plan}
-        >
+        <Wejscie dol={35} role="img" aria-label={opis(STANY[START])} data-opisany className={s.plan}>
           <div className={s.zapach} />
           <div className={s.dezynfekcja} />
           <svg viewBox="0 0 720 520" fill="none" aria-hidden="true">
@@ -135,7 +110,7 @@ export function PlanMieszkania() {
               {p.nazwa}
             </span>
           ))}
-        </div>
+        </Wejscie>
         <ul className={s.legenda}>
           <li>
             <span aria-hidden="true" className={s.probkaPelna} />
@@ -150,7 +125,7 @@ export function PlanMieszkania() {
 
       <div className={s.opisy} aria-live="polite">
         {STANY.map((x, i) => (
-          <div key={x.nazwa} data-widoczny={i === stan} className={s.opis}>
+          <div key={x.nazwa} {...wybor.dla(`${i}`)} className={s.opis}>
             <h3 className="text-[22px] leading-tight">{bezSierot(x.zakres)}</h3>
             <p className="mt-3 text-lg text-tekst-2">{bezSierot(x.opis)}</p>
             <p className="mt-4 text-lg">
@@ -159,6 +134,6 @@ export function PlanMieszkania() {
           </div>
         ))}
       </div>
-    </div>
+    </Wybor>
   );
 }
