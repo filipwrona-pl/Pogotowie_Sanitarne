@@ -1,6 +1,6 @@
 import { Oprawa } from "@/components/Oprawa";
 import { Polityka } from "@/components/Polityka";
-import { ADRES, okruszkiDane } from "@/lib/daneStrukturalne";
+import { ADRES, okruszkiDane, witryna } from "@/lib/daneStrukturalne";
 import { metadaneStrony } from "@/lib/metadane";
 import { statystyki } from "@/lib/pomiar";
 import { aktualizacja } from "@/lib/polityka";
@@ -24,7 +24,7 @@ const daneStrukturalne = {
       description: opis,
       inLanguage: "pl-PL",
       dateModified: aktualizacja.data,
-      isPartOf: { "@id": `${ADRES}/#strona` },
+      isPartOf: witryna,
       publisher: { "@id": `${ADRES}/#firma` },
       breadcrumb: { "@id": `${url}#okruszki` },
     },

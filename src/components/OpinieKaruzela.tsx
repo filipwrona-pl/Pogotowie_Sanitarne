@@ -1,4 +1,4 @@
-import { ArrowUpRight, Star } from "lucide-react";
+import { ArrowUpRight, Pause, Play, Star } from "lucide-react";
 import { firma, opinie } from "@/lib/dane";
 import { Karuzela } from "@/components/klient/Karuzela";
 import { NapisPrzesuwany } from "@/components/klient/NapisPrzesuwany";
@@ -9,10 +9,22 @@ import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
 export function OpinieKaruzela() {
   return (
     <div data-karuzela>
-      <h3 className="sr-only">Opinie klientów z Fixly</h3>
+      {/* Na telefonie zwykły nagłówek, na większych ekranach duży napis przesuwany przy przewijaniu. */}
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="text-[28px] leading-tight md:sr-only">Opinie klientów z Fixly</h3>
+        <button
+          type="button"
+          data-pauza
+          aria-label="Zatrzymaj opinie"
+          className="group grid size-11 shrink-0 place-items-center rounded-lg border border-ramka-pola md:hidden motion-reduce:hidden"
+        >
+          <Pause aria-hidden="true" className="size-5 fill-current group-data-stoi:hidden" />
+          <Play aria-hidden="true" className="hidden size-5 fill-current group-data-stoi:block" />
+        </button>
+      </div>
       <div
         aria-hidden="true"
-        className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden select-none"
+        className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden select-none max-md:hidden"
       >
         <NapisPrzesuwany className="napis-przesuw">
           {[0, 1].map((kopia) => (
@@ -21,9 +33,9 @@ export function OpinieKaruzela() {
                 <span key={i} className="flex items-center">
                   <span
                     data-napis="Opinie klientów z Fixly"
-                    className="font-display text-[40px] leading-[1.15] tracking-[-0.02em] whitespace-nowrap before:content-[attr(data-napis)] sm:text-[88px] lg:text-[120px]"
+                    className="font-display text-[88px] leading-[1.15] tracking-[-0.02em] whitespace-nowrap before:content-[attr(data-napis)] lg:text-[120px]"
                   />
-                  <Star className="mx-4 size-6 shrink-0 fill-zielony-ciemny text-zielony-ciemny sm:mx-10 sm:size-12" />
+                  <Star className="mx-10 size-12 shrink-0 fill-zielony-ciemny text-zielony-ciemny" />
                 </span>
               ))}
             </span>

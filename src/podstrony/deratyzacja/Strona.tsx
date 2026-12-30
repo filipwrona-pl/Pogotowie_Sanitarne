@@ -2,15 +2,13 @@ import Image from "@/components/Zdjecie";
 import { KontaktHero } from "@/components/KontaktHero";
 import { bezSierot } from "@/lib/tekst";
 import auto from "@/zdjecia/auto-dostawcze.jpg";
-import karmnik from "@/zdjecia/karmnik-deratyzacja.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
 import { MiastaGrupy, OpiniaHero, OpinieGrupy, WiecejOUsludze } from "../CzesciGrup";
 import { deratyzacja as p } from "./dane";
 import { miasta, opinie, opiniaNaStart, wiecej } from "./tresc";
 import { Dom } from "./Dom";
-import { Otwory } from "./Otwory";
+import karmnik from "./karmnik-przy-smietniku.jpg";
 import s from "./style.module.css";
-
 
 const SLADY = [
   {
@@ -66,29 +64,6 @@ export function Deratyzacja() {
         </div>
       </section>
 
-      <section aria-labelledby="otwory-h2" className="jasna py-11 sm:py-20 lg:py-28">
-        <div className="wrap mb-6 sm:mb-16 lg:mb-20">
-          <h2 id="otwory-h2" className="naglowek-sekcji">
-            Przez jaki otwór wejdzie mysz i&nbsp;szczur
-          </h2>
-          <p className="mt-4 max-w-[560px] text-lg text-tekst-2">
-            <span className="max-sm:hidden">{bezSierot("To fragment ściany przy podłodze w skali 1:1.")} </span>
-            {bezSierot("Wymiary są przybliżone, a gryzonie potrafią otwór powiększyć zębami.")}
-          </p>
-        </div>
-        <Otwory />
-      </section>
-
-      <section aria-labelledby="dom-h2" className="px-3 sm:px-4">
-        <div className="overflow-clip rounded-2xl bg-czern text-white">
-          <Dom className="wrap grid gap-x-14 pt-12 max-lg:pb-10 max-lg:[&>:nth-child(3)]:mt-8 sm:pt-16 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:pt-20 lg:[&>:nth-child(2)]:col-start-1 lg:[&>:nth-child(2)]:row-span-2 lg:[&>:nth-child(2)]:row-start-1 lg:[&>:nth-child(2)]:self-end lg:[&>:nth-child(3)]:col-start-2 lg:[&>:nth-child(3)]:pb-20">
-            <h2 id="dom-h2" className="naglowek-sekcji mb-6 lg:col-start-2 lg:mb-10">
-              {bezSierot("Którędy myszy i szczury wchodzą do domu")}
-            </h2>
-          </Dom>
-        </div>
-      </section>
-
       <section aria-labelledby="slady-h2" className="jasna py-11 sm:py-20 lg:py-28">
         <div className="wrap">
           <h2 id="slady-h2" className="naglowek-sekcji mb-8 max-w-[760px] lg:mb-14">
@@ -105,6 +80,21 @@ export function Deratyzacja() {
         </div>
       </section>
 
+      <section aria-labelledby="dom-h2" className="px-3 pb-3 sm:px-4 sm:pb-4">
+        <div className="overflow-clip rounded-2xl bg-czern text-white">
+          <Dom className="wrap grid gap-x-14 pt-12 max-lg:pb-10 max-lg:[&>:nth-child(3)]:mt-8 sm:pt-16 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:pt-20 lg:[&>:nth-child(2)]:col-start-1 lg:[&>:nth-child(2)]:row-span-2 lg:[&>:nth-child(2)]:row-start-1 lg:[&>:nth-child(2)]:self-end lg:[&>:nth-child(3)]:col-start-2 lg:[&>:nth-child(3)]:pb-20">
+            <div className="mb-6 lg:col-start-2 lg:mb-10">
+              <h2 id="dom-h2" className="naglowek-sekcji">
+                {bezSierot("Którędy myszy i szczury wchodzą do domu")}
+              </h2>
+              <p className="mt-4 text-na-czarnym sm:text-lg">
+                {bezSierot("Myszy wystarczy szpara ok. 6 mm, szczurowi otwór ok. 15 mm.")}
+              </p>
+            </div>
+          </Dom>
+        </div>
+      </section>
+
       <WiecejOUsludze {...wiecej} />
 
       <OpinieGrupy {...opinie} />
@@ -113,10 +103,10 @@ export function Deratyzacja() {
         <div className="overflow-clip rounded-2xl wyspa-zielen lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <Image
             src={karmnik}
-            alt="Czarny karmnik deratyzacyjny z napisem „Nie dotykać” przy ścianie w korytarzu piwnicy"
+            alt="Czarny karmnik deratyzacyjny przy ogrodzeniu, obok pojemnik na odpady"
             placeholder="blur"
             sizes="(min-width: 1024px) 50vw, 96vw"
-            className="aspect-[4/3] h-full w-full object-cover object-[50%_62%] lg:aspect-auto"
+            className="aspect-[4/3] h-full w-full object-cover object-[0%_50%] lg:aspect-auto"
           />
           <div className="px-5 py-10 sm:px-10 sm:py-14 lg:py-20 lg:pr-[max(32px,calc((100vw-1240px)/2+16px))] lg:pl-14">
             <h2 id="opieka-h2" className="naglowek-sekcji">

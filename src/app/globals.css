@@ -513,23 +513,135 @@
 /* Wjeżdżanie treści na ekran w czystym CSS. Postęp zależy od miejsca na ekranie, nie od czasu,
    więc przy szybkim przewijaniu treść jest od razu gotowa. Starsze przeglądarki pokazują ją bez ruchu.
    Element w pudełku z overflow: hidden się nie rusza, dlatego pudełka z treścią mają overflow: clip. */
+/* outline-offset niczego nie zmienia, ale trzyma ruch w głównym wątku. Prowadzony przez kartę graficzną
+   potrafił zatrzymać się w stanie początkowym: pomniejszona wyspa, niewidoczny tekst. */
 @keyframes wjazd {
   from {
+    outline-offset: 0.01px;
     opacity: 0;
     translate: 0 var(--wjazd-skok);
   }
 }
 @keyframes wjazd-zdjecia {
   from {
+    outline-offset: 0.01px;
     opacity: 0;
     translate: 0 var(--wjazd-skok);
     scale: 0.95;
   }
 }
+/* Granice odsłaniania wychodzą poza element, żeby nie ucinać ogonków liter ani obwódek. */
+@keyframes odslona-naglowka {
+  from {
+    animation-timing-function: ease-out;
+    outline-offset: 0.01px;
+    clip-path: inset(-10% -10% 100% -10%);
+    translate: 0 var(--wjazd-skok);
+  }
+  to {
+    clip-path: inset(-10% -10% -25% -10%);
+  }
+}
+@keyframes wjazd-z-boku {
+  from {
+    animation-timing-function: ease-out;
+    outline-offset: 0.01px;
+    opacity: 0;
+    translate: calc(var(--wjazd-skok) * -1.25) 0;
+  }
+}
+@keyframes wjazd-skali {
+  from {
+    outline-offset: 0.01px;
+    opacity: 0;
+    translate: 0 calc(var(--wjazd-skok) / 2);
+    scale: 0.95;
+  }
+}
+@keyframes odslona-boczna {
+  from {
+    animation-timing-function: ease-out;
+    outline-offset: 0.01px;
+    clip-path: inset(-8px 100% -8px -8px);
+  }
+  to {
+    clip-path: inset(-8px);
+  }
+}
+@keyframes odslona-z-dolu {
+  from {
+    animation-timing-function: ease-out;
+    outline-offset: 0.01px;
+    clip-path: inset(100% -8px -8px -8px);
+    translate: 0 calc(var(--wjazd-skok) * -1);
+  }
+  to {
+    clip-path: inset(-8px);
+  }
+}
 @keyframes wjazd-wyspy {
   from {
+    outline-offset: 0.01px;
     translate: 0 calc(var(--wjazd-skok) * 1.5);
     scale: 0.97;
+  }
+}
+/* Gdy przeglądarka umie uruchomić animację wejściem elementu na ekran, ruch odtwarza się raz, własnym tempem,
+   niezależnie od skoków kółka myszy. Pozostałe przeglądarki prowadzą go przewijaniem, klatkami powyżej. */
+@supports (animation-trigger: --wejscie play-once) {
+  @keyframes wjazd {
+    from {
+      opacity: 0;
+      translate: 0 var(--wjazd-skok);
+    }
+  }
+  @keyframes odslona-naglowka {
+    from {
+      opacity: 0;
+      translate: 0 calc(var(--wjazd-skok) * -0.75);
+    }
+  }
+  @keyframes wjazd-z-boku {
+    from {
+      opacity: 0;
+      translate: calc(var(--wjazd-skok) * -1) 0;
+    }
+  }
+  @keyframes wjazd-skali {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+  @keyframes wjazd-zdjecia {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+  @keyframes odslona-boczna {
+    from {
+      opacity: 0;
+      clip-path: inset(0 24% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes odslona-z-dolu {
+    from {
+      opacity: 0;
+      clip-path: inset(24% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes wjazd-wyspy {
+    from {
+      translate: 0 var(--wjazd-skok);
+      scale: 0.985;
+    }
   }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -537,31 +649,97 @@
     :root {
       --wjazd-skok: 32px;
       --wjazd-droga: 200px;
+      --wjazd-droga-zdjecia: 340px;
       --wjazd-przed: 0px;
+      --wjazd-prog: 40px;
     }
     /* Na telefonie przewija się szybciej, więc ruch zaczyna się już pod ekranem i kończy tuż nad dolną krawędzią. */
     @media (max-width: 1023px) {
       :root {
         --wjazd-skok: 16px;
         --wjazd-droga: 70px;
+        --wjazd-droga-zdjecia: 120px;
         --wjazd-przed: -10px;
+        --wjazd-prog: 0px;
       }
     }
-    :where(main :is(h2, h3, h4, p, li, blockquote, figcaption, dl > div, .przycisk, .tasma, [data-pojaw]), footer :is(nav, .wrap > div)):where(
-        :not([data-bez-pojaw], [data-bez-pojaw] *, li *, dl > div *, blockquote *, .tasma *, .przycisk *, [data-pojaw] *, footer nav *)
+    /* Trzy zestawy ruchu na zmianę, żeby sąsiednie sekcje nie wjeżdżały tak samo. */
+    main section {
+      --ruch-naglowka: wjazd;
+      --ruch-pozycji: wjazd-skali;
+      --ruch-zdjecia: odslona-boczna;
+    }
+    main section:nth-of-type(3n + 2) {
+      --ruch-naglowka: odslona-naglowka;
+      --ruch-pozycji: wjazd;
+      --ruch-zdjecia: wjazd-zdjecia;
+    }
+    main section:nth-of-type(3n) {
+      --ruch-naglowka: wjazd-z-boku;
+      --ruch-pozycji: wjazd-z-boku;
+      --ruch-zdjecia: odslona-z-dolu;
+    }
+    /* Elementy stojące obok siebie wjeżdżają jeden po drugim. */
+    @media (min-width: 640px) {
+      main :is(li, dl > div) {
+        --wjazd-po: 0px;
+      }
+      main :is(li, dl > div):nth-child(4n + 2) {
+        --wjazd-po: 40px;
+      }
+      main :is(li, dl > div):nth-child(4n + 3) {
+        --wjazd-po: 80px;
+      }
+      main :is(li, dl > div):nth-child(4n) {
+        --wjazd-po: 120px;
+      }
+    }
+    :where(main :is(h2, h3, h4, p, li, blockquote, figcaption, dl > div, tr, .odslon, .ocena-fixly, .art-nastepny, .tasma, [data-pojaw]), footer :is(nav, .wrap > div)):where(
+        :not([data-bez-pojaw], [data-bez-pojaw] *, li *, dl > div *, tr *, blockquote *, .tasma *, .odslon *, .art-nastepny *, [data-pojaw] *, footer nav *)
       ) {
       animation: wjazd linear backwards;
       animation-timing-function: var(--ease-miekki);
       animation-timeline: view(block 0px var(--wjazd-przed));
-      animation-range: entry 0% entry var(--wjazd-droga);
+      animation-range: entry var(--wjazd-po, 0px) entry calc(var(--wjazd-droga) + var(--wjazd-po, 0px));
+      @supports (animation-trigger: --wejscie play-once) {
+        animation-duration: 800ms;
+        animation-delay: calc(var(--wjazd-po, 0px) / 1px * 2ms);
+        animation-timeline: auto;
+        animation-range: normal;
+        animation-trigger: --wejscie play-once;
+        timeline-trigger-name: --wejscie;
+        timeline-trigger-source: view();
+        timeline-trigger-activation-range: entry var(--wjazd-prog) cover 100%;
+        trigger-scope: --wejscie;
+      }
     }
-    :where(main :is(img, .zdjecie-zoom, div:has(> :is(img, picture)))):where(
-        :not([data-bez-pojaw], [data-bez-pojaw] *, li *, .tasma *, .zdjecie-zoom *, [data-pojaw] *, div:has(> :is(img, picture)) *)
+    :where(main h2) {
+      animation-name: var(--ruch-naglowka, wjazd);
+    }
+    :where(main :is(li, dl > div, blockquote)) {
+      animation-name: var(--ruch-pozycji, wjazd);
+    }
+    :where(main .odslon) {
+      animation-name: wjazd-skali;
+    }
+    /* Rusza się ramka zdjęcia, a gdy obok zdjęcia jest tekst, samo zdjęcie. */
+    :where(main :is(img, .zdjecie-zoom, div:has(> :is(img, picture)):not(:has(h2, h3, p)))):where(
+        :not([data-bez-pojaw], [data-bez-pojaw] *, li *, .tasma *, .art-nastepny *, .zdjecie-zoom *, [data-pojaw] *, div:has(> :is(img, picture)):not(:has(h2, h3, p)) *)
       ) {
-      animation: wjazd-zdjecia linear backwards;
+      animation: var(--ruch-zdjecia, wjazd-zdjecia) linear backwards;
       animation-timing-function: var(--ease-miekki);
       animation-timeline: view(block 0px var(--wjazd-przed));
-      animation-range: entry 0% entry calc(var(--wjazd-droga) * 1.3);
+      animation-range: entry 0% entry var(--wjazd-droga-zdjecia);
+      @supports (animation-trigger: --wejscie play-once) {
+        animation-duration: 1100ms;
+        animation-timeline: auto;
+        animation-range: normal;
+        animation-trigger: --wejscie play-once;
+        timeline-trigger-name: --wejscie;
+        timeline-trigger-source: view();
+        timeline-trigger-activation-range: entry var(--wjazd-prog) cover 100%;
+        trigger-scope: --wejscie;
+      }
     }
     /* W przypiętych scenach treść stoi względem ekranu, więc ruch zatrzymałby się w połowie. */
     :where(main .sticky *, [data-nachodzenie] #opinie *) {
@@ -578,6 +756,16 @@
       animation-timing-function: var(--ease-miekki);
       animation-timeline: view(block 0px var(--wjazd-przed));
       animation-range: entry 0% entry calc(var(--wjazd-droga) * 1.3);
+      @supports (animation-trigger: --wejscie play-once) {
+        animation-duration: 1000ms;
+        animation-timeline: auto;
+        animation-range: normal;
+        animation-trigger: --wejscie play-once;
+        timeline-trigger-name: --wejscie;
+        timeline-trigger-source: view();
+        timeline-trigger-activation-range: entry var(--wjazd-prog) cover 100%;
+        trigger-scope: --wejscie;
+      }
     }
   }
 }

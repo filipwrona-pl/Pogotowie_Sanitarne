@@ -2,7 +2,7 @@ import { artykuly } from "@/artykuly";
 import { Blog } from "@/components/Blog";
 import { Oprawa } from "@/components/Oprawa";
 import { pytaniaBlog } from "@/lib/dane";
-import { ADRES, pytaniaDane } from "@/lib/daneStrukturalne";
+import { ADRES, okruszkiDane, pytaniaDane, witryna } from "@/lib/daneStrukturalne";
 import { metadaneStrony } from "@/lib/metadane";
 
 const tytul = "Blog: poradnik po zgonie, zalaniu i pożarze";
@@ -21,7 +21,7 @@ const daneStrukturalne = {
       name: tytul,
       description: opis,
       inLanguage: "pl-PL",
-      isPartOf: { "@id": `${ADRES}/#strona` },
+      isPartOf: witryna,
       publisher: { "@id": `${ADRES}/#firma` },
       blogPost: artykuly.map((a) => ({
         "@type": "BlogPosting",
@@ -31,6 +31,7 @@ const daneStrukturalne = {
         datePublished: a.data,
       })),
     },
+    okruszkiDane([{ name: "Blog", item: `${ADRES}/blog` }], `${ADRES}/blog#okruszki`),
     pytaniaDane(pytaniaBlog),
   ],
 };

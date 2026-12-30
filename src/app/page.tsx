@@ -8,15 +8,8 @@ import { Obszar } from "@/components/Obszar";
 import { Pytania } from "@/components/Pytania";
 import { Kontakt } from "@/components/Kontakt";
 import { Wstep } from "@/components/Wstep";
-import { firma, grupyUslug, miasta, pytania } from "@/lib/dane";
-import { ADRES, dostawca, pytaniaDane } from "@/lib/daneStrukturalne";
-
-const obszar = [
-  ...miasta
-    .filter((m) => m.slug !== "cala-polska")
-    .map((m) => ({ "@type": "City", name: m.nazwa })),
-  { "@type": "Country", name: "Polska" },
-];
+import { grupyUslug, pytania } from "@/lib/dane";
+import { ADRES, firmaPelna, obszarFirmy, pytaniaDane, witryna } from "@/lib/daneStrukturalne";
 
 // Cztery główne usługi jako osobne pozycje w danych strukturalnych.
 const glowneUslugi = grupyUslug
@@ -33,29 +26,32 @@ const glowneUslugi = grupyUslug
 const daneStrukturalne = {
   "@context": "https://schema.org",
   "@graph": [
+    firmaPelna,
     {
-      ...dostawca,
-      foundingDate: String(firma.odRoku),
-      logo: `${ADRES}/icon.png`,
-      areaServed: obszar,
+      "@type": "WebPage",
+      "@id": `${ADRES}/#glowna`,
+      url: `${ADRES}/`,
+      name: "Sprzątanie po zgonie, zalaniu i pożarze",
+      inLanguage: "pl-PL",
+      isPartOf: { "@id": witryna["@id"] },
+      about: { "@id": firmaPelna["@id"] },
+      mentions: glowneUslugi.map((u) => ({ "@id": `${ADRES}/${u.slug}#usluga` })),
     },
     ...glowneUslugi.map((u) => ({
       "@type": "Service",
-      "@id": `${ADRES}/#${u.slug}`,
+      "@id": `${ADRES}/${u.slug}#usluga`,
       name: u.nazwa,
       serviceType: u.nazwa,
       description: u.opis,
       url: `${ADRES}/${u.slug}`,
       provider: { "@id": `${ADRES}/#firma` },
-      areaServed: obszar,
+      areaServed: obszarFirmy,
     })),
     {
-      "@type": "WebSite",
-      "@id": `${ADRES}/#strona`,
-      url: `${ADRES}/`,
-      name: firma.nazwa,
+      ...witryna,
       alternateName: "pogotowiesanitarne.pl",
       inLanguage: "pl-PL",
+      publisher: { "@id": firmaPelna["@id"] },
     },
     pytaniaDane(pytania),
   ],

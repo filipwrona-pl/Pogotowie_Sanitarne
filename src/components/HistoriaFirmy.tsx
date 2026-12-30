@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Image from "@/components/Zdjecie";
 import type { StaticImageData } from "next/image";
 import { naMiejsce } from "@/lib/naKadr";
+import { Okruszki } from "@/podstrony/Czesci";
 import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
 import { ScenaPoczatku } from "@/components/klient/ScenaPoczatku";
 import { firma } from "@/lib/dane";
@@ -96,6 +97,7 @@ export function HistoriaFirmy() {
     <>
       <section aria-labelledby="h1" data-bez-pojaw className="poczatek">
         <div className="poczatek-tytul">
+          <Okruszki nazwa="O nas" className="mb-2 animate-opadanie text-na-czarnym sm:mb-4" />
           <h1 id="h1" className="animate-opadanie">
             O&nbsp;nas: Pogotowie <br className="max-sm:hidden" />
             Sanitarne z&nbsp;Gliwic

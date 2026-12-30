@@ -3,7 +3,6 @@ import { KontaktHero } from "@/components/KontaktHero";
 import { Suwak } from "@/components/Suwak";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
-import gabaryty from "@/zdjecia/wywoz-gabarytow.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
 import { Cytat, MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
 import { ZdjecieEtap } from "../ZdjecieEtap";
@@ -13,6 +12,7 @@ import czesciPo from "./czesci-aut-po.jpg";
 import czesciPrzed from "./czesci-aut-przed.jpg";
 import pojemnikiPo from "./pojemniki-po.jpg";
 import pojemnikiPrzed from "./pojemniki-przed.jpg";
+import kontener from "./kontener-z-oponami.jpg";
 import ogrodzeniePo from "./wiata-po.jpg";
 import ogrodzeniePrzed from "./wiata-przed.jpg";
 import { wywozOdpadow as p } from "./dane";
@@ -166,11 +166,11 @@ export function WywozOdpadow() {
 
       <section aria-labelledby="cale-h2" className="jasna wrap pb-11 sm:pb-20 lg:pb-28">
         <Image
-          src={gabaryty}
-          alt="Dwóch mężczyzn trzyma drewnianą skrzynię z napisem Meble przy otwartym białym busie"
-          sizes="(min-width: 1240px) 1176px, (min-width: 640px) 100vw, 135vw"
+          src={kontener}
+          alt="Otwarty kontener pełen zużytych opon"
+          sizes="(min-width: 1240px) 1176px, 100vw"
           placeholder="blur"
-          className="aspect-[4/3] w-full rounded-xl object-cover sm:aspect-[2/1]"
+          className="aspect-[4/3] w-full rounded-xl object-cover object-[50%_28%] sm:aspect-[2/1] sm:object-[50%_43%]"
         />
         <h2 id="cale-h2" className="naglowek-sekcji mt-8 max-w-[1000px] lg:mt-12">
           {bezSierot("Kilka mebli czy całe mieszkanie?")}

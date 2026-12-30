@@ -207,7 +207,7 @@ export function ZakopaneDom() {
               </li>
             ))}
           </ol>
-          <div className="mt-10 grid overflow-hidden rounded-xl bg-zielony-ciemny text-white md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:mt-16">
+          <div className="mt-10 grid overflow-clip rounded-xl bg-zielony-ciemny text-white md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:mt-16">
             <div className="relative max-md:aspect-[4/3] max-sm:aspect-[2/1] md:min-h-[380px]">
               <Image
                 src={ciagnik}

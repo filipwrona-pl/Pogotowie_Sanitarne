@@ -7,6 +7,9 @@ import zamglawiacz from "@/zdjecia/hero-szkolenie.jpg";
 import { BentoSytuacji } from "./BentoSytuacji";
 import { PasZdjec } from "./PasZdjec";
 
+const LICZBA = "liczby font-display text-[28px] leading-none font-extrabold tracking-tight min-[380px]:text-[36px] sm:text-[44px]";
+const PODPIS = "mt-2 text-sm leading-snug text-tekst-2 sm:text-base";
+
 const opoznienie = (ms: number) => ({ animationDelay: `${ms}ms` });
 
 const SZEROKOSC = "150vw";
@@ -14,8 +17,8 @@ const { props: zdjecieProps } = getImageProps({ src: zamglawiacz, alt: "", quali
 const pliki = zestawy(zdjecieProps.srcSet, zamglawiacz.width, SZEROKOSC);
 
 // Pierwszy ekran: jasne tło, czerń tylko jako wyspa
-// z wyborem sytuacji. Po lewej usługa, miasta, telefon i dowody (Fixly, od 2009, oddziały),
-// po prawej liczby i jedna opinia z Fixly; pod spodem pas zdjęć (PasZdjec.tsx).
+// z wyborem sytuacji. Po lewej usługa, miasta i telefon,
+// po prawej opinia z Fixly w dymku i trzy liczby; pod spodem pas zdjęć (PasZdjec.tsx).
 // Na telefonie zdjęcie wypełnia wyspę, a H1 i przyciski stoją na jego dolnej, przyciemnionej części.
 export function Hero() {
   return (
@@ -118,62 +121,60 @@ export function Hero() {
           className="max-w-[600px] animate-opadanie lg:justify-self-end lg:pb-1"
           style={opoznienie(460)}
         >
-          <dl className="grid grid-cols-[1fr_auto_1fr] divide-x sm:grid-cols-3 lg:grid-cols-[1fr_auto_1fr] xl:grid-cols-3 divide-linia-2 border-t border-linia-2 pt-6">
-            <div className="group relative flex flex-col-reverse justify-end pr-3 sm:pr-4">
-              <dt className="mt-1 text-sm leading-snug text-tekst-2">
-                {/* Cała kolumna (4,9, gwiazdki i podpis) prowadzi do Fixly. */}
+          <figure>
+            <blockquote className="relative rounded-2xl bg-zielony-ciemny p-6 text-white sm:p-8">
+              <span className="flex gap-1" aria-hidden="true">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <Star key={i} className="size-5 fill-current" />
+                ))}
+              </span>
+              <p className="mt-4 font-display text-[22px] leading-[1.25] font-semibold text-balance sm:text-[28px]">
+                „{opiniaGlowna.tresc}”
+              </p>
+              {/* Ogonek dymku */}
+              <svg
+                viewBox="0 0 28 22"
+                aria-hidden="true"
+                className="absolute top-[calc(100%-1px)] left-8 h-[22px] w-7 fill-zielony-ciemny"
+              >
+                <path d="M0 0H28C24 10 14 19 2 22 6 15 6 8 0 0Z" />
+              </svg>
+            </blockquote>
+            <figcaption className="mt-4 pl-[72px] text-tekst-2">
+              <b className="font-semibold text-czern">{opiniaGlowna.autor}</b>, {opiniaGlowna.miasto}, opinia z&nbsp;Fixly
+            </figcaption>
+          </figure>
+          <dl className="mt-7 grid grid-cols-[auto_auto_auto] justify-between gap-x-4 border-t border-linia-2 pt-6">
+            <div className="group relative flex flex-col-reverse justify-end">
+              <dt className={PODPIS}>
+                {/* Cała kolumna prowadzi do Fixly. */}
                 <a
                   href={firma.fixlyUrl}
                   target="_blank"
                   rel="noopener"
-                  className="podkreslenie after:absolute after:inset-0 after:content-['']"
+                  className="underline decoration-1 underline-offset-4 group-hover:decoration-2 after:absolute after:inset-0 after:content-['']"
                 >
                   {firma.fixlyOpinie} opinii na Fixly
                 </a>
               </dt>
-              <dd className="flex flex-wrap items-center gap-x-2 gap-y-1 transition-transform duration-300 ease-[var(--ease-miekki)] group-hover:-translate-y-0.5">
-                <span className="liczby font-display text-[28px] leading-none font-extrabold tracking-tight sm:text-[36px]">
-                  {firma.fixlyOcena}
-                </span>
-                <span className="sr-only">na 5</span>
-                <span className="flex gap-0.5" aria-hidden="true">
-                  {[0, 1, 2, 3, 4].map((i) => (
-                    <Star
-                      key={i}
-                      className="size-3.5 fill-zielony-ciemny text-zielony-ciemny sm:size-4"
-                    />
-                  ))}
-                </span>
+              <dd className={`flex items-center gap-1.5 sm:gap-2 ${LICZBA}`}>
+                {firma.fixlyOcena}
+                <span className="sr-only"> na 5</span>
+                <Star aria-hidden="true" className="size-[0.7em] fill-zielony-ciemny text-zielony-ciemny" />
               </dd>
             </div>
-            <div className="flex flex-col-reverse justify-end px-3 sm:px-4">
-              <dt className="mt-1 text-sm leading-snug text-tekst-2">
-                roku w branży
-              </dt>
-              <dd className="liczby font-display text-[28px] leading-none font-extrabold tracking-tight sm:text-[36px]">
-                <span className="mr-1.5 text-[0.5em] font-bold text-tekst-2">
-                  od
-                </span>
+            <div className="flex flex-col-reverse justify-end">
+              <dt className={PODPIS}>roku w&nbsp;branży</dt>
+              <dd className={LICZBA}>
+                <span className="mr-1.5 text-[0.5em]">od</span>
                 {firma.odRoku}
               </dd>
             </div>
-            <div className="flex flex-col-reverse justify-end pl-3 sm:pl-4">
-              <dt className="mt-1 text-sm leading-snug text-tekst-2">
-                oddziały firmy
-              </dt>
-              <dd className="liczby font-display text-[28px] leading-none font-extrabold tracking-tight sm:text-[36px]">
-                3
-              </dd>
+            <div className="flex flex-col-reverse justify-end">
+              <dt className={PODPIS}>oddziały firmy</dt>
+              <dd className={LICZBA}>3</dd>
             </div>
           </dl>
-          <figure className="mt-6">
-            <blockquote className="text-[16px] leading-snug text-pretty">
-              „{opiniaGlowna.tresc}”
-            </blockquote>
-            <figcaption className="mt-1.5 text-sm text-tekst-2">
-              {opiniaGlowna.autor}, {opiniaGlowna.miasto}, opinia z Fixly
-            </figcaption>
-          </figure>
         </div>
       </div>
 

@@ -18,7 +18,7 @@ import { rozmiarSerii, seria } from "@/lib/seria";
 // Zdjęcia są wczytywane leniwie, więc przeglądarka nie pobiera tych z ukrytego układu;
 // główne ma osobny preload od 768 px.
 
-type Zdjecie = { src: StaticImageData; alt: string };
+type Zdjecie = { src: StaticImageData; alt: string; kadr?: string };
 
 const boczne: { z: Zdjecie; slot: number }[] = [
   {
@@ -38,7 +38,8 @@ const boczne: { z: Zdjecie; slot: number }[] = [
   {
     z: {
       src: wiezowiec,
-      alt: "Wieżowiec w centrum miasta widziany z góry",
+      alt: "Dwóch pracowników montuje siatkę na wieżowcu",
+      kadr: "50% 76%",
     },
     slot: 3,
   },
@@ -144,9 +145,11 @@ export function PasZdjec() {
                     src={z.src}
                     alt={z.alt}
                     fill
+                    quality={85}
                     sizes="25vw"
                     placeholder="blur"
                     className="object-cover"
+                    style={{ objectPosition: z.kadr }}
                   />
                 </div>
               );

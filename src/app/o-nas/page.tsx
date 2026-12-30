@@ -1,7 +1,7 @@
 import { ONas } from "@/components/ONas";
 import { Oprawa } from "@/components/Oprawa";
-import { firma } from "@/lib/dane";
-import { ADRES } from "@/lib/daneStrukturalne";
+import { firma, pytaniaONas } from "@/lib/dane";
+import { ADRES, firmaPelna, okruszkiDane, pytaniaDane, witryna } from "@/lib/daneStrukturalne";
 import { metadaneStrony } from "@/lib/metadane";
 
 const tytul = "O nas: firma od 2009 roku | Pogotowie Sanitarne Gliwice";
@@ -12,15 +12,23 @@ export const metadata = metadaneStrony("/o-nas", tytul, opis);
 
 const daneStrukturalne = {
   "@context": "https://schema.org",
-  "@type": "AboutPage",
-  "@id": `${ADRES}/o-nas#strona`,
-  url: `${ADRES}/o-nas`,
-  name: "O nas: Pogotowie Sanitarne z Gliwic",
-  description: opis,
-  inLanguage: "pl-PL",
-  dateModified: firma.faktyZDnia,
-  isPartOf: { "@id": `${ADRES}/#strona` },
-  about: { "@id": `${ADRES}/#firma` },
+  "@graph": [
+    {
+      "@type": "AboutPage",
+      "@id": `${ADRES}/o-nas#strona`,
+      url: `${ADRES}/o-nas`,
+      name: "O nas: Pogotowie Sanitarne z Gliwic",
+      description: opis,
+      inLanguage: "pl-PL",
+      dateModified: firma.faktyZDnia,
+      isPartOf: witryna,
+      about: { "@id": `${ADRES}/#firma` },
+      breadcrumb: { "@id": `${ADRES}/o-nas#okruszki` },
+    },
+    firmaPelna,
+    okruszkiDane([{ name: "O nas", item: `${ADRES}/o-nas` }], `${ADRES}/o-nas#okruszki`),
+    pytaniaDane(pytaniaONas, `${ADRES}/o-nas#pytania`),
+  ],
 };
 
 export default function StronaONas() {

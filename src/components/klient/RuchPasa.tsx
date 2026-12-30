@@ -18,16 +18,16 @@ export function RuchPasa({ szerokosc, className, children }: { szerokosc: number
 
     const licz = () => {
       klatka = 0;
-      if (!ruch.matches) {
-        teraz = -1;
-        s.style.setProperty("--p", "0");
-        return;
-      }
       // Skala, przy której całe zdjęcie mieści się w środkowej ramce na starcie.
       s.style.setProperty(
         "--s0",
         Math.max(szerokosc / 100, 300 / Math.max(300, b.offsetHeight)).toFixed(4),
       );
+      if (!ruch.matches) {
+        teraz = -1;
+        s.style.setProperty("--p", "0");
+        return;
+      }
       const gora = parseFloat(getComputedStyle(b).top) || 0;
       const r = s.getBoundingClientRect();
       const droga = r.height - b.offsetHeight;

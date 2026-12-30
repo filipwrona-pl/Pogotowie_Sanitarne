@@ -6,6 +6,7 @@ import { statystyki } from "@/lib/pomiar";
 import { LiteryLogo } from "./LiteryLogo";
 import { Logo } from "./Logo";
 import { UstawieniaStatystyk } from "./Zgoda";
+import { Rok } from "@/components/klient/Rok";
 
 // Stopka z dużą nazwą firmy na dole. Na komputerze dwa rzędy w jednej siatce: kontakt i opis firmy, usługi 2 × 2,
 // miasta i firma.
@@ -134,7 +135,7 @@ export function Stopka() {
         <div className="wrap mt-auto pt-12 niski:pt-7">
           <div className="flex flex-col gap-2 border-t border-linia-czarna pt-5 text-sm text-na-czarnym md:flex-row md:items-center md:justify-between">
             <p className="flex flex-wrap gap-x-6 gap-y-1">
-              <span>© 2027 {firma.nazwa}</span>
+              <span>© <Rok /> {firma.nazwa}</span>
               <span>
                 {firma.biura[0].ulica}, {firma.biura[0].miasto}
               </span>

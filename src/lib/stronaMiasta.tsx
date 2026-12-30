@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { MiastoStrona } from "@/components/MiastoStrona";
 import { Oprawa } from "@/components/Oprawa";
 import { grupyUslug } from "./dane";
-import { ADRES, dostawca, kanal, katalog, okruszkiDane, pytaniaDane } from "./daneStrukturalne";
+import { ADRES, dostawca, kanal, katalog, okruszkiDane, pytaniaDane, witryna } from "./daneStrukturalne";
 import { metadaneStrony } from "./metadane";
 import type { PodstronaMiasta } from "./podstronyMiast";
 
@@ -38,7 +38,7 @@ export function StronaMiasta({
         name: m.h1,
         description: m.opis,
         inLanguage: "pl-PL",
-        isPartOf: { "@id": `${ADRES}/#strona` },
+        isPartOf: witryna,
         about: { "@id": `${url}#usluga` },
         breadcrumb: { "@id": `${url}#okruszki` },
       },

@@ -364,7 +364,7 @@ export const pytaniaONas: Pytanie[] = [
   {
     pytanie: "Czy bierzecie udział w przetargach?",
     odpowiedz:
-      "Tak, startujemy w przetargach i odpowiadamy na zapytania ofertowe. Zapytanie wyślij na biuro@pogotowiesanitarne.pl.",
+      "Tak, startujemy w przetargach i odpowiadamy na zapytania ofertowe. Zapytanie wyślij na oferty@pogotowiesanitarne.pl.",
   },
   { pytanie: "Jakie macie szkolenia i uprawnienia?", odpowiedz: DO_POTWIERDZENIA, szkic: true },
   { pytanie: "Czy firma ma ubezpieczenie OC?", odpowiedz: DO_POTWIERDZENIA, szkic: true },

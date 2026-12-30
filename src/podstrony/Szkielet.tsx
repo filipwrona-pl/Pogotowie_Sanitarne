@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Kontakt } from "@/components/Kontakt";
 import { Oprawa } from "@/components/Oprawa";
 import { grupyUslug } from "@/lib/dane";
-import { ADRES, dostawca, kanal, katalog, okruszkiDane, pytaniaDane } from "@/lib/daneStrukturalne";
+import { ADRES, dostawca, kanal, katalog, okruszkiDane, pytaniaDane, witryna } from "@/lib/daneStrukturalne";
 import { metadaneStrony } from "@/lib/metadane";
 import { gliwice, katowice, wroclaw, zakopane } from "@/lib/podstronyMiast";
 import type { Podstrona } from "./typy";
@@ -32,7 +32,7 @@ export function Szkielet({ p, children }: { p: Podstrona; children: ReactNode })
         name: p.h1,
         description: p.opis,
         inLanguage: "pl-PL",
-        isPartOf: { "@id": `${ADRES}/#strona` },
+        isPartOf: witryna,
         about: { "@id": `${url}#usluga` },
         breadcrumb: { "@id": `${url}#okruszki` },
       },

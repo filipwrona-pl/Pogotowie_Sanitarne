@@ -7,7 +7,7 @@ const SZYBKOSC = 38; // px na sekundę
 // Karty jadą płynnie i bez końca: lista jest powtórzona trzy razy, a pasek stoi zawsze w środkowej kopii.
 // Kopie dochodzą dopiero w przeglądarce, w HTML każda karta jest raz.
 // Pasek staje, gdy kursor jest na kartach albo fokus w sekcji [data-karuzela], gdy jest poza ekranem i przy ograniczonym ruchu.
-// Myszką można go złapać i przesuwać. Po dotknięciu palcem sam już nie rusza.
+// Myszką można go złapać i przesuwać. Po przesunięciu palcem albo pauzie stoi, a przycisk [data-pauza] go wznawia.
 export function Karuzela({ className, ...reszta }: HTMLAttributes<HTMLUListElement>) {
   const pasek = useRef<HTMLUListElement>(null);
 
@@ -29,6 +29,8 @@ export function Karuzela({ className, ...reszta }: HTMLAttributes<HTMLUListEleme
     let widoczny = false;
     let wstrzymany = false;
     let dotkniety = false;
+    let zatrzymany = false;
+    let odKiedy = 0;
     let chwyt: { x: number; od: number } | null = null;
     let poz = 0;
     let klatka = 0;
@@ -48,11 +50,27 @@ export function Karuzela({ className, ...reszta }: HTMLAttributes<HTMLUListEleme
     };
     const odswiez = () => {
       cancelAnimationFrame(klatka);
-      if (!widoczny || wstrzymany || dotkniety || !ruch.matches) return;
+      if (!widoczny || wstrzymany || dotkniety || zatrzymany || !ruch.matches) return;
       // Gdy ktoś przewinął pasek sam, jedzie dalej od tego miejsca.
       if (Math.abs(el.scrollLeft - poz) > 2) poz = el.scrollLeft;
       poprzednia = performance.now();
       klatka = requestAnimationFrame(krok);
+    };
+    const pauza = sekcja.querySelector<HTMLButtonElement>("[data-pauza]");
+    const zatrzymaj = (tak: boolean) => {
+      zatrzymany = tak;
+      pauza?.toggleAttribute("data-stoi", tak);
+      pauza?.setAttribute("aria-label", tak ? "Wznów opinie" : "Zatrzymaj opinie");
+      odswiez();
+    };
+    // Zwykłe przewijanie strony palcem po kartach tylko wstrzymuje pasek na chwilę.
+    const poDotyku = () => {
+      clearTimeout(odKiedy);
+      odKiedy = window.setTimeout(() => {
+        dotkniety = false;
+        if (Math.abs(el.scrollLeft - poz) > 10) zatrzymaj(true);
+        else odswiez();
+      }, 400);
     };
     const wstrzymaj = (tak: boolean) => {
       wstrzymany = tak;
@@ -77,12 +95,16 @@ export function Karuzela({ className, ...reszta }: HTMLAttributes<HTMLUListEleme
     const na = { signal: nasluch.signal };
     window.addEventListener("resize", () => ustaw(), na);
     ruch.addEventListener("change", odswiez, na);
-    sekcja.addEventListener("focusin", () => wstrzymaj(true), na);
+    sekcja.addEventListener("focusin", (e) => e.target !== pauza && wstrzymaj(true), na);
     sekcja.addEventListener("focusout", (e) => !sekcja.contains(e.relatedTarget as Node | null) && wstrzymaj(false), na);
     el.addEventListener("scrollend", () => Math.abs(zawin(el.scrollLeft) - el.scrollLeft) > 1 && ustaw(), na);
     el.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && wstrzymaj(true), na);
     el.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && !chwyt && wstrzymaj(false), na);
+    pauza?.addEventListener("click", () => zatrzymaj(!zatrzymany), na);
+    el.addEventListener("touchend", poDotyku, na);
+    el.addEventListener("touchcancel", poDotyku, na);
     el.addEventListener("touchstart", () => {
+      clearTimeout(odKiedy);
       dotkniety = true;
       odswiez();
     }, { ...na, passive: true });
@@ -103,6 +125,7 @@ export function Karuzela({ className, ...reszta }: HTMLAttributes<HTMLUListEleme
       nasluch.abort();
       obserwator.disconnect();
       cancelAnimationFrame(klatka);
+      clearTimeout(odKiedy);
       kopie.flat().forEach((k) => k.remove());
     };
   }, []);

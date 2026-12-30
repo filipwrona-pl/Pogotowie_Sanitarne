@@ -1,6 +1,7 @@
 import { KontaktStrona } from "@/components/KontaktStrona";
 import { Oprawa } from "@/components/Oprawa";
-import { ADRES } from "@/lib/daneStrukturalne";
+import { pytaniaKontakt } from "@/lib/dane";
+import { ADRES, firmaPelna, okruszkiDane, pytaniaDane, witryna } from "@/lib/daneStrukturalne";
 import { metadaneStrony } from "@/lib/metadane";
 
 const tytul = "Kontakt i telefon: Gliwice, Katowice | Pogotowie Sanitarne";
@@ -11,14 +12,22 @@ export const metadata = metadaneStrony("/kontakt", tytul, opis);
 
 const daneStrukturalne = {
   "@context": "https://schema.org",
-  "@type": "ContactPage",
-  "@id": `${ADRES}/kontakt#strona`,
-  url: `${ADRES}/kontakt`,
-  name: "Kontakt z Pogotowiem Sanitarnym",
-  description: opis,
-  inLanguage: "pl-PL",
-  isPartOf: { "@id": `${ADRES}/#strona` },
-  about: { "@id": `${ADRES}/#firma` },
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": `${ADRES}/kontakt#strona`,
+      url: `${ADRES}/kontakt`,
+      name: "Kontakt z Pogotowiem Sanitarnym",
+      description: opis,
+      inLanguage: "pl-PL",
+      isPartOf: witryna,
+      about: { "@id": `${ADRES}/#firma` },
+      breadcrumb: { "@id": `${ADRES}/kontakt#okruszki` },
+    },
+    firmaPelna,
+    okruszkiDane([{ name: "Kontakt", item: `${ADRES}/kontakt` }], `${ADRES}/kontakt#okruszki`),
+    pytaniaDane(pytaniaKontakt, `${ADRES}/kontakt#pytania`),
+  ],
 };
 
 export default function StronaKontaktu() {

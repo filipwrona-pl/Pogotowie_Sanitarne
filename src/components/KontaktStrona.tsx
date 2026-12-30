@@ -1,9 +1,10 @@
 import Image from "@/components/Zdjecie";
 import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
 import { naMiejsce } from "@/lib/naKadr";
+import { Okruszki } from "@/podstrony/Czesci";
 import { auta } from "@/lib/auta";
 import { firma, miasta, pytaniaKontakt } from "@/lib/dane";
-import ekipa from "@/zdjecia/ekipa-przy-aucie.jpg";
+import { Dzialy } from "./Dzialy";
 import { Formularz } from "./Formularz";
 import { FiltrPlynu, Kopiuj } from "./Kopiuj";
 import { OcenaFixly } from "./OcenaFixly";
@@ -26,6 +27,7 @@ export function KontaktStrona() {
         <div className="rounded-2xl bg-zielony-ciemny text-white">
           <div className="wrap grid gap-x-16 gap-y-8 pt-8 pb-10 sm:py-14 lg:min-h-[calc(100svh-132px)] lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:content-center lg:py-14">
             <div>
+              <Okruszki nazwa="Kontakt" className="mb-1 text-sm text-na-zielonym sm:mb-3 sm:text-base" />
               <h1 id="h1" className="mb-3 text-[min(18px,4.8vw)] leading-tight sm:mb-4 sm:text-[28px] lg:text-[22px] xl:text-[28px]">
                 Kontakt z&nbsp;Pogotowiem Sanitarnym
               </h1>
@@ -76,58 +78,7 @@ export function KontaktStrona() {
         </div>
       </section>
 
-      {/* Zdjęcie ekipy i numery biura, mniejsze od pilnego u góry */}
-      <section aria-labelledby="biuro-h2" className="overflow-x-clip py-16 sm:py-20 lg:py-28">
-        <div className="wrap grid gap-10 md:grid-cols-2 md:items-center md:gap-12 lg:gap-20">
-          <div className="zdjecie-zoom overflow-hidden rounded-xl max-md:order-last">
-            <Image
-              src={ekipa}
-              alt="Trzech pracowników Pogotowia Sanitarnego wyładowuje sprzęt z oklejonego auta firmy"
-              sizes="(min-width: 1280px) 550px, (min-width: 768px) 46vw, 100vw"
-              placeholder="blur"
-              className="aspect-[5/4] w-full object-cover"
-            />
-          </div>
-          <div>
-            <h2 id="biuro-h2" className="naglowek-sekcji">
-              Biuro obsługi klienta
-            </h2>
-            <p className="mt-5 max-w-[460px] text-lg text-tekst-2">
-              Pilne sprawy zgłaszaj pod numerem{" "}
-              <a href={firma.telefonHref} className="liczby py-[11px] font-semibold whitespace-nowrap text-czern underline underline-offset-4">
-                {firma.telefon}
-              </a>
-              . W&nbsp;innych sprawach dzwoń albo pisz do biura.
-            </p>
-            <ul className="mt-8 lg:mt-10">
-              {firma.biuro.map((n, i) => (
-                <li key={n} className="flex items-center gap-2">
-                  <a
-                    href={`tel:+48${n.replace(/\s/g, "")}`}
-                    className="liczby group inline-flex min-h-14 items-center font-display text-[28px] leading-tight font-extrabold tracking-tight whitespace-nowrap sm:text-[28px]"
-                  >
-                    <span className="podkreslenie">{n}</span>
-                  </a>
-                  <Kopiuj wartosc={n} podpowiedz="Kopiuj numer" className={`plyn-na-jasnym ${i ? "plyn-w-dol" : ""}`} />
-                </li>
-              ))}
-            </ul>
-            <ul className="mt-6 lg:mt-8">
-              {[firma.email, firma.emailOferty].map((e, i) => (
-                <li key={e} className="flex items-center gap-1.5">
-                  <a
-                    href={`mailto:${e}`}
-                    className="group inline-flex min-h-11 items-center text-lg font-semibold whitespace-nowrap text-zielony-ciemny sm:text-[22px]"
-                  >
-                    <span className="podkreslenie">{e}</span>
-                  </a>
-                  <Kopiuj wartosc={e} podpowiedz="Kopiuj e-mail" className={`plyn-na-jasnym ${i ? "plyn-w-dol" : ""}`} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
+      <Dzialy />
 
       {/* Miasta na całą szerokość, po prawej adresy (.miasta w globals.css) */}
       <section aria-labelledby="dojazd-h2" className="px-3 sm:px-4">

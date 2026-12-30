@@ -38,7 +38,7 @@ export default async function StronaArtykulu({ params }: Props) {
   if (!a) notFound();
 
   const url = `${ADRES}/blog/${a.slug}`;
-  const firmaRef = { "@type": "Organization", "@id": `${ADRES}/#firma`, name: firma.nazwa, url: `${ADRES}/` };
+  const firmaRef = { "@type": "Organization", "@id": `${ADRES}/#firma`, name: firma.nazwa, url: `${ADRES}/`, logo: `${ADRES}/icon.png` };
   const daneStrukturalne = {
     "@context": "https://schema.org",
     "@graph": [
@@ -55,7 +55,7 @@ export default async function StronaArtykulu({ params }: Props) {
         author: firmaRef,
         publisher: firmaRef,
         isPartOf: { "@id": `${ADRES}/blog#blog` },
-        about: { "@id": `${ADRES}/#${a.usluga.slug}` },
+        about: { "@id": `${ADRES}/${a.usluga.slug}#usluga` },
       },
       okruszkiDane([
         { name: "Blog", item: `${ADRES}/blog` },

@@ -128,7 +128,7 @@ function Ocena({ className = "" }: { className?: string }) {
       href={firma.fixlyUrl}
       target="_blank"
       rel="noopener"
-      className={`group inline-flex min-h-11 items-center gap-2 text-lg font-semibold ${className}`}
+      className={`ocena-fixly group inline-flex min-h-11 items-center gap-2 text-lg font-semibold ${className}`}
     >
       <Star aria-hidden="true" className="size-5 shrink-0 fill-current" />
       <span className="podkreslenie">

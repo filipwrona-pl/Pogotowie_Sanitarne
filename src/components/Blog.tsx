@@ -2,6 +2,7 @@ import Image from "@/components/Zdjecie";
 import { ArrowRight } from "lucide-react";
 import { artykuly, dataSlownie } from "@/artykuly";
 import { firma, pytaniaBlog } from "@/lib/dane";
+import { Okruszki } from "@/podstrony/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import pracownik from "@/zdjecia/pracownik-z-opryskiwaczem.jpg";
 import { Kontakt } from "./Kontakt";
@@ -20,6 +21,7 @@ export function Blog() {
         <div className="blog-gora">
           <div className="blog-gora-tekst">
             <div>
+              <Okruszki nazwa="Blog" className="mb-2 text-na-zielonym sm:mb-4" />
               <h1 id="h1" className="text-[40px] leading-[1.03] sm:text-[52px] xl:text-[64px]">
                 Poradnik: co&nbsp;robić po&nbsp;zgonie, zalaniu i&nbsp;pożarze
               </h1>

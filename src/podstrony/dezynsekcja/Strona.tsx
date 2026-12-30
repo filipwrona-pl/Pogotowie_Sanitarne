@@ -4,7 +4,6 @@ import Image from "@/components/Zdjecie";
 import { KontaktHero } from "@/components/KontaktHero";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
-import pickup from "@/zdjecia/auto-firmowe-pickup.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
 import { MiastaGrupy, OpiniaHero, OpinieGrupy, WiecejOUsludze } from "../CzesciGrup";
 import { Atlas } from "./Atlas";
@@ -13,6 +12,7 @@ import { dezynsekcja as p } from "./dane";
 import { miasta, opinie, opiniaNaStart, wiecej } from "./tresc";
 import { Pion } from "./Pion";
 import { Podzialka } from "./Podzialka";
+import opryskiwacz from "./opryskiwacz.jpg";
 import s from "./style.module.css";
 
 
@@ -121,11 +121,11 @@ export function Dezynsekcja() {
       <section aria-labelledby="monitoring-h2" className="jasna wrap py-20 lg:py-28">
         <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:gap-10 lg:gap-16">
           <Image
-            src={pickup}
-            alt="Oznakowany pickup Pogotowia Sanitarnego w jasnej hali"
+            src={opryskiwacz}
+            alt="Żółty opryskiwacz na kółkach z silnikiem i rzędem dysz"
             placeholder="blur"
             sizes="(min-width: 1280px) 595px, (min-width: 1024px) 48vw, (min-width: 768px) 49vw, 95vw"
-            className="aspect-[5/4] w-full rounded-xl object-cover object-[50%_72%] md:aspect-[4/5]"
+            className="aspect-[6/5] w-full rounded-xl object-cover"
           />
           <div>
             <h2 id="monitoring-h2" className="naglowek-sekcji">
