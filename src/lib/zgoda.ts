@@ -66,13 +66,17 @@ export function wlaczStatystyki() {
     dodajSkrypt(`https://www.googletagmanager.com/gtag/js?id=${pomiar.google}`);
   }
   if (pomiar.cloudflare) {
-    dodajSkrypt(`https://static.cloudflareinsights.com/beacon.min.js?token=${pomiar.cloudflare}`, true);
+    dodajSkrypt("https://static.cloudflareinsights.com/beacon.min.js", pomiar.cloudflare);
   }
 }
 
-function dodajSkrypt(src: string, modul = false) {
+// Skrypt Cloudflare jest modułem i token odczytuje tylko z atrybutu data-cf-beacon.
+function dodajSkrypt(src: string, tokenCloudflare = "") {
   const skrypt = document.createElement("script");
-  if (modul) skrypt.type = "module";
+  if (tokenCloudflare) {
+    skrypt.type = "module";
+    skrypt.dataset.cfBeacon = JSON.stringify({ token: tokenCloudflare });
+  }
   skrypt.async = true;
   skrypt.src = src;
   document.head.append(skrypt);

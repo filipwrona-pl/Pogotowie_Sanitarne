@@ -3108,7 +3108,11 @@ html[data-tlo-ciemne] .wyspa-szklo {
   border: 1px solid var(--color-linia-2);
   border-radius: 12px;
   box-shadow: 0 12px 40px rgb(13 16 14 / 0.14);
-  transition: bottom 300ms var(--ease-miekki);
+  transition:
+    bottom 300ms var(--ease-miekki),
+    opacity 300ms var(--ease-miekki),
+    transform 300ms var(--ease-miekki),
+    visibility 300ms;
   animation: zgoda-wejscie 400ms var(--ease-miekki);
 }
 .zgoda-przycisk {
@@ -3136,6 +3140,12 @@ html[data-tlo-ciemne] .wyspa-szklo {
 @media (max-width: 1023px) {
   html[data-pasek] .zgoda {
     bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+  /* Baner nie zasłania formularza (data-formularz ustawia PasekRuch.tsx). */
+  html:has(.pasek-mobilny[data-formularz]) .zgoda:not([data-reczna]) {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(16px);
   }
 }
 @media (max-width: 1023px) and (max-height: 500px) {

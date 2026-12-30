@@ -14,8 +14,10 @@ import {
 
 // Baner zgody na statystyki. Oba przyciski wyglądają tak samo, strona działa też bez wyboru.
 // Pokazuje się po wczytaniu, a z przycisku „Ustawienia statystyk” w każdej chwili.
+// Na telefonie i tablecie chowa się, gdy widać formularz, chyba że otworzył go przycisk (data-reczna).
 export function Zgoda() {
   const [otwarty, setOtwarty] = useState(false);
+  const [reczna, setReczna] = useState(false);
   const [obecny, setObecny] = useState<Wybor | null>(null);
   const baner = useRef<HTMLElement>(null);
   const powrot = useRef<HTMLElement | null>(null);
@@ -41,6 +43,7 @@ export function Zgoda() {
     const otworz = () => {
       powrot.current = document.activeElement as HTMLElement | null;
       setObecny(odczytajWybor());
+      setReczna(true);
       setOtwarty(true);
       requestAnimationFrame(() => baner.current?.focus());
     };
@@ -70,7 +73,7 @@ export function Zgoda() {
   if (!otwarty) return null;
 
   return (
-    <section ref={baner} tabIndex={-1} aria-labelledby="zgoda-tytul" className="zgoda" data-bez-pojaw>
+    <section ref={baner} tabIndex={-1} aria-labelledby="zgoda-tytul" className="zgoda" data-reczna={reczna || undefined} data-bez-pojaw>
       <h2 id="zgoda-tytul" className="text-lg leading-tight sm:text-[22px]">
         Zgoda na statystyki
       </h2>
