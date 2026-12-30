@@ -17,19 +17,6 @@ function Strona({ brzeg }: { brzeg: Brzeg }) {
           </li>
         ))}
       </JednoOtwarte>
-      <p className="border-t border-linia-czarna pt-5 lg:pt-6">
-        <span className="text-na-czarnym">Za miastem po tej stronie</span>
-        <span className="mt-1 block font-display text-[22px] leading-[1.25] font-extrabold tracking-tight text-balance text-tlo lg:text-[28px]">
-          {brzeg.dalej.map((m, i, a) => (
-            <span key={m}>
-              <span className="whitespace-nowrap">
-                {m}
-                {i < a.length - 1 ? "," : ""}
-              </span>{" "}
-            </span>
-          ))}
-        </span>
-      </p>
     </div>
   );
 }

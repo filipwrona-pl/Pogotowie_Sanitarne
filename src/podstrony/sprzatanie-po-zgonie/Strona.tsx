@@ -4,51 +4,13 @@ import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import korytarz from "@/zdjecia/pracownik-w-jasnym-korytarzu.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { MiastaGrupy, OpiniaHero, OpinieGrupy, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, OpinieGrupy } from "../CzesciGrup";
 import { sprzataniePoZgonie as p } from "./dane";
-import { miasta, opinie, opiniaNaStart, wiecej } from "./tresc";
+import { miasta, opinie, opiniaNaStart, zakres } from "./tresc";
 import { Drzwi } from "./Drzwi";
 import { PlanMieszkania } from "./PlanMieszkania";
 import { Polka } from "./Polka";
-import { Zdanie } from "./Zdanie";
 import s from "./style.module.css";
-
-// Zdanie z usługami: `fraza` to pozycja na liście szczegółów.
-const ZDANIE = [
-  { przed: "Po zgonie ", fraza: 0, po: "," },
-  { przed: "", fraza: 1, po: "" },
-  { przed: "i ", fraza: 2, po: "." },
-  { przed: "Na prośbę rodziny ", fraza: 3, po: "" },
-  { przed: "i ", fraza: 4, po: "." },
-  { przed: "Pomagamy też ", fraza: 5, po: "." },
-];
-
-const SZCZEGOLY = [
-  {
-    fraza: "sprzątamy",
-    tekst: "Myjemy podłogę, ściany i meble w miejscu, w którym leżał zmarły, i wokół niego. Czego nie da się doczyścić, pakujemy i wynosimy.",
-  },
-  {
-    fraza: "dezynfekujemy",
-    tekst: "Dopiero umytą powierzchnię można dobrze zdezynfekować, dlatego robimy to po sprzątaniu. Zobacz, jak wygląda [dezynfekcja mieszkania](/dezynfekcja).",
-  },
-  {
-    fraza: "usuwamy zapach",
-    tekst: "Najpierw znika to, co pachnie: materac, wykładzina, czasem część podłogi. Dopiero potem pomaga [ozonowanie](/ozonowanie-i-dezodoryzacja).",
-  },
-  {
-    fraza: "opróżniamy mieszkanie",
-    tekst: "Cały lokal albo tylko jeden pokój, razem z piwnicą i garażem. Więcej na stronie o [opróżnianiu mieszkań](/oproznianie-mieszkan-i-pustostanow).",
-  },
-  {
-    fraza: "wywozimy meble",
-    tekst: "Zabieramy łóżka, szafy, kanapy i inne duże rzeczy. Nie musisz ich znosić ani zamawiać kontenera. Tak działa [wywóz odpadów](/wywoz-odpadow).",
-  },
-  {
-    fraza: "po samobójstwie",
-    tekst: "Sprzątamy, gdy policja lub prokurator zwolni mieszkanie. Nie musisz niczego tłumaczyć. Jeśli potrzebujesz rozmowy, zadzwoń pod bezpłatny numer wsparcia [800 70 2222](tel:800702222).",
-  },
-];
 
 export function SprzataniePoZgonie() {
   return (
@@ -66,7 +28,7 @@ export function SprzataniePoZgonie() {
               </h1>
               <p className="mt-4 max-w-[520px] sm:text-lg text-na-zielonym sm:mt-6 xl:text-[22px] xl:leading-normal">
                 {bezSierot(
-                  "Sprzątanie po zgonie możesz zostawić nam. Usuniemy też zapach, a jeśli chcesz, opróżnimy mieszkanie. Powiedz tylko tyle, ile potrafisz.",
+                  "Sprzątamy i dezynfekujemy mieszkanie po zmarłym, usuwamy zapach. Jeśli chcesz, wyniesiemy też rzeczy. Powiedz tylko tyle, ile potrafisz.",
                 )}
               </p>
               <KontaktHero ciemne className="mt-5 sm:mt-8" />
@@ -77,34 +39,50 @@ export function SprzataniePoZgonie() {
         </div>
       </section>
 
+      <section aria-labelledby="zakres-h2" className="jasna wrap py-11 sm:py-20 lg:py-28">
+        <h2 id="zakres-h2" className="naglowek-sekcji">
+          Co robimy po&nbsp;zgonie
+        </h2>
+        <dl className="mt-6 border-b border-linia-2 lg:mt-12">
+          {zakres.map(([nazwa, tekst]) => (
+            <div key={nazwa} className="grid gap-2 border-t border-linia-2 py-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:py-8">
+              <dt>
+                <h3 className="text-[22px] leading-tight lg:text-[28px]">{bezSierot(nazwa)}</h3>
+              </dt>
+              <dd className={`linki-tekst ${s.linki} text-tekst-2 sm:text-lg`}>{zeZnacznikami(tekst)}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section aria-labelledby="rzeczy-h2" className="px-3 sm:px-4">
+        <div className="overflow-clip rounded-2xl bg-zielony-ciemny pt-14 pb-10 text-white sm:pt-20 lg:pt-24 lg:pb-14">
+          <div className="wrap text-center">
+            <h2 id="rzeczy-h2" className="naglowek-sekcji mx-auto max-w-[860px]">
+              {bezSierot("Powiedz, które rzeczy zmarłego mają zostać")}
+            </h2>
+            <p className="mx-auto mt-5 max-w-[600px] text-lg text-na-zielonym lg:mt-6">
+              {bezSierot(
+                "Zrób listę, zanim zaczniemy opróżniać mieszkanie. Możesz ją podać przez telefon, jeśli nie chcesz tam wchodzić. Pomyśl zwłaszcza o tych rzeczach:",
+              )}
+            </p>
+          </div>
+          <Polka />
+        </div>
+      </section>
+
       <section aria-labelledby="plan-h2" className="jasna wrap py-11 sm:py-20 lg:py-28">
         <h2 id="plan-h2" className="naglowek-sekcji">
-          {bezSierot("Od czego zależy zakres sprzątania po zgonie?")}
+          {bezSierot("Od czego zależy zakres i cena sprzątania po zgonie?")}
         </h2>
         <p className="mt-4 max-w-[640px] text-lg text-tekst-2 lg:mt-6">
           {bezSierot("Najbardziej od tego, ile czasu minęło od śmierci. Wybierz odpowiedź, a na planie zobaczysz, jakiej części mieszkania zwykle to dotyczy.")}
         </p>
         <PlanMieszkania />
         <p className="mt-8 max-w-[640px] text-tekst-2 lg:mt-10">
-          {bezSierot("Plan pokazuje typową sytuację. Ostateczny zakres prac ustalamy w rozmowie i na miejscu.")}
+          {bezSierot("Na cenę wpływa też liczba pomieszczeń, ilość rzeczy do wywiezienia i dojazd. Plan pokazuje typową sytuację, a wycenę podamy po krótkiej rozmowie.")}
         </p>
       </section>
-
-      <section aria-labelledby="zakres-h2" className="px-3 sm:px-4">
-        <div className="rounded-2xl wyspa-zielen py-11 sm:py-20 lg:py-28">
-          <div className="wrap">
-            <h2 id="zakres-h2" className="sr-only">
-              Co robimy po zgonie
-            </h2>
-            <Zdanie
-              czesci={ZDANIE}
-              szczegoly={SZCZEGOLY.map((x) => ({ fraza: x.fraza, tresc: <p className={`linki-tekst ${s.linki}`}>{zeZnacznikami(x.tekst)}</p> }))}
-            />
-          </div>
-        </div>
-      </section>
-
-      <WiecejOUsludze {...wiecej} />
 
       <OpinieGrupy {...opinie} />
 
@@ -147,22 +125,6 @@ export function SprzataniePoZgonie() {
               </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="rzeczy-h2" className="px-3 sm:px-4">
-        <div className="overflow-clip rounded-2xl bg-zielony-ciemny pt-14 pb-10 text-white sm:pt-20 lg:pt-24 lg:pb-14">
-          <div className="wrap text-center">
-            <h2 id="rzeczy-h2" className="naglowek-sekcji mx-auto max-w-[860px]">
-              {bezSierot("Powiedz, które rzeczy zmarłego mają zostać")}
-            </h2>
-            <p className="mx-auto mt-5 max-w-[600px] text-lg text-na-zielonym lg:mt-6">
-              {bezSierot(
-                "Zrób listę, zanim zaczniemy opróżniać mieszkanie. Możesz ją podać przez telefon, jeśli nie chcesz tam wchodzić. Pomyśl zwłaszcza o tych rzeczach:",
-              )}
-            </p>
-          </div>
-          <Polka />
         </div>
       </section>
 

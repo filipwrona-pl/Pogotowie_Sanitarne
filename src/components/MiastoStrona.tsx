@@ -6,14 +6,13 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { KontaktHero } from "@/components/KontaktHero";
 import { auta } from "@/lib/auta";
-import { firma, grupyUslug, miasta } from "@/lib/dane";
+import { grupyUslug, miasta } from "@/lib/dane";
 import { podstronyMiast, type PodstronaMiasta } from "@/lib/podstronyMiast";
 import { bezSierot } from "@/lib/tekst";
 import { LINKI_ZIELONE as LINKI, OkoliceMiasta, OpiniaHero, OpinieGrupy } from "@/podstrony/CzesciGrup";
 import { trescMiast, uslugiMiasta } from "@/podstrony/miasta";
 import { zeZnacznikami } from "./artykuly/Czesci";
 import { Kontakt } from "./Kontakt";
-import { PrzyciskOdslon } from "./PrzyciskOdslon";
 import { ListaPytan } from "./Pytania";
 
 const nazwyUslug = new Map(grupyUslug.flatMap((g) => g.uslugi.map((u) => [u.slug, u.nazwa] as const)));
@@ -203,16 +202,11 @@ export function MiastoStrona({
 
       <section aria-labelledby="pytania-h2" className="wrap">
         <div className="border-t border-linia-2 py-11 sm:py-20 lg:py-28">
-          <div className="grid gap-8 lg:min-h-[540px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
-            <div className="flex flex-col items-start gap-6 lg:gap-10">
-              <div className="flex-1">
-                <h2 id="pytania-h2" className="naglowek-sekcji lg:sticky lg:top-28">
-                  {bezSierot(m.pytania.naglowek)}
-                </h2>
-              </div>
-              <PrzyciskOdslon href={firma.telefonHref} className="max-md:hidden!">
-                Zadzwoń: <span className="liczby">{firma.telefon}</span>
-              </PrzyciskOdslon>
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
+            <div>
+              <h2 id="pytania-h2" className="naglowek-sekcji lg:sticky lg:top-28">
+                {bezSierot(m.pytania.naglowek)}
+              </h2>
             </div>
             <div>
               <ListaPytan lista={m.pytania.lista} />

@@ -8,11 +8,11 @@ import zalanie from "@/zdjecia/osuszacz-w-piwnicy.jpg";
 import pozar from "@/zdjecia/dezynfekcja-mieszkania.jpg";
 
 // Bento z czterema głównymi usługami (po zgonie, po zalaniu,
-// po pożarze, z ubezpieczenia). Pozostałe sytuacje są w pasku pod spodem.
+// po pożarze, z ubezpieczenia). Pozostałe usługi są tylko w sekcji Usługi.
 const glowne: Record<string, { usluga: string; opis: string; zdjecie: StaticImageData; kadr: string; sizes: string; miejsce: string }> = {
   zgon: {
     usluga: "Sprzątanie po\u00a0zgonie",
-    opis: "Sprzątamy i\u00a0dezynfekujemy pomieszczenie, a\u00a0potem usuwamy zapach.",
+    opis: "Zaczynamy od pokoju, w\u00a0którym leżała zmarła osoba.",
     zdjecie: zgon,
     kadr: "object-[50%_38%]",
     sizes: "(min-width: 1280px) 582px, (min-width: 1024px) 46vw, 91vw",
@@ -20,7 +20,7 @@ const glowne: Record<string, { usluga: string; opis: string; zdjecie: StaticImag
   },
   woda: {
     usluga: "Sprzątanie po\u00a0zalaniu",
-    opis: "Usuwamy wodę, sprzątamy i\u00a0dezynfekujemy.",
+    opis: "Zbieramy też szlam po\u00a0wybiciu kanalizacji.",
     zdjecie: zalanie,
     kadr: "object-center",
     sizes: "(min-width: 1280px) 285px, (min-width: 1024px) 23vw, 48vw",
@@ -28,18 +28,12 @@ const glowne: Record<string, { usluga: string; opis: string; zdjecie: StaticImag
   },
   ogien: {
     usluga: "Sprzątanie po\u00a0pożarze",
-    opis: "Sprzątamy sadzę i\u00a0usuwamy zapach spalenizny.",
+    opis: "Sprzątamy też pokoje, do\u00a0których doszedł tylko dym.",
     zdjecie: pozar,
     kadr: "object-[24%_50%]",
     sizes: "(min-width: 1024px) 406px, (min-width: 768px) 45vw, 346px",
     miejsce: "min-h-[230px] lg:min-h-[270px]",
   },
-};
-
-const pozostale: Record<string, string> = {
-  owad: "Dezynsekcja i deratyzacja",
-  ptak: "Siatki i kolce",
-  pudlo: "Opróżnianie mieszkań",
 };
 
 const opoznienie = (i: number) => ({ animationDelay: `${740 + i * 50}ms` });
@@ -112,7 +106,7 @@ export function BentoSytuacji() {
               <div>
                 <span className={`${TYTUL} text-[22px] lg:text-[28px]`}>Masz ubezpieczenie?</span>
                 <h3 className={`mt-2 ${USLUGA} text-base`}>
-                  Sprzątanie z&nbsp;ubezpieczenia po&nbsp;zgonie, zalaniu i&nbsp;pożarze
+                  Sprzątanie z&nbsp;ubezpieczenia
                 </h3>
                 <span className="mt-1 block text-base text-white/85">
                   Zadzwoń i&nbsp;powiedz, co się stało i&nbsp;gdzie masz polisę.
@@ -122,24 +116,6 @@ export function BentoSytuacji() {
             </div>
           </Link>
         </li>
-      </ul>
-
-      <ul className="mt-2 grid animate-opadanie lg:mt-4 lg:grid-cols-3 lg:gap-3" style={opoznienie(5)}>
-        {sytuacje
-          .filter((s) => !s.glowna)
-          .map((s) => (
-            <li key={s.slug} className="border-b border-linia-czarna last:border-b-0 lg:border-b-0">
-              <Link
-                href={`/${s.slug}`}
-                className="flex min-h-16 items-center rounded-lg px-1 py-2 lg:px-4 lg:transition-colors lg:duration-500 lg:hover:bg-white/[0.07]"
-              >
-                <span>
-                  <span className="block font-semibold text-white">{s.tytul}</span>
-                  <span className="block text-sm text-na-czarnym">{pozostale[s.ikona]}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
       </ul>
     </>
   );

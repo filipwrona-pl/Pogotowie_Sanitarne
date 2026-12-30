@@ -1,9 +1,8 @@
 import { naMiejsce } from "@/lib/naKadr";
-import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
 import Image from "@/components/Zdjecie";
 import { KartyMiast } from "@/components/klient/KartyMiast";
 import { auta } from "@/lib/auta";
-import { firma, miasta } from "@/lib/dane";
+import { miasta } from "@/lib/dane";
 import { naStart } from "@/lib/wybor";
 import { MapaRozciagnieta } from "./MapaRozciagnieta";
 
@@ -21,26 +20,16 @@ export function Obszar() {
     >
       <KartyMiast className="relative isolate overflow-clip rounded-2xl bg-zielony-ciemny text-white">
         {/* Od 1024 px tekst stoi w jednej linii z nazwami na kartach (33 px = odstęp + obwódka + wnętrze karty):
-            nagłówek, opis i przycisk to jeden blok tuż nad kartami. */}
+            nagłówek i opis to jeden blok tuż nad kartami. */}
         <div className="pointer-events-none relative z-10 px-5 pt-11 sm:px-8 sm:pt-16 lg:flex lg:h-[540px] lg:flex-col lg:justify-end lg:px-[33px] lg:pt-0 lg:pb-10">
           <div className="pointer-events-auto lg:max-w-[360px] xl:max-w-[430px]">
             <h2 id="obszar-h2" className="naglowek-sekcji">
               Gdzie działamy
             </h2>
             <p className="mt-5 max-w-[460px] text-lg text-na-zielonym">
-              W&nbsp;Gliwicach, Katowicach, Wrocławiu i&nbsp;Zakopanem
-              oraz w&nbsp;okolicach sprzątamy po zgonach, zalaniach i&nbsp;pożarach, także
-              z&nbsp;ubezpieczenia. Przyjeżdżamy też do innych miast
-              w&nbsp;Polsce.
+              Wybierz miasto i&nbsp;sprawdź, dokąd dojeżdżamy w&nbsp;okolicy.
+              Przyjmujemy też zlecenia z&nbsp;innych stron Polski.
             </p>
-            <PrzyciskOdslon
-              href={firma.telefonHref}
-              className="mt-8 w-full sm:w-auto"
-            >
-              <span className="hidden sm:inline">Zapytaj o dojazd: </span>
-              <span className="sm:hidden">Zadzwoń: </span>
-              <span className="liczby">{firma.telefon}</span>
-            </PrzyciskOdslon>
           </div>
         </div>
 

@@ -4,9 +4,9 @@ import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import wywrotka from "@/zdjecia/wywrotka-z-podniesiona-skrzynia.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { Cytat, MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
 import { sprzataniePoZbieraczach as p } from "./dane";
-import { cytat, miasta, opiniaNaStart, wiecej } from "./tresc";
+import { miasta, opiniaNaStart, wiecej } from "./tresc";
 import { Pokoj } from "./Pokoj";
 import pokoj from "./pokoj-z-meblosciana.jpg";
 import { StosyHero } from "./StosyHero";
@@ -44,7 +44,7 @@ export function SprzataniePoZbieraczach() {
               )}
             </p>
             <KontaktHero className="mt-6 lg:mt-8" />
-            <OpiniaHero o={opiniaNaStart} className="lg:max-w-[440px] mt-5 border-t border-linia-2 pt-5 sm:mt-6 sm:pt-6" />
+            <OpiniaHero o={opiniaNaStart} className="lg:max-w-[360px] xl:max-w-[440px] mt-5 border-t border-linia-2 pt-5 sm:mt-6 sm:pt-6" />
           </div>
         </div>
         <StosyHero className={`max-sm:hidden! ${s.stosy}`} />
@@ -78,7 +78,6 @@ export function SprzataniePoZbieraczach() {
           </div>
           <div>
             <Ustalenia />
-            <Cytat o={cytat} className="pt-6" />
           </div>
         </div>
       </section>

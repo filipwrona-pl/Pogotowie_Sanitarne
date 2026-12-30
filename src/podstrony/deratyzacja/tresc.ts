@@ -3,11 +3,11 @@ import { opinia, type TrescMiast, type TrescOpinii, type TrescUslugi } from "../
 export const opiniaNaStart = opinia("Aneta", "Katowice");
 
 export const opinie: TrescOpinii = {
-  naglowek: "Opinie po deratyzacji i dezynsekcji",
+  naglowek: "Opinia po deratyzacji",
   tlo: "jasne",
   uklad: "obok",
   duza: opinia("Alicja", "Piotrków Trybunalski"),
-  male: [opinia("Jola", "Bytom"), opinia("Agnieszka", "Jastrzębie-Zdrój")],
+  male: [],
 };
 
 export const wiecej: TrescUslugi = {

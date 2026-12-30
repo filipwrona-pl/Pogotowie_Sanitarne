@@ -79,7 +79,7 @@ export const sprawy: Sprawa[] = [
       { tor: 0, od: 2, tekst: "Pytasz ubezpieczyciela wprost o sprzątanie po zgonie." },
       { tor: 1, od: 3, tekst: "Sprawdza umowę i mówi, czy obejmuje sprzątanie.", czeka: "Ty i my czekamy na tę odpowiedź." },
       { tor: 2, od: 3, tekst: "Ustalamy z Tobą zakres przez telefon." },
-      { tor: 2, od: 4, ile: 2, tekst: "Sprzątamy, dezynfekujemy i usuwamy zapach. Nie musisz przy tym być w środku." },
+      { tor: 2, od: 4, ile: 2, tekst: "Sprzątamy, dezynfekujemy i usuwamy zapach. Nie musisz być wtedy w mieszkaniu." },
       { tor: 1, od: 4, ile: 2, tekst: "Jeśli umowa obejmuje sprzątanie, rozpatruje zgłoszenie i decyduje o wypłacie." },
       { tor: 0, od: 6, tekst: ODBIOR },
     ],

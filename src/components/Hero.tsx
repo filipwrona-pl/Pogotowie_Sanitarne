@@ -75,9 +75,8 @@ export function Hero() {
             className="mt-5 max-w-[560px] animate-opadanie text-lg text-tekst-2 max-sm:order-1 max-sm:text-base max-sm:text-na-czarnym"
             style={opoznienie(300)}
           >
-            Sprzątamy też szkody zgłoszone z&nbsp;ubezpieczenia. Przyjeżdżamy na
-            zlecenia w&nbsp;całej Polsce. Pogotowie Sanitarne prowadzi krajowy konsultant do spraw
-            dezynfekcji funeralnej.
+            Sprzątamy, dezynfekujemy i&nbsp;usuwamy zapach w&nbsp;mieszkaniach, domach i&nbsp;piwnicach. Zniszczone rzeczy
+            wywozimy. Termin ustalisz przez telefon.
           </p>
 
           <div
@@ -113,7 +112,7 @@ export function Hero() {
             </a>
           </div>
           <p className="mt-3 animate-opadanie text-tekst-2 max-sm:text-white sm:mt-4" style={opoznienie(420)}>
-            {firma.godziny}. Wieczorem zostaw numer, oddzwonimy rano.
+            {firma.godziny}
           </p>
         </div>
 
@@ -123,12 +122,7 @@ export function Hero() {
         >
           <figure>
             <blockquote className="relative rounded-2xl bg-zielony-ciemny p-6 text-white sm:p-8">
-              <span className="flex gap-1" aria-hidden="true">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <Star key={i} className="size-5 fill-current" />
-                ))}
-              </span>
-              <p className="mt-4 font-display text-[22px] leading-[1.25] font-semibold text-balance sm:text-[28px]">
+              <p className="font-display text-[22px] leading-[1.25] font-semibold text-balance sm:text-[28px]">
                 „{opiniaGlowna.tresc}”
               </p>
               {/* Ogonek dymku */}

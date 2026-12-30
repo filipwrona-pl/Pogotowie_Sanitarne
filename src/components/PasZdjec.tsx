@@ -6,13 +6,13 @@ import siatka from "@/zdjecia/montaz-siatki-na-balkonie.jpg";
 import wiezowiec from "@/zdjecia/wiezowiec-z-gory.jpg";
 import { RuchPasa } from "@/components/klient/RuchPasa";
 import { zestawy } from "@/lib/zestawy";
-import { rozmiarSerii, seria } from "@/lib/seria";
+import { seria } from "@/lib/seria";
 
 // Pas zdjęć pod hero.
-// 1) Na komputerze raz po wczytaniu w środkowej ramce szybko przeskakuje kilka zdjęć (każde wjeżdża
-//    od dolnego lewego rogu), kończąc na sprzęcie na zleceniu (zdjęcie 2048 px, ostre na całej szerokości). Reszta strony działa od początku.
-// 2) Na komputerze przy przewijaniu środkowe zdjęcie rozrasta się na całą szerokość, a boczne
-//    odjeżdżają na boki. Na telefonie, tablecie
+// Na środku stoi zdjęcie sprzętu na zleceniu (2048 px, ostre na całej szerokości). Seria zmieniających się
+// zdjęć jest tylko w preloaderze (Wstep.tsx) i kończy się tym samym zdjęciem.
+// Na komputerze przy przewijaniu środkowe zdjęcie rozrasta się na całą szerokość, a boczne
+// odjeżdżają na boki. Na telefonie, tablecie
 //    i przy ograniczonym ruchu zdjęcia stoją.
 // Tablet dostaje tylko jedno zdjęcie, telefon żadnego, żeby „Co się stało?” było wyżej.
 // Zdjęcia są wczytywane leniwie, więc przeglądarka nie pobiera tych z ukrytego układu;
@@ -62,30 +62,6 @@ const { props: sprzetPreload } = getImageProps({
   sizes: "100vw",
 });
 const sprzetZestawy = zestawy(sprzetPreload.srcSet, sprzet.src.width, "100vw");
-
-function Seria() {
-  return (
-    <>
-      {seria.map((z, i) => (
-        <div
-          key={z.alt}
-          className="absolute inset-0 animate-wjazd-rog"
-          style={{ animationDelay: `${300 + i * 240}ms`, zIndex: i }}
-          aria-hidden={i < seria.length - 1 ? true : undefined}
-        >
-          <Image
-            src={z.src}
-            alt={i === seria.length - 1 ? z.alt : ""}
-            fill
-            quality={85}
-            sizes={rozmiarSerii(i)}
-            className="object-cover"
-          />
-        </div>
-      ))}
-    </>
-  );
-}
 
 export function PasZdjec() {
   return (
@@ -180,7 +156,15 @@ export function PasZdjec() {
                       "calc(var(--s0, 0.375) + (1 - var(--s0, 0.375)) * var(--p))",
                   }}
                 >
-                  <Seria />
+                  <Image
+                    src={sprzet.src}
+                    alt={sprzet.alt}
+                    fill
+                    quality={85}
+                    sizes="100vw"
+                    placeholder="blur"
+                    className="object-cover"
+                  />
                 </div>
               </div>
             </div>

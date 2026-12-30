@@ -173,7 +173,7 @@ function Scena() {
   return (
     <div className="pb-16">
       <div className="wrap pb-4">
-        <Naglowek podpis="Zdjęcia z naszych zleceń. Przewiń, żeby zobaczyć każde miejsce przed i po naszej pracy." />
+        <Naglowek podpis="Zdjęcia z naszych zleceń. Przewiń, żeby zobaczyć kolejne miejsca." />
       </div>
 
       {/* Tor: przy 3 realizacjach razem ok. 1,8 ekranu przewijania. */}
@@ -206,10 +206,10 @@ function Scena() {
                 <Warstwy>
                   {(r) => (
                     <>
-                      <h3 className="text-[22px] leading-[1.08] whitespace-nowrap xl:text-[28px]">
+                      <h3 className="sr-only">
                         {r.tytul}
                       </h3>
-                      <p className="mt-3 text-lg text-pretty text-na-czarnym">
+                      <p className="text-[22px] leading-snug text-pretty">
                         {r.opis}
                       </p>
                     </>
@@ -233,41 +233,6 @@ function Scena() {
                               className="strzalka size-4"
                             />
                           </a>
-                        )}
-                      </Warstwy>
-                    </dd>
-                  </div>
-                  <div className="flex items-center justify-between gap-4 py-3 [@media(max-height:859px)]:py-2 [@media(max-height:719px)]:hidden">
-                    <dt className="text-base text-na-czarnym">Zdjęcia</dt>
-                    <dd>
-                      <Warstwy doPrawej>
-                        {(r, i) => (
-                          <div className="flex gap-2">
-{(["przed", "po"] as const).map((etap, e) => {
-                            const k = i * 2 + e;
-                            return (
-                              <button
-                                key={etap}
-                                type="button"
-                                data-przewin={k}
-                                {...scena.opcja(`kadr:${k}`)}
-                                aria-label={`Pokaż zdjęcie ${etap === "przed" ? "przed" : "po"}: ${r.tytul}`}
-                                className={`relative h-16 w-14 [@media(max-height:859px)]:h-12 [@media(max-height:859px)]:w-11 overflow-hidden rounded-md ring-2 ring-offset-2 ring-offset-[#191c1a] transition-[box-shadow,opacity] duration-300 opacity-55 ring-transparent hover:opacity-90 aria-pressed:opacity-100 ${
-                                  etap === "po" ? "aria-pressed:ring-zielony-ciemny" : "aria-pressed:ring-white"
-                                }`}
-                              >
-                                <Image
-                                  src={r[etap]}
-                                  alt=""
-                                  fill
-                                  sizes={naKadr("56px", r[etap], 0.85)}
-                                  placeholder="blur"
-                                  className="object-cover"
-                                />
-                              </button>
-                            );
-                          })}
-                          </div>
                         )}
                       </Warstwy>
                     </dd>

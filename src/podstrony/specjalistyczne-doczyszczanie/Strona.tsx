@@ -4,9 +4,9 @@ import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
 import { ZdjecieEtap } from "../ZdjecieEtap";
-import { Cytat, MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
 import { specjalistyczneDoczyszczanie as p } from "./dane";
-import { cytat, miasta, opiniaNaStart, wiecej } from "./tresc";
+import { miasta, opiniaNaStart, wiecej } from "./tresc";
 import lazienka from "./lazienka-po-doczyszczeniu.jpg";
 import { Kadry } from "./Kadry";
 import { Pasy, type Material } from "./Pasy";
@@ -21,7 +21,6 @@ const materialy: Material[] = [
     zbiera: "Fuga jest porowata. Wsiąkają w nią tłuszcz i brudna woda, dlatego ciemnieje szybciej niż płytka.",
     nieRob: "Nie lej octu ani odkamieniacza na fugę cementową. Kwas ją osłabia.",
     zapytamy: "Ile metrów ma podłoga albo ściana i czy fuga się kruszy.",
-    srodek: 44,
     gora: 0,
     rysunek: <Plytki />,
     brud: <PlytkiBrud />,
@@ -31,7 +30,6 @@ const materialy: Material[] = [
     zbiera: "Brud wchodzi w szczeliny między deskami i w miejsca, w których lakier albo farba już się starły.",
     nieRob: "Nie zalewaj desek wodą i nie kładź mokrych szmat. Drewno od wody pęcznieje.",
     zapytamy: "Czy deski są lakierowane, olejowane czy malowane i czy stoją na nich meble.",
-    srodek: 250,
     gora: 0,
     rysunek: <Deski />,
     brud: <DeskiBrud />,
@@ -41,7 +39,6 @@ const materialy: Material[] = [
     zbiera: "Na szkle i bateriach osadza się kamień z wody, a do niego przykleja się mydło.",
     nieRob: "Nie szoruj szkła i chromu proszkiem ani drucianą gąbką. Rysy już zostaną.",
     zapytamy: "Czy kabina jest szklana, czy z tworzywa i czy szkło jest już porysowane.",
-    srodek: 200,
     gora: 60,
     rysunek: <Kabina />,
     brud: <KabinaBrud />,
@@ -51,7 +48,6 @@ const materialy: Material[] = [
     zbiera: "Tłuszcz z gotowania siada na okapie, frontach i płytkach. Z czasem twardnieje i łapie kurz.",
     nieRob: "Nie mieszaj środków. Wybielacz z chlorem i kwaśny odkamieniacz wydzielają trujący gaz.",
     zapytamy: "Które miejsca są najbardziej zatłuszczone i czy meble zostają w kuchni.",
-    srodek: 210,
     gora: 90,
     rysunek: <Kuchnia />,
     brud: <KuchniaBrud />,
@@ -61,7 +57,6 @@ const materialy: Material[] = [
     zbiera: "Dym z papierosów, kurz i ślady rąk. Najwięcej jest ich przy klamkach i włącznikach.",
     nieRob: "Nie zamalowuj żółtych i tłustych plam zwykłą farbą. Często wychodzą spod nowej warstwy.",
     zapytamy: "Jaka farba jest na ścianie i czy w mieszkaniu ktoś palił.",
-    srodek: 180,
     gora: 215,
     rysunek: <Sciana />,
     brud: <ScianaBrud />,
@@ -103,7 +98,7 @@ export function SpecjalistyczneDoczyszczanie() {
             alt="Doczyszczona łazienka w starym mieszkaniu: kabina prysznicowa i lśniąca podłoga w kratę"
             placeholder="blur"
             preload
-            sizes="(min-width: 1024px) 58vw, 97vw"
+            sizes="(min-width: 1920px) 47vw, (min-width: 1280px) 905px, (min-width: 1024px) 89vw, 97vw"
             className={`hero-foto-obraz ${s.zdjecie}`}
           />
         </div>
@@ -162,7 +157,6 @@ export function SpecjalistyczneDoczyszczanie() {
                   "Doczyszczanie bywa częścią większej pracy, na przykład [sprzątania po zgonie](/sprzatanie-po-zgonie), [po zalaniu](/sprzatanie-po-zalaniu) albo [po pożarze](/sprzatanie-po-pozarze). Jeśli masz polisę, przed myciem przeczytaj o [sprzątaniu z ubezpieczenia](/sprzatanie-z-ubezpieczenia).",
                 )}
               </p>
-              <Cytat o={cytat} className="mt-8" />
             </div>
           </div>
         </div>

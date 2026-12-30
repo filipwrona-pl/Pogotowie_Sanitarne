@@ -2,11 +2,11 @@ import Image from "@/components/Zdjecie";
 import { KontaktHero } from "@/components/KontaktHero";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
-import aparat from "./aparat-na-stole.jpg";
+import dezynfekcja from "@/zdjecia/dezynfekcja-mieszkania.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { MiastaGrupy, OpiniaHero, OpinieGrupy, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
 import { sprzataniePoPozarze as p } from "./dane";
-import { miasta, opinie, opiniaNaStart, wiecej } from "./tresc";
+import { miasta, opiniaNaStart, wiecej } from "./tresc";
 import { Pokoj } from "./Pokoj";
 import { PokojWSadzy } from "./PokojWSadzy";
 import styl from "./style.module.css";
@@ -31,7 +31,7 @@ export function SprzataniePoPozarze() {
     <>
       <section aria-labelledby="h1" data-bez-pojaw className="px-3 pt-3 sm:px-4 sm:pt-4">
         <div className="hero-kolej overflow-clip rounded-2xl bg-czern text-white">
-          <div className="wrap hero-rozpusc grid gap-x-12 gap-y-5 pt-4 pb-8 sm:gap-y-7 sm:pt-10 sm:pb-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:pt-12">
+          <div className="wrap hero-rozpusc grid gap-x-12 gap-y-5 pt-4 pb-8 sm:gap-y-7 sm:pt-10 sm:pb-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:pt-12 xl:items-end xl:grid-cols-[minmax(0,1fr)_auto]">
             <div>
               <Okruszki slug="sprzatanie-po-pozarze" nazwa={p.nazwa} className="text-na-czarnym [&_a]:text-white" />
               <h1 id="h1" className="mt-1 text-[clamp(36px,10.3vw,46px)] leading-[1.06] sm:mt-3 sm:text-[52px] lg:text-[44px] xl:text-[64px] xl:leading-[1.03]">
@@ -43,7 +43,7 @@ export function SprzataniePoPozarze() {
             </div>
             <div className="hero-rozpusc">
               <KontaktHero ciemne className="max-sm:mt-5" />
-              <OpiniaHero o={opiniaNaStart} ciemne className="mt-5 border-t border-white/20 pt-5 sm:mt-6 sm:pt-6" />
+              <OpiniaHero o={opiniaNaStart} ciemne className="lg:max-w-[440px] mt-5 border-t border-white/20 pt-5 sm:mt-6 sm:pt-6" />
             </div>
           </div>
           <PokojWSadzy pokoj={<Pokoj />} />
@@ -114,37 +114,39 @@ export function SprzataniePoPozarze() {
         </div>
       </section>
 
-      <section aria-labelledby="rzeczy-h2" className="jasna pb-11 sm:pb-20 lg:pb-28">
-        <div className="wrap">
-          <h2 id="rzeczy-h2" className="naglowek-sekcji">
-            {bezSierot("Co zrobić z meblami i ubraniami po pożarze?")}
-          </h2>
-          <table className={`${styl.rzeczy} mt-6 text-lg md:mt-6`}>
-            <thead>
-              <tr>
-                <td />
-                <th scope="col" className="font-semibold">
-                  Zanim przyjedziemy
-                </th>
-                <th scope="col" className="font-semibold text-zielony-ciemny">
-                  Potem
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {rzeczy.map(([co, przed, potem]) => (
-                <tr key={co}>
-                  <th scope="row" className="font-display text-[22px] leading-tight font-extrabold tracking-tight md:w-[27%] lg:text-[28px]">
-                    {bezSierot(co)}
+      <section aria-labelledby="rzeczy-h2" className="px-3 sm:px-4">
+        <div className="rounded-2xl wyspa-czern py-11 sm:py-20 lg:py-24">
+          <div className="wrap">
+            <h2 id="rzeczy-h2" className="naglowek-sekcji">
+              {bezSierot("Co zrobić z meblami i ubraniami po pożarze?")}
+            </h2>
+            <table className={`${styl.rzeczy} mt-6 text-lg md:mt-6`}>
+              <thead>
+                <tr>
+                  <td />
+                  <th scope="col" className="font-semibold">
+                    Zanim przyjedziemy
                   </th>
-                  <td className="text-tekst-2">{bezSierot(przed)}</td>
-                  <td className="md:w-[35%]">
-                    <strong className="font-semibold md:hidden">Potem: </strong>
-                    {bezSierot(potem)}</td>
+                  <th scope="col" className="font-semibold text-zielony-ciemny">
+                    Potem
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {rzeczy.map(([co, przed, potem]) => (
+                  <tr key={co}>
+                    <th scope="row" className="font-display text-[22px] leading-tight font-extrabold tracking-tight md:w-[27%] lg:text-[28px]">
+                      {bezSierot(co)}
+                    </th>
+                    <td className="text-tekst-2">{bezSierot(przed)}</td>
+                    <td className="md:w-[35%]">
+                      <strong className="font-semibold md:hidden">Potem: </strong>
+                      {bezSierot(potem)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -153,8 +155,8 @@ export function SprzataniePoPozarze() {
       <section aria-labelledby="szkoda-h2" className="jasna pt-11 sm:pt-20 lg:pt-28 pb-16 sm:pb-24 lg:pb-32">
         <div className="wrap grid items-center gap-x-20 gap-y-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)]">
           <Image
-            src={aparat}
-            alt="Aparat fotograficzny na białym stole, obok ponumerowane paski do zdjęć"
+            src={dezynfekcja}
+            alt="Pracownik w kombinezonie ochronnym z zamgławiaczem w salonie"
             sizes="(min-width: 1280px) 549px, (min-width: 1024px) 45vw, 95vw"
             placeholder="blur"
             className="aspect-[3/2] w-full rounded-xl object-cover"
@@ -176,11 +178,9 @@ export function SprzataniePoPozarze() {
         </div>
       </section>
 
-      <OpinieGrupy {...opinie} />
-
       <MiastaGrupy {...miasta} />
 
-      <PytaniaPodstrony p={p} />
+      <PytaniaPodstrony p={p} linia={false} />
     </>
   );
 }

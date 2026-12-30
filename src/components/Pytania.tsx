@@ -1,14 +1,13 @@
 import { useId } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
-import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
 import { JednoOtwarte } from "@/components/klient/JednoOtwarte";
 import { Zwijany } from "@/components/Zwijane";
-import { firma, grupyPytan, grupyUslug, type Pytanie } from "@/lib/dane";
+import { grupyPytan, grupyUslug, type Pytanie } from "@/lib/dane";
 import { bezSierot } from "@/lib/tekst";
 import { naStart } from "@/lib/wybor";
 
-// Pytania i odpowiedzi w czterech grupach.
-// Po lewej nagłówek jedzie razem z ekranem, aż dojdzie do przycisku telefonu na dole kolumny.
+// Pytania i odpowiedzi w grupach.
+// Po lewej nagłówek jedzie razem z ekranem.
 // Style najechania: .pytanie w globals.css.
 
 // Odpowiedzi oznaczone jako szkic czekają na potwierdzenie od firmy i nie trafiają na stronę.
@@ -16,10 +15,9 @@ const grupy = grupyPytan
   .map((g) => ({ ...g, pytania: g.pytania.filter((p) => !p.szkic) }))
   .filter((g) => g.pytania.length > 0);
 
-const nazwyUslug = new Map<string, string>([
-  ...grupyUslug.flatMap((g) => g.uslugi.map((u) => [u.slug, u.nazwa] as const)),
-  ["cala-polska", "Zlecenia w całej Polsce"],
-]);
+const nazwyUslug = new Map<string, string>(
+  grupyUslug.flatMap((g) => g.uslugi.map((u) => [u.slug, u.nazwa] as const)),
+);
 
 // Otwarte jest najwyżej jedno pytanie, na start pierwsze. Numer pytania: grupa i miejsce w grupie.
 const wybor = naStart("0-0");
@@ -120,14 +118,14 @@ export function Pytania() {
       aria-labelledby="pytania-h2"
       className="pt-14 pb-11 sm:pt-20 sm:pb-14 md:pb-20 lg:py-28"
     >
-      <div className="wrap grid gap-6 sm:gap-10 lg:grid-cols-[1fr_1.4fr] lg:grid-rows-[1fr_auto] lg:gap-x-16 lg:gap-y-12">
+      <div className="wrap grid gap-6 sm:gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
         <div>
           <h2 id="pytania-h2" className="naglowek-sekcji lg:sticky lg:top-28">
-            Pytania o&nbsp;cenę, dojazd i&nbsp;sprzątanie
+            Pytania o&nbsp;cenę i&nbsp;sprzątanie
           </h2>
         </div>
 
-        <JednoOtwarte start="grupa:0 0-0" className="zwijane space-y-12 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:space-y-14">
+        <JednoOtwarte start="grupa:0 0-0" className="zwijane space-y-12 lg:space-y-14">
           {grupy.map((g, i) => (
             <div key={g.nazwa}>
               <Zwijany
@@ -145,19 +143,6 @@ export function Pytania() {
             </div>
           ))}
         </JednoOtwarte>
-
-        {/* Na telefonie ukryte: zaraz niżej jest kontakt z tym samym numerem. */}
-        <div className="max-md:hidden lg:col-start-1 lg:row-start-2">
-          <p className="max-w-[360px] text-lg text-tekst-2">
-            Nie ma tu Twojego pytania? Zadzwoń, odbieramy codziennie od 8 do 20.
-          </p>
-          <PrzyciskOdslon
-            href={firma.telefonHref}
-            className="mt-5 w-full sm:w-auto"
-          >
-            Zadzwoń: <span className="liczby">{firma.telefon}</span>
-          </PrzyciskOdslon>
-        </div>
       </div>
     </section>
   );

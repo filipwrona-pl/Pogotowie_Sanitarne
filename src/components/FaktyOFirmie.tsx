@@ -34,7 +34,6 @@ function Linki({ lista }: { lista: string[][] }) {
 const siedziba = firma.biura[0];
 
 const FAKTY: { nazwa: string; tresc: ReactNode }[] = [
-  { nazwa: "Od kiedy działamy", tresc: `Od sierpnia ${firma.odRoku} roku` },
   { nazwa: "Siedziba", tresc: `${siedziba.ulica}, ${siedziba.miasto}` },
   {
     nazwa: "Telefon",
@@ -45,6 +44,14 @@ const FAKTY: { nazwa: string; tresc: ReactNode }[] = [
         </a>
         , codziennie 8–20
       </>
+    ),
+  },
+  {
+    nazwa: "E-mail",
+    tresc: (
+      <a href={`mailto:${firma.email}`} className={`break-words ${LINK}`}>
+        {firma.email}
+      </a>
     ),
   },
   { nazwa: "Co robimy", tresc: <Linki lista={USLUGI} /> },
@@ -74,7 +81,7 @@ export function FaktyOFirmie() {
           </h2>
           <p className="mt-4 max-w-[820px] text-[22px] leading-snug text-pretty lg:mt-6 lg:text-[28px]">
             {bezSierot(
-              `Pogotowie Sanitarne to firma z Gliwic, która sprząta po zgonach, zalaniach i pożarach. Na Fixly ma ocenę ${firma.fixlyOcena} na 5 z ${firma.fixlyOpinie} opinii.`,
+              "Pogotowie Sanitarne to firma z Gliwic, która sprząta po zgonach, zalaniach i pożarach.",
             )}
           </p>
           <dl className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-x-12">

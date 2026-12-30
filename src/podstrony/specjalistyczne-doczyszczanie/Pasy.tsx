@@ -8,13 +8,12 @@ export type Material = {
   zbiera: string;
   nieRob: string;
   zapytamy: string;
-  srodek: number; // środek rysunku widoczny w zwiniętym pasie, px
   gora: number; // przesunięcie rysunku w górę na telefonie, px
   rysunek: ReactNode;
   brud: ReactNode;
 };
 
-// Pięć pasów materiałów, na start otwarty pierwszy.
+// Pięć materiałów, na start otwarty pierwszy.
 export function Pasy({ materialy }: { materialy: Material[] }) {
   return (
     <Rozwijanie className={s.pasy} data-bez-pojaw>
@@ -23,7 +22,7 @@ export function Pasy({ materialy }: { materialy: Material[] }) {
             key={m.nazwa}
             className={s.pas}
             data-otwarty={i ? undefined : ""}
-            style={{ "--i": i, "--srodek": m.srodek, "--gora": m.gora } as CSSProperties}
+            style={{ "--gora": m.gora } as CSSProperties}
           >
             <div aria-hidden="true" className={s.obraz}>
               <svg viewBox="0 0 800 600" className={s.rysunek}>
@@ -56,9 +55,6 @@ export function Pasy({ materialy }: { materialy: Material[] }) {
             </h3>
             <div id={`material-${i}`} className={s.panel}>
               <div className={s.karta}>
-                <p aria-hidden="true" className={s.nazwa}>
-                  {m.nazwa}
-                </p>
                 <dl>
                   <div>
                     <dt>Co się zbiera</dt>

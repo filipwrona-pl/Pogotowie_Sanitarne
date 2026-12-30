@@ -4,10 +4,10 @@ import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import osuszacz from "@/zdjecia/osuszacz-w-piwnicy.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { MiastaGrupy, OpiniaHero, OpinieGrupy, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
 import { ZdjecieEtap } from "../ZdjecieEtap";
 import { sprzataniePoZalaniu as p } from "./dane";
-import { miasta, opinie, opiniaNaStart, wiecej } from "./tresc";
+import { miasta, opiniaNaStart, wiecej } from "./tresc";
 import mul from "./mul-na-podlodze.jpg";
 import piwnicaPo from "./piwnica-po.jpg";
 import piwnicaPrzed from "./piwnica-przed.jpg";
@@ -124,8 +124,6 @@ export function SprzataniePoZalaniu() {
           </div>
         </div>
       </section>
-
-      <OpinieGrupy {...opinie} />
 
       <section aria-labelledby="rzeczy-h2" className="jasna wrap py-11 sm:py-20 lg:py-28">
         <h2 id="rzeczy-h2" className="naglowek-sekcji">

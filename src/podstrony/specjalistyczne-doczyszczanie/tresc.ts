@@ -1,8 +1,6 @@
 import { opinia, type TrescMiast, type TrescUslugi } from "../CzesciGrup";
 
-export const opiniaNaStart = opinia("Kasia", "Warszawa");
-
-export const cytat = opinia("Agnieszka", "Katowice");
+export const opiniaNaStart = opinia("Agnieszka", "Katowice");
 
 export const wiecej: TrescUslugi = {
   naglowek: "Kiedy zamówić specjalistyczne doczyszczanie",
@@ -11,7 +9,7 @@ export const wiecej: TrescUslugi = {
   czesci: [
     [
       "Przed sprzedażą albo wynajmem",
-      "Kupujący zaglądają do łazienki i kuchni. Czyste fugi, kabina i okap robią lepsze wrażenie niż świeża farba na brudnej ścianie. Najlepiej umówić się, gdy mieszkanie jest już puste. Jeśli jest zagracone, zacznij od [sprzątania po zbieraczach](/sprzatanie-po-zbieraczach).",
+      "Kupujący zaglądają do łazienki i kuchni. Ciemne fugi, kamień na kabinie i tłusty okap widać od razu. Najlepiej umówić się, gdy mieszkanie jest już puste. Jeśli jest zagracone, zacznij od [sprzątania po zbieraczach](/sprzatanie-po-zbieraczach).",
     ],
     [
       "Doczyszczanie łazienki",

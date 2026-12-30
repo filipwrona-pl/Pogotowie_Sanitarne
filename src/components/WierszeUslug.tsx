@@ -39,12 +39,22 @@ export function WierszeUslug() {
 
           <div className="relative flex items-center gap-4 md:contents">
             <div className="wiersz-zdjecie relative size-[72px] shrink-0 overflow-hidden rounded-xl bg-tlo-2 md:col-start-2 md:row-span-2 md:row-start-1 md:size-auto md:aspect-[4/3] md:self-start xl:col-start-2 xl:row-span-1 xl:-my-1.5 xl:aspect-auto xl:h-32">
+              {g.naTelefonie && (
+                <Image
+                  src={g.naTelefonie.zdjecie}
+                  alt={g.naTelefonie.alt}
+                  fill
+                  sizes={`${naMiejsce(g.naTelefonie.zdjecie, 72, 72)}px`}
+                  className="object-cover md:hidden"
+                  placeholder="blur"
+                />
+              )}
               <Image
                 src={g.zdjecie}
                 alt={g.alt}
                 fill
                 sizes={`(min-width: 1280px) ${naMiejsce(g.zdjecie, 224, 128)}px, (min-width: 768px) ${naMiejsce(g.zdjecie, 200, 150)}px, ${naMiejsce(g.zdjecie, 72, 72)}px`}
-                className="object-cover"
+                className={`object-cover ${g.naTelefonie ? "max-md:hidden" : ""}`}
                 placeholder="blur"
               />
             </div>

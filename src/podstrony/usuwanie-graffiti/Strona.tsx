@@ -5,9 +5,9 @@ import { bezSierot } from "@/lib/tekst";
 import elewacja from "@/zdjecia/elewacja-z-podnosnika.jpg";
 import podnosnik from "@/zdjecia/praca-z-podnosnika.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { Cytat, MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
 import { usuwanieGraffiti as p } from "./dane";
-import { cytat, miasta, opiniaNaStart, wiecej } from "./tresc";
+import { miasta, opiniaNaStart, wiecej } from "./tresc";
 import { Elewacja } from "./Elewacja";
 import { ListaMaterialow } from "./ListaMaterialow";
 import { NapisHero } from "./NapisHero";
@@ -120,7 +120,7 @@ export function UsuwanieGraffiti() {
               </p>
               <p>
                 {zeZnacznikami(
-                  "Jeśli już czymś próbowałeś, powiedz nam czym. Gdy oprócz napisu ściana ma inne zabrudzenia, zajrzyj do [specjalistycznego doczyszczania](/specjalistyczne-doczyszczanie).",
+                  "Jeśli ktoś już próbował zmyć napis, powiedz nam czym. Gdy oprócz napisu ściana ma inne zabrudzenia, zajrzyj do [specjalistycznego doczyszczania](/specjalistyczne-doczyszczanie).",
                 )}
               </p>
             </div>
@@ -152,7 +152,6 @@ export function UsuwanieGraffiti() {
                   "Do wyższych części elewacji używamy własnego podnośnika koszowego. Powiedz, czy pod ścianą jest chodnik, trawnik czy parking i czy da się tam wjechać.",
                 )}
               </p>
-              <Cytat o={cytat} className="mt-6" />
             </div>
             <div className="zdjecie-zoom relative mt-8 aspect-[4/3] overflow-hidden rounded-xl sm:aspect-[16/9]">
               <Image
@@ -197,7 +196,7 @@ export function UsuwanieGraffiti() {
       <section aria-labelledby="zanim-h2" className="jasna pt-11 sm:pt-20 lg:pt-28 pb-11 sm:pb-20 lg:pb-28">
         <div className="wrap">
           <h2 id="zanim-h2" className="naglowek-sekcji">
-            Zanim ściana będzie czysta
+            Zabytek i zgłoszenie na policję
           </h2>
           <div className="mt-6 lg:mt-10">
             <div className={s.wiersz}>

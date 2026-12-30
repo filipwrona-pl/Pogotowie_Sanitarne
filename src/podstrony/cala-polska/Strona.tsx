@@ -5,7 +5,7 @@ import { KontaktHero } from "@/components/KontaktHero";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { firma } from "@/lib/dane";
 import { bezSierot } from "@/lib/tekst";
-import bus from "@/zdjecia/auto-bus-firmowy.jpg";
+import ciagnik from "@/zdjecia/ciagnik-na-lawecie.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
 import { Cytat, MiastaGrupy, WiecejOUsludze } from "../CzesciGrup";
 import { calaPolska as p } from "./dane";
@@ -141,12 +141,12 @@ export function CalaPolska() {
           </div>
           <div className="zdjecie-zoom relative overflow-hidden rounded-xl max-lg:aspect-[4/3] lg:min-h-[460px]">
             <Image
-              src={bus}
-              alt="Bus Pogotowia Sanitarnego z numerem telefonu na boku"
+              src={ciagnik}
+              alt="Zielony ciągnik z ładowaczem na przyczepie, gotowy do drogi"
               fill
               sizes="(min-width: 1280px) 574px, (min-width: 1024px) 51vw, (min-width: 768px) 94vw, 95vw"
               placeholder="blur"
-              className="object-cover object-[60%_65%]"
+              className="object-cover object-[50%_60%]"
             />
           </div>
         </div>

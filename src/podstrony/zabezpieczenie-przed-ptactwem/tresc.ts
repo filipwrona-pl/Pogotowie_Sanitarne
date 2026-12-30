@@ -1,14 +1,6 @@
-import { opinia, type TrescMiast, type TrescOpinii, type TrescUslugi } from "../CzesciGrup";
+import { opinia, type TrescMiast, type TrescUslugi } from "../CzesciGrup";
 
-export const opiniaNaStart = opinia("Ewa", "Chorzów");
-
-export const opinie: TrescOpinii = {
-  naglowek: "Opinia po montażu siatki i inne z Fixly",
-  tlo: "czern",
-  uklad: "obok",
-  duza: opinia("Józek", "Katowice"),
-  male: [opinia("Agnieszka", "Katowice"), opinia("Kasia", "Warszawa")],
-};
+export const opiniaNaStart = opinia("Józek", "Katowice");
 
 export const wiecej: TrescUslugi = {
   naglowek: "Siatki na balkon, kolce i sprzątanie po gołębiach",
@@ -36,12 +28,12 @@ export const wiecej: TrescUslugi = {
 
 export const miasta: TrescMiast = {
   naglowek: "Siatki i kolce na gołębie w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
-  tlo: "jasne",
+  tlo: "czern",
   teksty: [
     "Zabezpieczamy balkony, strychy i elewacje, także w Zabrzu, Bytomiu i Pyskowicach.",
-    "Stąd jest opinia Józka o czyszczeniu balkonu i montażu siatki. Dojeżdżamy do Sosnowca, Chorzowa i Mikołowa.",
+    "Stąd jest opinia Józka z góry strony. Dojeżdżamy do Sosnowca, Chorzowa i Mikołowa.",
     "Na kamienicach gołębie siadają głównie na gzymsach i nad oknami. Przyjeżdżamy też do Oławy i Kątów Wrocławskich.",
     "Miejsce na kolce i siatkę wybieramy z myślą o śniegu, który zsuwa się z dachu. Jeździmy też do Nowego Targu i Poronina.",
   ],
-  dalej: "Gołębie dokuczają też w innych miastach. Zadzwoń, montujemy siatki i kolce [w całej Polsce](/cala-polska).",
+  dalej: "Gołębie siedzą na budynku w innym mieście? Zadzwoń, montujemy siatki i kolce [w całej Polsce](/cala-polska).",
 };

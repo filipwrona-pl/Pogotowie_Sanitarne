@@ -4,7 +4,7 @@ import { artykuly, dataSlownie } from "@/artykuly";
 import { firma, pytaniaBlog } from "@/lib/dane";
 import { Okruszki } from "@/podstrony/Czesci";
 import { bezSierot } from "@/lib/tekst";
-import bus from "@/zdjecia/auto-bus-firmowy.jpg";
+import pickup from "@/zdjecia/auto-firmowe-pickup.jpg";
 import { Kontakt } from "./Kontakt";
 import { LinkiLokalne } from "./LinkiLokalne";
 import { ListaArtykulow } from "./ListaArtykulow";
@@ -49,8 +49,8 @@ export function Blog() {
           </div>
           <div className="blog-gora-zdjecie">
             <Image
-              src={bus}
-              alt="Bus Pogotowia Sanitarnego z nazwą firmy i numerem telefonu"
+              src={pickup}
+              alt="Pickup Pogotowia Sanitarnego z nazwą firmy i numerem telefonu"
               sizes="(min-width: 1024px) 60vw, 100vw"
               placeholder="blur"
               preload

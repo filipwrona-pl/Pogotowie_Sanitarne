@@ -16,7 +16,7 @@ Adres: ul. Tarnogórska 10, 44-102 Gliwice. Biura nie przyjmują klientów na mi
 
 ## Strony
 
-- [Strona główna](https://pogotowiesanitarne.pl/): usługi, realizacje, opinie, pytania o cenę i dojazd
+- [Strona główna](https://pogotowiesanitarne.pl/): usługi, realizacje, opinie, pytania o cenę i sprzątanie
 - [O nas](https://pogotowiesanitarne.pl/o-nas): historia firmy i umowy z instytucjami
 - [Kontakt](https://pogotowiesanitarne.pl/kontakt): telefony i e-maile działów, adresy i formularz
 - [Blog](https://pogotowiesanitarne.pl/blog): poradniki

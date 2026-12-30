@@ -22,11 +22,11 @@ export function Dowod() {
             </h2>
             <Opowiesc
               className="mt-8 lg:mt-10"
-              tekst="Działamy od 2009 roku. Sprzątamy i dezynfekujemy mieszkania po zgonach, zalaniach i pożarach."
+              tekst="Pogotowie Sanitarne prowadzi **Bartłomiej Wójcik**, krajowy konsultant do spraw dezynfekcji funeralnej i biolog terenowy."
             />
             <Opowiesc
               className="mt-7 lg:mt-9"
-              tekst="Firmę prowadzi **Bartłomiej Wójcik**, krajowy konsultant do spraw dezynfekcji funeralnej i biolog terenowy."
+              tekst="Pracujemy dla osób prywatnych, wspólnot, zarządców budynków i firm."
             />
             {/* Uprawnienia, certyfikaty, OC: miejsce na rząd dokumentów. */}
           </div>
@@ -55,10 +55,6 @@ export function Dowod() {
           </ZdjecieNagle>
           <div>
             <Opowiesc tekst="Przyjeżdżamy z własnym sprzętem: opryskiwaczami i środkami do dezynfekcji. Gdy trzeba pracować wysoko, bierzemy podnośnik." />
-            <p className="mt-6 text-lg leading-relaxed text-balance text-tekst-2">
-              Pracujemy dla osób prywatnych, wspólnot, zarządców budynków i
-              firm.
-            </p>
           </div>
         </div>
 

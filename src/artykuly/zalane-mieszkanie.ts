@@ -8,7 +8,7 @@ export const zalaneMieszkanie: Artykul = {
   opisGoogle:
     "Jak sprawdzić, czy woda weszła pod podłogę, i kiedy wietrzenie nie wystarczy. Pogotowie Sanitarne sprząta i dezynfekuje po zalaniu, tel. 508 924 141.",
   wstep:
-    "Sucha w dotyku podłoga potrafi być mokra od spodu. Piszemy, jak to sprawdzić.",
+    "Sucha w dotyku podłoga potrafi być mokra od spodu. Sprawdzisz to, gdy podniesiesz jeden panel albo zajrzysz pod listwę.",
   skrot:
     "Wietrzenie wystarczy, gdy woda była czysta, szybko ją zebrano i nie weszła pod podłogę ani w ściany. W innych przypadkach potrzebne są osuszacze, a po ściekach także dezynfekcja.",
   temat: "Po zalaniu",
@@ -20,7 +20,7 @@ export const zalaneMieszkanie: Artykul = {
   },
   sytuacja: "Zalało mieszkanie lub piwnicę",
   podTelefonem: "Usuwanie wody, sprzątanie i dezynfekcja.",
-  nastepny: "ubezpieczenie-mieszkania-co-zrobic-przed-sprzataniem",
+  nastepny: "co-zrobic-po-smierci-bliskiej-osoby-w-mieszkaniu",
   data: "2026-12-23",
   zdjecie: osuszacz,
   alt: "Żółto-czarny osuszacz powietrza pracuje w piwnicy",

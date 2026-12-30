@@ -1,7 +1,6 @@
 export type Brzeg = {
   nazwa: string;
   grupy: { osiedla: string; tekst: string }[];
-  dalej: string[];
 };
 
 export const lewyBrzeg: Brzeg = {
@@ -22,7 +21,6 @@ export const lewyBrzeg: Brzeg = {
       tekst: "W domach z ogrodem zwalczamy [myszy i szczury](/deratyzacja), a po awarii sprzątamy zalane garaże i kotłownie.",
     },
   ],
-  dalej: ["Oława", "Siechnice", "Kąty Wrocławskie", "Sobótka"],
 };
 
 export const prawyBrzeg: Brzeg = {
@@ -44,5 +42,4 @@ export const prawyBrzeg: Brzeg = {
         "Opróżniamy i sprzątamy domy [po zbieraczach](/sprzatanie-po-zbieraczach). Masz polisę? Sprawdź, jak zacząć [sprzątanie z ubezpieczenia](/sprzatanie-z-ubezpieczenia).",
     },
   ],
-  dalej: ["Oleśnica", "Trzebnica", "Długołęka", "Brzeg Dolny"],
 };

@@ -3,10 +3,10 @@ import { KontaktHero } from "@/components/KontaktHero";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { Cytat, MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
 import { Bloki } from "./Bloki";
 import { czyszczenieRynien as p } from "./dane";
-import { cytat, miasta, opiniaNaStart, wiecej } from "./tresc";
+import { miasta, opiniaNaStart, wiecej } from "./tresc";
 import { Rura } from "./Rura";
 import { RynnaGora } from "./RynnaGora";
 import s from "./style.module.css";
@@ -113,7 +113,6 @@ export function CzyszczenieRynien() {
                 <p className="text-lg text-tekst-2">
                   {bezSierot("Mokre liście zbijają się w ciężką warstwę i zasłaniają wylot. Gdy rynny długo nikt nie czyścił, wyrasta w niej mech. Przy udrażnianiu rynien wybieramy jedno i drugie, a zapchaną rurę przepychamy sprężyną.")}
                 </p>
-                <Cytat o={cytat} className="mt-6" />
               </div>
             </div>
             <div className={s.siatka}>

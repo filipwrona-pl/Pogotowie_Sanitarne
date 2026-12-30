@@ -1,6 +1,7 @@
 import type { StaticImageData } from "next/image";
 import karmnik from "@/zdjecia/karmnik-deratyzacja.jpg";
-import osuszacz from "@/zdjecia/osuszacz-poziomo.jpg";
+import zamglawiacz from "@/zdjecia/dezynfekcja-zamglawiaczem.jpg";
+import sprzet from "@/zdjecia/sprzet-na-zleceniu.jpg";
 import gabaryty from "@/zdjecia/wywoz-gabarytow.jpg";
 import elewacja from "@/zdjecia/mycie-elewacji-wiezowca.jpg";
 import ladowiskoPrzed from "@/zdjecia/odsniezanie-ladowiska-przed.jpg";
@@ -42,6 +43,7 @@ export type Grupa = {
   krotko: string;
   zdjecie: StaticImageData;
   alt: string;
+  naTelefonie?: { zdjecie: StaticImageData; alt: string };
   uslugi: Usluga[];
 };
 
@@ -49,9 +51,11 @@ export const grupyUslug: Grupa[] = [
   {
     nazwa: "Sprzątanie specjalistyczne",
     slug: "sprzatanie-specjalistyczne",
-    krotko: "Po zgonie, zalaniu i pożarze",
-    zdjecie: osuszacz,
-    alt: "Osuszacz pracujący w piwnicy",
+    krotko: "Mieszkania, domy i piwnice",
+    zdjecie: zamglawiacz,
+    alt: "Pracownik w kombinezonie i masce trzyma zamgławiacz do dezynfekcji",
+    // Na telefonie zamgławiacz jest już tłem pierwszego ekranu.
+    naTelefonie: { zdjecie: sprzet, alt: "Sprzęt do sprzątania i dezynfekcji" },
     uslugi: [
       { nazwa: "Sprzątanie po zgonie", slug: "sprzatanie-po-zgonie", opis: "Sprzątanie, dezynfekcja i usunięcie zapachu" },
       { nazwa: "Sprzątanie po zalaniu", slug: "sprzatanie-po-zalaniu", opis: "Usunięcie wody, sprzątanie i dezynfekcja" },
@@ -180,6 +184,7 @@ export type Pytanie = { pytanie: string; odpowiedz: string; usluga?: string; szk
 
 const DO_POTWIERDZENIA = "Odpowiedź uzupełnimy po potwierdzeniu z firmą.";
 
+// Bez pytań o godziny, miasta i biuro: te informacje są już w innych sekcjach strony głównej.
 export const grupyPytan: { nazwa: string; pytania: Pytanie[] }[] = [
   {
     nazwa: "Cena i ubezpieczenie",
@@ -193,12 +198,12 @@ export const grupyPytan: { nazwa: string; pytania: Pytanie[] }[] = [
       {
         pytanie: "Co przygotować do wyceny?",
         odpowiedz:
-          "Powiedz, co się stało, w jakiej miejscowości i jak duże jest pomieszczenie. Możesz zadzwonić albo opisać to w formularzu.",
+          "Powiedz, co się stało, w jakiej miejscowości i jak duże jest pomieszczenie. Pomogą też zdjęcia.",
       },
       {
         pytanie: "Czy robicie sprzątanie z ubezpieczenia?",
         odpowiedz:
-          "Tak, sprzątamy szkody zgłoszone z ubezpieczenia po zgonie, zalaniu i pożarze. Najpierw zrób zdjęcia i zapytaj ubezpieczyciela, czy można już sprzątać. Potem zadzwoń, a ustalimy zakres prac.",
+          "Tak. Najpierw zrób zdjęcia i zapytaj ubezpieczyciela, czy można już sprzątać. Potem zadzwoń, a ustalimy zakres prac.",
         usluga: "sprzatanie-z-ubezpieczenia",
       },
       { pytanie: "Jaki dokument dostanę po zleceniu?", odpowiedz: DO_POTWIERDZENIA, szkic: true },
@@ -207,28 +212,12 @@ export const grupyPytan: { nazwa: string; pytania: Pytanie[] }[] = [
   {
     nazwa: "Telefon i dojazd",
     pytania: [
-      {
-        pytanie: "W jakich godzinach mogę dzwonić?",
-        odpowiedz:
-          "Telefon 508 924 141 odbieramy codziennie od 8 do 20, także w weekendy. Do biura dzwoń pod 32 230 92 34 albo 505 847 831. Poza tymi godzinami zostaw numer w formularzu, a oddzwonimy.",
-      },
-      {
-        pytanie: "Do jakich miast przyjeżdżacie?",
-        odpowiedz:
-          "Przyjmujemy zlecenia z całej Polski, także z małych miejscowości. Podaj przez telefon, gdzie mamy przyjechać, a ustalimy termin.",
-        usluga: "cala-polska",
-      },
-      {
-        pytanie: "Czy mogę przyjść do biura?",
-        odpowiedz:
-          "Nie, w biurach nie przyjmujemy klientów. Wszystko ustalisz przez telefon, e-mail albo formularz, a my przyjedziemy do Ciebie.",
-      },
       { pytanie: "Jak szybko przyjedziecie?", odpowiedz: DO_POTWIERDZENIA, szkic: true },
       { pytanie: "Czy przyjeżdżacie nieoznakowanym autem?", odpowiedz: DO_POTWIERDZENIA, szkic: true },
     ],
   },
   {
-    nazwa: "Po zgonie, zalaniu i pożarze",
+    nazwa: "Zakres sprzątania",
     pytania: [
       {
         pytanie: "Co obejmuje sprzątanie po zgonie?",
@@ -324,10 +313,6 @@ export const pytaniaKontakt: Pytanie[] = [
 
 // Pytania na podstronie „O nas”. Żadne nie powtarza się na innych stronach.
 export const pytaniaONas: Pytanie[] = [
-  {
-    pytanie: "Od kiedy działacie i gdzie macie siedzibę?",
-    odpowiedz: "Firma działa od 2009 roku. Siedziba jest w Gliwicach, przy ul. Tarnogórskiej 10.",
-  },
   {
     pytanie: "Skąd są opinie na stronie głównej?",
     odpowiedz: "Z naszego profilu na Fixly. Przepisujemy je bez zmian, razem z literówkami.",

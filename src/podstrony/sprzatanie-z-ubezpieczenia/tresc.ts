@@ -1,14 +1,6 @@
-import { opinia, type TrescMiast, type TrescOpinii, type TrescUslugi } from "../CzesciGrup";
+import { opinia, type TrescMiast, type TrescUslugi } from "../CzesciGrup";
 
 export const opiniaNaStart = opinia("Agnieszka", "Katowice");
-
-export const opinie: TrescOpinii = {
-  naglowek: "Opinie klientów z Fixly",
-  tlo: "zielen",
-  uklad: "szeroki",
-  duza: opinia("Alicja", "Piotrków Trybunalski"),
-  male: [opinia("Kasia", "Warszawa"), opinia("Józek", "Katowice")],
-};
 
 export const wiecej: TrescUslugi = {
   naglowek: "Sprzątanie po szkodzie:|kto zgłasza i kiedy zacząć",
@@ -44,7 +36,7 @@ export const wiecej: TrescUslugi = {
 
 export const miasta: TrescMiast = {
   naglowek: "Sprzątanie z ubezpieczenia w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
-  tlo: "jasne",
+  tlo: "zielen",
   teksty: [
     "Po szkodach sprzątamy w całym mieście, a także w Bytomiu, Knurowie i Rudzie Śląskiej.",
     "Przez telefon powiedz, czy oględziny już były. Przyjeżdżamy również do Chorzowa, Jaworzna i Mikołowa.",

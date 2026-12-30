@@ -69,7 +69,7 @@ export function Wstep() {
                   } as React.CSSProperties
                 }
               >
-                {/* Te same pliki i rozmiary co w pasie zdjęć, więc przeglądarka pobiera je raz. */}
+                {/* Ostatnie zdjęcie ma ten sam plik i rozmiar co w pasie, więc przeglądarka pobiera je raz. */}
                 <Image
                   src={z.src}
                   alt=""

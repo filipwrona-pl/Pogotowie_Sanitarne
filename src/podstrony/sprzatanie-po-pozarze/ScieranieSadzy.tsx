@@ -176,7 +176,7 @@ export function ScieranieSadzy({ children }: { children: ReactNode }) {
         <canvas ref={plotno} aria-hidden="true" className={styl.sadza} />
       </div>
       <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 pt-4">
-        <p className="text-na-czarnym">To rysunek, a&nbsp;nie zdjęcie z&nbsp;naszej realizacji.</p>
+        <p className="text-na-czarnym">Rysunek poglądowy.</p>
         <button type="button" onClick={przelacz} className={styl.przelacznik}>
           {czysto ? "Pokaż jeszcze raz" : "Pokaż po sprzątaniu"}
         </button>

@@ -7,12 +7,12 @@ import { firma } from "@/lib/dane";
 import { bezSierot } from "@/lib/tekst";
 import wywrotka from "@/zdjecia/auto-wywrotka.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { Cytat, MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
 import plandeka from "./auto-z-plandeka.jpg";
 import gabaryty from "./auto-z-gabarytami.jpg";
 import { ZdjecieEtap } from "../ZdjecieEtap";
 import { oproznianieMieszkanIPustostanow as p } from "./dane";
-import { cytat, miasta, opiniaNaStart, wiecej } from "./tresc";
+import { miasta, opiniaNaStart, wiecej } from "./tresc";
 import korytarzPo from "./korytarz-po.jpg";
 import korytarzPrzed from "./korytarz-przed.jpg";
 import kuchniaPo from "./kuchnia-po.jpg";
@@ -96,7 +96,7 @@ export function OproznianieMieszkanIPustostanow() {
               alt="Wywrotka Pogotowia Sanitarnego z podniesioną skrzynią i numerem 508 924 141 na plandece"
               fill
               preload
-              sizes="(min-width: 1280px) 50vw, (min-width: 1024px) 60vw, 97vw"
+              sizes="(min-width: 1280px) 54vw, (min-width: 1024px) 66vw, 97vw"
               placeholder="blur"
               className="object-cover object-[50%_35%] max-lg:object-[50%_13%]"
             />
@@ -126,7 +126,7 @@ export function OproznianieMieszkanIPustostanow() {
             {bezSierot("Mieszkanie, z którego wynieśliśmy rzeczy")}
           </h2>
           <p className="text-lg text-tekst-2">
-            {bezSierot("Drugie zdjęcie w każdej parze zrobiliśmy po wyniesieniu rzeczy, jeszcze przed myciem. Dopiero wtedy widać, ile brudu było pod rzeczami.")}
+            {bezSierot("Drugie zdjęcie w każdej parze zrobiliśmy po wyniesieniu rzeczy, jeszcze przed myciem. Dopiero wtedy widać, ile brudu zasłaniały.")}
           </p>
         </div>
         <JednoOtwarte start="0" tag="ul" className="zwijane mt-8 grid gap-8 lg:mt-12 lg:grid-cols-3 lg:gap-6">
@@ -166,7 +166,6 @@ export function OproznianieMieszkanIPustostanow() {
                 "Jeśli w mieszkaniu doszło do [zgonu](/sprzatanie-po-zgonie), [zalania](/sprzatanie-po-zalaniu) albo [pożaru](/sprzatanie-po-pozarze), powiedz o tym na początku, bo najpierw zajmiemy się sprzątaniem. Gdy szkodę zgłaszasz [z\u00a0ubezpieczenia](/sprzatanie-z-ubezpieczenia), zrób zdjęcia, zanim cokolwiek wyniesiesz.",
               )}
             </p>
-            <Cytat o={cytat} />
           </div>
           <div>
             <h2 id="przed-h2" className="naglowek-sekcji">
@@ -200,7 +199,7 @@ export function OproznianieMieszkanIPustostanow() {
                 src={plandeka}
                 alt="Biało-niebieskie auto dostawcze ze skrzynią pod plandeką w hali"
                 placeholder="blur"
-                sizes="(min-width: 1280px) 487px, (min-width: 1024px) 38vw, 91vw"
+                sizes="(min-width: 1024px) 610px, 91vw"
                 className="mb-3 aspect-[3/2] w-full rounded-xl object-cover sm:col-span-2 lg:col-span-1 lg:row-span-2 lg:mb-0"
               />
               <p>

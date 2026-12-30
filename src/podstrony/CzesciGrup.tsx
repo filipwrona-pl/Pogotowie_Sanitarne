@@ -20,7 +20,6 @@ export function opinia(autor: string, miasto: string): Opinia {
 
 const nazwaUslugi = (slug: string) => grupyUslug.flatMap((g) => g.uslugi).find((u) => u.slug === slug)?.nazwa ?? slug;
 
-const LINK = "font-semibold underline decoration-1 underline-offset-4 hover:decoration-2";
 const LINKI = "[&_p_a]:font-semibold [&_p_a]:underline [&_p_a]:decoration-1 [&_p_a]:underline-offset-4 [&_p_a:hover]:decoration-2";
 
 export const LINKI_ZIELONE =
@@ -175,26 +174,24 @@ export function OpinieGrupy({ naglowek, duza, male, tlo = "czern", uklad = "obok
           </figcaption>
         </figure>
       </div>
-      <ul className={`mt-8 grid gap-x-10 sm:mt-10 lg:mt-16 ${male.length > 2 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
-        {male.map((m) => (
-          <li key={m.autor + m.miasto} className={`border-t py-4 sm:py-6 md:pb-0 ${k.linia}`}>
-            <figure>
-              <blockquote className="sm:text-lg">{bezSierot(`„${m.tresc}”`)}</blockquote>
-              <figcaption className={`mt-1 max-sm:text-sm sm:mt-3 ${k.drobne}`}>
-                <span className={`font-semibold ${k.mocne}`}>{m.autor}</span>
-                {podpis(m)}
-              </figcaption>
-            </figure>
-          </li>
-        ))}
-      </ul>
+      {male.length > 0 && (
+        <ul className={`mt-8 grid gap-x-10 sm:mt-10 lg:mt-16 ${["", "", "md:grid-cols-2"][male.length] ?? "md:grid-cols-3"}`}>
+          {male.map((m) => (
+            <li key={m.autor + m.miasto} className={`border-t py-4 sm:py-6 md:pb-0 ${k.linia}`}>
+              <figure>
+                <blockquote className="sm:text-lg">{bezSierot(`„${m.tresc}”`)}</blockquote>
+                <figcaption className={`mt-1 max-sm:text-sm sm:mt-3 ${k.drobne}`}>
+                  <span className={`font-semibold ${k.mocne}`}>{m.autor}</span>
+                  {podpis(m)}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      )}
       {children}
       <p className={`mt-4 md:mt-10 ${k.drobne}`}>
-        Opinie przepisaliśmy z&nbsp;Fixly bez zmian. Przeczytaj też{" "}
-        <Link href="/o-nas" className={`inline-block py-3 ${k.mocne} ${LINK}`}>
-          o&nbsp;Pogotowiu Sanitarnym
-        </Link>
-        .
+        Opinie przepisaliśmy z&nbsp;Fixly bez zmian.
       </p>
     </Rama>
   );

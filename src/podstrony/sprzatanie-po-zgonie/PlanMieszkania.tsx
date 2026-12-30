@@ -15,7 +15,7 @@ const STANY = [
     nazwa: "Kilka dni",
     zakres: "Zwykle cały pokój",
     opis: "Zapach czuć już w przedpokoju, a materac i podłoga mogą być zniszczone. Wynosimy to, czego nie da się doczyścić, dezynfekujemy pokój i usuwamy zapach.",
-    telefon: "jak duży jest pokój, jaka jest w nim podłoga i czy było ciepło. W cieple wszystko dzieje się szybciej.",
+    telefon: "jak duży jest pokój, jaka jest w nim podłoga i czy było ciepło. W cieple zapach pojawia się szybciej.",
   },
   {
     nazwa: "Dłużej",

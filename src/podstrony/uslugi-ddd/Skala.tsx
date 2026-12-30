@@ -16,7 +16,7 @@ export function Skala() {
     <div className={s.skala}>
       <div>
         <h2 id="skala-h2" className="naglowek-sekcji">
-          {bezSierot("Szczura usłyszysz, bakterii nie zobaczysz")}
+          {bezSierot("Jak duże są szczur, pluskwa i bakteria")}
         </h2>
         <svg viewBox="0 0 1000 183" aria-hidden="true" className={s.szczur}>
           <text x="-4" y="179" textLength="1008" lengthAdjust="spacingAndGlyphs">

@@ -6,9 +6,9 @@ import { KontaktHero } from "@/components/KontaktHero";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { MiastaGrupy, OpiniaHero, OpinieGrupy, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
 import { sprzatanieZUbezpieczenia as p } from "./dane";
-import { miasta, opinie, opiniaNaStart, wiecej } from "./tresc";
+import { miasta, opiniaNaStart, wiecej } from "./tresc";
 import s from "./style.module.css";
 import { Teczka } from "./Teczka";
 import { TrzyTory } from "./TrzyTory";
@@ -132,11 +132,9 @@ export function SprzatanieZUbezpieczenia() {
         </div>
       </section>
 
-      <OpinieGrupy {...opinie} />
-
       <MiastaGrupy {...miasta} />
 
-      <PytaniaPodstrony p={p} />
+      <PytaniaPodstrony p={p} linia={false} />
     </>
   );
 }

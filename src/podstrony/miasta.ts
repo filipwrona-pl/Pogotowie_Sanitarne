@@ -66,7 +66,7 @@ export const trescMiast: Record<string, TrescMiasta> = {
       opisy: [
         [
           "Sprzątanie po zgonie w Katowicach",
-          "W bloku zapach wychodzi na klatkę przez wentylację i szczelinę pod drzwiami. Najpierw usuwamy to, co go wydziela, potem dezynfekujemy pokój i zajmujemy się powietrzem. Na podstawie rocznej umowy robiliśmy to także w budynkach komunalnych. Przeczytaj, [co obejmuje sprzątanie po zgonie](/sprzatanie-po-zgonie).",
+          "W bloku zapach wychodzi na klatkę przez wentylację i szczelinę pod drzwiami. Najpierw usuwamy to, co go wydziela, potem dezynfekujemy pokój, a na końcu pozbywamy się reszty zapachu. Na podstawie rocznej umowy robiliśmy to także w budynkach komunalnych. Przeczytaj, [co obejmuje sprzątanie po zgonie](/sprzatanie-po-zgonie).",
         ],
         [
           "Sprzątanie po zalaniu w Katowicach",
@@ -78,7 +78,7 @@ export const trescMiast: Record<string, TrescMiasta> = {
         ],
         [
           "Sprzątanie z ubezpieczenia w Katowicach",
-          "Zapisz, z kim rozmawiałeś u ubezpieczyciela i na co się zgodził. Z tą informacją łatwiej ustalić, co sprzątamy od razu, a co musi poczekać na oględziny. Zobacz, [od czego zacząć](/sprzatanie-z-ubezpieczenia).",
+          "Zapisz datę rozmowy z ubezpieczycielem, nazwisko pracownika i to, na co się zgodził. Z tą informacją łatwiej ustalić, co sprzątamy od razu, a co musi poczekać na oględziny. Zobacz, [od czego zacząć](/sprzatanie-z-ubezpieczenia).",
         ],
       ],
     },
@@ -87,8 +87,8 @@ export const trescMiast: Record<string, TrescMiasta> = {
     start: opinia("Agnieszka", "Katowice"),
     opinie: {
       naglowek: "Co piszą o nas klienci",
-      duza: opinia("Kasia", "Warszawa"),
-      male: [opinia("Józek", "Katowice"), opinia("Alicja", "Piotrków Trybunalski"), opinia("Bartłomiej", "Przemyśl")],
+      duza: opinia("Wojtek", "Katowice"),
+      male: [opinia("Józek", "Katowice"), opinia("Kasia", "Warszawa")],
       tlo: "jasne",
       bezGory: true,
       uklad: "obok",
@@ -129,7 +129,7 @@ export const trescMiast: Record<string, TrescMiasta> = {
     opinie: {
       naglowek: "Tak oceniają nas klienci",
       duza: opinia("Alicja", "Piotrków Trybunalski"),
-      male: [opinia("Ewa", "Chorzów"), opinia("Bartłomiej", "Przemyśl"), opinia("Agnieszka", "Katowice")],
+      male: [opinia("Ewa", "Chorzów"), opinia("Bartłomiej", "Przemyśl")],
       tlo: "jasne",
       bezGory: true,
       uklad: "szeroki",

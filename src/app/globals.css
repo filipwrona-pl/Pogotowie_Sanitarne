@@ -92,9 +92,8 @@
   --ease-miekki: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-ruch: cubic-bezier(0.65, 0, 0.35, 1);
 
-  --animate-opadanie: opadanie 850ms ease-out both;
-  --animate-wjazd-rog: wjazd-rog 520ms var(--ease-miekki) both;
-  --animate-opadanie-zdjecie: opadanie-zdjecie 1000ms ease-out both;
+  --animate-opadanie: opadanie 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-opadanie-zdjecie: opadanie-zdjecie 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @layer base {
@@ -458,7 +457,7 @@
 /* Wejście pierwszego ekranu: raz, po wczytaniu */
 /* Wejście hero: elementy pierwszego ekranu spadają z góry z miękkim odbiciem.
    Treść jest od razu w kodzie strony, telefon działa od pierwszej chwili. */
-/* Szybka seria zdjęć w pasie pod hero: każde wjeżdża od dolnego lewego rogu. */
+/* Szybka seria zdjęć w preloaderze: każde wjeżdża od dolnego lewego rogu. */
 @keyframes wjazd-rog {
   from {
     clip-path: inset(100% 100% 0 0);
@@ -470,14 +469,7 @@
 @keyframes opadanie {
   0% {
     opacity: 0;
-    transform: translateY(-48px);
-  }
-  55% {
-    opacity: 1;
-    transform: translateY(6px);
-  }
-  78% {
-    transform: translateY(-2px);
+    transform: translateY(-32px);
   }
   100% {
     opacity: 1;
@@ -487,14 +479,7 @@
 @keyframes opadanie-zdjecie {
   0% {
     opacity: 0;
-    transform: translateY(-72px) scale(0.97);
-  }
-  55% {
-    opacity: 1;
-    transform: translateY(8px) scale(1);
-  }
-  78% {
-    transform: translateY(-3px);
+    transform: translateY(-40px) scale(0.97);
   }
   100% {
     opacity: 1;
@@ -663,75 +648,16 @@
         --wjazd-prog: 0px;
       }
     }
-    /* Trzy zestawy ruchu na zmianę, żeby sąsiednie sekcje nie wjeżdżały tak samo. */
-    main section {
-      --ruch-naglowka: wjazd;
-      --ruch-pozycji: wjazd-skali;
-      --ruch-zdjecia: odslona-boczna;
-    }
-    main section:nth-of-type(3n + 2) {
-      --ruch-naglowka: odslona-naglowka;
-      --ruch-pozycji: wjazd;
-      --ruch-zdjecia: wjazd-zdjecia;
-    }
-    main section:nth-of-type(3n) {
-      --ruch-naglowka: wjazd-z-boku;
-      --ruch-pozycji: wjazd-z-boku;
-      --ruch-zdjecia: odslona-z-dolu;
-    }
-    /* Elementy stojące obok siebie wjeżdżają jeden po drugim. */
-    @media (min-width: 640px) {
-      main :is(li, dl > div) {
-        --wjazd-po: 0px;
-      }
-      main :is(li, dl > div):nth-child(4n + 2) {
-        --wjazd-po: 40px;
-      }
-      main :is(li, dl > div):nth-child(4n + 3) {
-        --wjazd-po: 80px;
-      }
-      main :is(li, dl > div):nth-child(4n) {
-        --wjazd-po: 120px;
-      }
-    }
-    :where(main :is(h2, h3, h4, p, li, blockquote, figcaption, dl > div, tr, .odslon, .ocena-fixly, .art-nastepny, [data-pojaw]), footer :is(nav, .wrap > div)):where(
-        :not([data-bez-pojaw], [data-bez-pojaw] *, li *, dl > div *, tr *, blockquote *, .odslon *, .art-nastepny *, [data-pojaw] *, footer nav *)
-      ) {
-      animation: wjazd linear backwards;
-      animation-timing-function: var(--ease-miekki);
-      animation-timeline: view(block 0px var(--wjazd-przed));
-      animation-range: entry var(--wjazd-po, 0px) entry calc(var(--wjazd-droga) + var(--wjazd-po, 0px));
-      @supports (animation-trigger: --wejscie play-once) {
-        animation-duration: 800ms;
-        animation-delay: calc(var(--wjazd-po, 0px) / 1px * 2ms);
-        animation-timeline: auto;
-        animation-range: normal;
-        animation-trigger: --wejscie play-once;
-        timeline-trigger-name: --wejscie;
-        timeline-trigger-source: view();
-        timeline-trigger-activation-range: entry var(--wjazd-prog) cover 100%;
-        trigger-scope: --wejscie;
-      }
-    }
-    :where(main h2) {
-      animation-name: var(--ruch-naglowka, wjazd);
-    }
-    :where(main :is(li, dl > div, blockquote)) {
-      animation-name: var(--ruch-pozycji, wjazd);
-    }
-    :where(main .odslon) {
-      animation-name: wjazd-skali;
-    }
     /* Rusza się ramka zdjęcia, a gdy obok zdjęcia jest tekst, samo zdjęcie. */
     :where(main :is(img, .zdjecie-zoom, div:has(> :is(img, picture)):not(:has(h2, h3, p)))):where(
         :not([data-bez-pojaw], [data-bez-pojaw] *, li *, .art-nastepny *, .zdjecie-zoom *, [data-pojaw] *, div:has(> :is(img, picture)):not(:has(h2, h3, p)) *)
       ) {
-      animation: var(--ruch-zdjecia, wjazd-zdjecia) linear backwards;
+      animation: wjazd-zdjecia linear backwards;
       animation-timing-function: var(--ease-miekki);
       animation-timeline: view(block 0px var(--wjazd-przed));
       animation-range: entry 0% entry var(--wjazd-droga-zdjecia);
       @supports (animation-trigger: --wejscie play-once) {
-        animation-duration: 1100ms;
+        animation-duration: 600ms;
         animation-timeline: auto;
         animation-range: normal;
         animation-trigger: --wejscie play-once;
@@ -757,7 +683,7 @@
       animation-timeline: view(block 0px var(--wjazd-przed));
       animation-range: entry 0% entry calc(var(--wjazd-droga) * 1.3);
       @supports (animation-trigger: --wejscie play-once) {
-        animation-duration: 1000ms;
+        animation-duration: 600ms;
         animation-timeline: auto;
         animation-range: normal;
         animation-trigger: --wejscie play-once;
@@ -800,10 +726,6 @@ html[data-wstep-trwa] .wstep {
 html[data-wstep] main .animate-opadanie,
 html[data-wstep] main .animate-opadanie-zdjecie {
   animation-play-state: paused;
-}
-html[data-wstep] main .animate-wjazd-rog,
-html[data-wstep-byl] main .animate-wjazd-rog {
-  animation: none;
 }
 /* Po preloaderze środkowe zdjęcie pasa nie spada (ląduje w nim ramka), a boczne
    rozsuwają się spod niego na swoje miejsca. */
@@ -1813,19 +1735,22 @@ html[data-tlo-ciemne] .wyspa-szklo {
   }
 }
 
-/* „Kto przyjedzie”: zdjęcie wyskakuje nagle obok tekstu.
+/* „Kto przyjedzie”: zdjęcie pojawia się obok tekstu.
    Leży lekko przechylone, pod kursorem się prostuje. Na telefonie stoi prosto. */
 .zdjecie-nagle img {
   transition:
-    transform 620ms cubic-bezier(0.34, 1.5, 0.64, 1),
-    opacity 160ms linear;
+    transform 700ms var(--ease-miekki),
+    opacity 300ms ease-out;
 }
 .zdjecie-nagle[data-wejscie="czeka"] img {
   opacity: 0;
-  transform: translateY(48px) rotate(calc(var(--kat) * -3)) scale(0.55);
+  transform: translateY(24px) scale(0.96);
   transition: none;
 }
 @media (min-width: 64rem) {
+  .zdjecie-nagle[data-wejscie="czeka"] img {
+    transform: translateY(24px) rotate(var(--kat)) scale(0.96);
+  }
   .zdjecie-nagle:not([data-wejscie="czeka"]) img {
     transform: rotate(var(--kat));
   }
@@ -1979,7 +1904,7 @@ html[data-tlo-ciemne] .wyspa-szklo {
     border-radius: 12px;
     pointer-events: none;
     opacity: 0;
-    transform: translateY(-34%) rotate(-7deg) scale(0.7);
+    transform: translateY(-46%) rotate(-3deg) scale(0.94);
     transition:
       opacity 160ms ease-out,
       transform 260ms ease-out;
@@ -2004,7 +1929,7 @@ html[data-tlo-ciemne] .wyspa-szklo {
     transform: translateY(-50%) rotate(-3deg);
     transition:
       opacity 160ms ease-out,
-      transform 520ms cubic-bezier(0.34, 1.5, 0.64, 1);
+      transform 350ms var(--ease-miekki);
   }
 }
 .miasto:focus-visible .miasto-nazwa {
@@ -2198,141 +2123,23 @@ html[data-tlo-ciemne] .wyspa-szklo {
   }
 }
 
-/* „O nas”: początek. Czarny ekran z tytułem, potem trzy zdjęcia schodzą się na środku,
-   przechylają i przygasają, a na nie linijka po linijce wchodzi wielkie zdanie.
-   --p: schodzenie się zdjęć, --c: przygaszenie (HistoriaFirmy.tsx).
-   --x, --y: przesunięcie na starcie względem miejsca końcowego. */
+/* „O nas”: początek. Czarny ekran z tytułem i trzema zdjęciami pod nim. */
 .poczatek {
   margin-top: -84px;
-  padding-bottom: 4svh;
-  overflow-x: clip;
+  padding-bottom: 16px;
   background: var(--color-czern);
   color: var(--color-tlo);
 }
 .poczatek-tytul {
-  position: relative;
-  z-index: 1;
   display: flex;
-  min-height: 74svh;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 108px 20px 19svh;
+  padding: 116px 20px 32px;
   text-align: center;
 }
 .poczatek-tytul h1 {
   font-size: clamp(40px, 5.2vw, 104px);
   line-height: 1.02;
-}
-.poczatek-scena {
-  position: relative;
-  height: 165svh;
-}
-.poczatek-kadr {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-}
-.poczatek-zdjecie {
-  position: absolute;
-  overflow: hidden;
-  border-radius: 12px;
-  transform: translate(calc((1 - var(--p, 0)) * var(--x)), calc((1 - var(--p, 0)) * var(--y)))
-    rotate(calc(var(--p, 0) * var(--kat)));
-  will-change: transform;
-}
-.poczatek-zdjecie::after {
-  position: absolute;
-  inset: 0;
-  background: var(--color-czern);
-  content: "";
-  opacity: calc(var(--c, 0) * 0.58);
-}
-.poczatek-zdjecie-1 {
-  --kat: -1.8deg;
-  --x: 0px;
-  --y: -36svh;
-  top: 22svh;
-  left: 9%;
-  width: 82%;
-  aspect-ratio: 4 / 3;
-}
-.poczatek-zdjecie-2 {
-  --kat: -6deg;
-  --x: -3vw;
-  --y: -36svh;
-  top: 43svh;
-  left: 4%;
-  width: 56%;
-  aspect-ratio: 4 / 3;
-}
-.poczatek-zdjecie-3 {
-  --kat: 8deg;
-  --x: 3vw;
-  --y: -40svh;
-  top: 55svh;
-  left: 41%;
-  width: 55%;
-  aspect-ratio: 4 / 3;
-}
-.poczatek-haslo {
-  position: absolute;
-  inset: auto 0 0;
-  z-index: 1;
-  display: flex;
-  height: 100svh;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-display);
-  font-size: clamp(50px, 15vw, 96px);
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-  text-align: center;
-}
-/* Zapas na polskie znaki, żeby maska ich nie przycinała. */
-.poczatek-linia {
-  display: block;
-  overflow: hidden;
-  margin-block: -0.12em;
-  padding: 0.12em 0.06em;
-}
-.poczatek-linia > span {
-  display: block;
-  transition: transform 800ms var(--ease-miekki);
-}
-.poczatek-linia[data-czeka] > span {
-  transform: translateY(125%);
-}
-@media (min-width: 768px) {
-  .poczatek-zdjecie-1 {
-    --x: 0px;
-    --y: -33svh;
-    top: 19svh;
-    left: 26%;
-    width: 48%;
-    aspect-ratio: 16 / 9;
-  }
-  .poczatek-zdjecie-2 {
-    --x: -23vw;
-    --y: -38svh;
-    top: 33svh;
-    left: 16%;
-    width: 31.5%;
-    aspect-ratio: 16 / 10;
-  }
-  .poczatek-zdjecie-3 {
-    --x: 23vw;
-    --y: -45svh;
-    top: 45svh;
-    left: 52.5%;
-    width: 31.5%;
-    aspect-ratio: 16 / 10;
-  }
-  .poczatek-haslo {
-    font-size: min(8.4vw, 17svh);
-  }
 }
 .poczatek-przyciski {
   display: flex;
@@ -2347,61 +2154,35 @@ html[data-tlo-ciemne] .wyspa-szklo {
     width: 100%;
   }
 }
-@media (min-width: 1280px) {
-  .poczatek-przyciski {
-    display: contents;
-  }
-  .poczatek-przyciski > * {
-    --bok: max(32px, calc((100vw - 1560px) / 2));
-    position: absolute;
-    top: calc(50% + 54px - 9.5svh);
-    translate: 0 -50%;
-  }
-  .poczatek-formularz {
-    left: var(--bok);
-  }
-  .poczatek-telefon {
-    right: var(--bok);
-  }
+.poczatek-zdjecia {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding-inline: 12px;
 }
-/* Tablet w pionie: ekran jest wysoki, więc zdjęcia są większe i pokazują więcej w pionie. */
-@media (min-width: 768px) and (max-width: 1279px) and (orientation: portrait) {
-  .poczatek-zdjecie-1 {
-    left: 13%;
-    width: 74%;
-    aspect-ratio: 4 / 3;
-  }
-  .poczatek-zdjecie-2 {
-    --x: -3vw;
-    top: 42svh;
-    left: 5%;
-    width: 46%;
-    aspect-ratio: 4 / 3;
-  }
-  .poczatek-zdjecie-3 {
-    --x: 3vw;
-    top: 52svh;
-    left: 49%;
-    width: 46%;
-    aspect-ratio: 4 / 3;
-  }
-  .poczatek-haslo {
-    font-size: 11vw;
-  }
+.poczatek-zdjecia > * {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 12px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .poczatek-scena {
-    height: auto;
+.poczatek-zdjecia > :first-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 3 / 2;
+}
+@media (min-width: 768px) {
+  .poczatek-tytul {
+    padding: 144px 20px 56px;
   }
-  .poczatek-kadr {
-    --p: 1;
-    position: relative;
-    margin-top: -26svh;
+  .poczatek-zdjecia {
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 12px;
+    padding-inline: 16px;
   }
-  .poczatek-haslo {
-    position: static;
-    height: auto;
-    padding-block: 24px 48px;
+  .poczatek-zdjecia > :is(*, :first-child) {
+    grid-column: auto;
+    height: clamp(280px, 30vw, 560px);
+    aspect-ratio: auto;
   }
 }
 
@@ -2428,59 +2209,8 @@ html[data-tlo-ciemne] .wyspa-szklo {
   }
 }
 
-/* „O nas” na telefonie: bez scen sterowanych przewijaniem i w krótszym układzie. */
+/* „O nas” na telefonie: rozdziały w krótszym układzie. */
 @media (max-width: 767px) {
-  .poczatek {
-    padding-bottom: 48px;
-  }
-  .poczatek-tytul {
-    min-height: 0;
-    padding: 116px 20px 32px;
-  }
-  .poczatek-scena {
-    height: auto;
-  }
-  .poczatek-kadr {
-    position: relative;
-    height: 96vw;
-    margin-top: 0;
-  }
-  .poczatek-zdjecie {
-    transform: rotate(var(--kat));
-    will-change: auto;
-  }
-  .poczatek-zdjecie::after {
-    content: none;
-  }
-  .poczatek-zdjecie-1 {
-    top: 2vw;
-  }
-  .poczatek-zdjecie-2 {
-    top: 40vw;
-  }
-  .poczatek-zdjecie-3 {
-    top: 50vw;
-  }
-  .poczatek-haslo {
-    position: static;
-    display: block;
-    height: auto;
-    padding: 24px 20px 0;
-    font-size: clamp(30px, 8.6vw, 56px);
-    line-height: 1.08;
-    text-wrap: balance;
-  }
-  .poczatek-linia,
-  .poczatek-linia > span {
-    display: inline;
-    overflow: visible;
-    margin: 0;
-    padding: 0;
-  }
-  .poczatek-linia[data-czeka] > span {
-    transform: none;
-  }
-
   .rozdzial {
     grid-template-columns: minmax(0, 1fr) 104px;
     gap: 6px 16px;
@@ -3313,7 +3043,7 @@ html[data-tlo-ciemne] .wyspa-szklo {
   display: block;
   width: 100%;
   height: auto;
-  color: var(--color-zielony-ciemny);
+  color: rgb(255 255 255 / 0.18);
 }
 .cyfry-404 > g {
   transform-box: fill-box;
@@ -3545,6 +3275,10 @@ html[data-tlo-ciemne] .wyspa-szklo {
   }
   .zwijane.zwijane > :last-child {
     border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  }
+  /* Nad pytaniami jest już linia tej sekcji. */
+  section:has(+ section #pytania-h2) .zwijane > :last-child {
+    border-bottom: 0;
   }
   :is(.zwijane, .zwijane-luzne) .zwijany-tytul {
     position: relative;

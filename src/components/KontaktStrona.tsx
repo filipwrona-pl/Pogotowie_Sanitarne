@@ -4,6 +4,7 @@ import { naMiejsce } from "@/lib/naKadr";
 import { Okruszki } from "@/podstrony/Czesci";
 import { auta } from "@/lib/auta";
 import { firma, miasta, pytaniaKontakt } from "@/lib/dane";
+import { podstronyMiast } from "@/lib/podstronyMiast";
 import { Dzialy } from "./Dzialy";
 import { Formularz } from "./Formularz";
 import { FiltrPlynu, Kopiuj } from "./Kopiuj";
@@ -80,7 +81,7 @@ export function KontaktStrona() {
 
       <Dzialy />
 
-      {/* Miasta na całą szerokość, po prawej adresy (.miasta w globals.css) */}
+      {/* Miasta na całą szerokość, po prawej pobliskie miejscowości (.miasta w globals.css) */}
       <section aria-labelledby="dojazd-h2" className="px-3 sm:px-4">
         <div className="overflow-clip rounded-2xl bg-zielony-ciemny py-14 text-tlo sm:py-20 lg:py-24">
           <div className="wrap">
@@ -89,7 +90,7 @@ export function KontaktStrona() {
                 <h2 id="dojazd-h2" className="naglowek-sekcji">
                   Dokąd przyjeżdżamy
                 </h2>
-                <p className="mt-4 text-lg text-na-zielonym">Biura nie przyjmują wizyt, przyjeżdżamy do klienta.</p>
+                <p className="mt-4 text-lg text-na-zielonym">Siedziba: {firma.biura[0].ulica}, {firma.biura[0].miasto}. Biura nie przyjmują wizyt, przyjeżdżamy do klienta.</p>
               </div>
               <ul className="flex flex-wrap gap-x-6 lg:justify-end">
                 {glowneUslugi.map(([nazwa, href]) => (
@@ -103,7 +104,7 @@ export function KontaktStrona() {
             </div>
             <ul className="miasta mt-8 lg:mt-12">
               {miasta.map((m) => {
-                const biuro = firma.biura.find((b) => b.miasto.endsWith(m.nazwa));
+                const okolice = podstronyMiast.find((x) => x.slug === m.slug)?.okolice.miejscowosci.slice(0, 3);
                 const auto = auta[m.slug];
                 return (
                   <li key={m.slug}>
@@ -115,17 +116,7 @@ export function KontaktStrona() {
                       <span aria-hidden="true" className="miasto-auto">
                         <Image src={auto.zdjecie} alt="" fill sizes={`${naMiejsce(auto.zdjecie, 250, 188)}px`} placeholder="blur" className="object-cover" style={{ objectPosition: auto.kadr }} />
                       </span>
-                      <span className="miasto-adres">
-                        {biuro ? (
-                          <>
-                            {biuro.ulica}
-                            <br />
-                            {biuro.miasto}
-                          </>
-                        ) : (
-                          m.slug === "cala-polska" ? m.opis : "Przyjeżdżamy do klienta"
-                        )}
-                      </span>
+                      <span className="miasto-adres">{okolice?.join(", ") ?? m.opis}</span>
                     </a>
                   </li>
                 );

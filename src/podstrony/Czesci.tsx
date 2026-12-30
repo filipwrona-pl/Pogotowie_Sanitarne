@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
 import { ListaPytan } from "@/components/Pytania";
-import { firma, grupyUslug } from "@/lib/dane";
+import { grupyUslug } from "@/lib/dane";
 import { bezSierot } from "@/lib/tekst";
 import type { Podstrona } from "./typy";
 
@@ -48,15 +47,10 @@ export function PytaniaPodstrony({ p, linia = true }: { p: Podstrona; linia?: bo
     <section aria-labelledby="pytania-h2" className="wrap">
       <div className={`py-11 sm:py-20 lg:py-28 ${linia ? "border-t border-linia-2" : ""}`}>
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
-          <div className="flex flex-col items-start gap-6 lg:gap-10">
-            <div className="flex-1">
-              <h2 id="pytania-h2" className="naglowek-sekcji lg:sticky lg:top-28">
-                {bezSierot(p.pytania.naglowek)}
-              </h2>
-            </div>
-            <PrzyciskOdslon href={firma.telefonHref} className="max-md:hidden!">
-              Zadzwoń: <span className="liczby">{firma.telefon}</span>
-            </PrzyciskOdslon>
+          <div>
+            <h2 id="pytania-h2" className="naglowek-sekcji lg:sticky lg:top-28">
+              {bezSierot(p.pytania.naglowek)}
+            </h2>
           </div>
           <div>
             <ListaPytan lista={p.pytania.lista.filter((q) => !q.szkic)} />

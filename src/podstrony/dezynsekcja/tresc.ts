@@ -7,7 +7,7 @@ export const opinie: TrescOpinii = {
   tlo: "zielen",
   uklad: "szeroki",
   duza: opinia("Jola", "Bytom"),
-  male: [opinia("Bartłomiej", "Przemyśl"), opinia("Alicja", "Piotrków Trybunalski")],
+  male: [opinia("Bartłomiej", "Przemyśl")],
 };
 
 export const wiecej: TrescUslugi = {
@@ -38,7 +38,7 @@ export const miasta: TrescMiast = {
   naglowek: "Dezynsekcja w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
   tlo: "zielen",
   teksty: [
-    "Pluskwy, prusaki i pchły zwalczamy też w Zabrzu, Knurowie i Bytomiu. Z Bytomia jest najdłuższa z cytowanych opinii.",
+    "Pluskwy, prusaki i pchły zwalczamy też w Zabrzu, Knurowie i Bytomiu. Z Bytomia mamy opinię Joli o dezynsekcji.",
     "W wieżowcu zapytaj sąsiadów z pionu, czy też mają owady. Przyjeżdżamy do Sosnowca, Chorzowa i Dąbrowy Górniczej.",
     "Wynajmujesz pokój albo mieszkanie? Powiedz o owadach właścicielowi od razu. Jeździmy też do Oleśnicy i Długołęki.",
     "Pluskwy przyjeżdżają czasem w bagażu gości, dlatego w pensjonacie sprawdź też sąsiednie pokoje. Dojeżdżamy do Kościeliska i Białego Dunajca.",

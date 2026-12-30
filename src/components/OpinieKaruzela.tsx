@@ -1,11 +1,11 @@
 import { ArrowUpRight, Pause, Play, Star } from "lucide-react";
-import { firma, opinie } from "@/lib/dane";
+import { firma, opiniaGlowna, opinie } from "@/lib/dane";
 import { Karuzela } from "@/components/klient/Karuzela";
 import { NapisPrzesuwany } from "@/components/klient/NapisPrzesuwany";
-import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
 
 // Sekcja opinii: u góry duży napis przesuwa się w poziomie
-// razem z przewijaniem strony, pod nim karty opinii, na dole liczby z Fixly.
+// razem z przewijaniem strony, pod nim karty opinii i link do Fixly.
+// Opinia z pierwszego ekranu, ocena i liczba opinii nie są tu powtarzane.
 export function OpinieKaruzela() {
   return (
     <div data-karuzela>
@@ -48,7 +48,7 @@ export function OpinieKaruzela() {
         aria-label="Opinie klientów z Fixly"
         className="relative left-1/2 mt-6 grid w-screen -translate-x-1/2 auto-cols-max grid-flow-col grid-rows-[auto_1fr_auto] gap-x-3 sm:mt-10 sm:gap-x-5 overflow-x-auto px-5 pb-2 focus-visible:-outline-offset-3 [scrollbar-width:none] md:px-[max(32px,calc((100vw-1240px)/2+32px))] [&::-webkit-scrollbar]:hidden"
       >
-        {opinie.map((o) => (
+        {opinie.filter((o) => o !== opiniaGlowna).map((o) => (
           <li
             key={`${o.autor}-${o.miasto}`}
             className="row-span-3 grid w-[74vw] max-w-[380px] grid-rows-[auto_1fr_auto] supports-[grid-template-rows:subgrid]:grid-rows-subgrid rounded-xl border border-linia bg-karta p-5 sm:w-[360px] sm:p-6 lg:w-[380px]"
@@ -94,59 +94,25 @@ export function OpinieKaruzela() {
         ))}
       </Karuzela>
 
-      <div className="mt-6 overflow-hidden sm:mt-14 rounded-xl border border-linia bg-tlo">
-        <dl className="grid grid-cols-2 gap-px border-b border-linia bg-linia">
-          <div className="bg-tlo px-5 py-4 sm:px-8 sm:py-9">
-            <dt className="sr-only">Średnia ocena na Fixly</dt>
-            <dd className="flex items-center gap-2 font-display text-[28px] leading-none sm:text-[64px]">
-              {firma.fixlyOcena}
-              <Star
-                aria-hidden="true"
-                className="size-5 fill-zielony-ciemny text-zielony-ciemny sm:size-10"
-              />
-            </dd>
-            <dd className="mt-1.5 text-[16px] text-tekst-2 sm:mt-3">
-              średnia ocena na Fixly
-            </dd>
-          </div>
-          <div className="bg-tlo px-5 py-4 sm:px-8 sm:py-9">
-            <dt className="sr-only">Liczba opinii na Fixly</dt>
-            <dd className="font-display text-[28px] leading-none sm:text-[64px]">
-              {firma.fixlyOpinie}
-            </dd>
-            <dd className="mt-1.5 text-[16px] text-tekst-2 sm:mt-3">
-              opinii klientów na Fixly
-            </dd>
-          </div>
-        </dl>
-        <div className="flex flex-col gap-4 px-5 pt-4 pb-5 sm:gap-6 sm:px-8 sm:py-7 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <a
-              href={firma.fixlyUrl}
-              target="_blank"
-              rel="noopener"
-              className="group -my-2 inline-flex min-h-11 items-center gap-1 text-lg font-semibold text-zielony-ciemny"
-            >
-              <span className="podkreslenie">
-                Zobacz wszystkie opinie na Fixly
-              </span>
-              <ArrowUpRight
-                aria-hidden="true"
-                className="strzalka strzalka-ukos size-4"
-              />
-            </a>
-            <p className="mt-2 text-sm text-tekst-2">
-              Opinie pochodzą z serwisu Fixly. Pokazujemy wybrane z lat
-              2025–2026.
-            </p>
-          </div>
-          <PrzyciskOdslon
-            href={firma.telefonHref}
-            className="w-full shrink-0 lg:w-auto"
-          >
-            Zadzwoń: <span className="liczby">{firma.telefon}</span>
-          </PrzyciskOdslon>
-        </div>
+      <div className="mt-5 flex flex-col gap-1 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-x-8">
+        <a
+          href={firma.fixlyUrl}
+          target="_blank"
+          rel="noopener"
+          className="group -my-2 inline-flex min-h-11 items-center gap-1 text-lg font-semibold text-zielony-ciemny"
+        >
+          <span className="podkreslenie">
+            Zobacz wszystkie opinie na Fixly
+          </span>
+          <ArrowUpRight
+            aria-hidden="true"
+            className="strzalka strzalka-ukos size-4"
+          />
+        </a>
+        <p className="text-sm text-tekst-2">
+          Opinie pochodzą z serwisu Fixly. Pokazujemy wybrane z lat
+          2025–2026.
+        </p>
       </div>
     </div>
   );

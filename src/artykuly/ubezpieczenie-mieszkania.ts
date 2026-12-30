@@ -19,7 +19,7 @@ export const ubezpieczenieMieszkania: Artykul = {
     lokalnie: "Sprzątamy [szkody zgłoszone z ubezpieczenia](/sprzatanie-z-ubezpieczenia): [po zalaniu](/sprzatanie-po-zalaniu), [po pożarze](/sprzatanie-po-pozarze) i [po zgonie](/sprzatanie-po-zgonie). Przyjeżdżamy do [Gliwic](/gliwice), [Katowic](/katowice), [Wrocławia](/wroclaw), [Zakopanego](/zakopane) i okolic.",
   },
   podTelefonem: "Sprzątanie po szkodzie.",
-  nastepny: "zalane-mieszkanie-wietrzyc-czy-osuszac",
+  nastepny: "mieszkanie-po-pozarze-od-czego-zaczac",
   data: "2026-12-23",
   zdjecie: sprzet,
   alt: "Sprzęt do sprzątania i dezynfekcji przygotowany na zleceniu w budynku",
@@ -78,7 +78,7 @@ export const ubezpieczenieMieszkania: Artykul = {
           "Czy polisa obejmuje sprzątanie, osuszanie i wywóz?",
           "Jaki dokument od firmy sprzątającej będzie potrzebny?",
         ] },
-        { typ: "tekst", tekst: "Po rozmowie wyślij e-mail z tym, co ustaliliście, i poproś o potwierdzenie. Zostanie Ci ślad ustaleń." },
+        { typ: "tekst", tekst: "Po rozmowie wyślij e-mail z tym, co ustaliliście, i poproś o potwierdzenie." },
       ],
     },
     {

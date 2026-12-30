@@ -1,4 +1,4 @@
-/* Pierwszy ekran: zdjęcie wyrasta z dolnej krawędzi wyspy */
+/* Pierwszy ekran: zdjęcie salonu */
 .salon {
   width: 100%;
   height: auto;
@@ -7,23 +7,31 @@
   object-fit: cover;
   object-position: 25% 50%;
 }
+/* Od 1024 px zdjęcie wypełnia prawą część wyspy od góry do dołu, aż do jej krawędzi. */
 @media (min-width: 1024px) {
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
-    column-gap: 48px;
-    min-height: min(760px, calc(100svh - 132px));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    min-height: min(700px, calc(100svh - 132px));
   }
   .salon {
-    height: calc(100% - 48px);
-    margin-top: 48px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: calc(50% - 24px);
+    height: 100%;
     aspect-ratio: auto;
+    border-radius: 16px;
     object-position: 24% 50%;
   }
 }
 @media (min-width: 1280px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr) 510px;
+    grid-template-columns: 620px 1fr;
+  }
+  .salon {
+    width: calc(50% - 72px);
   }
 }
 

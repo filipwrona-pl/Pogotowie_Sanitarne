@@ -1,18 +1,10 @@
-import { opinia, type TrescMiast, type TrescOpinii, type TrescUslugi } from "../CzesciGrup";
+import { opinia, type TrescMiast, type TrescUslugi } from "../CzesciGrup";
 
-export const opiniaNaStart = opinia("Kasia", "Warszawa");
-
-export const opinie: TrescOpinii = {
-  naglowek: "Opinie o naszym sprzątaniu",
-  tlo: "czern",
-  uklad: "obok",
-  duza: opinia("Agnieszka", "Katowice"),
-  male: [opinia("Alicja", "Piotrków Trybunalski"), opinia("Ewa", "Chorzów")],
-};
+export const opiniaNaStart = opinia("Wojtek", "Katowice");
 
 export const wiecej: TrescUslugi = {
   naglowek: "Mieszkanie, piwnica, garaż: co robimy po pożarze",
-  tlo: "zielen",
+  tlo: "jasne",
   uklad: "kolumny",
   czesci: [
     [
@@ -29,7 +21,7 @@ export const wiecej: TrescUslugi = {
     ],
     [
       "Woda po gaszeniu",
-      "Po akcji straży na podłodze stoi woda z popiołem i z każdą godziną wchodzi głębiej w panele i strop. Zbieramy ją razem z resztkami i myjemy podłogę, tak jak przy [sprzątaniu po zalaniu](/sprzatanie-po-zalaniu).",
+      "Po akcji straży na podłodze stoi woda z popiołem i z każdą godziną wchodzi głębiej w panele i strop. Zbieramy ją razem z resztkami i myjemy podłogę, tak jak przy [sprzątaniu po zalaniu](/sprzatanie-po-zalaniu). Jeśli zmieszała się ze ściekami, potrzebna jest też [dezynfekcja](/dezynfekcja).",
     ],
     [
       "Wywóz spalonych mebli",
@@ -44,7 +36,7 @@ export const wiecej: TrescUslugi = {
 
 export const miasta: TrescMiast = {
   naglowek: "Sprzątanie po pożarze w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
-  tlo: "jasne",
+  tlo: "zielen",
   teksty: [
     "Zaczynamy od pokoju, w którym się paliło, i sprawdzamy resztę mieszkania. Jeździmy też do Rudy Śląskiej, Zabrza i Tarnowskich Gór.",
     "W bloku dym brudzi też mieszkania sąsiadów, więc możecie zadzwonić wspólnie. Dojeżdżamy do Siemianowic Śląskich, Sosnowca i Tychów.",

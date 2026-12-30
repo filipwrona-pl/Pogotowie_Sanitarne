@@ -4,9 +4,9 @@ import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import korytarz from "@/zdjecia/pracownik-z-opryskiwaczem.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { Cytat, MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
 import { dezynfekcja as p } from "./dane";
-import { cytat, miasta, opiniaNaStart, wiecej } from "./tresc";
+import { miasta, opiniaNaStart, wiecej } from "./tresc";
 import { Korytarz } from "./Korytarz";
 import { Przekroj } from "./Przekroj";
 import { RysunekDrzwi } from "./Rysunki";
@@ -47,7 +47,7 @@ export function Dezynfekcja() {
                 alt="Pracownik w firmowej bluzie idzie długim korytarzem z opryskiwaczem w ręku"
                 fill
                 preload
-                sizes="(min-width: 1500px) 35vw, (min-width: 1024px) 41vw, (min-width: 640px) 476px, 95vw"
+                sizes="(min-width: 1500px) 38vw, (min-width: 1024px) 41vw, (min-width: 640px) 476px, 95vw"
                 placeholder="blur"
                 className="object-cover object-[52%_42%] max-sm:object-[52%_24%]"
               />
@@ -74,7 +74,7 @@ export function Dezynfekcja() {
         <div className="overflow-clip rounded-2xl bg-czern pt-12 text-white sm:pt-16 lg:pt-24">
           <div className="wrap">
             <h2 id="mycie" className="naglowek-sekcji max-w-[14em]">
-              {bezSierot("Dlaczego przed dezynfekcją trzeba umyć")}
+              {bezSierot("Dlaczego najpierw myjemy, a potem dezynfekujemy")}
             </h2>
             <p className="mt-5 max-w-[620px] text-lg text-na-czarnym lg:mt-6 lg:text-[22px] lg:leading-normal">
               {bezSierot(
@@ -104,7 +104,6 @@ export function Dezynfekcja() {
                 )}
               </p>
             </div>
-            <Cytat o={cytat} className="mt-10" />
           </div>
         </div>
       </section>

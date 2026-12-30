@@ -4,7 +4,6 @@ import type { StaticImageData } from "next/image";
 import { naMiejsce } from "@/lib/naKadr";
 import { Okruszki } from "@/podstrony/Czesci";
 import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
-import { ScenaPoczatku } from "@/components/klient/ScenaPoczatku";
 import { firma } from "@/lib/dane";
 import auto from "@/zdjecia/auto-dostawcze.jpg";
 import ciagnik from "@/zdjecia/ciagnik-na-lawecie.jpg";
@@ -17,10 +16,7 @@ import szkolenie from "@/zdjecia/hero-szkolenie.jpg";
 import { Opowiesc } from "./Opowiesc";
 import { ZdjecieNagle } from "./ZdjecieNagle";
 
-// Początek podstrony „O nas” (czarna scena sterowana przewijaniem) i historia firmy pod nim.
-// Układ i ruch zdjęć: .poczatek w globals.css. Na telefonie i przy ograniczonym ruchu wszystko stoi.
-
-const HASLO = ["Sprzątamy", "po zgonach,", "zalaniach", "i\u00a0pożarach."];
+// Początek podstrony „O nas” i historia firmy pod nim. Układ zdjęć: .poczatek w globals.css.
 
 type Rozdzial = {
   tytul: string;
@@ -101,14 +97,13 @@ export function HistoriaFirmy() {
             Działamy od {firma.odRoku}&nbsp;roku. Pracujemy w&nbsp;Gliwicach, Katowicach, Wrocławiu i&nbsp;Zakopanem oraz
             w&nbsp;okolicach, a&nbsp;na zlecenia jeździmy po całej Polsce.
           </p>
-          {/* Od 1280 px przyciski stoją po obu stronach tytułu, niżej jeden obok drugiego pod nim. */}
           <div data-hero-kontakt className="poczatek-przyciski">
-            <div className="poczatek-telefon animate-opadanie">
+            <div className="animate-opadanie">
               <PrzyciskOdslon href={firma.telefonHref} className="w-full sm:w-auto">
                 Zadzwoń: <span className="liczby">{firma.telefon}</span>
               </PrzyciskOdslon>
             </div>
-            <div className="poczatek-formularz animate-opadanie">
+            <div className="animate-opadanie">
               <PrzyciskOdslon href="#kontakt" wariant="jasny" className="w-full sm:w-auto">
                 Poproś o kontakt
               </PrzyciskOdslon>
@@ -116,50 +111,41 @@ export function HistoriaFirmy() {
           </div>
         </div>
 
-        <ScenaPoczatku>
-          <div className="poczatek-kadr">
-            <div className="poczatek-zdjecie poczatek-zdjecie-1">
-              <Image
-                src={ekipa}
-                alt="Ekipa Pogotowia Sanitarnego wyładowuje sprzęt z oklejonego auta firmy"
-                fill
-                sizes="(min-width: 1024px) 49vw, (min-width: 768px) 82vw, 83vw"
-                placeholder="blur"
-                preload
-                className="object-cover object-[50%_60%]"
-              />
-            </div>
-            <div className="poczatek-zdjecie poczatek-zdjecie-2">
-              <Image
-                src={siatka}
-                alt="Pracownik w firmowej bluzie montuje siatkę przeciw ptakom na balkonie"
-                fill
-                sizes="(min-width: 1024px) 32vw, (min-width: 768px) 56vw, 57vw"
-                placeholder="blur"
-                loading="eager"
-                className="object-cover object-[50%_35%]"
-              />
-            </div>
-            <div className="poczatek-zdjecie poczatek-zdjecie-3">
-              <Image
-                src={elewacja}
-                alt="Dwóch pracowników w koszu podnośnika przy elewacji kamienicy"
-                fill
-                sizes="(min-width: 1024px) 32vw, 56vw"
-                placeholder="blur"
-                loading="eager"
-                className="object-cover"
-              />
-            </div>
+        <div className="poczatek-zdjecia">
+          <div>
+            <Image
+              src={ekipa}
+              alt="Ekipa Pogotowia Sanitarnego wyładowuje sprzęt z oklejonego auta firmy"
+              fill
+              sizes="(min-width: 768px) 46vw, 100vw"
+              placeholder="blur"
+              preload
+              className="object-cover object-[50%_60%]"
+            />
           </div>
-          <p className="poczatek-haslo">
-            {HASLO.map((l) => (
-              <span key={l} className="poczatek-linia">
-                <span>{l} </span>
-              </span>
-            ))}
-          </p>
-        </ScenaPoczatku>
+          <div>
+            <Image
+              src={siatka}
+              alt="Pracownik w firmowej bluzie montuje siatkę przeciw ptakom na balkonie"
+              fill
+              sizes="(min-width: 768px) 32vw, 48vw"
+              placeholder="blur"
+              loading="eager"
+              className="object-cover object-[50%_35%]"
+            />
+          </div>
+          <div>
+            <Image
+              src={elewacja}
+              alt="Dwóch pracowników w koszu podnośnika przy elewacji kamienicy"
+              fill
+              sizes="(min-width: 768px) 49vw, 66vw"
+              placeholder="blur"
+              loading="eager"
+              className="object-cover"
+            />
+          </div>
+        </div>
       </section>
 
       <section aria-labelledby="historia-h2" className="overflow-x-clip py-12 sm:py-20 lg:py-28">

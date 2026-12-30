@@ -2,7 +2,7 @@ import Image from "@/components/Zdjecie";
 import { KartaZgloszenia, KiedyOddzwonimy } from "@/components/klient/Zgloszenie";
 import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
 import { firma, opiniaGlowna } from "@/lib/dane";
-import sprzet from "@/zdjecia/sprzet-na-zleceniu.jpg";
+import wywrotka from "@/zdjecia/auto-wywrotka.jpg";
 import szkolenie from "@/zdjecia/hero-szkolenie.jpg";
 import { ZdjecieNagle } from "./ZdjecieNagle";
 
@@ -84,8 +84,8 @@ export function Podziekowanie() {
           </div>
           <ZdjecieNagle>
             <Image
-              src={sprzet}
-              alt="Sprzęt Pogotowia Sanitarnego przygotowany do pracy: odkurzacze, opryskiwacze, węże i kartony"
+              src={wywrotka}
+              alt="Wywrotka Pogotowia Sanitarnego z podniesioną skrzynią i numerem telefonu"
               sizes="(min-width: 1280px) 500px, (min-width: 1024px) 400px, 100vw"
               className="h-auto w-full rounded-xl"
               placeholder="blur"

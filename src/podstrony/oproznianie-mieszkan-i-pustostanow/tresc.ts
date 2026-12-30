@@ -1,8 +1,6 @@
 import { opinia, type TrescMiast, type TrescUslugi } from "../CzesciGrup";
 
-export const opiniaNaStart = opinia("Kasia", "Warszawa");
-
-export const cytat = opinia("Agnieszka", "Katowice");
+export const opiniaNaStart = opinia("Wojtek", "Katowice");
 
 export const wiecej: TrescUslugi = {
   naglowek: "Opróżnianie mieszkania|po zmarłym, przed sprzedażą i remontem",

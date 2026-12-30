@@ -8,7 +8,7 @@ import { realizacje } from "@/lib/dane";
 import { bezSierot } from "@/lib/tekst";
 import montaz from "@/zdjecia/montaz-siatki-na-balkonie.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { MiastaGrupy, OpiniaHero, OpinieGrupy, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
 import balkonPo from "./balkon-po.jpg";
 import balkonPrzed from "./balkon-przed.jpg";
 import kolce from "./kolce-na-gzymsie.jpg";
@@ -19,7 +19,7 @@ import strychPo from "./strych-po.jpg";
 import strychPrzed from "./strych-przed.jpg";
 import { ZdjecieEtap } from "../ZdjecieEtap";
 import { zabezpieczeniePrzedPtactwem as p } from "./dane";
-import { miasta, opinie, opiniaNaStart, wiecej } from "./tresc";
+import { miasta, opiniaNaStart, wiecej } from "./tresc";
 import { Elewacja } from "./Elewacja";
 import { Stoi } from "./Golab";
 import s from "./style.module.css";
@@ -266,11 +266,9 @@ export function ZabezpieczeniePrzedPtactwem() {
         </p>
       </section>
 
-      <OpinieGrupy {...opinie} />
-
       <MiastaGrupy {...miasta} />
 
-      <PytaniaPodstrony p={p} />
+      <PytaniaPodstrony p={p} linia={false} />
     </>
   );
 }

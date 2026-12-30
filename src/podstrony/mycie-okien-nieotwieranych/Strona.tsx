@@ -6,10 +6,10 @@ import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import wiezowiec from "@/zdjecia/mycie-elewacji-wiezowca.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { Cytat, MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
 import { ZdjecieEtap } from "../ZdjecieEtap";
 import { mycieOkienNieotwieranych as p } from "./dane";
-import { cytat, miasta, opiniaNaStart, wiecej } from "./tresc";
+import { miasta, opiniaNaStart, wiecej } from "./tresc";
 import { Podnosnik } from "./Podnosnik";
 import kij from "./mycie-z-ziemi.jpg";
 import klatka from "./przeszklona-klatka.jpg";
@@ -64,7 +64,7 @@ export function MycieOkienNieotwieranych() {
               fill
               preload
               placeholder="blur"
-              sizes="(min-width: 1024px) 50vw, (min-width: 640px) 60vw, 95vw"
+              sizes="(min-width: 1280px) 47vw, (min-width: 1024px) 67vw, (min-width: 768px) 79vw, (min-width: 640px) 106vw, 95vw"
               className="object-cover"
             />
           </div>
@@ -105,7 +105,6 @@ export function MycieOkienNieotwieranych() {
             <p>
               {bezSierot("Termin zależy trochę od pogody. Przy silnym wietrze podnośnik nie może pracować, a w pełnym słońcu woda zasycha na szkle i zostawia smugi.")}
             </p>
-            <Cytat o={cytat} />
           </div>
         </div>
       </section>
@@ -144,7 +143,7 @@ export function MycieOkienNieotwieranych() {
           <div className="wrap">
             <div className="grid gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
               <h2 id="jedna-sciana" className="naglowek-sekcji">
-                {bezSierot("Podnośnik już stoi. Co jeszcze jest na tej ścianie?")}
+                {bezSierot("Co jeszcze zrobimy z podnośnika")}
               </h2>
               <p className="text-lg text-na-czarnym">
                 {bezSierot("Dojazd i ustawienie auta zajmują czas przy każdej wizycie. Powiedz od razu o wszystkim, co widać na elewacji, a ustalimy, co da się zrobić za jednym przyjazdem.")}

@@ -57,7 +57,7 @@ export function Deratyzacja() {
                 alt="Biały bus firmy z wielkim szczurem namalowanym na boku"
                 placeholder="blur"
                 preload
-                sizes="(min-width: 1280px) 48vw, (min-width: 1024px) 47vw, 91vw"
+                sizes="(min-width: 1280px) 48vw, (min-width: 1024px) 47vw, (min-width: 640px) 91vw, 104vw"
               />
             </div>
           </div>
@@ -105,7 +105,7 @@ export function Deratyzacja() {
             src={karmnik}
             alt="Czarny karmnik deratyzacyjny przy ogrodzeniu, obok pojemnik na odpady"
             placeholder="blur"
-            sizes="(min-width: 1024px) 50vw, 96vw"
+            sizes="(min-width: 1600px) 50vw, (min-width: 1280px) 780px, (min-width: 1024px) 84vw, 96vw"
             className="aspect-[4/3] h-full w-full object-cover object-[0%_50%] lg:aspect-auto"
           />
           <div className="px-5 py-10 sm:px-10 sm:py-14 lg:py-20 lg:pr-[max(32px,calc((100vw-1240px)/2+16px))] lg:pl-14">

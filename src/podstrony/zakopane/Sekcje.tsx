@@ -47,7 +47,7 @@ export function ZakopaneUslugi() {
               src={podnosnik}
               alt="Auto firmy z podnośnikiem koszowym"
               fill
-              sizes="(min-width: 1024px) 441px, (min-width: 768px) 53vw, 95vw"
+              sizes="(min-width: 1024px) 441px, (min-width: 768px) 57vw, 95vw"
               placeholder="blur"
               className="object-cover object-[56%_70%]"
             />

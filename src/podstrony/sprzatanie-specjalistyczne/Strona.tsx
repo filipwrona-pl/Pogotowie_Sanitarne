@@ -130,7 +130,7 @@ export function SprzatanieSpecjalistyczne() {
       <OpinieGrupy
         naglowek="Co piszą klienci po sprzątaniu"
         duza={opinia("Wojtek", "Katowice")}
-        male={[opinia("Kasia", "Warszawa"), opinia("Józek", "Katowice")]}
+        male={[opinia("Kasia", "Warszawa")]}
       />
 
       <section aria-labelledby="inne-h2" className="jasna py-11 sm:py-20 lg:py-28">

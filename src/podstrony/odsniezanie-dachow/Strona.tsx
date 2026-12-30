@@ -6,10 +6,10 @@ import { Suwak } from "@/components/Suwak";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { Cytat, MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
 import { DachHero } from "./DachHero";
 import { odsniezanieDachow as p } from "./dane";
-import { cytat, miasta, opiniaNaStart, wiecej } from "./tresc";
+import { miasta, opiniaNaStart, wiecej } from "./tresc";
 import ladowiskoPo from "./ladowisko-po.jpg";
 import ladowiskoPrzed from "./ladowisko-przed.jpg";
 import { Okap } from "./Okap";
@@ -84,7 +84,6 @@ export function OdsniezanieDachow() {
               />
               <figcaption className="mt-3 text-base">{bezSierot("W trakcie pracy: śnieg zgarnięty na krawędź lądowiska.")}</figcaption>
             </figure>
-            <Cytat o={cytat} />
           </div>
         </div>
       </section>

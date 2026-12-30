@@ -4,7 +4,7 @@ import { Suwak } from "@/components/Suwak";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { Cytat, MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
 import { ZdjecieEtap } from "../ZdjecieEtap";
 import altanaPo from "./altana-po.jpg";
 import altanaPrzed from "./altana-przed.jpg";
@@ -16,7 +16,7 @@ import kontener from "./kontener-z-oponami.jpg";
 import ogrodzeniePo from "./wiata-po.jpg";
 import ogrodzeniePrzed from "./wiata-przed.jpg";
 import { wywozOdpadow as p } from "./dane";
-import { cytat, miasta, opiniaNaStart, wiecej } from "./tresc";
+import { miasta, opiniaNaStart, wiecej } from "./tresc";
 import { KlatkaSchodowa } from "./KlatkaSchodowa";
 import { SuwakWiaty } from "./SuwakWiaty";
 import s from "./style.module.css";
@@ -187,7 +187,6 @@ export function WywozOdpadow() {
             )}
           </p>
         </div>
-        <Cytat o={cytat} className="mt-8 lg:mt-12" />
       </section>
 
       <MiastaGrupy {...miasta} />
