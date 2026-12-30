@@ -49,7 +49,7 @@ export function Dezynfekcja() {
                 preload
                 sizes="(min-width: 1500px) 35vw, (min-width: 1024px) 41vw, (min-width: 640px) 476px, 95vw"
                 placeholder="blur"
-                className="object-cover object-[52%_42%]"
+                className="object-cover object-[52%_42%] max-sm:object-[52%_24%]"
               />
             </div>
           </div>

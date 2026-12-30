@@ -11,7 +11,7 @@ export const opinie: TrescOpinii = {
 };
 
 export const wiecej: TrescUslugi = {
-  naglowek: "Sprzątanie po szkodzie: kto zgłasza i kiedy zacząć",
+  naglowek: "Sprzątanie po szkodzie:|kto zgłasza i kiedy zacząć",
   tlo: "jasne",
   uklad: "kolumny",
   czesci: [

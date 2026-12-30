@@ -43,7 +43,7 @@ const MIEJSCA: { nazwa: string; krag: number; kat: number; miasto?: true }[] = [
 
 export function Radiostacja() {
   return (
-    <div className="radiostacja" role="img" aria-label="Rysunek drewnianej wieży radiostacji w Gliwicach">
+    <div className="radiostacja na-linii" role="img" aria-label="Rysunek drewnianej wieży radiostacji w Gliwicach">
       <svg viewBox={`0 0 ${SZER} ${WYS}`} fill="none" aria-hidden="true">
         <g className="radiostacja-fale">
           {KREGI.map((r, i) => (

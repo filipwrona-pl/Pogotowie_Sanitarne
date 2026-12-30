@@ -1,6 +1,7 @@
 "use client";
 
 import type { HTMLAttributes, KeyboardEvent } from "react";
+import { trzymajWiersz } from "@/lib/trzymajWiersz";
 
 const naKomputerze = () => window.matchMedia("(min-width: 1024px)").matches;
 
@@ -9,11 +10,11 @@ function otworz(przycisk: HTMLElement, jest: boolean) {
   przycisk.closest("li")?.toggleAttribute("data-otwarty", jest);
 }
 
-// Na komputerze otwarty jest zawsze jeden pas, na telefonie każdy rozwija się osobno,
-// żeby zwijanie poprzedniego nie przesuwało strony.
+// Otwarty jest najwyżej jeden pas. Na telefonie i tablecie ponowne kliknięcie go zwija, na komputerze jeden zostaje otwarty zawsze.
 function wybierz(lista: HTMLElement, przycisk: HTMLElement) {
-  if (!naKomputerze()) return otworz(przycisk, przycisk.getAttribute("aria-expanded") !== "true");
-  lista.querySelectorAll<HTMLElement>("[aria-expanded]").forEach((p) => otworz(p, p === przycisk));
+  const zwin = !naKomputerze() && przycisk.getAttribute("aria-expanded") === "true";
+  if (!naKomputerze()) trzymajWiersz(przycisk);
+  lista.querySelectorAll<HTMLElement>("[aria-expanded]").forEach((p) => otworz(p, p === przycisk && !zwin));
 }
 
 function klawisz(e: KeyboardEvent<HTMLElement>) {

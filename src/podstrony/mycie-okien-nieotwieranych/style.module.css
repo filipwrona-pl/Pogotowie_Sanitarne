@@ -1,182 +1,69 @@
-/* Pierwszy ekran: elewacja z polem na tekst */
+/* Pierwszy ekran: tekst i zdjęcie z mycia klatki schodowej */
 .wyspa {
   position: relative;
-  overflow: hidden;
+  display: grid;
+  overflow: clip;
   border-radius: 16px;
 }
 .pole {
-  padding-top: 18px;
-  padding-bottom: 14px;
+  padding: 12px 20px 24px;
 }
-.tekst {
+.zdjecieHero {
   position: relative;
-  z-index: 1;
-}
-.elewacja {
-  container-type: size;
-}
-.elewacjaMala {
-  position: relative;
-  height: 230px;
-}
-.elewacjaDuza {
-  position: absolute;
-  inset: 0;
-}
-/* Linie siatki. Skrajne wychodzą poza wyspę, więc okna są ucięte jej krawędzią. */
-.siatka {
-  position: absolute;
-  inset: 0;
-  --g: 10px;
-  --p0: -20px;
-  --p1: 17cqw;
-  --p2: 56cqw;
-  --p3: 78cqw;
-  --p4: calc(100cqw + 20px);
-  --q0: 0px;
-  --q1: 38cqh;
-  --q2: 60cqh;
-  --q3: calc(100cqh + 20px);
-}
-.elewacjaDuza .siatka {
-  --g: 14px;
-  --m: max(32px, calc((100cqw - 1240px) / 2 + 32px));
-  --k0: -24px;
-  --k1: calc(var(--m) - 26px);
-  --k2: calc(var(--m) + 560px);
-  --kr: calc(100cqw - var(--k2));
-  --k3: calc(var(--k2) + var(--kr) * 0.37);
-  --k4: calc(var(--k2) + var(--kr) * 0.57);
-  --k5: calc(var(--k2) + var(--kr) * 0.86);
-  --k6: calc(100cqw + 24px);
-  --a1: calc(var(--m) + 150px);
-  --a2: calc(var(--m) + 400px);
-  --b1: calc(var(--m) + 70px);
-  --b2: calc(var(--m) + 330px);
-  --r0: -24px;
-  --r1: 84px;
-  --r5: calc(100cqh - 88px);
-  --rr: calc(var(--r5) - var(--r1));
-  --r2: calc(var(--r1) + var(--rr) * 0.27);
-  --r3: calc(var(--r1) + var(--rr) * 0.55);
-  --r4: calc(var(--r1) + var(--rr) * 0.78);
-  --r6: calc(100cqh + 24px);
-}
-.okno {
-  position: absolute;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  left: calc(var(--x) + var(--g) / 2);
-  top: calc(var(--y) + var(--g) / 2);
-  width: calc(var(--x2) - var(--x) - var(--g));
-  height: calc(var(--y2) - var(--y) - var(--g));
-  border-radius: 3px;
-  background-image: url("./niebo.webp");
-  background-size: max(100cqw, 178cqh) max(100cqh, 56.25cqw);
-  background-position: calc(var(--x) * -1) calc(var(--y) * -1);
-  touch-action: pan-y;
-}
-.brud {
-  position: absolute;
-  inset: 0;
-  background:
-    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.035) 0 3px, transparent 3px 11px, rgb(0 40 16 / 0.09) 11px 13px, transparent 13px 29px),
-    repeating-linear-gradient(90deg, transparent 0 41px, rgb(255 255 255 / 0.04) 41px 47px, transparent 47px 71px),
-    linear-gradient(to bottom, rgb(0 61 25 / 0.95), rgb(10 78 38 / 0.92));
-}
-.okno[data-czyste] .brud {
-  animation: zmyj 500ms var(--ease-ruch) var(--d) both;
-}
-/* Ściągaczka jedzie po granicy między brudem a czystą szybą. */
-.sciagaczka {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  border-bottom: 6px solid #0d100e;
-}
-.sciagaczka::before {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 4px;
-  background: #fff;
-}
-.okno[data-czyste] .sciagaczka {
-  animation: zjazd 500ms var(--ease-ruch) var(--d) both;
-}
-@keyframes zmyj {
-  from {
-    clip-path: inset(0);
-  }
-  to {
-    clip-path: inset(100% 0 0 0);
-  }
-}
-@keyframes zjazd {
-  from {
-    opacity: 1;
-    transform: translateY(-100%);
-  }
-  99% {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-    transform: none;
-  }
-}
-/* Podziały ram w kolorze ściany */
-.szprosy {
-  position: absolute;
-  inset: 0;
-  --f: var(--color-zielony-ciemny);
-}
-.pion {
-  background: linear-gradient(var(--f), var(--f)) 62% 0 / 7px 100% no-repeat;
-}
-.poziom {
-  background: linear-gradient(var(--f), var(--f)) 0 36% / 100% 7px no-repeat;
-}
-.skrzydlo {
-  background:
-    linear-gradient(var(--f), var(--f)) 0 68% / 100% 7px no-repeat,
-    linear-gradient(var(--f), var(--f)) 72% 100% / 7px 32% no-repeat;
-}
-.pietra {
-  background:
-    linear-gradient(var(--f), var(--f)) 0 24% / 100% 7px no-repeat,
-    linear-gradient(var(--f), var(--f)) 0 50% / 100% 7px no-repeat,
-    linear-gradient(var(--f), var(--f)) 0 76% / 100% 7px no-repeat;
 }
 @media (min-width: 640px) {
-  .pole {
-    padding-top: 32px;
-    padding-bottom: 24px;
+  .wyspa {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   }
-  .elewacjaMala {
-    height: 340px;
+  .pole {
+    padding: 40px 32px;
+  }
+  .zdjecieHero {
+    aspect-ratio: auto;
   }
 }
 @media (min-width: 1024px) {
   .wyspa {
-    display: grid;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
     min-height: min(760px, calc(100svh - 116px));
   }
-  /* Miejsce na rząd okien nad tekstem i pod nim */
   .pole {
-    padding-block: 104px 108px;
-    pointer-events: none;
-  }
-  .tekst {
-    width: 530px;
-    pointer-events: auto;
+    align-self: center;
+    padding: 104px 48px 56px max(32px, calc((100vw - 1240px) / 2 + 16px));
   }
 }
 
 /* Wybór okna */
+.rodzaje {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.rodzaje > :last-child {
+  grid-column: 1 / -1;
+}
+@media (min-width: 640px) {
+  .rodzaje {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .rodzaje > * {
+    grid-column: span 2;
+  }
+  .rodzaje > :nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+@media (min-width: 1024px) {
+  .rodzaje {
+    display: flex;
+  }
+}
 .rodzaj {
-  min-height: 44px;
-  padding: 8px 14px;
+  min-height: 48px;
+  padding: 8px;
+  text-align: center;
   border-radius: 8px;
   border: 1px solid var(--color-linia-2);
   background: var(--color-karta);
@@ -186,6 +73,11 @@
     background-color 250ms var(--ease-miekki),
     color 250ms var(--ease-miekki),
     transform 160ms var(--ease-miekki);
+}
+@media (min-width: 640px) {
+  .rodzaj {
+    padding-inline: 14px;
+  }
 }
 .rodzaj[aria-pressed="true"] {
   border-color: var(--color-zielony-ciemny);

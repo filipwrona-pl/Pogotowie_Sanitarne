@@ -12,9 +12,9 @@ export const calaPolska: Podstrona = {
     naglowek: "Pytania o zlecenia z daleka",
     lista: [
       {
-        pytanie: "Jak daleko od Gliwic pracujecie?",
+        pytanie: "Jak daleko dojeżdżacie?",
         odpowiedz:
-          "Bierzemy zlecenia z całego kraju. Mamy opinie od klientów z Warszawy i z Przemyśla, a do Przemyśla jest z Gliwic około 300 km w linii prostej.",
+          "Bierzemy zlecenia z całego kraju. Mamy opinie od klientów z Warszawy i z Przemyśla, a z naszej siedziby w Gliwicach do Warszawy jest około 270 km w linii prostej.",
       },
       {
         pytanie: "Czy za dojazd płaci się osobno?",

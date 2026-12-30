@@ -1,4 +1,5 @@
-import { PostepTasmy } from "@/components/klient/PostepTasmy";
+import { JednoOtwarte } from "@/components/klient/JednoOtwarte";
+import { Zwijany } from "@/components/Zwijane";
 import { Fragment, type ReactNode } from "react";
 import Image from "@/components/Zdjecie";
 import Link from "next/link";
@@ -122,22 +123,26 @@ export function MiastoStrona({
                   style={{ objectPosition: m.slug === "wroclaw" ? "0 50%" : auto.kadr }}
                 />
               </div>
-              <ul className="tasma grid gap-x-10 sm:grid-cols-2 lg:gap-y-6">
-                {czteryUslugi.lista.map(({ nazwa, href, opis }) => (
+              <JednoOtwarte start="0" tag="ul" className="zwijane grid gap-x-10 sm:grid-cols-2 lg:gap-y-6">
+                {czteryUslugi.lista.map(({ nazwa, href, opis }, i) => (
                   <li key={href} className="border-t border-linia-2 py-5 lg:pb-0">
-                    <h3 className="text-[22px] leading-tight">
-                      <a href={href} className="group inline-flex min-h-11 items-center gap-2 text-zielony-ciemny">
-                        <span>
-                          <span className="podkreslenie">{bezSierot(nazwa)}</span>
-                        </span>
-                        <ArrowRight aria-hidden="true" className="strzalka size-5 shrink-0" />
-                      </a>
-                    </h3>
-                    <p className={`mt-2 text-tekst-2 sm:text-lg ${LINKI}`}>{zeZnacznikami(opis)}</p>
+                    <Zwijany
+                      nr={i}
+                      className="text-[22px] leading-tight"
+                      tytul={
+                        <a href={href} className="group inline-flex items-center gap-2 text-zielony-ciemny sm:min-h-11">
+                          <span>
+                            <span className="podkreslenie">{bezSierot(nazwa)}</span>
+                          </span>
+                          <ArrowRight aria-hidden="true" className="strzalka size-5 shrink-0 max-sm:hidden" />
+                        </a>
+                      }
+                    >
+                      <p className={`mt-2 text-tekst-2 sm:text-lg ${LINKI}`}>{zeZnacznikami(opis)}</p>
+                    </Zwijany>
                   </li>
                 ))}
-              </ul>
-              <PostepTasmy ile={czteryUslugi.lista.length} />
+              </JednoOtwarte>
             </div>
           </div>
         </section>

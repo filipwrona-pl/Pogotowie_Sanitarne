@@ -79,7 +79,7 @@
 .kolce,
 .siatka {
   transition:
-    clip-path 700ms var(--ease-miekki),
+    clip-path 450ms var(--ease-miekki),
     transform 420ms var(--ease-miekki);
 }
 .kolce {
@@ -90,12 +90,10 @@
 .siatka {
   clip-path: inset(-4px -4px -4px -4px);
 }
-.ochrona:not([data-jest]) .kolce,
-.elewacja[data-wejscie="czeka"] .ochrona[data-miejsce="balkon"] .kolce {
+.ochrona:not([data-jest]) .kolce {
   transform: scaleY(0);
 }
-.ochrona:not([data-jest]) .siatka,
-.elewacja[data-wejscie="czeka"] .ochrona[data-miejsce="balkon"] .siatka {
+.ochrona:not([data-jest]) .siatka {
   clip-path: inset(-4px -4px 101% -4px);
 }
 .gosc {
@@ -109,10 +107,6 @@
 }
 .gosc[data-jest][data-lewo] {
   transform: translate(-150px, -190px) rotate(10deg);
-}
-.elewacja[data-wejscie="czeka"] .gosc[data-miejsce="balkon"] {
-  opacity: 1;
-  transform: none;
 }
 .pole {
   fill: transparent;

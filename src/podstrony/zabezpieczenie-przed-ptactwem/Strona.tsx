@@ -1,4 +1,3 @@
-import { PostepTasmy } from "@/components/klient/PostepTasmy";
 import { JednoOtwarte } from "@/components/klient/JednoOtwarte";
 import { Zwijany } from "@/components/Zwijane";
 import Image from "@/components/Zdjecie";
@@ -90,7 +89,7 @@ export function ZabezpieczeniePrzedPtactwem() {
       </section>
 
       <section aria-labelledby="balkon-h2" className="jasna wrap py-11 sm:py-24 lg:py-28">
-        <div className="grid grid-cols-[minmax(0,0.72fr)_minmax(0,1fr)] items-end gap-3 sm:gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-2 items-end gap-3 sm:gap-6 lg:grid-cols-12">
           <h2 id="balkon-h2" className="naglowek-sekcji col-span-2 mb-4 lg:col-span-12 lg:mb-8">
             {bezSierot("Siatkę zakładamy dopiero na czysty balkon")}
           </h2>
@@ -98,15 +97,15 @@ export function ZabezpieczeniePrzedPtactwem() {
             src={balkonPrzed}
             alt="Balkon z podłogą pokrytą odchodami gołębi, obok łopata i resztki śniegu"
             placeholder="blur"
-            sizes="(min-width: 1280px) 276px, (min-width: 1024px) 23vw, 54vw"
-            className="rounded-xl lg:col-span-3"
+            sizes="(min-width: 1280px) 376px, (min-width: 1024px) 31vw, 46vw"
+            className="aspect-[3/4] w-full rounded-xl object-cover lg:col-span-4"
           />
           <Image
             src={balkonPo}
             alt="Czysty balkon z jasnymi płytkami i metalową balustradą"
             placeholder="blur"
-            sizes="(min-width: 1280px) 476px, (min-width: 1024px) 39vw, 54vw"
-            className="rounded-xl lg:col-span-5"
+            sizes="(min-width: 1280px) 376px, (min-width: 1024px) 31vw, 46vw"
+            className="aspect-[3/4] w-full rounded-xl object-cover lg:col-span-4"
           />
           <div className="col-span-2 mt-4 lg:col-span-4 lg:mt-0 lg:pl-6">
             <p className="text-lg leading-relaxed text-tekst-2">
@@ -159,6 +158,7 @@ export function ZabezpieczeniePrzedPtactwem() {
                 altPo={parapet.altPo}
                 tytul="parapet z odchodami i parapet z kolcami"
                 ramka="aspect-[4/3]"
+                kadrPo="object-[50%_80%]"
                 rozmiary="(min-width: 1280px) 676px, (min-width: 1024px) 55vw, 95vw"
               />
             </div>
@@ -185,7 +185,7 @@ export function ZabezpieczeniePrzedPtactwem() {
         <h2 id="nasze-h2" className="naglowek-sekcji">
           {bezSierot("Siatki i kolce z naszych zleceń")}
         </h2>
-        <ul className="tasma tasma-zdjecia mt-8 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 lg:mt-12 lg:grid-cols-6 lg:gap-x-6 lg:gap-y-10">
+        <ul className="mt-8 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 lg:mt-12 lg:grid-cols-6 lg:gap-x-6 lg:gap-y-10">
           {NASZE.map((z, i) => (
             <li key={z.podpis} className={i < 2 ? "lg:col-span-3" : i === 4 ? "max-lg:col-span-2 lg:col-span-2" : "lg:col-span-2"}>
               <Image
@@ -193,13 +193,12 @@ export function ZabezpieczeniePrzedPtactwem() {
                 alt={z.alt}
                 placeholder="blur"
                 sizes={`(min-width: 1240px) ${i < 2 ? "576px, (min-width: 1024px) 47vw" : "376px, (min-width: 1024px) 31vw"}, ${i === 4 ? "95vw" : "47vw"}`}
-                className={`w-full rounded-xl object-cover ${i === 4 ? "aspect-[3/2] lg:aspect-square" : i < 2 ? "aspect-square lg:aspect-[4/3]" : "aspect-square"}`}
+                className={`w-full rounded-xl object-cover ${i === 4 ? "aspect-[2/1] lg:aspect-square" : i < 2 ? "aspect-square lg:aspect-[4/3]" : "aspect-square"}`}
               />
               <p className="mt-3 text-tekst-2">{bezSierot(z.podpis)}</p>
             </li>
           ))}
         </ul>
-        <PostepTasmy ile={NASZE.length} />
         <div className="mt-8 grid gap-6 sm:mt-14 sm:gap-7 border-t border-linia-2 pt-10 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-center lg:gap-16 lg:pt-14">
           <div>
             <h3 className="text-[28px] leading-tight lg:text-[36px]">{bezSierot("Sprzątamy też strychy po gołębiach")}</h3>

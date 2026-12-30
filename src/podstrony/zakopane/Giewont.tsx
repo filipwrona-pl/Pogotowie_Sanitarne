@@ -17,7 +17,7 @@ const procent = (v: number, z: number) => `${((v / z) * 100).toFixed(2)}%`;
 // Grań Giewontu widziana z Zakopanego. Rysuje się raz po wczytaniu, od lewej do prawej.
 export function Giewont() {
   return (
-    <div className={s.widok}>
+    <div className={`${s.widok} na-linii`}>
       <div className={s.scena}>
         <svg
           viewBox={`0 0 ${SZER} ${DOL}`}

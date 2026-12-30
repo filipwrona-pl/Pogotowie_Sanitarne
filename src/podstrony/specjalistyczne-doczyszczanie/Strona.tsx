@@ -128,23 +128,23 @@ export function SpecjalistyczneDoczyszczanie() {
       <WiecejOUsludze {...wiecej} />
 
       <section aria-labelledby="podloga-h2" className="jasna pt-11 sm:pt-20 lg:pt-28 pb-11 sm:pb-20 lg:pb-28">
-        <div className="wrap grid grid-cols-12 gap-x-4 lg:gap-x-8">
-          <div className="col-span-12 w-[62%] self-end sm:col-span-5 sm:w-full lg:col-span-4">
+        <div className="wrap grid grid-cols-12 gap-x-3 sm:gap-x-4 lg:gap-x-8">
+          <div className="col-span-6 self-end max-sm:*:aspect-[4/5]! sm:col-span-5 lg:col-span-4">
             <ZdjecieEtap
               etap="przed"
               src={podlogaPrzed}
               kadr={podlogaPrzed.width / podlogaPrzed.height}
               alt="Drewniana podłoga pokryta kurzem, gruzem i zaschniętym brudem"
-              sizes="(min-width: 1280px) 371px, (min-width: 1024px) 30vw, (min-width: 640px) 39vw, 57vw"
+              sizes="(min-width: 1280px) 371px, (min-width: 1024px) 30vw, (min-width: 640px) 39vw, 46vw"
             />
           </div>
-          <div className="col-span-12 mt-3 sm:col-span-7 sm:mt-0 sm:self-end lg:col-span-8 lg:col-start-5">
+          <div className="col-span-6 self-end max-sm:*:aspect-[4/5]! sm:col-span-7 lg:col-span-8 lg:col-start-5">
             <ZdjecieEtap
               etap="po"
               src={podlogaPo}
               kadr={podlogaPo.width / podlogaPo.height}
               alt="Ta sama podłoga po umyciu: żółte deski odbijają światło z okien, widać przetarcia starej farby"
-              sizes="(min-width: 1280px) 774px, (min-width: 1024px) 63vw, (min-width: 640px) 55vw, 91vw"
+              sizes="(min-width: 1280px) 774px, (min-width: 1024px) 63vw, (min-width: 640px) 55vw, 104vw"
             />
           </div>
           <div className="col-span-12 mt-8 grid gap-4 sm:mt-12 lg:col-span-12 lg:grid-cols-2 lg:gap-16">

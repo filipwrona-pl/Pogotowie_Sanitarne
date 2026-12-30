@@ -1,4 +1,3 @@
-import { PostepTasmy } from "@/components/klient/PostepTasmy";
 import { JednoOtwarte } from "@/components/klient/JednoOtwarte";
 import { Zwijany } from "@/components/Zwijane";
 import Image from "@/components/Zdjecie";
@@ -99,7 +98,7 @@ export function OproznianieMieszkanIPustostanow() {
               preload
               sizes="(min-width: 1280px) 50vw, (min-width: 1024px) 60vw, 97vw"
               placeholder="blur"
-              className="object-cover object-[50%_35%] sm:max-lg:object-[50%_15%]"
+              className="object-cover object-[50%_35%] max-lg:object-[50%_13%]"
             />
           </div>
         </div>
@@ -130,18 +129,18 @@ export function OproznianieMieszkanIPustostanow() {
             {bezSierot("Drugie zdjęcie w każdej parze zrobiliśmy po wyniesieniu rzeczy, jeszcze przed myciem. Dopiero wtedy widać, ile brudu było pod rzeczami.")}
           </p>
         </div>
-        <ul className="tasma tasma-zdjecia tasma-pary mt-8 grid gap-8 lg:mt-12 lg:grid-cols-3 lg:gap-6">
-          {POKOJE.map((r) => (
+        <JednoOtwarte start="0" tag="ul" className="zwijane mt-8 grid gap-8 lg:mt-12 lg:grid-cols-3 lg:gap-6">
+          {POKOJE.map((r, i) => (
             <li key={r.nazwa}>
-              <h3 className="mb-3 text-[22px] leading-tight">{r.nazwa}</h3>
-              <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-1 lg:gap-3">
-                <ZdjecieEtap src={r.przed} alt={r.altPrzed} etap="przed" sizes="(min-width: 1240px) 380px, (min-width: 1024px) 32vw, 50vw" />
-                <ZdjecieEtap src={r.po} alt={r.altPo} etap="po" napis="Po wyniesieniu" sizes="(min-width: 1240px) 380px, (min-width: 1024px) 32vw, 50vw" />
-              </div>
+              <Zwijany nr={i} tytul={r.nazwa} className="mb-3 text-[22px] leading-tight">
+                <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-1 lg:gap-3">
+                  <ZdjecieEtap src={r.przed} alt={r.altPrzed} etap="przed" sizes="(min-width: 1240px) 380px, (min-width: 1024px) 32vw, 50vw" />
+                  <ZdjecieEtap src={r.po} alt={r.altPo} etap="po" napis="Po wyniesieniu" sizes="(min-width: 1240px) 380px, (min-width: 1024px) 32vw, 50vw" />
+                </div>
+              </Zwijany>
             </li>
           ))}
-        </ul>
-        <PostepTasmy ile={POKOJE.length} />
+        </JednoOtwarte>
       </section>
 
       <section aria-labelledby="miejsca-h2" className="px-3 sm:px-4">

@@ -1,3 +1,4 @@
+import { DwieCzesci } from "@/components/DwieCzesci";
 import { JednoOtwarte } from "@/components/klient/JednoOtwarte";
 import { Zwijany } from "@/components/Zwijane";
 import Image from "@/components/Zdjecie";
@@ -84,7 +85,7 @@ export function SprzatanieZUbezpieczenia() {
         <div className={`${s.ciemna} overflow-clip rounded-2xl bg-czern py-11 text-white sm:py-20`}>
           <div className="wrap">
             <h2 id="karty-h2" className="naglowek-sekcji max-w-[760px]">
-              {bezSierot("O co zapytać ubezpieczyciela, zanim ruszy sprzątanie")}
+              <DwieCzesci tekst="O co zapytać ubezpieczyciela,|zanim ruszy sprzątanie" />
             </h2>
             <div className="mt-8 grid gap-8 lg:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
               <Image

@@ -694,8 +694,8 @@
         --wjazd-po: 120px;
       }
     }
-    :where(main :is(h2, h3, h4, p, li, blockquote, figcaption, dl > div, tr, .odslon, .ocena-fixly, .art-nastepny, .tasma, [data-pojaw]), footer :is(nav, .wrap > div)):where(
-        :not([data-bez-pojaw], [data-bez-pojaw] *, li *, dl > div *, tr *, blockquote *, .tasma *, .odslon *, .art-nastepny *, [data-pojaw] *, footer nav *)
+    :where(main :is(h2, h3, h4, p, li, blockquote, figcaption, dl > div, tr, .odslon, .ocena-fixly, .art-nastepny, [data-pojaw]), footer :is(nav, .wrap > div)):where(
+        :not([data-bez-pojaw], [data-bez-pojaw] *, li *, dl > div *, tr *, blockquote *, .odslon *, .art-nastepny *, [data-pojaw] *, footer nav *)
       ) {
       animation: wjazd linear backwards;
       animation-timing-function: var(--ease-miekki);
@@ -724,7 +724,7 @@
     }
     /* Rusza się ramka zdjęcia, a gdy obok zdjęcia jest tekst, samo zdjęcie. */
     :where(main :is(img, .zdjecie-zoom, div:has(> :is(img, picture)):not(:has(h2, h3, p)))):where(
-        :not([data-bez-pojaw], [data-bez-pojaw] *, li *, .tasma *, .art-nastepny *, .zdjecie-zoom *, [data-pojaw] *, div:has(> :is(img, picture)):not(:has(h2, h3, p)) *)
+        :not([data-bez-pojaw], [data-bez-pojaw] *, li *, .art-nastepny *, .zdjecie-zoom *, [data-pojaw] *, div:has(> :is(img, picture)):not(:has(h2, h3, p)) *)
       ) {
       animation: var(--ruch-zdjecia, wjazd-zdjecia) linear backwards;
       animation-timing-function: var(--ease-miekki);
@@ -1111,8 +1111,7 @@ html [data-naglowek][data-schowany]:not(:has(:focus-visible)) {
   --obwodka: #fff;
 }
 .bg-karta,
-.menu-karta,
-.karta-szkody {
+.menu-karta {
   --obwodka: var(--color-zielony-ciemny);
 }
 .suwak:has(input:focus-visible) {
@@ -2542,7 +2541,7 @@ html[data-tlo-ciemne] .wyspa-szklo {
 }
 .blog-gora-zdjecie {
   position: relative;
-  min-height: 220px;
+  min-height: 240px;
 }
 .blog-gora-zdjecie img {
   position: absolute;
@@ -2550,7 +2549,7 @@ html[data-tlo-ciemne] .wyspa-szklo {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 32%;
+  object-position: 50% 55%;
 }
 .blog-najnowszy {
   display: block;
@@ -2561,9 +2560,6 @@ html[data-tlo-ciemne] .wyspa-szklo {
   .blog-gora-zdjecie {
     min-height: 380px;
   }
-  .blog-gora-zdjecie img {
-    object-position: 50% 27%;
-  }
 }
 @media (min-width: 768px) {
   .blog-gora-tekst {
@@ -2571,9 +2567,6 @@ html[data-tlo-ciemne] .wyspa-szklo {
   }
 }
 @media (min-width: 1024px) {
-  .blog-gora-zdjecie img {
-    object-position: 50% 32%;
-  }
   .blog-gora {
     grid-template-columns: 1fr 1fr;
     min-height: min(760px, calc(100svh - 116px));
@@ -2609,6 +2602,20 @@ html[data-tlo-ciemne] .wyspa-szklo {
 @media (hover: hover) {
   .blog-filtry button[aria-pressed="false"]:hover {
     background: var(--color-tlo-2);
+  }
+}
+/* Na telefonie „Wszystkie” na całą szerokość, pod nim tematy w dwóch równych kolumnach */
+@media (max-width: 639px) {
+  .blog-filtry {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .blog-filtry button {
+    padding-inline: 8px;
+  }
+  .blog-filtry button:first-child,
+  .blog-filtry button:last-child:nth-child(even) {
+    grid-column: 1 / -1;
   }
 }
 /* Blog: szeroki wiersz listy, link z tytułu obejmuje cały wiersz */
@@ -3247,14 +3254,7 @@ html[data-tlo-ciemne] .wyspa-szklo {
   }
 }
 
-/* Karta szkody: arkusz do odhaczania, lista zdjęć i pytania na rozmowę */
-.karta-szkody {
-  min-width: 0;
-  padding: 24px 20px 12px;
-  border-radius: 12px;
-  background: var(--color-karta);
-  box-shadow: var(--shadow-miekki);
-}
+/* Artykuł o ubezpieczeniu: lista zdjęć i pytania na rozmowę */
 .ujecia {
   display: grid;
   gap: 18px;
@@ -3279,11 +3279,6 @@ html[data-tlo-ciemne] .wyspa-szklo {
   font-size: 18px;
   font-weight: 600;
   line-height: 1.35;
-}
-@media (min-width: 640px) {
-  .karta-szkody {
-    padding: 36px 36px 24px;
-  }
 }
 @media (min-width: 1024px) {
   .blog-tresc .rozmowa > li {
@@ -3551,7 +3546,7 @@ html[data-tlo-ciemne] .wyspa-szklo {
   .zwijane.zwijane > :last-child {
     border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
   }
-  .zwijane .zwijany-tytul {
+  :is(.zwijane, .zwijane-luzne) .zwijany-tytul {
     position: relative;
     display: block;
     min-height: 0;
@@ -3600,48 +3595,6 @@ html[data-tlo-ciemne] .wyspa-szklo {
   }
   .zwijana-tresc > div > :last-child {
     margin-bottom: 20px;
-  }
-}
-
-/* Karty przesuwane palcem na telefonie. Kolejna karta wystaje, więc widać, że jest ich więcej. */
-@media (max-width: 639px) {
-  .tasma.tasma {
-    display: flex;
-    gap: 12px;
-    margin-inline: -20px;
-    padding-inline: 20px;
-    overflow-x: auto;
-    border: 0;
-    scroll-padding-inline: 20px;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
-  }
-  .tasma::-webkit-scrollbar {
-    display: none;
-  }
-  .tasma.tasma > * {
-    flex: 0 0 80%;
-    margin: 0;
-    padding: 18px;
-    border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
-    border-radius: 12px;
-    scroll-snap-align: start;
-  }
-  .tasma.tasma.tasma-zdjecia > * {
-    flex-basis: 72%;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-  }
-  .tasma-zdjecia img {
-    aspect-ratio: 1;
-  }
-  .tasma.tasma.tasma-pary > * {
-    flex-basis: 90%;
-  }
-  .tasma-pary img {
-    aspect-ratio: 3 / 4;
   }
 }
 
@@ -3754,35 +3707,17 @@ html[data-tlo-ciemne] .wyspa-szklo {
     margin-top: 56px;
     clip-path: inset(-80px -40px 0);
   }
+  /* Wieża i domy stoją na linii nad opinią. */
+  .hero-kolej:has(.na-linii) .hero-opinia {
+    margin-top: 0;
+    border-color: rgb(255 255 255 / 0.5);
+  }
 }
 
 /* Najwęższe telefony: podpisy na rysunkach nie poszerzają strony. */
 @media (max-width: 359px) {
   main {
     overflow-x: clip;
-  }
-}
-
-/* Pasek postępu pod kartami przesuwanymi palcem. */
-.tasma-postep {
-  display: none;
-}
-@media (max-width: 639px) {
-  .tasma-postep {
-    display: block;
-    height: 3px;
-    margin-block: 20px 4px;
-    border-radius: 2px;
-    background: color-mix(in srgb, currentColor 18%, transparent);
-    overflow: hidden;
-  }
-  .tasma-postep > span {
-    display: block;
-    width: calc(100% / var(--ile));
-    height: 100%;
-    border-radius: inherit;
-    background: currentColor;
-    transform: translateX(calc(var(--postep, 0) * (var(--ile) - 1) * 100%));
   }
 }
 

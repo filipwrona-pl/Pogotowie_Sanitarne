@@ -20,7 +20,7 @@ export const trescMiast: Record<string, TrescMiasta> = {
       uklad: "obok",
     },
     okolice: {
-      naglowek: "Sprzątanie po zgonie, zalaniu i pożarze w okolicach Gliwic",
+      naglowek: "Sprzątanie|po zgonie, zalaniu i pożarze w okolicach Gliwic",
       miejsca: [
         ["Zabrze i Ruda Śląska", "Sprzątamy mieszkania w blokach i familokach. Powiedz, czy budynkiem zarządza gmina, spółdzielnia czy wspólnota."],
         ["Bytom i Tarnowskie Góry", "Z Bytomia mamy opinię o [zwalczaniu owadów](/dezynsekcja). Przyjeżdżamy też po zgonie, zalaniu i pożarze."],
@@ -53,7 +53,7 @@ export const trescMiast: Record<string, TrescMiasta> = {
   katowice: {
     start: opinia("Agnieszka", "Katowice"),
     okolice: {
-      naglowek: "Sprzątanie po zgonie, zalaniu i pożarze w okolicach Katowic",
+      naglowek: "Sprzątanie|po zgonie, zalaniu i pożarze w okolicach Katowic",
       miejsca: [
         ["Chorzów i Siemianowice Śląskie", "Z Chorzowa mamy opinię o pracach na wysokości. Przyjeżdżamy tam także do mieszkań po zgonie i po zalaniu."],
         ["Sosnowiec i Dąbrowa Górnicza", "Dzwonisz w sprawie wieżowca? Podaj piętro i powiedz, czy działa winda, bo od tego zależy wynoszenie mebli."],
@@ -94,7 +94,7 @@ export const trescMiast: Record<string, TrescMiasta> = {
       uklad: "obok",
     },
     okolice: {
-      naglowek: "Sprzątanie po zgonie, zalaniu i pożarze w okolicach Wrocławia",
+      naglowek: "Sprzątanie|po zgonie, zalaniu i pożarze w okolicach Wrocławia",
       miejsca: [
         ["Oleśnica i Długołęka", "Przyjeżdżamy do domów i mieszkań. Powiedz, czy przy budynku zmieści się auto dostawcze."],
         ["Oława i Siechnice", "Po ulewie sprzątamy piwnice, garaże i partery. Zadzwoń, gdy woda przestanie napływać."],
@@ -135,7 +135,7 @@ export const trescMiast: Record<string, TrescMiasta> = {
       uklad: "szeroki",
     },
     uslugi: {
-      naglowek: "Sprzątanie specjalistyczne w Zakopanem i na Podhalu",
+      naglowek: "Sprzątanie specjalistyczne|w Zakopanem i na Podhalu",
       opisy: [
         [
           "Sprzątanie po zgonie w Zakopanem",

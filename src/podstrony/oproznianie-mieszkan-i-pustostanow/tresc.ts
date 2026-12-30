@@ -5,7 +5,7 @@ export const opiniaNaStart = opinia("Kasia", "Warszawa");
 export const cytat = opinia("Agnieszka", "Katowice");
 
 export const wiecej: TrescUslugi = {
-  naglowek: "Opróżnianie mieszkania po zmarłym, przed sprzedażą i remontem",
+  naglowek: "Opróżnianie mieszkania|po zmarłym, przed sprzedażą i remontem",
   tlo: "zielen",
   uklad: "kolumny",
   czesci: [

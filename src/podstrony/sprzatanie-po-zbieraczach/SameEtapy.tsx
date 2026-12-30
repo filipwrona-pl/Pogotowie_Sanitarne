@@ -1,49 +1,23 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useRef, type MouseEvent, type ReactNode } from "react";
+import { OdtworzPonownie } from "@/components/OdtworzPonownie";
+import { usePokaz } from "@/lib/uzyjPokazu";
+import s from "./style.module.css";
 
-const POSTOJ = 2400;
+const ustaw = (el: HTMLElement, etap: number) => {
+  el.querySelectorAll<HTMLInputElement>("input[type=radio]")[etap].checked = true;
+};
 
-// Przechodzi przez etapy sam, jeden raz, gdy rysunek jest na ekranie. Wybór etapu przez czytelnika kończy pokaz.
 export function SameEtapy({ ile, className, children }: { ile: number; className: string; children: ReactNode }) {
   const ref = useRef<HTMLFieldSetElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let czas = 0;
-    let etap = 0;
-    const pola = el.querySelectorAll<HTMLInputElement>("input[type=radio]");
-    const dalej = () => {
-      etap += 1;
-      pola[etap].checked = true;
-      if (etap < ile - 1) czas = window.setTimeout(dalej, POSTOJ);
-      else koniec();
-    };
-    const widok = new IntersectionObserver(
-      ([w]) => {
-        clearTimeout(czas);
-        if (w.isIntersecting) czas = window.setTimeout(dalej, POSTOJ / 2);
-      },
-      { threshold: 0.5 },
-    );
-    const koniec = () => {
-      clearTimeout(czas);
-      widok.disconnect();
-    };
-    widok.observe(el);
-    el.addEventListener("change", koniec);
-    el.addEventListener("focusin", koniec);
-    return () => {
-      koniec();
-      el.removeEventListener("change", koniec);
-      el.removeEventListener("focusin", koniec);
-    };
-  }, [ile]);
-
+  const { graj, stop } = usePokaz(ref, ile, ustaw, 350, 500);
+  // Kliknięcie, a nie onChange: React pomija zmianę pola, które wcześniej zaznaczył pokaz.
+  const wybrano = (e: MouseEvent) => e.target instanceof HTMLInputElement && stop();
   return (
-    <fieldset ref={ref} data-bez-pojaw className={className}>
+    <fieldset ref={ref} onClick={wybrano} data-bez-pojaw className={className}>
       {children}
+      <OdtworzPonownie onClick={graj} className={s.powtorz} />
     </fieldset>
   );
 }

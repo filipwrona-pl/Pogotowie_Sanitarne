@@ -3,50 +3,74 @@
 import { useEffect, useRef, type HTMLAttributes } from "react";
 import { ustawWybor } from "@/lib/wybor";
 
+const START = 350;
+const ROK = 2600; // od stycznia do grudnia
+const POWROT = 70; // na każdy miesiąc wstecz do bieżącego
+
 function ustaw(el: HTMLElement, miesiac: number) {
-  const pole = el.querySelector("input")!;
-  pole.value = String(miesiac);
-  ustawWybor(el, pole.value);
-  pole.setAttribute("aria-valuetext", el.querySelector("[data-miesiac] [data-jest]")?.textContent ?? "");
+  if (el.dataset.stan === String(miesiac)) return;
+  ustawWybor(el, String(miesiac));
+  el.querySelector("input")!.setAttribute("aria-valuetext", el.querySelector("[data-miesiac] [data-jest]")?.textContent ?? "");
 }
 
-// Na start bieżący miesiąc. Raz, gdy rysunek wchodzi na ekran, rok przesuwa się do niego od stycznia.
+// Na start bieżący miesiąc. Gdy rysunek jest na ekranie, suwak raz sam przechodzi od stycznia do grudnia
+// i zatrzymuje się na bieżącym miesiącu. Dotknięcie suwaka albo klawisz kończy pokaz.
 export function SuwakRoku({ start, ...reszta }: { start: string } & HTMLAttributes<HTMLDivElement>) {
   const ref = useRef<HTMLDivElement>(null);
-  const zegar = useRef(0);
-  const stop = () => window.clearInterval(zegar.current);
+  const stop = useRef(() => {});
 
   useEffect(() => {
     const el = ref.current!;
+    const pole = el.querySelector("input")!;
     const cel = new Date().getMonth() + 1;
+    let klatka = 0;
+    pole.value = String(cel);
     ustaw(el, cel);
-    const rysunek = el.querySelector("[data-rysunek]")!;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (rysunek.getBoundingClientRect().top < window.innerHeight) return;
+
     const obserwator = new IntersectionObserver(
       ([w]) => {
         if (!w.isIntersecting) return;
         obserwator.disconnect();
-        let i = 1;
-        ustaw(el, i);
-        zegar.current = window.setInterval(() => (++i > cel ? window.clearInterval(zegar.current) : ustaw(el, i)), 130);
+        const poczatek = performance.now() + START;
+        const wstecz = (12 - cel) * POWROT;
+        pole.step = "any"; // uchwyt sunie płynnie, a miesiąc zmienia się w połowie drogi
+        const rysuj = (teraz: number) => {
+          const t = teraz - poczatek;
+          if (t >= ROK + wstecz) {
+            stop.current();
+            pole.value = String(cel);
+            return ustaw(el, cel);
+          }
+          if (t >= 0) {
+            const x = t < ROK ? 1 + (11 * t) / ROK : 12 - (t - ROK) / POWROT;
+            pole.value = String(x);
+            ustaw(el, Math.round(x));
+          }
+          klatka = requestAnimationFrame(rysuj);
+        };
+        klatka = requestAnimationFrame(rysuj);
       },
-      { threshold: 0.45 },
+      { threshold: 0.6 },
     );
-    obserwator.observe(rysunek);
-    return () => {
+    stop.current = () => {
       obserwator.disconnect();
-      window.clearInterval(zegar.current);
+      cancelAnimationFrame(klatka);
+      pole.step = "1";
     };
+    obserwator.observe(el.querySelector("[data-rysunek]")!);
+    return () => stop.current();
   }, []);
 
+  const dotkniecie = (e: { target: EventTarget }) => e.target instanceof HTMLInputElement && stop.current();
   return (
     <div
       ref={ref}
       data-stan={start}
-      onPointerDown={(e) => e.target instanceof HTMLInputElement && stop()}
+      onPointerDown={dotkniecie}
+      onKeyDown={dotkniecie}
       onChange={(e) => {
-        stop();
+        stop.current();
         ustaw(e.currentTarget, Number((e.target as EventTarget as HTMLInputElement).value));
       }}
       {...reszta}

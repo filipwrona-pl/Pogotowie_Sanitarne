@@ -1,8 +1,8 @@
-import { PostepTasmy } from "@/components/klient/PostepTasmy";
 import { ArrowRight, Star } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
+import { DwieCzesci } from "@/components/DwieCzesci";
 import { JednoOtwarte } from "@/components/klient/JednoOtwarte";
 import { Zwijany } from "@/components/Zwijane";
 import { firma, grupyUslug, opinie, opinieStarsze } from "@/lib/dane";
@@ -45,30 +45,44 @@ export function OpisyUslug({
     <section aria-labelledby="uslugi-h2" className={`jasna wrap py-11 sm:py-20 lg:py-28 ${LINKI}`}>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
         <h2 id="uslugi-h2" className="naglowek-sekcji">
-          {bezSierot(naglowek)}
+          <DwieCzesci tekst={naglowek} />
         </h2>
         <p className="text-lg text-tekst-2">{zeZnacznikami(wstep)}</p>
       </div>
-      <ul className={wiersze ? "tasma mt-8 border-b border-linia-2 lg:mt-14" : "tasma mt-8 grid gap-x-16 md:grid-cols-2 lg:mt-14"}>
-        {opisy.map(([slug, tekst]) => (
+      <JednoOtwarte
+        start="0"
+        tag="ul"
+        className={`zwijane ${wiersze ? "mt-8 border-b border-linia-2 lg:mt-14" : "mt-8 grid gap-x-16 md:grid-cols-2 lg:mt-14"}`}
+      >
+        {opisy.map(([slug, tekst], i) => (
           <li
             key={slug}
             className={`border-t border-linia-2 py-6 lg:py-8 ${wiersze ? "grid gap-3 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16" : ""}`}
           >
-            <h3 className="text-[22px] leading-tight lg:text-[28px]">
-              <Link href={`/${slug}`} className="group inline-flex min-h-11 items-center gap-2 text-zielony-ciemny">
-                <span className="podkreslenie">{bezSierot(nazwaUslugi(slug))}</span>
-                <ArrowRight
-                  aria-hidden="true"
-                  className="size-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 lg:size-6"
-                />
+            <Zwijany
+              nr={i}
+              className="text-[22px] leading-tight lg:text-[28px]"
+              tytul={
+                <Link href={`/${slug}`} className="group inline-flex items-center gap-2 text-zielony-ciemny sm:min-h-11">
+                  <span className="podkreslenie">{bezSierot(nazwaUslugi(slug))}</span>
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="size-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 max-sm:hidden lg:size-6"
+                  />
+                </Link>
+              }
+            >
+              <p className={`text-tekst-2 sm:text-lg ${wiersze ? "" : "mt-2 lg:mt-3"}`}>{zeZnacznikami(tekst)}</p>
+              <Link href={`/${slug}`} className="inline-flex min-h-11 items-center gap-2 font-semibold text-zielony-ciemny sm:hidden">
+                <span>
+                  Zobacz szczegóły<span className="sr-only">: {nazwaUslugi(slug)}</span>
+                </span>
+                <ArrowRight aria-hidden="true" className="size-5 shrink-0" />
               </Link>
-            </h3>
-            <p className={`text-tekst-2 sm:text-lg ${wiersze ? "" : "mt-2 lg:mt-3"}`}>{zeZnacznikami(tekst)}</p>
+            </Zwijany>
           </li>
         ))}
-      </ul>
-      <PostepTasmy ile={opisy.length} />
+      </JednoOtwarte>
     </section>
   );
 }
@@ -147,26 +161,26 @@ export function OpinieGrupy({ naglowek, duza, male, tlo = "czern", uklad = "obok
       <div className={szeroki ? "" : "grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16"}>
         <div className={szeroki ? "lg:flex lg:items-end lg:justify-between lg:gap-16" : ""}>
           <h2 id="opinie-h2" className="naglowek-sekcji">
-            {bezSierot(naglowek)}
+            <DwieCzesci tekst={naglowek} />
           </h2>
           <Ocena className={`mt-3 shrink-0 ${szeroki ? "lg:mt-0" : "lg:mt-5"} ${k.mocne}`} />
         </div>
         <figure className={szeroki ? `mt-8 border-t pt-8 lg:mt-12 lg:pt-12 ${k.linia}` : ""}>
-          <blockquote className="font-display text-[28px] leading-[1.2] font-extrabold tracking-[-0.02em] text-pretty sm:text-[36px] xl:text-[44px] xl:leading-[1.15]">
+          <blockquote className="font-display text-[22px] leading-[1.25] font-extrabold tracking-[-0.02em] text-pretty sm:text-[36px] xl:text-[44px] xl:leading-[1.15]">
             {bezSierot(`„${duza.tresc}”`)}
           </blockquote>
-          <figcaption className={`mt-6 text-lg ${k.drobne}`}>
+          <figcaption className={`mt-3 sm:mt-6 sm:text-lg ${k.drobne}`}>
             <span className={`font-semibold ${k.mocne}`}>{duza.autor}</span>
             {podpis(duza)}
           </figcaption>
         </figure>
       </div>
-      <ul className={`tasma mt-8 grid gap-x-10 sm:mt-10 lg:mt-16 ${male.length > 2 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+      <ul className={`mt-8 grid gap-x-10 sm:mt-10 lg:mt-16 ${male.length > 2 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
         {male.map((m) => (
-          <li key={m.autor + m.miasto} className={`border-t py-6 md:pb-0 ${k.linia}`}>
+          <li key={m.autor + m.miasto} className={`border-t py-4 sm:py-6 md:pb-0 ${k.linia}`}>
             <figure>
-              <blockquote className="text-lg">{bezSierot(`„${m.tresc}”`)}</blockquote>
-              <figcaption className={`mt-3 ${k.drobne}`}>
+              <blockquote className="sm:text-lg">{bezSierot(`„${m.tresc}”`)}</blockquote>
+              <figcaption className={`mt-1 max-sm:text-sm sm:mt-3 ${k.drobne}`}>
                 <span className={`font-semibold ${k.mocne}`}>{m.autor}</span>
                 {podpis(m)}
               </figcaption>
@@ -174,7 +188,6 @@ export function OpinieGrupy({ naglowek, duza, male, tlo = "czern", uklad = "obok
           </li>
         ))}
       </ul>
-      <PostepTasmy ile={male.length} />
       {children}
       <p className={`mt-4 md:mt-10 ${k.drobne}`}>
         Opinie przepisaliśmy z&nbsp;Fixly bez zmian. Przeczytaj też{" "}
@@ -217,7 +230,7 @@ export function WiecejOUsludze({ naglowek, czesci, tlo = "jasne", uklad = "kolum
       <div className={obok ? "grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20" : ""}>
         <div>
           <h2 id="wiecej-h2" className={`naglowek-sekcji ${obok ? "lg:sticky lg:top-28" : "max-w-[17em]"}`}>
-            {bezSierot(naglowek)}
+            <DwieCzesci tekst={naglowek} />
           </h2>
         </div>
         <JednoOtwarte
@@ -275,11 +288,12 @@ export type TrescMiast = {
 } & Odstepy;
 
 // Cztery kluczowe miasta z okolicami w jednym rzędzie. Teksty w kolejności MIASTA.
+// Na telefonie nazwy miast w nagłówku są mniejsze i stoją pod nazwą usługi.
 export function MiastaGrupy({ naglowek, teksty, dalej, tlo = "jasne", className = "", ...o }: TrescMiast & { className?: string }) {
   return (
     <Rama id="miasta-h2" tlo={tlo} className={`${LINKI} ${className}`} {...o}>
       <h2 id="miasta-h2" className="naglowek-sekcji max-w-[17em]">
-        {bezSierot(naglowek)}
+        <DwieCzesci tekst={naglowek.replace(" w Gliwicach", "|w Gliwicach")} />
       </h2>
       <ul className="mt-6 grid grid-cols-2 gap-x-4 sm:gap-x-10 lg:mt-10 lg:grid-cols-4 lg:gap-x-8">
         {MIASTA.map(([nazwa, slug], i) => (
@@ -305,7 +319,7 @@ export function OkoliceMiasta({ naglowek, miejsca, ...o }: TrescOkolic) {
   return (
     <Rama id="okolice-h2" tlo="jasne" className={LINKI} {...o}>
       <h2 id="okolice-h2" className="naglowek-sekcji max-w-[17em]">
-        {bezSierot(naglowek)}
+        <DwieCzesci tekst={naglowek} />
       </h2>
       <JednoOtwarte start="0" tag="ul" className="zwijane mt-6 grid gap-x-10 gap-y-8 sm:mt-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-x-8">
         {miejsca.map(([nazwy, tekst], i) => (

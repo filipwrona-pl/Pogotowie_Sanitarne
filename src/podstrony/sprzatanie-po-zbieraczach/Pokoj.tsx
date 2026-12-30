@@ -126,7 +126,7 @@ export function Pokoj() {
   return (
     <SameEtapy ile={ETAPY.length} className={s.etapy}>
       <legend className="sr-only">Etapy sprzątania pokoju</legend>
-      <div className={s.scena}>
+      <div data-scena="" className={s.scena}>
         <Rysunek />
         <span className={s.podpis}>Zostaje dla&nbsp;Ciebie</span>
       </div>

@@ -73,12 +73,6 @@
   width: 100%;
   overflow: visible;
 }
-.scena[data-dwa="false"] .drugie {
-  display: none;
-}
-.drugie {
-  margin-top: 12px;
-}
 .auto :is(path, rect, circle) {
   stroke: var(--color-zielony-ciemny);
   stroke-width: 2.2;
@@ -208,30 +202,7 @@
     grid-column: 1 / -1;
     order: -1;
     margin-inline: 0;
-    aspect-ratio: 780 / 330;
-  }
-  /* Dwa auta mieszczą się na tej samej wysokości co jedno, więc nic pod nimi się nie przesuwa */
-  .pierwsze,
-  .drugie,
-  .scena[data-dwa="false"] .drugie {
-    display: block;
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    transform-origin: 0 0;
-    transition:
-      transform 500ms var(--ease-miekki),
-      opacity 250ms ease;
-  }
-  .scena[data-dwa="true"] .pierwsze {
-    transform: scale(0.53);
-  }
-  .drugie {
-    transform: translate(47%, 47%) scale(0.53);
-  }
-  .scena[data-dwa="false"] .drugie {
-    transform: translate(20%, 47%) scale(0.53);
-    opacity: 0;
+    aspect-ratio: 880 / 262;
   }
   .miejsca {
     grid-template-columns: 1fr 1fr;
@@ -260,9 +231,6 @@
 @media (prefers-reduced-motion: reduce) {
   .rzecz,
   [data-jest] > .rzecz,
-  .pierwsze,
-  .drugie,
-  .scena[data-dwa="false"] .drugie,
   .miejsce {
     transition: none;
   }

@@ -1,9 +1,9 @@
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
-import { Wejscie } from "@/components/klient/Wejscie";
 import { Wybor } from "@/components/klient/Wybor";
 import { naStart } from "@/lib/wybor";
 import { Stoi } from "./Golab";
 import { miejsca, type Miejsce } from "./miejsca";
+import { SamPokaz } from "./SamPokaz";
 import s from "./style.module.css";
 
 type Id = Miejsce["id"];
@@ -51,12 +51,12 @@ const okno = (x: number, y: number, w: number, h: number) =>
 
 const wybor = naStart("balkon");
 
-// Siatka na balkonie rozpina się raz, gdy rysunek wchodzi na ekran. Raz założone zabezpieczenia zostają.
+// Raz założone zabezpieczenia zostają.
 export function Elewacja() {
   return (
     <Wybor start="balkon" className="contents">
-      <Wejscie dol={0} prog={0.55} data-bez-pojaw className={s.elewacja}>
-        <svg viewBox="0 0 720 860" fill="none" aria-hidden="true" focusable="false">
+      <SamPokaz className={s.elewacja}>
+        <svg data-scena="" viewBox="0 0 720 860" fill="none" aria-hidden="true" focusable="false">
           <defs>
             <pattern id="oczka" width="13" height="13" patternUnits="userSpaceOnUse">
               <path d="M0 6.5L6.500 0L13 6.500L6.500 13Z" className={s.oczka} />
@@ -133,9 +133,9 @@ export function Elewacja() {
             <span>{m.nazwa}</span>
           </button>
         ))}
-      </Wejscie>
+      </SamPokaz>
 
-      <div className={s.opisy} aria-live="polite">
+      <div data-opisy="" className={s.opisy}>
         {miejsca.map((m) => (
           <div key={m.id} {...wybor.dla(m.id)} className={s.opis}>
             <h3 className="text-[28px] leading-tight font-extrabold text-white">{m.nazwa}</h3>

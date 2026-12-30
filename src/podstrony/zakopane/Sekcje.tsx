@@ -1,4 +1,4 @@
-import { PostepTasmy } from "@/components/klient/PostepTasmy";
+import { DwieCzesci } from "@/components/DwieCzesci";
 import { JednoOtwarte } from "@/components/klient/JednoOtwarte";
 import { Zwijany } from "@/components/Zwijane";
 import Image from "@/components/Zdjecie";
@@ -14,13 +14,13 @@ import { miejscowosci } from "./miejscowosci";
 const { naglowek, lista } = uslugiMiasta("zakopane");
 const [zgon, ...pozostale] = lista;
 
-function Nazwa({ href, children }: { href: string; children: string }) {
+function Nazwa({ href, children, wZwijanym = false }: { href: string; children: string; wZwijanym?: boolean }) {
   return (
-    <a href={href} className="group inline-flex min-h-11 items-center gap-3 text-zielony-ciemny">
+    <a href={href} className={`group inline-flex items-center gap-3 text-zielony-ciemny ${wZwijanym ? "sm:min-h-11" : "min-h-11"}`}>
       <span>
         <span className="podkreslenie">{bezSierot(children)}</span>
       </span>
-      <ArrowRight aria-hidden="true" className="strzalka size-6 shrink-0" />
+      <ArrowRight aria-hidden="true" className={`strzalka size-6 shrink-0 ${wZwijanym ? "max-sm:hidden" : ""}`} />
     </a>
   );
 }
@@ -33,7 +33,7 @@ export function ZakopaneUslugi() {
         <div className="grid gap-8 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] lg:gap-16">
           <div className="flex flex-col gap-8 md:justify-between">
             <h2 id="uslugi-h2" className="naglowek-sekcji">
-              {bezSierot(naglowek)}
+              <DwieCzesci tekst={naglowek} />
             </h2>
             <div>
               <h3 className="text-[28px] leading-tight lg:text-[36px]">
@@ -53,17 +53,15 @@ export function ZakopaneUslugi() {
             />
           </div>
         </div>
-        <ul className="tasma mt-8 sm:mt-10 lg:mt-16">
-          {pozostale.map(({ nazwa, href, opis }) => (
+        <JednoOtwarte start="0" tag="ul" className="zwijane mt-8 sm:mt-10 lg:mt-16">
+          {pozostale.map(({ nazwa, href, opis }, i) => (
             <li key={href} className="grid gap-x-16 gap-y-1 border-t border-linia-2 py-5 last:pb-0 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-7">
-              <h3 className="text-[22px] leading-tight lg:text-[28px]">
-                <Nazwa href={href}>{nazwa}</Nazwa>
-              </h3>
-              <p className={`text-tekst-2 sm:text-lg ${LINKI_ZIELONE}`}>{zeZnacznikami(opis)}</p>
+              <Zwijany nr={i} className="text-[22px] leading-tight lg:text-[28px]" tytul={<Nazwa href={href} wZwijanym>{nazwa}</Nazwa>}>
+                <p className={`text-tekst-2 sm:text-lg ${LINKI_ZIELONE}`}>{zeZnacznikami(opis)}</p>
+              </Zwijany>
             </li>
           ))}
-        </ul>
-        <PostepTasmy ile={pozostale.length} />
+        </JednoOtwarte>
       </div>
     </section>
   );

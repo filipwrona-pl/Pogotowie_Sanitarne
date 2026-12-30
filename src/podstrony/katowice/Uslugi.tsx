@@ -1,4 +1,5 @@
-import { PostepTasmy } from "@/components/klient/PostepTasmy";
+import { JednoOtwarte } from "@/components/klient/JednoOtwarte";
+import { Zwijany } from "@/components/Zwijane";
 import Image from "@/components/Zdjecie";
 import { ArrowRight } from "lucide-react";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
@@ -17,22 +18,26 @@ export function KatowiceUslugi() {
         <h2 id="uslugi-h2" className="naglowek-sekcji">
           {bezSierot(naglowek)}
         </h2>
-        <ul className="tasma lg:row-span-2 lg:row-start-1 lg:col-start-2">
-          {lista.map(({ nazwa, href, opis }) => (
+        <JednoOtwarte start="0" tag="ul" className="zwijane lg:row-span-2 lg:row-start-1 lg:col-start-2">
+          {lista.map(({ nazwa, href, opis }, i) => (
             <li key={href} className="border-t border-linia-2 py-5 lg:py-7 lg:first:border-t-0 lg:first:pt-0">
-              <h3 className="text-[22px] leading-tight sm:text-[28px]">
-                <a href={href} className="group flex min-h-11 items-center justify-between gap-4 text-zielony-ciemny">
-                  <span>
-                    <span className="podkreslenie">{bezSierot(nazwa)}</span>
-                  </span>
-                  <ArrowRight aria-hidden="true" className="strzalka size-6 shrink-0" />
-                </a>
-              </h3>
-              <p className={`mt-2 text-tekst-2 sm:text-lg ${LINKI_ZIELONE}`}>{zeZnacznikami(opis)}</p>
+              <Zwijany
+                nr={i}
+                className="text-[22px] leading-tight sm:text-[28px]"
+                tytul={
+                  <a href={href} className="group flex items-center justify-between gap-4 text-zielony-ciemny sm:min-h-11">
+                    <span>
+                      <span className="podkreslenie">{bezSierot(nazwa)}</span>
+                    </span>
+                    <ArrowRight aria-hidden="true" className="strzalka size-6 shrink-0 max-sm:hidden" />
+                  </a>
+                }
+              >
+                <p className={`mt-2 text-tekst-2 sm:text-lg ${LINKI_ZIELONE}`}>{zeZnacznikami(opis)}</p>
+              </Zwijany>
             </li>
           ))}
-        </ul>
-        <PostepTasmy ile={lista.length} />
+        </JednoOtwarte>
         <div className="zdjecie-zoom relative overflow-hidden rounded-xl max-lg:aspect-[4/3]">
           <Image
             src={pickup}

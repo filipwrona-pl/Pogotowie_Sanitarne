@@ -10,7 +10,9 @@ import { zdanie } from "./zdanie";
 
 // Rzeczy z jednego miejsca tworzą blok o pełnej wysokości skrzyni (10 jednostek), więc bloki
 // zawsze stoją obok siebie bez dziur. Pozycje liczone od lewej krawędzi bloku i od sufitu skrzyni.
-const DLUGOSC = 28;
+// Skrzynia mieści bloki ze wszystkich miejsc naraz.
+const DLUGOSC = 44;
+const SKALA = 662 / (DLUGOSC * J);
 type Miejsce = {
   id: string;
   nazwa: string;
@@ -73,19 +75,19 @@ const miejsca: Miejsce[] = [
 
 const START = miejsca[0];
 
-function Auto({ nr }: { nr: number }) {
+function Auto() {
   return (
-    <svg viewBox="0 0 780 330" fill="none" className={s.auto}>
+    <svg viewBox="-100 68 880 262" fill="none" className={s.auto}>
       {/* wnętrze skrzyni i stelaż plandeki */}
-      <path className={s.wnetrze} d="M34 34h562v204H34z" />
-      <path className={s.stelaz} d="M146 34v204M258 34v204M370 34v204M482 34v204" />
-      <g transform="translate(34 36)">
+      <path className={s.wnetrze} d="M-66 80h662v158H-66z" />
+      <path className={s.stelaz} d="M66 80v158M199 80v158M331 80v158M464 80v158" />
+      <g transform={`translate(-66 ${236 - 10 * J * SKALA}) scale(${SKALA})`}>
         {miejsca.map((m) => {
-          const jest = m === START && nr === 0;
+          const jest = m === START;
           return (
             <g
               key={m.id}
-              data-blok={`${m.id} ${nr}`}
+              data-blok={m.id}
               data-jest={jest ? "" : undefined}
               style={jest ? ({ "--od": DLUGOSC - m.szer } as CSSProperties) : undefined}
             >
@@ -99,11 +101,11 @@ function Auto({ nr }: { nr: number }) {
         })}
       </g>
       {/* dach, przednia ściana i podłoga skrzyni */}
-      <path className={s.skrzynia} d="M30 32h568v208" />
-      <path className={s.podloga} d="M28 241h572" />
+      <path className={s.skrzynia} d="M-70 78h668v162" />
+      <path className={s.podloga} d="M-72 241h672" />
       {/* opuszczona klapa */}
-      <path className={s.klapa} d="M27 246v40" />
-      <path className={s.linia} d="M44 250h556v14H44zM230 264v10M330 264v10M430 264v10" />
+      <path className={s.klapa} d="M-73 246v40" />
+      <path className={s.linia} d="M-56 250h656v14H-56zM230 264v10M330 264v10M430 264v10" />
       <rect className={s.zbiornik} x="262" y="264" width="112" height="24" rx="5" />
       {/* kabina */}
       <path
@@ -116,15 +118,15 @@ function Auto({ nr }: { nr: number }) {
       <path className={s.linia} d="M640 100v-9h22v9" />
       <path className={s.linia} d="M712 146h9v24h-9" />
       {/* koła */}
-      <path className={s.nadkole} d="M94 278q2-34 40-34t40 34" />
-      {[134, 716].map((x) => (
+      <path className={s.nadkole} d="M-4 278q2-34 40-34 24 0 37 14 13-14 37-14 38 0 40 34" />
+      {[36, 110, 716].map((x) => (
         <g key={x}>
           <circle className={s.opona} cx={x} cy="282" r="30" />
           <circle className={s.felga} cx={x} cy="282" r="16" />
           <circle className={s.sruba} cx={x} cy="282" r="4" />
         </g>
       ))}
-            <path className={s.droga} d="M0 313.5h780" />
+      <path className={s.droga} d="M-100 313.5h880" />
     </svg>
   );
 }
@@ -158,15 +160,9 @@ export function Zaladunek() {
         dol={45}
         role="img"
         aria-label="Rysunek auta z otwartą skrzynią, w której układają się rzeczy z zaznaczonych miejsc"
-        data-dwa="false"
         className={s.scena}
       >
-        <div className={s.pierwsze}>
-          <Auto nr={0} />
-        </div>
-        <div className={s.drugie}>
-          <Auto nr={1} />
-        </div>
+        <Auto />
       </Wejscie>
 
       <div className={s.opis}>

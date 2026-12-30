@@ -11,6 +11,11 @@
 .wWyspie {
   padding-right: 4px;
 }
+@media (max-width: 1023px) {
+  .wynik:not([data-jest]) {
+    display: none;
+  }
+}
 @media (min-width: 768px) {
   .strona {
     --rx: 34px;
@@ -70,6 +75,14 @@
   background: var(--color-tlo-2);
   border: 1.5px solid var(--color-zielony-ciemny);
   border-radius: 2px;
+}
+/* Na ciemnych wyspach ścianki zostają białe, a woda jest szara jak na rysunku budynku */
+.naCiemnym .rdzen {
+  border: solid #fff;
+  border-width: 0 2px;
+}
+.naCiemnym .woda {
+  background: #8e8d86;
 }
 @keyframes splyw {
   from {
@@ -717,7 +730,7 @@
     aspect-ratio: 1060 / 300;
   }
   .studzienka {
-    right: calc(var(--rx) - 34px);
+    right: max(0px, calc(var(--rx) - 34px));
     width: 68px;
   }
 }

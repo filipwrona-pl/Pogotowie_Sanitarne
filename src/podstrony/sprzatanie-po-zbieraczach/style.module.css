@@ -101,8 +101,8 @@
 .wybor,
 .reszta {
   transition:
-    opacity 320ms ease-out calc(var(--i, 0) * 22ms),
-    transform 420ms var(--ease-miekki) calc(var(--i, 0) * 22ms);
+    opacity 240ms ease-out calc(var(--i, 0) * 12ms),
+    transform 320ms var(--ease-miekki) calc(var(--i, 0) * 12ms);
 }
 .stol,
 .podpis,
@@ -112,11 +112,11 @@
 .otwarte,
 .zamkniete,
 .brud {
-  transition: opacity 450ms ease-out;
+  transition: opacity 300ms ease-out;
 }
 .przenies {
   transform: translate(var(--x), var(--y));
-  transition: transform 500ms var(--ease-ruch) calc(var(--i) * 40ms);
+  transition: transform 350ms var(--ease-ruch) calc(var(--i) * 20ms);
 }
 .stol,
 .podpis,
@@ -259,14 +259,24 @@
   opacity: 1;
   color: #fff;
 }
+.powtorz {
+  margin-top: 16px;
+}
 /* Komputer: mniejszy rysunek, a obok pięć etapów jeden pod drugim */
 @media (min-width: 1024px) {
   .etapy {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: center;
-    gap: 56px;
+    gap: 0 56px;
     margin-top: 40px;
+  }
+  .scena {
+    grid-row: 1 / span 2;
+  }
+  .powtorz {
+    grid-column: 2;
+    justify-self: start;
   }
   .scena {
     margin-top: 0;

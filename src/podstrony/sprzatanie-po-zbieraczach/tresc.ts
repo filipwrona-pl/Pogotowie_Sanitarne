@@ -5,7 +5,7 @@ export const opiniaNaStart = opinia("Agnieszka", "Katowice");
 export const cytat = opinia("Kasia", "Warszawa");
 
 export const wiecej: TrescUslugi = {
-  naglowek: "Sprzątanie mieszkań zaniedbanych i zagraconych",
+  naglowek: "Sprzątanie mieszkań|zaniedbanych i zagraconych",
   tlo: "czern",
   uklad: "obok",
   czesci: [

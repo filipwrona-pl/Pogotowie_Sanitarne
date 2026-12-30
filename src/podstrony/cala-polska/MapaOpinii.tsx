@@ -6,7 +6,7 @@ import { OBRAZ, x, y } from "@/lib/planMapy";
 import { bezSierot } from "@/lib/tekst";
 import { naStart } from "@/lib/wybor";
 import teren from "@/zdjecia/mapa-teren.webp";
-import { GLIWICE, orientacja, type Miejsce } from "./miejsca";
+import { bazy, orientacja, type Miejsce } from "./miejsca";
 import s from "./style.module.css";
 
 const poz = (m: { szer: number; dl: number }): CSSProperties => ({ left: `${x(m.dl)}%`, top: `${y(m.szer)}%` });
@@ -29,7 +29,7 @@ const przycisk = (i: number) => ({
   "data-najechanie": "",
 });
 
-// Pierwszy ekran: z Gliwic biegną łuki do miast, z których są opinie. Wybrane miasto pokazuje opinię i odległość.
+// Pierwszy ekran: z najbliższej bazy biegną łuki do miast, z których są opinie. Wybrane miasto pokazuje opinię i odległość.
 export function MapaOpinii({
   miejsca,
   children,
@@ -103,10 +103,12 @@ export function MapaOpinii({
               ))}
             </svg>
 
-            <span aria-hidden="true" className="absolute size-0" style={poz(GLIWICE)}>
-              <span className="absolute -top-1.5 -left-1.5 size-3 rounded-full bg-white" />
-              <span className="absolute right-3 bottom-1 text-[18px] font-semibold max-lg:bottom-0">Gliwice</span>
-            </span>
+            {bazy.map((b) => (
+              <span key={b.nazwa} aria-hidden="true" className="absolute size-0" style={poz(b)}>
+                <span className="absolute -top-1.5 -left-1.5 size-3 rounded-full bg-white" />
+                <span className="absolute right-3 bottom-1 text-[16px] font-semibold max-lg:bottom-0 sm:text-[18px]">{b.nazwa}</span>
+              </span>
+            ))}
 
             {miejsca.map((m, i) => (
               <span
@@ -157,7 +159,9 @@ export function MapaOpinii({
                 className="group flex min-h-12 w-full items-center justify-between gap-2 text-left text-[16px] leading-tight text-na-zielonym aria-pressed:font-semibold aria-pressed:text-white"
               >
                 <span className="decoration-2 underline-offset-4 group-aria-pressed:underline">{m.nazwa}</span>
-                <span className="liczby shrink-0">{m.km} km</span>
+                <span className="liczby shrink-0">
+                  {m.km} km{m.km > 100 && ` ${m.skad}`}
+                </span>
               </button>
             </li>
           ))}
@@ -171,7 +175,7 @@ export function MapaOpinii({
                 <span className={s.kilometry}>
                   <span className="liczby">{m.km}</span> km
                 </span>
-                <span className="mt-1 block text-na-zielonym sm:mt-2">od Gliwic w&nbsp;linii prostej, w&nbsp;przybliżeniu</span>
+                <span className="mt-1 block text-na-zielonym sm:mt-2">{m.skad} w&nbsp;linii prostej, w&nbsp;przybliżeniu</span>
               </p>
               <div>
                 <blockquote

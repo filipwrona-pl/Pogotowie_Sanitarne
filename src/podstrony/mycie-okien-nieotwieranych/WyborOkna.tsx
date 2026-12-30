@@ -24,7 +24,7 @@ const srodki = Object.fromEntries(okna.map((o) => [`--${o.id}`, (o.srodek * 50) 
 export function WyborOkna() {
   return (
     <Wybor start={okna[0].id} data-bez-pojaw>
-      <div role="group" aria-label="Rodzaj okna" className="flex flex-wrap gap-2">
+      <div role="group" aria-label="Rodzaj okna" className={s.rodzaje}>
         {okna.map((o) => (
           <button key={o.id} type="button" {...wybor.opcja(o.id)} className={s.rodzaj}>
             {o.nazwa}

@@ -22,8 +22,8 @@
 .miesiac span {
   display: block;
   transition:
-    opacity 300ms var(--ease-miekki),
-    transform 300ms var(--ease-miekki);
+    opacity 200ms var(--ease-miekki),
+    transform 200ms var(--ease-miekki);
   @starting-style {
     opacity: 0;
     transform: translateY(35%);
@@ -64,14 +64,14 @@
 .szyby {
   fill: #a2a19a;
   stroke: #f7f6f1;
-  transition: fill 400ms var(--ease-miekki);
+  transition: fill 220ms var(--ease-miekki);
 }
 .rynna {
   fill: none;
   stroke: #82817a;
   stroke-width: 5;
   stroke-linejoin: round;
-  transition: stroke 400ms var(--ease-miekki);
+  transition: stroke 220ms var(--ease-miekki);
 }
 .rynnaPozioma { stroke-width: 7; stroke-linecap: round; }
 .napis {
@@ -86,7 +86,7 @@
   stroke: #e6e5dd;
   stroke-width: 2;
   stroke-linecap: round;
-  transition: stroke 400ms var(--ease-miekki);
+  transition: stroke 220ms var(--ease-miekki);
 }
 .ptak { fill: #fff; stroke: #0b3a1e; stroke-width: 0.8; }
 .ptakSkrzydlo { fill: #abaaa3; }
@@ -109,7 +109,7 @@
 .siatka,
 .linka {
   opacity: 0;
-  transition: opacity 400ms var(--ease-miekki);
+  transition: opacity 220ms var(--ease-miekki);
 }
 .linka { fill: none; stroke: #fff; stroke-width: 1.4; }
 
@@ -147,7 +147,7 @@
   line-height: 1.2;
   white-space: nowrap;
   opacity: 0;
-  transition: opacity 400ms var(--ease-miekki);
+  transition: opacity 220ms var(--ease-miekki);
 }
 .podpis[data-jest] { opacity: 1; }
 .pSnieg { left: 75.1%; bottom: 87%; transform: translateX(-50%); }

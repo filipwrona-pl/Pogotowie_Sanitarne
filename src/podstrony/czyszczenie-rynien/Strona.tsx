@@ -83,7 +83,7 @@ export function CzyszczenieRynien() {
         </section>
 
         <section aria-labelledby="zator-h2" className="relative px-3 sm:px-4">
-          <Rura />
+          <Rura className={s.naCiemnym} />
           <div className="overflow-clip rounded-2xl bg-zielony-ciemny text-white [--obwodka:#fff]">
             <Zator objawy={OBJAWY}>
               <h2 id="zator-h2" className="naglowek-sekcji">
@@ -127,11 +127,11 @@ export function CzyszczenieRynien() {
 
         <div className="relative">
           <Rura />
-          <WiecejOUsludze {...wiecej} className="pb-3 sm:pb-4" />
+          <WiecejOUsludze {...wiecej} className={`pb-3 sm:pb-4 ${s.miejsceNaRure}`} />
         </div>
 
         <section aria-labelledby="rok-h2" className="relative px-3 sm:px-4">
-          <Rura />
+          <Rura className={s.naCiemnym} />
           <div className="rounded-2xl bg-czern py-11 text-white sm:py-20">
             <div className="wrap">
               <div className={s.wWyspie}>

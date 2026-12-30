@@ -4,10 +4,9 @@ import { bezSierot } from "@/lib/tekst";
 import { KontaktHero } from "../KontaktHero";
 import { Bloki, Okruszki, Podpis, podziel, rozdzial, Tytul, ZeSpisem } from "./Czesci";
 import { KopiujPytania } from "./KopiujPytania";
-import { ListaKrokow } from "./ListaKrokow";
 
-// Karta do odhaczenia, a niżej kolumna do czytania z tabelą, zdjęciami, pytaniami i terminami.
-export function KartaSzkody({ a }: { a: Artykul }) {
+// Zdjęcie obok tytułu, a niżej kolumna do czytania z tabelą, zdjęciami, pytaniami i terminami.
+export function Szkoda({ a }: { a: Artykul }) {
   const ogranicz = rozdzial(a, "ogranicz-szkode");
   const kroki = rozdzial(a, "krok-po-kroku");
   const zdjecia = rozdzial(a, "zdjecia");
@@ -32,7 +31,15 @@ export function KartaSzkody({ a }: { a: Artykul }) {
               <KontaktHero sprawa={a.podTelefonem} className="mt-7" />
               <Podpis a={a} className="mt-5 text-tekst-2" />
             </div>
-            <ListaKrokow />
+            <Image
+              src={a.zdjecie}
+              alt={a.alt}
+              sizes="(min-width: 1280px) 520px, (min-width: 1024px) 44vw, 95vw"
+              placeholder="blur"
+              preload
+              className="aspect-[4/3] w-full rounded-xl object-cover"
+              style={{ objectPosition: a.kadr }}
+            />
           </div>
         </div>
       </header>
@@ -97,14 +104,6 @@ export function KartaSzkody({ a }: { a: Artykul }) {
         <section aria-labelledby={firma.id}>
           <Tytul r={firma} />
           <Bloki bloki={firma.bloki} />
-          <Image
-            src={a.zdjecie}
-            alt={a.alt}
-            sizes="(min-width: 1280px) 854px, (min-width: 1024px) 68vw, 95vw"
-            placeholder="blur"
-            className="mt-8 aspect-[3/2] w-full rounded-xl object-cover"
-            style={{ objectPosition: a.kadr }}
-          />
         </section>
       </ZeSpisem>
     </article>

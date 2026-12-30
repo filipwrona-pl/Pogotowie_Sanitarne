@@ -112,7 +112,7 @@ export function OdsniezanieDachow() {
               </div>
               <p className="text-na-zielonym">
                 {bezSierot(
-                  "Wynik powyżej to przybliżenie. Ile wytrzyma Twój dach, określa projekt budynku, a ocenia to zarządca lub konstruktor.",
+                  "To wagi przybliżone, a lód waży jeszcze więcej. Ile wytrzyma Twój dach, określa projekt budynku, a ocenia to zarządca lub konstruktor.",
                 )}
               </p>
             </div>

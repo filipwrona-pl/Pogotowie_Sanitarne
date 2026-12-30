@@ -10,7 +10,6 @@ import { Cytat, MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
 import { ZdjecieEtap } from "../ZdjecieEtap";
 import { mycieOkienNieotwieranych as p } from "./dane";
 import { cytat, miasta, opiniaNaStart, wiecej } from "./tresc";
-import { Elewacja } from "./Elewacja";
 import { Podnosnik } from "./Podnosnik";
 import kij from "./mycie-z-ziemi.jpg";
 import klatka from "./przeszklona-klatka.jpg";
@@ -42,13 +41,9 @@ export function MycieOkienNieotwieranych() {
   return (
     <>
       <section aria-labelledby="h1" data-bez-pojaw className="px-3 pt-2 sm:px-4 lg:pt-3.5">
-        <div className={`${s.wyspa} hero-kolej bg-zielony-ciemny text-white`}>
-          <div className="max-lg:hidden">
-            <Elewacja />
-          </div>
-          <div className={`wrap hero-rozpusc ${s.pole}`}>
-            <div className={`hero-rozpusc ${s.tekst}`}>
-              <Okruszki slug="mycie-okien-nieotwieranych" nazwa="Mycie okien" className="text-na-zielonym [&_a]:text-white" />
+        <div className={`${s.wyspa} hero-foto [--pod-zdjeciem:420px] bg-zielony-ciemny text-white`}>
+          <div className={s.pole}>
+              <Okruszki slug="mycie-okien-nieotwieranych" nazwa="Mycie okien" className="text-na-zielonym sm:max-lg:flex-wrap sm:max-lg:whitespace-normal [&_a]:text-white" />
               <h1
                 id="h1"
                 className="mt-3 text-[clamp(36px,10.3vw,46px)] leading-[1.03] sm:text-[52px] lg:mt-5 lg:text-[44px] xl:text-[64px]"
@@ -61,10 +56,17 @@ export function MycieOkienNieotwieranych() {
               </p>
               <KontaktHero ciemne className="mt-6 lg:mt-8" />
               <OpiniaHero o={opiniaNaStart} ciemne className="mt-5 border-t border-white/20 pt-5 sm:mt-6 sm:pt-6" />
-            </div>
           </div>
-          <div className="lg:hidden">
-            <Elewacja mala />
+          <div className={`hero-foto-obraz ${s.zdjecieHero}`}>
+            <Image
+              src={kij}
+              alt="Teleskopowy kij do mycia okien oparty o wysokie przeszklenie klatki schodowej, widok z ziemi"
+              fill
+              preload
+              placeholder="blur"
+              sizes="(min-width: 1024px) 50vw, (min-width: 640px) 60vw, 95vw"
+              className="object-cover"
+            />
           </div>
         </div>
       </section>
@@ -110,15 +112,14 @@ export function MycieOkienNieotwieranych() {
 
       <section
         aria-labelledby="z-ziemi"
-        className="jasna wrap grid gap-8 pt-16 sm:pt-20 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 lg:pt-28"
+        className="jasna wrap grid gap-8 pt-16 sm:pt-20 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16 lg:pt-28"
       >
-        <div className="flex flex-col justify-between gap-8">
           <div>
             <h2 id="z-ziemi" className="naglowek-sekcji">
               {bezSierot("Czasem wystarczy długi kij i woda")}
             </h2>
             <p className="mt-5 max-w-[34em] text-lg text-tekst-2">
-              {bezSierot("Tę przeszkloną klatkę schodową myliśmy z ziemi. Szczotka na teleskopowym kiju sięga aż do górnych szyb. Pod spodem widok od środka przez brudną i przez umytą szybę.")}
+              {bezSierot("Tę przeszkloną klatkę schodową myliśmy z ziemi. Szczotka na teleskopowym kiju sięga aż do górnych szyb. Na zdjęciach widok od środka przez brudną i przez umytą szybę.")}
             </p>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:gap-5">
@@ -136,14 +137,6 @@ export function MycieOkienNieotwieranych() {
               className="object-bottom"
             />
           </div>
-        </div>
-        <Image
-          src={kij}
-          alt="Teleskopowy kij do mycia okien oparty o wysokie przeszklenie klatki schodowej, widok z ziemi"
-          placeholder="blur"
-          sizes="(min-width: 1280px) 649px, (min-width: 1024px) 53vw, (min-width: 768px) 94vw, 95vw"
-          className="h-auto w-full rounded-xl max-lg:order-first max-sm:aspect-[4/3] max-sm:object-cover"
-        />
       </section>
 
       <section aria-labelledby="jedna-sciana" className="px-3 pt-11 sm:px-4 sm:pt-20 lg:pt-28">

@@ -73,7 +73,7 @@ export function SprzataniePoZalaniu() {
               alt="Płytki pokryte mułem i resztkami wody, w progu mokra wycieraczka"
               placeholder="blur"
               sizes="(min-width: 1024px) 411px, 91vw"
-              className="aspect-[2/1] w-full rounded-xl object-cover object-bottom sm:aspect-[4/3] lg:aspect-[4/5]"
+              className="aspect-[5/4] w-full rounded-xl object-cover object-[50%_42%] sm:aspect-[4/3] lg:aspect-[4/5]"
             />
             <figcaption className="mt-3 text-tekst-2">Muł na podłodze, zanim zaczniemy sprzątać</figcaption>
           </figure>

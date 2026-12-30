@@ -12,6 +12,7 @@ type Props = {
   tytul: string;
   ramka?: string;
   rozmiary?: string;
+  kadrPo?: string;
 };
 
 export function Suwak({
@@ -22,6 +23,7 @@ export function Suwak({
   tytul,
   ramka = "aspect-[3/4]",
   rozmiary = "(min-width: 1280px) 371px, (min-width: 768px) 30vw, 95vw",
+  kadrPo = "",
 }: Props) {
   const id = useId();
   const [, szer, wys] = ramka.match(/aspect-\[(\d+)\/(\d+)\]/) ?? [0, 3, 4];
@@ -33,7 +35,7 @@ export function Suwak({
       className={`suwak relative ${ramka} overflow-hidden rounded-xl bg-tlo-2 select-none`}
       style={{ "--ile": 50 } as CSSProperties}
     >
-      <Image src={po} alt={altPo} fill sizes={naKadr(rozmiary, po, kadr)} className="object-cover" placeholder="blur" />
+      <Image src={po} alt={altPo} fill sizes={naKadr(rozmiary, po, kadr)} className={`object-cover ${kadrPo}`} placeholder="blur" />
       <div className="absolute inset-0" style={{ clipPath: "inset(0 calc(100% - var(--ile) * 1%) 0 0)" }}>
         <Image src={przed} alt={altPrzed} fill sizes={naKadr(rozmiary, przed, kadr)} className="object-cover" placeholder="blur" />
         <span className="absolute bottom-0 left-0 rounded-tr-xl bg-white px-3 py-1.5 text-sm font-semibold text-czern sm:px-4 sm:py-2 sm:text-base">Przed</span>

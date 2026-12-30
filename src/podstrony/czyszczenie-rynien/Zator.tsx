@@ -161,7 +161,7 @@ export function Zator({ objawy, children }: { objawy: Objaw[]; children: ReactNo
         </div>
       </div>
       <noscript>
-        <style>{`.${s.wynik}{visibility:visible!important;opacity:1!important;grid-area:auto!important;margin-bottom:24px}`}</style>
+        <style>{`.${s.wynik}{display:block!important;visibility:visible!important;opacity:1!important;grid-area:auto!important;margin-bottom:24px}`}</style>
       </noscript>
     </Wybor>
   );

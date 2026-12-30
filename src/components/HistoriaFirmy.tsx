@@ -20,8 +20,6 @@ import { ZdjecieNagle } from "./ZdjecieNagle";
 // Początek podstrony „O nas” (czarna scena sterowana przewijaniem) i historia firmy pod nim.
 // Układ i ruch zdjęć: .poczatek w globals.css. Na telefonie i przy ograniczonym ruchu wszystko stoi.
 
-const PODGLAD = process.env.NODE_ENV === "development";
-
 const HASLO = ["Sprzątamy", "po zgonach,", "zalaniach", "i\u00a0pożarach."];
 
 type Rozdzial = {
@@ -31,8 +29,7 @@ type Rozdzial = {
   alt: string;
   kat: number;
   kadr?: string;
-  brakuje?: string; // czego brakuje od firmy, widoczne tylko lokalnie
-  szkic?: boolean; // treść niepotwierdzona, cały rozdział widać tylko lokalnie
+  szkic?: boolean; // treść niepotwierdzona, rozdziału nie ma na stronie
 };
 
 const wszystkie: Rozdzial[] = [
@@ -42,7 +39,6 @@ const wszystkie: Rozdzial[] = [
     src: auto,
     alt: "Auto dostawcze firmy z rysunkiem szczura w masce",
     kat: 3,
-    brakuje: "Jak zaczęła się firma i od kiedy sprząta po zgonach",
   },
   {
     tytul: "Szkolenia",
@@ -51,7 +47,6 @@ const wszystkie: Rozdzial[] = [
     alt: "Szkolenie z dezynfekcji: pracownik w kombinezonie obsługuje zamgławiacz",
     kat: -3,
     kadr: "50% 40%",
-    brakuje: "Nazwy szkoleń, kto wydał zaświadczenia i w którym roku",
     szkic: true,
   },
   {
@@ -82,7 +77,7 @@ const wszystkie: Rozdzial[] = [
   },
 ];
 
-const rozdzialy = wszystkie.filter((r) => PODGLAD || !r.szkic);
+const rozdzialy = wszystkie.filter((r) => !r.szkic);
 
 function Odnosnik({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -187,11 +182,6 @@ export function HistoriaFirmy() {
               <h3 className="rozdzial-tytul text-zielony-ciemny">{r.tytul}</h3>
               <div className="rozdzial-tekst">
                 <Opowiesc tekst={r.tekst} odTabletu />
-                {PODGLAD && r.brakuje && (
-                  <p className="mt-6 max-w-[460px] rounded-xl border-2 border-dashed border-ramka-pola p-4 text-tekst-2">
-                    {r.szkic ? "Rozdział do potwierdzenia. " : ""}Brakuje: {r.brakuje}
-                  </p>
-                )}
               </div>
               <ZdjecieNagle kat={r.kat} className="rozdzial-zdjecie md:max-lg:mt-3">
                 <Image

@@ -2,6 +2,7 @@ import { Wybor } from "@/components/klient/Wybor";
 import { bezSierot } from "@/lib/tekst";
 import { naStart } from "@/lib/wybor";
 import { Pokoj } from "./Pokoj";
+import { SamDzien } from "./SamDzien";
 import s from "./style.module.css";
 
 const stany = [
@@ -37,26 +38,26 @@ const wybor = naStart(START);
 export function DzienZabiegu() {
   return (
     <Wybor start={START} data-bez-pojaw>
-      <div className="wrap">
-        <div role="group" aria-label="Pora dnia zabiegu" className={s.os}>
-          {stany.map((x, i) => (
-            <button
-              key={x.krotko}
-              type="button"
-              {...wybor.opcja(`${i}`)}
-              aria-controls={`stan-${i}`}
-              className={s.pora}
-            >
-              {x.krotko}
-            </button>
-          ))}
-          <span aria-hidden="true" className={s.suwak} />
-        </div>
-        <div className={s.dzien}>
-          <div className={s.rama}>
+      <SamDzien
+        ile={stany.length}
+        className={s.dzien}
+        os={
+          <div role="group" aria-label="Pora dnia zabiegu" className={s.os}>
+            {stany.map((x, i) => (
+              <button key={x.krotko} type="button" {...wybor.opcja(`${i}`)} aria-controls={`stan-${i}`} className={s.pora}>
+                {x.krotko}
+              </button>
+            ))}
+            <span aria-hidden="true" className={s.suwak} />
+          </div>
+        }
+        rysunek={
+          <div data-scena="" className={s.rama}>
             <Pokoj />
           </div>
-          <div className={s.stos} aria-live="polite">
+        }
+        opisy={
+          <div className={s.stos}>
             {stany.map((x, i) => (
               <div
                 key={x.krotko}
@@ -69,8 +70,8 @@ export function DzienZabiegu() {
               </div>
             ))}
           </div>
-        </div>
-      </div>
+        }
+      />
     </Wybor>
   );
 }

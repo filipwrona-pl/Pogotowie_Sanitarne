@@ -24,7 +24,7 @@ export const ubezpieczenieMieszkania: Artykul = {
   zdjecie: sprzet,
   alt: "Sprzęt do sprzątania i dezynfekcji przygotowany na zleceniu w budynku",
   kadr: "50% 50%",
-  uklad: "karta-szkody",
+  uklad: "szkoda",
   rozdzialy: [
     {
       id: "ogranicz-szkode",
@@ -105,7 +105,7 @@ export const ubezpieczenieMieszkania: Artykul = {
       id: "kiedy-sprzatac",
       tytul: "Kiedy zadzwonić po firmę",
       bloki: [
-        { typ: "tekst", tekst: "Możesz zadzwonić jeszcze przed oględzinami, nawet gdy nie masz odhaczonej całej [karty szkody](#karta-szkody). Powiedz, że szkoda jest zgłoszona i czego chce ubezpieczyciel, a ustalimy zakres [sprzątania z ubezpieczenia](/sprzatanie-z-ubezpieczenia). Po zalaniu nie zwlekaj, bo pleśń może pojawić się już po 1 lub 2 dniach. Sprawdź, [kiedy samo wietrzenie nie wystarczy](/blog/zalane-mieszkanie-wietrzyc-czy-osuszac)." },
+        { typ: "tekst", tekst: "Możesz zadzwonić jeszcze przed oględzinami. Powiedz, że szkoda jest zgłoszona i czego chce ubezpieczyciel, a ustalimy zakres [sprzątania z ubezpieczenia](/sprzatanie-z-ubezpieczenia). Po zalaniu nie zwlekaj, bo pleśń może pojawić się już po 1 lub 2 dniach. Sprawdź, [kiedy samo wietrzenie nie wystarczy](/blog/zalane-mieszkanie-wietrzyc-czy-osuszac)." },
       ],
     },
   ],

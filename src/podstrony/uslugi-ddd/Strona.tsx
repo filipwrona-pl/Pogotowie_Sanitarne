@@ -71,7 +71,7 @@ export function UslugiDdd() {
       />
 
       <OpinieGrupy
-        naglowek="Opinie po dezynsekcji, deratyzacji i dezynfekcji"
+        naglowek="Opinie|po dezynsekcji, deratyzacji i dezynfekcji"
         duza={opinia("Jola", "Bytom")}
         male={[opinia("Alicja", "Piotrków Trybunalski"), opinia("Kasia", "Warszawa"), opinia("Bartłomiej", "Przemyśl")]}
       />

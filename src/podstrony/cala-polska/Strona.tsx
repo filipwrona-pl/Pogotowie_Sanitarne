@@ -1,3 +1,5 @@
+import { DwieCzesci } from "@/components/DwieCzesci";
+import Link from "next/link";
 import Image from "@/components/Zdjecie";
 import { KontaktHero } from "@/components/KontaktHero";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
@@ -8,7 +10,7 @@ import { Okruszki, PytaniaPodstrony } from "../Czesci";
 import { Cytat, MiastaGrupy, WiecejOUsludze } from "../CzesciGrup";
 import { calaPolska as p } from "./dane";
 import { MapaOpinii } from "./MapaOpinii";
-import { miejsca } from "./miejsca";
+import { miejsca, wojewodztwa } from "./miejsca";
 import { cytat, miasta, wiecej } from "./tresc";
 import s from "./style.module.css";
 
@@ -27,9 +29,6 @@ const rozmowa = [
     "Najpierw zadzwonimy do Ciebie. Zakres zmienimy dopiero za Twoją zgodą.",
   ],
 ];
-
-const kraj =
-  "Śląskie z [Gliwicami](/gliwice), [Katowicami](/katowice) i okolicami, dolnośląskie z [Wrocławiem i okolicami](/wroclaw), małopolskie z [Zakopanem i okolicami](/zakopane), opolskie, łódzkie, świętokrzyskie, podkarpackie, lubelskie, mazowieckie, podlaskie, warmińsko-mazurskie, pomorskie, kujawsko-pomorskie, wielkopolskie, zachodniopomorskie i lubuskie.";
 
 export function CalaPolska() {
   return (
@@ -98,7 +97,26 @@ export function CalaPolska() {
             <h2 id="kraj-h2" className="naglowek-sekcji max-w-[900px]">
               Przyjmujemy zlecenia z&nbsp;16 województw
             </h2>
-            <p className={`${s.kraj} mt-8 lg:mt-14`}>{zeZnacznikami(kraj)}</p>
+            <p className="mt-4 max-w-[640px] text-lg text-na-czarnym sm:mt-6">
+              {bezSierot("Siedzibę mamy w Gliwicach, a oddziały we Wrocławiu i w Zakopanem. Zobacz, skąd jest najbliżej do Twojego województwa.")}
+            </p>
+            <div className={s.kraj}>
+              {wojewodztwa.map((w) => (
+                <div key={w.adres}>
+                  <h3>
+                    <Link href={w.adres}>{w.miasto}</Link>
+                  </h3>
+                  <ul>
+                    {w.lista.map((nazwa) => (
+                      <li key={nazwa}>{nazwa}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p className="mt-8 max-w-[640px] text-na-czarnym sm:text-lg [&_a]:font-semibold [&_a]:text-white [&_a]:underline [&_a]:underline-offset-4">
+              {zeZnacznikami("W śląskim najczęściej pracujemy w Gliwicach i okolicach oraz w [Katowicach](/katowice).")}
+            </p>
           </div>
         </div>
       </section>
@@ -107,7 +125,7 @@ export function CalaPolska() {
         <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
           <div className="linki-tekst">
             <h2 id="sprawy-h2" className="naglowek-sekcji">
-              {bezSierot("Z czym przyjedziemy do każdego województwa")}
+              <DwieCzesci tekst="Z czym przyjedziemy|do każdego województwa" />
             </h2>
             <p className="mt-6 text-[22px] leading-normal lg:mt-10 xl:text-[28px] xl:leading-[1.45]">
               {zeZnacznikami(

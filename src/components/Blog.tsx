@@ -4,7 +4,7 @@ import { artykuly, dataSlownie } from "@/artykuly";
 import { firma, pytaniaBlog } from "@/lib/dane";
 import { Okruszki } from "@/podstrony/Czesci";
 import { bezSierot } from "@/lib/tekst";
-import pracownik from "@/zdjecia/pracownik-z-opryskiwaczem.jpg";
+import bus from "@/zdjecia/auto-bus-firmowy.jpg";
 import { Kontakt } from "./Kontakt";
 import { LinkiLokalne } from "./LinkiLokalne";
 import { ListaArtykulow } from "./ListaArtykulow";
@@ -49,9 +49,9 @@ export function Blog() {
           </div>
           <div className="blog-gora-zdjecie">
             <Image
-              src={pracownik}
-              alt="Pracownik Pogotowia Sanitarnego idzie korytarzem z opryskiwaczem w ręku"
-              sizes="(min-width: 1024px) 50vw, 100vw"
+              src={bus}
+              alt="Bus Pogotowia Sanitarnego z nazwą firmy i numerem telefonu"
+              sizes="(min-width: 1024px) 60vw, 100vw"
               placeholder="blur"
               preload
             />

@@ -13,7 +13,7 @@ const wybor = naStart("");
 export function Wybierak() {
   return (
     <Wybor start="" data-bez-pojaw className={s.wybierak}>
-      <Wejscie tag="ul" start={0.75} dol={30} className={s.slowa}>
+      <Wejscie tag="ul" dol={0} className={s.slowa}>
         {slowa.map((x) => (
           <li
             key={x.slug}

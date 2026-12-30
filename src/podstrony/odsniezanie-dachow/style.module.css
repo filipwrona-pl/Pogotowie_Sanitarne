@@ -189,261 +189,47 @@
 /* Ile waży śnieg */
 .waga {
   display: grid;
-  gap: 24px;
-  margin-top: 24px;
+  gap: 32px;
+  margin-top: 16px;
 }
-.wynik {
-  position: relative;
-  z-index: 1;
+.slupki {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
 }
-@media (max-width: 767px) {
-  .rysunek {
-    margin-top: -12px;
-  }
-}
-.kg {
+.ile {
   font-family: var(--font-display);
+  font-size: 28px;
   font-weight: 800;
   line-height: 1;
-}
-.przyimek,
-.naMetr {
-  display: block;
-  font-size: 22px;
-  line-height: 1.3;
-}
-.wielka {
-  display: block;
-  margin: 4px 0 8px -0.04em;
-  font-size: clamp(88px, 27vw, 128px);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   white-space: nowrap;
-  font-variant-numeric: tabular-nums;
 }
-.jednostka {
-  color: var(--color-tlo);
-}
-.rysunek svg {
+.ile span {
   display: block;
-  width: 100%;
-  max-width: 460px;
-  margin-inline: auto;
+  margin-bottom: 4px;
+  font-size: 16px;
+  letter-spacing: 0;
 }
-.polac {
-  fill: #1c231f;
-  stroke: #56625b;
-  stroke-width: 1.5;
-}
-.papa {
-  fill: #39453e;
-  stroke: #56625b;
-  stroke-width: 1;
-}
-.ocieplenie {
-  fill: #141a16;
-  stroke: #56625b;
-  stroke-width: 1;
-}
-.kreski {
-  stroke: #7a7972;
-  stroke-width: 1.5;
-  stroke-linejoin: round;
-}
-.slup,
-.miara {
-  transition: transform 260ms var(--ease-miekki);
-}
-.gora,
-.lewa,
-.prawa {
-  transition: fill 300ms var(--ease-miekki);
-}
-.slup {
-  transform: translateY(calc((80 - var(--cm)) * 2.4px));
-  --gora: #ffffff;
-  --lewa: #eeede6;
-  --prawa: #d9d8d1;
-}
-[data-rodzaj="osiadly"] .slup {
-  --gora: #f7f6f1;
-  --lewa: #e2e1da;
-  --prawa: #cccbc4;
-}
-[data-rodzaj="mokry"] .slup {
-  --gora: #e8e7e0;
-  --lewa: #cccbc4;
-  --prawa: #aeada6;
-}
-[data-rodzaj="lod"] .slup {
-  --gora: #c9c8c1;
-  --lewa: #9d9c95;
-  --prawa: #7a7972;
-}
-.gora {
-  fill: var(--gora);
-}
-.lewa {
-  fill: var(--lewa);
-}
-.prawa {
-  fill: var(--prawa);
-}
-.faktura {
-  opacity: 0;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: opacity 300ms var(--ease-miekki);
-}
-.faktura[data-dla="swiezy"] {
-  fill: #fff;
-}
-.faktura[data-dla="osiadly"] {
-  stroke: #9f9e97;
-  stroke-width: 1.5;
-}
-.faktura[data-dla="mokry"] {
-  stroke: #f9f8f3;
-  stroke-width: 3;
-}
-.faktura[data-dla="lod"] {
-  stroke: #f0f1ec;
-}
-[data-rodzaj="swiezy"] .slup [data-dla="swiezy"],
-[data-rodzaj="osiadly"] .slup [data-dla="osiadly"],
-[data-rodzaj="mokry"] .slup [data-dla="mokry"],
-[data-rodzaj="lod"] .slup [data-dla="lod"] {
-  opacity: 1;
-}
-.miara {
-  transform: translateY(calc(var(--cm) * -2.4px));
-}
-.miara text {
-  fill: #fff;
-  font: 600 28px var(--font-sans);
-}
-.miara .metr {
-  fill: var(--color-zielony-glebia);
-}
-.miarka {
-  stroke: #fff;
-  stroke-width: 2;
-}
-.ustawienia {
-  display: grid;
-  gap: 32px;
-}
-.wybor {
-  min-height: 64px;
-  padding: 10px 14px;
-  border-radius: 8px;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28);
-  color: var(--color-na-czarnym);
-  text-align: left;
-  transition:
-    background-color 200ms var(--ease-miekki),
-    color 200ms var(--ease-miekki),
-    transform 160ms var(--ease-miekki);
-}
-.wybor > :first-child {
-  color: #fff;
-}
-.wybor:active {
-  transform: scale(0.98);
-}
-@media (hover: hover) {
-  .wybor:hover {
-    background: rgb(255 255 255 / 0.08);
-  }
-}
-.wybor[aria-pressed="true"] {
+.slupek {
+  height: calc(var(--ile) * 240px);
+  margin-top: 12px;
+  border-radius: 8px 8px 0 0;
   background: #fff;
-  color: var(--color-tekst-2);
+  transform-origin: 50% 100%;
+  transition: transform 900ms var(--ease-miekki);
 }
-.wybor[aria-pressed="true"] > :first-child {
-  color: var(--color-czern);
+.slupek[data-snieg="osiadly"] {
+  background: #d9d8d1;
+  transition-delay: 120ms;
 }
-.suwak {
-  display: block;
-  width: 100%;
-  height: 48px;
-  margin-top: 4px;
-  appearance: none;
-  background: none;
-  cursor: grab;
-  touch-action: pan-y;
+.slupek[data-snieg="mokry"] {
+  background: #aeada6;
+  transition-delay: 240ms;
 }
-.suwak:active {
-  cursor: grabbing;
-}
-.suwak::-webkit-slider-runnable-track {
-  height: 8px;
-  border-radius: 4px;
-  background: linear-gradient(to right, #fff calc((var(--cm) - 5) / 75 * 100%), rgb(255 255 255 / 0.25) calc((var(--cm) - 5) / 75 * 100%));
-}
-.suwak::-moz-range-track {
-  height: 8px;
-  border-radius: 4px;
-  background: linear-gradient(to right, #fff calc((var(--cm) - 5) / 75 * 100%), rgb(255 255 255 / 0.25) calc((var(--cm) - 5) / 75 * 100%));
-}
-.suwak::-webkit-slider-thumb {
-  appearance: none;
-  width: 36px;
-  height: 36px;
-  margin-top: -14px;
-  border: 5px solid #fff;
-  border-radius: 10px;
-  background: var(--color-zielony-ciemny);
-}
-.suwak::-moz-range-thumb {
-  width: 26px;
-  height: 26px;
-  border: 5px solid #fff;
-  border-radius: 10px;
-  background: var(--color-zielony-ciemny);
-}
-.powierzchnia {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 16px;
-  padding-top: 24px;
-  border-top: 1px solid var(--color-linia-czarna);
-}
-.pole {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-right: 14px;
-  border-radius: 8px;
-  background: #fff;
-  color: var(--color-czern);
-  font-size: 18px;
-  font-weight: 600;
-}
-.pole:focus-within {
-  outline: 3px solid var(--obwodka);
-  outline-offset: 3px;
-}
-.pole input:focus-visible {
-  outline: none;
-}
-.pole input {
-  width: 88px;
-  min-height: 52px;
-  padding-left: 14px;
-  border-radius: 8px;
-  background: none;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-.tony {
-  grid-column: 1 / -1;
-  min-height: 92px;
-}
-.tony > :global(.liczby) {
-  font-family: var(--font-display);
+.slupki[data-wejscie="czeka"] .slupek {
+  transform: scaleY(0);
 }
 .alarm {
   display: grid;
@@ -461,20 +247,21 @@
   line-height: 0.9;
   letter-spacing: -0.04em;
 }
+@media (min-width: 640px) {
+  .slupki {
+    gap: 24px;
+  }
+  .ile {
+    font-size: 44px;
+  }
+  .ile span {
+    font-size: 18px;
+  }
+  .slupek {
+    height: calc(var(--ile) * 320px);
+  }
+}
 @media (min-width: 768px) {
-  .waga {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    column-gap: 40px;
-  }
-  .wielka {
-    font-size: 96px;
-  }
-  .ustawienia {
-    grid-column: 1 / -1;
-  }
-  .wynik {
-    align-self: center;
-  }
   .alarm {
     grid-template-columns: auto minmax(0, 1fr);
     column-gap: 40px;
@@ -486,36 +273,12 @@
 }
 @media (min-width: 1024px) {
   .waga {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    grid-template-rows: auto 1fr;
-    gap: 40px 80px;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 80px;
     margin-top: 40px;
   }
-  .wynik {
-    grid-area: 1 / 1;
-  }
-  .rysunek {
-    grid-area: 2 / 1;
-    align-self: end;
-  }
-  .rysunek svg {
-    max-width: 580px;
-    margin-inline: 0;
-  }
-  .ustawienia {
-    grid-area: 1 / 2 / 3;
-    align-content: space-between;
-    gap: 40px;
-  }
-  .wybor {
-    min-height: 88px;
-    padding: 14px 18px;
-  }
-  .powierzchnia {
-    padding-top: 40px;
-  }
-  .wielka {
-    font-size: clamp(128px, 13vw, 184px);
+  .ile {
+    font-size: 56px;
   }
   .alarm {
     grid-template-columns: auto minmax(0, 6fr) minmax(0, 4fr);
@@ -620,13 +383,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .slup,
-  .miara,
-  .gora,
-  .lewa,
-  .prawa,
-  .faktura,
-  .wybor {
+  .slupek {
     transition: none;
   }
 }

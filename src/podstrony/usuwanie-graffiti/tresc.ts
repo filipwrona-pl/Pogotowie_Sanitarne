@@ -5,7 +5,7 @@ export const opiniaNaStart = opinia("Ewa", "Chorzów");
 export const cytat = opinia("Józek", "Katowice");
 
 export const wiecej: TrescUslugi = {
-  naglowek: "Czyszczenie elewacji z graffiti na różnych budynkach",
+  naglowek: "Czyszczenie elewacji z graffiti|na różnych budynkach",
   tlo: "zielen",
   uklad: "wiersze",
   czesci: [

@@ -29,7 +29,7 @@ export type Artykul = {
   zdjecie: StaticImageData;
   alt: string;
   kadr?: string;
-  uklad?: "os-czasu" | "poziom-wody" | "sadza" | "karta-szkody"; // bez tego pola zwykły układ ze spisem treści
+  uklad?: "os-czasu" | "poziom-wody" | "sadza" | "szkoda"; // bez tego pola zwykły układ ze spisem treści
   rozdzialy: Rozdzial[];
   tytulPytan: string;
   pytania: Pytanie[]; // własne, nie powtarzają się na innych stronach
