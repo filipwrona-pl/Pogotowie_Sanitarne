@@ -1,7 +1,8 @@
-import { DNI_ZGODY, pomiar } from "./pomiar";
+import { DNI_ZGODY, narzedziaStatystyk, pomiar } from "./pomiar";
 
 // Zgoda na statystyki. Skrypty Google i Cloudflare pobierają się dopiero po „Akceptuję”.
-// Wybór zostaje w pamięci przeglądarki na DNI_ZGODY dni, potem strona pyta ponownie.
+// Wybór zostaje w pamięci przeglądarki na DNI_ZGODY dni. Po tym czasie albo po zmianie listy narzędzi
+// strona pyta ponownie, bo zgoda dotyczy tylko narzędzi wymienionych w banerze.
 
 export type Wybor = "tak" | "nie";
 
@@ -19,7 +20,8 @@ export function odczytajWybor(): Wybor | null {
   try {
     const zapis = JSON.parse(localStorage.getItem(KLUCZ) ?? "null");
     const wiek = Date.now() - Date.parse(zapis?.data);
-    if ((zapis?.wybor === "tak" || zapis?.wybor === "nie") && wiek >= 0 && wiek < DNI_ZGODY * DZIEN) {
+    const aktualny = wiek >= 0 && wiek < DNI_ZGODY * DZIEN && zapis?.narzedzia === narzedziaStatystyk;
+    if ((zapis?.wybor === "tak" || zapis?.wybor === "nie") && aktualny) {
       return zapis.wybor;
     }
     localStorage.removeItem(KLUCZ);
@@ -29,7 +31,7 @@ export function odczytajWybor(): Wybor | null {
 
 export function zapiszWybor(wybor: Wybor) {
   try {
-    localStorage.setItem(KLUCZ, JSON.stringify({ wybor, data: new Date().toISOString() }));
+    localStorage.setItem(KLUCZ, JSON.stringify({ wybor, data: new Date().toISOString(), narzedzia: narzedziaStatystyk }));
   } catch {}
 }
 

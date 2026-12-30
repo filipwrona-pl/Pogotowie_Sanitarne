@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { narzedziaStatystyk, pomiar } from "@/lib/pomiar";
+import { DNI_ZGODY, narzedziaStatystyk, pomiar } from "@/lib/pomiar";
 import {
   OTWORZ_ZGODE,
   odczytajWybor,
@@ -80,8 +80,11 @@ export function Zgoda() {
             ? "Teraz statystyki są włączone. "
             : "Teraz statystyki są wyłączone. "
           : ""}
-        Za Twoją zgodą policzymy odwiedziny przez {narzedziaStatystyk}.
-        {pomiar.google ? " Google zapisze w przeglądarce pliki cookies." : ""} Zgodę wycofasz w stopce.{" "}
+        Pogotowie Sanitarne chce policzyć odwiedziny przez {narzedziaStatystyk}, żeby poprawiać stronę.
+        {pomiar.google
+          ? ` Google zapisze pliki cookies na najwyżej ${DNI_ZGODY} dni i dostanie dane o wizycie, także w USA.`
+          : ""}{" "}
+        Zgodę wycofasz w stopce, a cookies zablokujesz też w przeglądarce.{" "}
         <a href="/polityka-prywatnosci#cookies" className="whitespace-nowrap text-czern underline underline-offset-2">
           Polityka prywatności
         </a>

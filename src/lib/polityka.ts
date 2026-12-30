@@ -4,7 +4,7 @@ import { DNI_ZGODY, narzedziaStatystyk, pomiar, statystyki } from "./pomiar";
 // Treść polityki prywatności. Opis odbiorców i limitu formularza musi zgadzać się z kodem: przy nowym
 // dostawcy zmienić też ten plik i datę. Fragmenty o statystykach zależą od lib/pomiar.ts.
 
-export const aktualizacja = { data: "2026-12-26", opis: "26 grudnia 2026" };
+export const aktualizacja = { data: "2026-12-30", opis: "30 grudnia 2026" };
 
 export const administrator = {
   nazwa: "Pogotowie Sanitarne Bartłomiej Wójcik",
@@ -48,7 +48,7 @@ const cookies: Blok[] = statystyki
         wiersze: [
           {
             nazwa: "zgoda-statystyka",
-            tekst: `Nasz wpis w pamięci przeglądarki. Pamięta Twój wybór i jego datę, żeby nie pytać przy każdej wizycie. Jest konieczny do obsługi zgody. Po ${DNI_ZGODY} dniach zapytamy ponownie.`,
+            tekst: `Nasz wpis w pamięci przeglądarki. Pamięta Twój wybór, jego datę i narzędzia, których dotyczył, żeby nie pytać przy każdej wizycie. Jest konieczny do obsługi zgody. Zapytamy ponownie po ${DNI_ZGODY} dniach albo wtedy, gdy dodamy nowe narzędzie.`,
           },
           ...kiedy(pomiar.google, {
             nazwa: `_ga oraz _ga_${pomiar.google.replace(/^G-/, "")}`,
@@ -65,7 +65,7 @@ const cookies: Blok[] = statystyki
       {
         typ: "tekst",
         tekst:
-          "Zgodę wycofasz tym przyciskiem albo takim samym w stopce każdej strony. Usuniemy wtedy cookies Google Analytics i wyłączymy statystyki. Nie wpływa to na zgodność z prawem tego, co działo się wcześniej. Cookies skasujesz i zablokujesz też w ustawieniach przeglądarki.",
+          "Zgodę wycofasz tym przyciskiem albo takim samym w stopce każdej strony. Usuniemy wtedy cookies Google Analytics i wyłączymy statystyki. Nie wpływa to na zgodność z prawem tego, co działo się wcześniej. Dane o wcześniejszych wizytach znikną po czasie podanym w części „Po co nam dane i jak długo je trzymamy”. Cookies skasujesz i zablokujesz też w ustawieniach przeglądarki, także zanim odpowiesz na pytanie o zgodę.",
       },
       { typ: "zgoda" },
       {
@@ -133,12 +133,12 @@ export const rozdzialy: Rozdzial[] = [
           {
             nazwa: "Wejście na stronę",
             tekst:
-              "Adres IP, czas wejścia, adres podstrony oraz informacje o przeglądarce i błędach połączenia. Bez tego serwer nie wyśle strony ani nie odeprze ataku.",
+              "Adres IP, czas wejścia, adres podstrony oraz informacje o przeglądarce i błędach połączenia. Bez tego serwer nie wyśle strony ani nie odeprze ataku. Gdy połączenie się nie uda, przeglądarka może sama zgłosić błąd do Cloudflare, które utrzymuje stronę.",
           },
           ...kiedy(statystyki, {
             nazwa: "Statystyki, tylko za zgodą",
             tekst:
-              "Odwiedzane podstrony, źródło wejścia, rodzaj urządzenia i przeglądarki, przybliżona lokalizacja oraz to, czy ktoś kliknął numer telefonu lub wysłał formularz. Nie wysyłamy do statystyk treści formularza.",
+              "Losowy numer przeglądarki, odwiedzane podstrony, źródło wejścia, rodzaj urządzenia i przeglądarki, przybliżona lokalizacja oraz to, czy ktoś kliknął numer telefonu lub wysłał formularz. Nie wysyłamy do statystyk treści formularza.",
           }),
         ],
       },
@@ -199,7 +199,7 @@ export const rozdzialy: Rozdzial[] = [
             tekst: "Chronimy formularz przed spamem, a stronę przed atakami i awariami.",
             pola: [
               ["Podstawa", "Nasz uzasadniony interes, czyli bezpieczne działanie strony (art. 6 ust. 1 lit. f RODO)."],
-              ["Jak długo", "Adres IP w liczniku zgłoszeń z formularza: do 20 minut. Techniczne zapisy serwera: do 7 dni."],
+              ["Jak długo", "Adres IP w liczniku zgłoszeń z formularza: do 20 minut, a w kopiach do odtwarzania danych u Cloudflare do 30 dni. Techniczne zapisy serwera: do 7 dni."],
             ],
           },
           ...kiedy<Wiersz>(statystyki, {
@@ -210,7 +210,7 @@ export const rozdzialy: Rozdzial[] = [
               [
                 "Jak długo",
                 [
-                  pomiar.google && "Dane o wizytach w Google Analytics: 2 miesiące, potem zostają zbiorcze raporty.",
+                  pomiar.google && "Dane o wizytach w Google Analytics: 2 miesiące, a kasowanie odbywa się raz w miesiącu. Potem zostają zbiorcze raporty.",
                   pomiar.cloudflare && "Cloudflare Web Analytics: do 6 miesięcy.",
                 ]
                   .filter(Boolean)
@@ -245,7 +245,7 @@ export const rozdzialy: Rozdzial[] = [
           },
           {
             nazwa: "Resend (Plus Five Five, Inc.)",
-            tekst: "Dostarcza zgłoszenie z formularza na naszą skrzynkę e-mail. Kopię wiadomości przechowuje do 30 dni.",
+            tekst: "Dostarcza zgłoszenie z formularza na naszą skrzynkę e-mail. Kopię wiadomości przechowuje w USA przez 30 dni, a w kopiach zapasowych jeszcze do 7 dni.",
           },
           { nazwa: "home.pl S.A.", tekst: "Prowadzi naszą pocztę." },
           ...kiedy(pomiar.google, {
@@ -342,7 +342,7 @@ export const rozdzialy: Rozdzial[] = [
       {
         typ: "tekst",
         tekst:
-          "Często dzwoni do nas ktoś z rodziny i podaje numer sąsiadki, która ma klucze, albo administratora budynku. Używamy takich danych tylko do tego zlecenia. Uprzedź tę osobę, że przekazujesz nam jej imię, numer telefonu lub adres. Ona także ma prawa opisane na tej stronie.",
+          "Często dzwoni do nas ktoś z rodziny i podaje numer sąsiadki, która ma klucze, albo administratora budynku. Od osoby, która dzwoni, dostajemy wtedy zwykle imię, numer telefonu i adres. Używamy ich tylko do tego zlecenia, na podstawie naszego uzasadnionego interesu (art. 6 ust. 1 lit. f RODO). Uprzedź tę osobę, że przekazujesz nam jej imię, numer telefonu lub adres. Ona także ma prawa opisane na tej stronie.",
       },
       {
         typ: "tekst",
@@ -362,12 +362,12 @@ export const rozdzialy: Rozdzial[] = [
     bloki: [
       {
         typ: "tekst",
-        tekst: `Opinie przepisujemy z [naszego profilu na Fixly](${firma.fixlyUrl}) bez zmian. Pokazujemy treść, imię, miasto, rodzaj usługi i datę, czyli to, co jest tam publicznie widoczne. Robimy to, żeby pokazać, jak oceniają nas klienci. To nasz uzasadniony interes (art. 6 ust. 1 lit. f RODO).`,
+        tekst: `Treść opinii przepisujemy bez zmian z [naszego profilu na Fixly](${firma.fixlyUrl}). Obok podajemy imię, miasto i datę, które są tam publicznie widoczne, oraz rodzaj usługi, czasem nazwany naszymi słowami. Robimy to, żeby pokazać, jak oceniają nas klienci. To nasz uzasadniony interes (art. 6 ust. 1 lit. f RODO).`,
       },
       {
         typ: "tekst",
         tekst:
-          "Wybieramy tylko część opinii, a wszystkie przeczytasz na Fixly. Sami nie sprawdzamy dodatkowo, czy autor był naszym klientem. Zasady wystawiania opinii ustala Fixly.",
+          "Wybieramy tylko część opinii, a wszystkie przeczytasz na Fixly. Średnia ocena i liczba opinii dotyczą całego profilu, także starszych opinii o usługach, których dziś nie oferujemy. Sami nie sprawdzamy dodatkowo, czy autor był naszym klientem. Zasady wystawiania opinii ustala Fixly.",
       },
       {
         typ: "tekst",
@@ -382,7 +382,7 @@ export const rozdzialy: Rozdzial[] = [
       {
         typ: "tekst",
         tekst:
-          "Formularz kontaktowy to bezpłatna usługa świadczona drogą elektroniczną. Świadczymy ją zgodnie z ustawą z 18 lipca 2002 roku o świadczeniu usług drogą elektroniczną.",
+          "Formularz kontaktowy to bezpłatna usługa świadczona drogą elektroniczną. Świadczymy ją zgodnie z ustawą z 18 lipca 2002 roku o świadczeniu usług drogą elektroniczną. Usługodawcą jest firma, której dane są na początku tej strony.",
       },
       {
         typ: "lista",
