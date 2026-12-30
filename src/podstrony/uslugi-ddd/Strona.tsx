@@ -6,7 +6,6 @@ import zamglawiacz from "@/zdjecia/dezynfekcja-zamglawiaczem.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
 import { MiastaGrupy, OpiniaHero, OpinieGrupy, opinia, OpisyUslug } from "../CzesciGrup";
 import { uslugiDdd as p } from "./dane";
-import { Skala } from "./Skala";
 import s from "./style.module.css";
 import { Wybierak } from "./Wybierak";
 
@@ -76,11 +75,7 @@ export function UslugiDdd() {
         male={[opinia("Alicja", "Piotrków Trybunalski"), opinia("Kasia", "Warszawa"), opinia("Bartłomiej", "Przemyśl")]}
       />
 
-      <section aria-labelledby="skala-h2" className="jasna wrap py-11 sm:py-20 lg:py-28">
-        <Skala />
-      </section>
-
-      <section aria-labelledby="zapach-h2" className="px-3 sm:px-4">
+      <section aria-labelledby="zapach-h2" className="px-3 pt-3 sm:px-4 sm:pt-4">
         <div className="overflow-clip rounded-2xl wyspa-zielen lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="relative aspect-[4/3] lg:aspect-auto">
             <Image
