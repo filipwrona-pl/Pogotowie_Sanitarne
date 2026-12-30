@@ -22,6 +22,7 @@ type Pole = keyof Dane;
 type Bledy = Partial<Record<Pole, string>>;
 
 const INNE = "Coś innego";
+const OSTRZEZENIE = "Nie podawaj informacji o zdrowiu ani nazwisk innych osób.";
 const PUSTE: Dane = { sytuacja: "", miejscowosc: "", opis: "", imie: "", nazwisko: "", telefon: "", email: "" };
 const GLOWNE_MIASTA = miasta.map((m) => m.nazwa).filter((n) => n !== "Cała Polska");
 
@@ -182,6 +183,20 @@ function PoleTekstowe({
       />
       <Blad id={`blad-${nazwa}`} tresc={blad} />
     </div>
+  );
+}
+
+function LinkPrawny({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener"
+      className="underline underline-offset-2 transition-colors hover:text-czern"
+    >
+      {children}
+      <span className="sr-only"> (otwiera się w nowej karcie)</span>
+    </a>
   );
 }
 
@@ -411,7 +426,7 @@ export function Formularz({
               <span className="sr-only">Krok 1 z 3: </span>
               Napisz, co się stało
             </h3>
-            <p className="mt-2 text-tekst-2">Wystarczy jedno lub dwa zdania.</p>
+            <p className="mt-2 text-tekst-2">Wystarczy jedno lub dwa zdania. {OSTRZEZENIE}</p>
             {inne ? (
               <textarea
                 {...poleOpisu}
@@ -471,7 +486,15 @@ export function Formularz({
                   Chcesz coś dodać?
                   <span className="font-normal text-tekst-2"> (nieobowiązkowo)</span>
                 </label>
-                <textarea {...poleOpisu} rows={3} className="pole mt-2 resize-none max-sm:h-[60px]" />
+                <textarea
+                  {...poleOpisu}
+                  rows={3}
+                  aria-describedby="opis-uwaga"
+                  className="pole mt-2 resize-none max-sm:h-[60px]"
+                />
+                <p id="opis-uwaga" className="mt-1.5 text-sm leading-snug text-tekst-2">
+                  {OSTRZEZENIE}
+                </p>
               </div>
             )}
             {nawigacja(<PrzyciskWyslij wariant="obrys">Dalej</PrzyciskWyslij>)}
@@ -528,18 +551,10 @@ export function Formularz({
               </p>
             ) : null}
             <p className="mt-3 text-sm leading-normal text-tekst-2 sm:mt-4 sm:leading-relaxed">
-              Administrator danych: Pogotowie Sanitarne Bartłomiej Wójcik. Użyjemy ich, żeby odpowiedzieć na zgłoszenie.
-              Jak długo je trzymamy i jakie masz prawa, piszemy w{" "}
-              <a
-                href="/polityka-prywatnosci"
-                target="_blank"
-                rel="noopener"
-                className="underline underline-offset-2 transition-colors hover:text-czern"
-              >
-                polityce prywatności
-                <span className="sr-only"> (otwiera się w nowej karcie)</span>
-              </a>
-              .
+              Administratorem danych jest Pogotowie Sanitarne Bartłomiej Wójcik. Użyjemy ich, żeby odpowiedzieć na
+              zgłoszenie i przygotować wycenę. Możesz poprosić o dostęp do danych, ich poprawienie lub usunięcie albo
+              wnieść sprzeciw. Szczegóły są w <LinkPrawny href="/polityka-prywatnosci">polityce prywatności</LinkPrawny> i{" "}
+              <LinkPrawny href="/polityka-prywatnosci#regulamin">regulaminie formularza</LinkPrawny>.
             </p>
           </Ekran>
         </div>
