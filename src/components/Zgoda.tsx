@@ -27,12 +27,10 @@ export function Zgoda() {
     else {
       wylaczStatystyki();
       if (!wybor) {
-        // Najpierw kończy się preloader. Na telefonie baner czeka też na dolny pasek, żeby nie zasłonić numeru.
+        // Na telefonie baner czeka na dolny pasek, żeby nie zasłonić numeru.
         const telefon = window.matchMedia("(max-width: 1023px) and (min-height: 501px)");
         const pokaz = () => {
-          const html = document.documentElement;
-          const czekaNaPasek = telefon.matches && !html.hasAttribute("data-pasek");
-          if (html.hasAttribute("data-wstep") || html.hasAttribute("data-wstep-trwa") || czekaNaPasek) {
+          if (telefon.matches && !document.documentElement.hasAttribute("data-pasek")) {
             czekaj = window.setTimeout(pokaz, 400);
           } else setOtwarty(true);
         };

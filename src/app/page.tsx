@@ -7,7 +7,6 @@ import { Uslugi } from "@/components/Uslugi";
 import { Obszar } from "@/components/Obszar";
 import { Pytania } from "@/components/Pytania";
 import { Kontakt } from "@/components/Kontakt";
-import { Wstep } from "@/components/Wstep";
 import { grupyUslug, pytania } from "@/lib/dane";
 import { ADRES, firmaPelna, obszarFirmy, pytaniaDane, witryna } from "@/lib/daneStrukturalne";
 
@@ -59,19 +58,16 @@ const daneStrukturalne = {
 
 export default function StronaGlowna() {
   return (
-    <>
-      <Wstep />
-      <Oprawa sciezka="/" dane={daneStrukturalne}>
-        <Hero />
-        <Nachodzenie>
-          <Dowod />
-          <Realizacje />
-        </Nachodzenie>
-        <Uslugi />
-        <Obszar />
-        <Pytania />
-        <Kontakt />
-      </Oprawa>
-    </>
+    <Oprawa sciezka="/" dane={daneStrukturalne}>
+      <Hero />
+      <Nachodzenie>
+        <Dowod />
+        <Realizacje />
+      </Nachodzenie>
+      <Uslugi />
+      <Obszar />
+      <Pytania />
+      <Kontakt />
+    </Oprawa>
   );
 }

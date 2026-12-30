@@ -10,7 +10,7 @@ import postcss from "postcss";
 const STRONY = [".next/server/app", ".next/standalone/.next/server/app"].filter((f) => existsSync(f));
 const ARKUSZ = /<link rel="stylesheet" href="([^"]+\.css)" data-precedence="next"\/>/g;
 // Klasy, które dodaje dopiero skrypt w przeglądarce.
-const DODAWANE = ["gra"];
+const DODAWANE = [];
 const KLASA = /\.((?:\\[0-9a-f]{1,6}\s?|\\.|[\w-]|[^\x00-\x7f])+)/gi;
 
 // Wszystkie arkusze włączają się razem, żeby kolejność reguł nie zmieniała się w trakcie pobierania.

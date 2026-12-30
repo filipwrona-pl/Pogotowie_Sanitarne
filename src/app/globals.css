@@ -455,17 +455,8 @@
 }
 
 /* Wejście pierwszego ekranu: raz, po wczytaniu */
-/* Wejście hero: elementy pierwszego ekranu spadają z góry z miękkim odbiciem.
+/* Wejście hero: elementy pierwszego ekranu miękko zjeżdżają z góry.
    Treść jest od razu w kodzie strony, telefon działa od pierwszej chwili. */
-/* Szybka seria zdjęć w preloaderze: każde wjeżdża od dolnego lewego rogu. */
-@keyframes wjazd-rog {
-  from {
-    clip-path: inset(100% 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
 @keyframes opadanie {
   0% {
     opacity: 0;
@@ -706,98 +697,17 @@
   }
 }
 
-/* Preloader: widoczny tylko przy pierwszym wejściu w sesji (atrybut ustawia
-   skrypt w Wstep.tsx przed pierwszym malowaniem). Pod nim animacje hero czekają. */
-.wstep {
-  display: none;
-}
-html[data-wstep] .wstep,
-html[data-wstep-trwa] .wstep {
-  display: block;
-}
-.wstep-ramka {
-  opacity: 0;
-}
-/* Zdjęcia w ramce przeskakują dopiero, gdy skrypt ustawi ramkę (klasa .gra). */
-.wstep.gra .wstep-klatka {
-  animation: wjazd-rog 440ms var(--ease-miekki) both;
-  animation-delay: var(--d);
-}
-html[data-wstep] main .animate-opadanie,
-html[data-wstep] main .animate-opadanie-zdjecie {
-  animation-play-state: paused;
-}
-/* Po preloaderze środkowe zdjęcie pasa nie spada (ląduje w nim ramka), a boczne
-   rozsuwają się spod niego na swoje miejsca. */
-html[data-wstep-byl] main [data-srodek] {
-  animation: none;
-}
-html[data-wstep-trwa] main [data-srodek] {
-  visibility: hidden;
-}
-html[data-wstep] main [data-bok] {
-  opacity: 0;
-}
-html[data-wstep-byl] main [data-bok] {
-  animation: rozsun 1100ms var(--ease-miekki) backwards;
-  animation-delay: var(--dl);
-}
-@keyframes rozsun {
-  from {
-    opacity: 0;
-    transform: translateX(var(--od)) scale(0.94);
-  }
-  35% {
-    opacity: 1;
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-/* Podczas preloadera nagłówek leży pod czarnym tłem, bez własnego logo. Gdy tło zaczyna
-   znikać, czarna wyspa wjeżdża z góry i jest na miejscu, zanim wyląduje na niej logo. */
-html[data-wstep-byl] [data-naglowek] {
-  animation: wjazd-naglowka 650ms var(--ease-miekki) 60ms backwards;
-}
-@keyframes wjazd-naglowka {
-  from {
-    transform: translateY(calc(-100% - 16px));
-  }
-}
 html [data-naglowek] {
   transition:
     opacity 600ms var(--ease-miekki),
     transform 800ms var(--ease-miekki),
     box-shadow 500ms var(--ease-miekki);
 }
-html[data-wstep] header:has([data-naglowek]),
-html[data-wstep-trwa] header:has([data-naglowek]) {
-  z-index: 30;
-  pointer-events: none;
-}
-html[data-wstep] [data-naglowek] a[href="/"] > span,
-html[data-wstep-trwa] [data-naglowek] a[href="/"] > span {
-  visibility: hidden;
-}
 /* Przy stopce nagłówek odjeżdża do góry; wraca, gdy ktoś wejdzie do niego klawiaturą. */
 html [data-naglowek][data-schowany]:not(:has(:focus-visible)) {
   opacity: 0;
   transform: translateY(calc(-100% - 16px));
   pointer-events: none;
-}
-.wstep-logo {
-  animation: wstep-logo 700ms var(--ease-miekki) 80ms both;
-}
-@keyframes wstep-logo {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -10px);
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
 }
 /* Nagłówek: przydymione szkło. Strona prześwituje
    przez rozmycie, delikatne ziarno i jasna krawędź u góry dają fakturę. */

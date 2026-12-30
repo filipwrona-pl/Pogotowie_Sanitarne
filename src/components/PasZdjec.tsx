@@ -6,14 +6,13 @@ import siatka from "@/zdjecia/montaz-siatki-na-balkonie.jpg";
 import wiezowiec from "@/zdjecia/wiezowiec-z-gory.jpg";
 import { RuchPasa } from "@/components/klient/RuchPasa";
 import { zestawy } from "@/lib/zestawy";
-import { seria } from "@/lib/seria";
+import sprzet from "@/zdjecia/sprzet-na-zleceniu.jpg";
 
 // Pas zdjęć pod hero.
-// Na środku stoi zdjęcie sprzętu na zleceniu (2048 px, ostre na całej szerokości). Seria zmieniających się
-// zdjęć jest tylko w preloaderze (Wstep.tsx) i kończy się tym samym zdjęciem.
+// Na środku stoi zdjęcie sprzętu na zleceniu. Rośnie na całą szerokość, więc musi mieć co najmniej 2000 px.
 // Na komputerze przy przewijaniu środkowe zdjęcie rozrasta się na całą szerokość, a boczne
-// odjeżdżają na boki. Na telefonie, tablecie
-//    i przy ograniczonym ruchu zdjęcia stoją.
+// odjeżdżają na boki. Na telefonie, tablecie i przy
+// ograniczonym ruchu zdjęcia stoją.
 // Tablet dostaje tylko jedno zdjęcie, telefon żadnego, żeby „Co się stało?” było wyżej.
 // Zdjęcia są wczytywane leniwie, więc przeglądarka nie pobiera tych z ukrytego układu;
 // główne ma osobny preload od 768 px.
@@ -54,14 +53,14 @@ const SZER = 23;
 const ODST = 1.2;
 const lewo = (slot: number) => 50 - SZER / 2 + (slot - 2) * (SZER + ODST);
 
-const sprzet = seria[seria.length - 1];
+const ALT_SPRZETU = "Sprzęt do sprzątania i dezynfekcji rozstawiony na zleceniu w budynku";
 const { props: sprzetPreload } = getImageProps({
-  src: sprzet.src,
+  src: sprzet,
   alt: "",
   quality: 85,
   sizes: "100vw",
 });
-const sprzetZestawy = zestawy(sprzetPreload.srcSet, sprzet.src.width, "100vw");
+const sprzetZestawy = zestawy(sprzetPreload.srcSet, sprzet.width, "100vw");
 
 export function PasZdjec() {
   return (
@@ -79,8 +78,8 @@ export function PasZdjec() {
       <div className="wrap mt-10 hidden md:block lg:hidden">
         <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
           <Image
-            src={sprzet.src}
-            alt={sprzet.alt}
+            src={sprzet}
+            alt={ALT_SPRZETU}
             fill
             quality={85}
             sizes="100vw"
@@ -105,14 +104,12 @@ export function PasZdjec() {
               return (
                 <div
                   key={z.alt}
-                  data-bok={Math.abs(slot - 2) === 2 ? 70 : 0}
+                  data-bok
                   className="pointer-events-auto absolute bottom-0 h-[300px] animate-opadanie-zdjecie overflow-hidden rounded-xl will-change-transform"
                   style={{
                     left: `${lewo(slot)}%`,
                     width: `${SZER}%`,
                     animationDelay: `${200 + Math.abs(slot - 2) * 90}ms`,
-                    // Po preloaderze: start spod środkowego zdjęcia (globals.css, rozsun).
-                    ["--od" as string]: `${((2 - slot) * (SZER + ODST) * 100) / SZER}%`,
                     translate: `calc(var(--p) * ${kierunek * daleko * 100}%) 0`,
                     opacity: `calc(1 - var(--p) * 1.4)`,
                   }}
@@ -131,13 +128,6 @@ export function PasZdjec() {
               );
             })}
 
-            {/* Miejsce, w które ląduje ramka z preloadera (Wstep.tsx). */}
-            <div
-              data-cel-wstepu="pas"
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 h-[300px]"
-              style={{ left: `${lewo(2)}%`, width: `${SZER}%` }}
-            />
             <div
               className="pointer-events-auto absolute inset-0 z-10 overflow-hidden will-change-[clip-path]"
               style={{
@@ -145,7 +135,6 @@ export function PasZdjec() {
               }}
             >
               <div
-                data-srodek
                 className="absolute inset-0 animate-opadanie-zdjecie"
                 style={{ animationDelay: "160ms" }}
               >
@@ -157,8 +146,8 @@ export function PasZdjec() {
                   }}
                 >
                   <Image
-                    src={sprzet.src}
-                    alt={sprzet.alt}
+                    src={sprzet}
+                    alt={ALT_SPRZETU}
                     fill
                     quality={85}
                     sizes="100vw"
