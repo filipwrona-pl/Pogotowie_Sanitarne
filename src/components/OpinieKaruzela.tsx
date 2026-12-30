@@ -43,14 +43,15 @@ export function OpinieKaruzela() {
         </NapisPrzesuwany>
       </div>
 
+      {/* Karty mają wspólne rzędy (subgrid): ocena, treść i podpis zaczynają się na tej samej wysokości. */}
       <Karuzela
         aria-label="Opinie klientów z Fixly"
-        className="relative left-1/2 mt-6 flex w-screen -translate-x-1/2 gap-3 sm:mt-10 sm:gap-5 overflow-x-auto px-5 pb-2 focus-visible:-outline-offset-3 [scrollbar-width:none] md:px-[max(32px,calc((100vw-1240px)/2+32px))] [&::-webkit-scrollbar]:hidden"
+        className="relative left-1/2 mt-6 grid w-screen -translate-x-1/2 auto-cols-max grid-flow-col grid-rows-[auto_1fr_auto] gap-x-3 sm:mt-10 sm:gap-x-5 overflow-x-auto px-5 pb-2 focus-visible:-outline-offset-3 [scrollbar-width:none] md:px-[max(32px,calc((100vw-1240px)/2+32px))] [&::-webkit-scrollbar]:hidden"
       >
         {opinie.map((o) => (
           <li
             key={`${o.autor}-${o.miasto}`}
-            className="flex w-[74vw] max-w-[380px] shrink-0 flex-col rounded-xl border border-linia bg-karta p-5 sm:w-[360px] sm:p-6 lg:w-[380px]"
+            className="row-span-3 grid w-[74vw] max-w-[380px] grid-rows-[auto_1fr_auto] supports-[grid-template-rows:subgrid]:grid-rows-subgrid rounded-xl border border-linia bg-karta p-5 sm:w-[360px] sm:p-6 lg:w-[380px]"
           >
             <div className="flex items-center justify-between">
               <span
@@ -68,10 +69,10 @@ export function OpinieKaruzela() {
               </span>
               <span className="liczby text-sm text-tekst-2">5/5</span>
             </div>
-            <blockquote className="mt-3 flex-1 text-[16px] leading-normal sm:mt-5 sm:text-[16px] sm:leading-relaxed text-pretty">
+            <blockquote className="mt-3 text-[16px] leading-normal sm:mt-5 sm:text-[16px] sm:leading-relaxed text-pretty">
               „{o.tresc}”
             </blockquote>
-            <p className="mt-4 flex items-center gap-3 border-t border-linia pt-3 sm:mt-6 sm:pt-4 text-[16px]">
+            <p className="mt-4 flex items-start gap-3 border-t border-linia pt-3 sm:mt-6 sm:pt-4 text-[16px]">
               <span
                 aria-hidden="true"
                 className="grid size-9 shrink-0 place-items-center rounded-full bg-zielony-ciemny font-semibold text-white"
@@ -80,7 +81,9 @@ export function OpinieKaruzela() {
               </span>
               <span>
                 <span className="block font-semibold">
-                  {o.autor}, {o.miasto}
+                  {o.autor}
+                  <span className="max-sm:sr-only">, </span>
+                  <span className="max-sm:block max-sm:font-normal">{o.miasto}</span>
                 </span>
                 <span className="block text-sm text-tekst-2">
                   {o.usluga}, {o.data}

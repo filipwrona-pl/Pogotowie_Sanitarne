@@ -107,7 +107,7 @@ export function SprzatanieZUbezpieczenia() {
                 </JednoOtwarte>
                 <p className={`${s.odnosnik} max-w-[640px] text-lg text-na-czarnym`}>
                   {zeZnacznikami(
-                    "Listę do odhaczania, tabelę i terminy wypłaty znajdziesz w poradniku [co zrobić przed sprzątaniem](/blog/ubezpieczenie-mieszkania-co-zrobic-przed-sprzataniem).",
+                    "Kolejność działań i terminy wypłaty znajdziesz w poradniku [co zrobić przed sprzątaniem](/blog/ubezpieczenie-mieszkania-co-zrobic-przed-sprzataniem).",
                   )}
                 </p>
               </div>
