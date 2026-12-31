@@ -12,4 +12,11 @@ export function pelnyNumer(wpis: string) {
   return ile >= 9 && ile <= 15;
 }
 
+// Liczba cyfr polskiego numeru, jeśli jest inna niż 9. Numer z obcym kierunkowym (+ albo 00) nie jest sprawdzany.
+export function zlaLiczbaCyfr(wpis: string) {
+  const obcy = /^\D*(\+|00)/.test(wpis) && !/^\D*(\+|00)\s*48/.test(wpis);
+  const ile = cyfryNumeru(wpis).length;
+  return obcy || !pelnyNumer(wpis) || ile === 9 ? 0 : ile;
+}
+
 export const pelnyEmail = (wpis: string) => /^[^\s@,;:<>()"]+@[^\s@,;:<>()"]+\.[^\s@,;:<>()"]+$/.test(wpis);

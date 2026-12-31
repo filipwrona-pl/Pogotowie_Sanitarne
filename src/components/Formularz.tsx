@@ -4,7 +4,7 @@ import { useRef, useState, type InputHTMLAttributes, type ReactNode } from "reac
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, Loader2 } from "lucide-react";
 import { firma, miasta, sytuacje } from "@/lib/dane";
-import { pelnyEmail, pelnyNumer } from "@/lib/telefon";
+import { pelnyEmail, pelnyNumer, zlaLiczbaCyfr } from "@/lib/telefon";
 import { zapamietajZgloszenie } from "@/lib/zgloszenie";
 import { zdarzenie } from "@/lib/zgoda";
 
@@ -108,7 +108,7 @@ function Ekran({ nr, krok, children }: { nr: number; krok: number; children: Rea
 }
 
 // Błąd rozwija się i zwija miękko; przy zwijaniu pamięta ostatnią treść, żeby nic nie przeskoczyło.
-function Blad({ id, tresc }: { id: string; tresc?: string }) {
+function Blad({ id, tresc, kolor = "text-blad" }: { id: string; tresc?: string; kolor?: string }) {
   const [ostatnia, setOstatnia] = useState("");
   if (tresc && tresc !== ostatnia) setOstatnia(tresc);
   return (
@@ -117,7 +117,7 @@ function Blad({ id, tresc }: { id: string; tresc?: string }) {
         tresc ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
       }`}
     >
-      <p id={id} aria-live="polite" aria-hidden={!tresc} className="overflow-hidden text-sm font-medium text-blad">
+      <p id={id} aria-live="polite" aria-hidden={!tresc} className={`overflow-hidden text-sm font-medium ${kolor}`}>
         <span className="block pt-2">{tresc || ostatnia}</span>
       </p>
     </div>
@@ -159,12 +159,14 @@ function PoleTekstowe({
   etykieta,
   nieobowiazkowe = false,
   blad,
+  uwaga,
   ...reszta
 }: {
   nazwa: Pole;
   etykieta: string;
   nieobowiazkowe?: boolean;
   blad?: string;
+  uwaga?: string;
 } & InputHTMLAttributes<HTMLInputElement>) {
   return (
     <div>
@@ -177,11 +179,12 @@ function PoleTekstowe({
         name={nazwa}
         required={!nieobowiazkowe}
         aria-invalid={blad ? true : undefined}
-        aria-describedby={blad ? `blad-${nazwa}` : undefined}
+        aria-describedby={blad ? `blad-${nazwa}` : uwaga ? `uwaga-${nazwa}` : undefined}
         className="pole mt-2"
         {...reszta}
       />
       <Blad id={`blad-${nazwa}`} tresc={blad} />
+      {uwaga === undefined ? null : <Blad id={`uwaga-${nazwa}`} tresc={uwaga} kolor="text-czern" />}
     </div>
   );
 }
@@ -222,11 +225,21 @@ export function Formularz({
   const [dane, setDane] = useState<Dane>({ ...PUSTE, sytuacja });
   const [bledy, setBledy] = useState<Bledy>({});
   const [stan, setStan] = useState<Stan>("gotowy");
+  // Uwaga o liczbie cyfr nie blokuje wysłania: zatrzymuje je raz, a ten sam numer można wysłać drugim kliknięciem.
+  const [numerOpuszczony, setNumerOpuszczony] = useState(false);
+  const [numerPotwierdzony, setNumerPotwierdzony] = useState("");
   const router = useRouter();
   const pulapka = useRef<HTMLInputElement>(null);
   const formularz = useRef<HTMLFormElement>(null);
 
   const inne = dane.sytuacja === INNE;
+  const cyfry = zlaLiczbaCyfr(dane.telefon);
+  const uwagaNumeru =
+    cyfry && numerOpuszczony
+      ? `Sprawdź numer: polski ma 9 cyfr, a ten ${cyfry}.${
+          numerPotwierdzony === dane.telefon ? " Jeśli jest dobry, wyślij jeszcze raz." : ""
+        }`
+      : "";
 
   function ustaw(pole: Pole, wartosc: string) {
     const nowe = { ...dane, [pole]: wartosc };
@@ -235,6 +248,7 @@ export function Formularz({
   }
 
   function sprawdzPoWyjsciu(pole: Pole) {
+    if (pole === "telefon") setNumerOpuszczony(true);
     if (dane[pole].trim()) setBledy((b) => ({ ...b, [pole]: bladPola(pole, dane) }));
   }
 
@@ -285,6 +299,12 @@ export function Formularz({
       return;
     }
     if (!sprawdz(["imie", "nazwisko", "telefon", "email"])) return;
+    if (cyfry && numerPotwierdzony !== dane.telefon) {
+      setNumerOpuszczony(true);
+      setNumerPotwierdzony(dane.telefon);
+      document.getElementById("telefon")?.focus();
+      return;
+    }
 
     setStan("wysylanie");
     try {
@@ -518,6 +538,7 @@ export function Formularz({
               </div>
               <PoleTekstowe
                 {...pole("telefon")}
+                uwaga={uwagaNumeru}
                 etykieta="Numer telefonu"
                 type="tel"
                 inputMode="tel"
