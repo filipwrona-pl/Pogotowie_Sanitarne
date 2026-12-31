@@ -3,7 +3,7 @@ import { opinia, type TrescMiast, type TrescUslugi } from "../CzesciGrup";
 export const opiniaNaStart = opinia("Kasia", "Warszawa");
 
 export const wiecej: TrescUslugi = {
-  naglowek: "Dezynfekcja pomieszczeń po różnych zdarzeniach",
+  naglowek: "Kiedy potrzebna jest dezynfekcja mieszkania",
   tlo: "jasne",
   uklad: "obok",
   czesci: [
@@ -16,11 +16,11 @@ export const wiecej: TrescUslugi = {
       "Przy [sprzątaniu po zalaniu](/sprzatanie-po-zalaniu) obejmuje posadzkę, dół ścian, odpływy, progi i nóżki mebli. W piwnicy wspólnoty wskaż nam też komórki, do których woda weszła pod drzwiami.",
     ],
     [
-      "Zamgławianie",
+      "Zamgławianie pomieszczeń",
       "Zamgławiacz rozpyla środek w drobnej mgle, która siada też tam, gdzie trudno sięgnąć ręką. Pomieszczenie trzeba przedtem umyć, a w trakcie zabiegu nikogo nie może być w środku.",
     ],
     [
-      "Po gołębiach, myszach i szczurach",
+      "Dezynfekcja po gołębiach, myszach i szczurach",
       "Odchody zbieramy na mokro, a balkon, strych albo piwnicę dezynfekujemy. Potem możemy założyć [siatkę lub kolce](/zabezpieczenie-przed-ptactwem) albo zrobić [deratyzację](/deratyzacja).",
     ],
     [
@@ -35,7 +35,7 @@ export const miasta: TrescMiast = {
   tlo: "jasne",
   teksty: [
     "Mamy tu siedzibę. Dezynfekujemy mieszkania, piwnice i lokale, również w Rudzie Śląskiej, Bytomiu i Rybniku.",
-    "Mieliśmy tu roczną umowę na dezynfekcję w budynkach komunalnych. Dojeżdżamy też do Tychów, Mikołowa i Jaworzna.",
+    "Dezynfekujemy mieszkania, klatki i piwnice, także w Tychach, Mikołowie i Jaworznie.",
     "Zadzwonić może lokator, właściciel albo wspólnota. Przyjeżdżamy też do Brzegu Dolnego, Oławy i Siechnic.",
     "W pensjonacie ustalimy porę tak, żeby goście wrócili po wietrzeniu. Jeździmy też do Poronina i Bukowiny Tatrzańskiej.",
   ],

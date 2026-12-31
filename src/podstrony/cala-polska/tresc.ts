@@ -1,6 +1,4 @@
-import { opinia, type TrescMiast, type TrescUslugi } from "../CzesciGrup";
-
-export const cytat = opinia("Józek", "Katowice");
+import { type TrescMiast, type TrescUslugi } from "../CzesciGrup";
 
 export const wiecej: TrescUslugi = {
   naglowek: "Jak zlecić sprzątanie w innym mieście",

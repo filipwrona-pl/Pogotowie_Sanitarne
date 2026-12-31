@@ -20,10 +20,10 @@ export const trescMiast: Record<string, TrescMiasta> = {
       uklad: "obok",
     },
     okolice: {
-      naglowek: "Sprzątanie|po zgonie, zalaniu i pożarze w okolicach Gliwic",
+      naglowek: "Sprzątanie w okolicach Gliwic",
       miejsca: [
         ["Zabrze i Ruda Śląska", "Sprzątamy mieszkania w blokach i familokach. Powiedz, czy budynkiem zarządza gmina, spółdzielnia czy wspólnota."],
-        ["Bytom i Tarnowskie Góry", "Z Bytomia mamy opinię o [zwalczaniu owadów](/dezynsekcja). Przyjeżdżamy też po zgonie, zalaniu i pożarze."],
+        ["Bytom i Tarnowskie Góry", "W Bytomiu [zwalczaliśmy owady](/dezynsekcja). Sprzątamy tam też mieszkania po zmarłych i zalane piwnice."],
         ["Pyskowice i Knurów", "Oprócz sprzątania [opróżniamy](/oproznianie-mieszkan-i-pustostanow) tam mieszkania, piwnice i garaże. Stare [meble wywozimy](/wywoz-odpadow)."],
         ["Rybnik i Mikołów", "Przy większym domu wyślij nam zdjęcia mailem. Łatwiej wtedy ustalić, ile osób i jakie auto przyjedzie."],
       ],
@@ -53,9 +53,9 @@ export const trescMiast: Record<string, TrescMiasta> = {
   katowice: {
     start: opinia("Agnieszka", "Katowice"),
     okolice: {
-      naglowek: "Sprzątanie|po zgonie, zalaniu i pożarze w okolicach Katowic",
+      naglowek: "Sprzątanie w okolicach Katowic",
       miejsca: [
-        ["Chorzów i Siemianowice Śląskie", "Z Chorzowa mamy opinię o pracach na wysokości. Przyjeżdżamy tam także do mieszkań po zgonie i po zalaniu."],
+        ["Chorzów i Siemianowice Śląskie", "W Chorzowie pracowaliśmy na wysokości. Przyjeżdżamy tam także do mieszkań po zgonie i po zalaniu."],
         ["Sosnowiec i Dąbrowa Górnicza", "Dzwonisz w sprawie wieżowca? Podaj piętro i powiedz, czy działa winda, bo od tego zależy wynoszenie mebli."],
         ["Tychy i Mikołów", "Sprzątamy mieszkania na osiedlach i domy z zalaną piwnicą. Po pożarze usuwamy sadzę i zapach dymu."],
         ["Mysłowice i Jaworzno", "Jeśli klucze ma ktoś z rodziny albo administrator, podaj nam jego numer. Nie musisz być na miejscu."],
@@ -86,7 +86,7 @@ export const trescMiast: Record<string, TrescMiasta> = {
   wroclaw: {
     start: opinia("Agnieszka", "Katowice"),
     opinie: {
-      naglowek: "Co piszą o nas klienci",
+      naglowek: "Opinie klientów z Katowic i Warszawy",
       duza: opinia("Wojtek", "Katowice"),
       male: [opinia("Józek", "Katowice"), opinia("Kasia", "Warszawa")],
       tlo: "jasne",
@@ -94,7 +94,7 @@ export const trescMiast: Record<string, TrescMiasta> = {
       uklad: "obok",
     },
     okolice: {
-      naglowek: "Sprzątanie|po zgonie, zalaniu i pożarze w okolicach Wrocławia",
+      naglowek: "Sprzątanie w okolicach Wrocławia",
       miejsca: [
         ["Oleśnica i Długołęka", "Przyjeżdżamy do domów i mieszkań. Powiedz, czy przy budynku zmieści się auto dostawcze."],
         ["Oława i Siechnice", "Po ulewie sprzątamy piwnice, garaże i partery. Zadzwoń, gdy woda przestanie napływać."],
@@ -127,7 +127,7 @@ export const trescMiast: Record<string, TrescMiasta> = {
   zakopane: {
     start: opinia("Kasia", "Warszawa"),
     opinie: {
-      naglowek: "Tak oceniają nas klienci",
+      naglowek: "Opinie o nas z innych miast",
       duza: opinia("Alicja", "Piotrków Trybunalski"),
       male: [opinia("Ewa", "Chorzów"), opinia("Bartłomiej", "Przemyśl")],
       tlo: "jasne",
@@ -143,7 +143,7 @@ export const trescMiast: Record<string, TrescMiasta> = {
         ],
         [
           "Sprzątanie po zalaniu w Zakopanem",
-          "Zimą w nieogrzewanym domu pękają rury, a wiosną woda z topniejącego śniegu wchodzi do piwnic. Zbieramy ją, wynosimy mokre dywany i meble, sprzątamy i dezynfekujemy. Zobacz, jak wygląda [sprzątanie po zalaniu](/sprzatanie-po-zalaniu).",
+          "Zimą w nieogrzewanym domu pękają rury, a wiosną woda z topniejącego śniegu wchodzi do piwnic. Zbieramy ją, wynosimy mokre dywany i meble, sprzątamy i dezynfekujemy. Kolejne kroki opisujemy przy [sprzątaniu po zalaniu](/sprzatanie-po-zalaniu).",
         ],
         [
           "Sprzątanie po pożarze w Zakopanem",

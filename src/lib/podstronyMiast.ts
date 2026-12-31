@@ -19,11 +19,11 @@ export const gliwice: PodstronaMiasta = {
   slug: "gliwice",
   nazwa: "Gliwice",
   wojewodztwo: "województwo śląskie",
-  tytul: "Sprzątanie po zgonie, zalaniu i pożarze Gliwice i okolice",
+  tytul: "Sprzątanie po zgonie, zalaniu i pożarze w Gliwicach",
   opis:
-    "Pogotowie Sanitarne z Gliwic: sprzątanie po zgonie, zalaniu, pożarze i z ubezpieczenia. Gliwice, Zabrze, Bytom i okolice. Tel. 508 924 141.",
-  h1: "Sprzątanie po zgonie, zalaniu i pożarze w Gliwicach",
-  wstep: "Pogotowie Sanitarne ma siedzibę w Gliwicach. Przyjeżdżamy do klientów w mieście i w całej okolicy.",
+    "Pogotowie Sanitarne w Gliwicach, Zabrzu, Bytomiu i Rybniku. Sprzątanie i dezynfekcja po zgonie, zalaniu i pożarze, także z ubezpieczenia. Tel. 508 924 141.",
+  h1: "Pogotowie Sanitarne w Gliwicach",
+  wstep: "Sprzątamy po zgonie, zalaniu i pożarze, także z ubezpieczenia. Siedzibę mamy w Gliwicach, a przyjeżdżamy też do sąsiednich miast.",
   okolice: {
     naglowek: "Z Gliwic jeździmy też do sąsiednich miast",
     miejscowosci: ["Zabrze", "Bytom", "Ruda Śląska", "Tarnowskie Góry", "Pyskowice", "Knurów", "Mikołów", "Rybnik"],
@@ -78,11 +78,11 @@ export const katowice: PodstronaMiasta = {
   slug: "katowice",
   nazwa: "Katowice",
   wojewodztwo: "województwo śląskie",
-  tytul: "Sprzątanie po zgonie, zalaniu i pożarze Katowice i okolice",
+  tytul: "Sprzątanie po zgonie, zalaniu i pożarze w Katowicach",
   opis:
-    "Pogotowie Sanitarne: sprzątanie po zgonie, zalaniu, pożarze i z ubezpieczenia. Katowice, Chorzów, Sosnowiec, Tychy. Tel. 508 924 141.",
-  h1: "Sprzątanie po zgonie, zalaniu i pożarze w Katowicach",
-  wstep: "Pogotowie Sanitarne pracuje w katowickich mieszkaniach i budynkach komunalnych. Przyjeżdżamy też do sąsiednich miast.",
+    "Mieszkania i budynki w Katowicach, Chorzowie i Tychach: sprzątanie po zgonie, zalaniu, pożarze i z ubezpieczenia. Pogotowie Sanitarne, tel. 508 924 141.",
+  h1: "Pogotowie Sanitarne w Katowicach",
+  wstep: "Sprzątamy katowickie mieszkania i budynki komunalne po zgonie, zalaniu i pożarze, także z ubezpieczenia. Przyjeżdżamy też do sąsiednich miast.",
   okolice: {
     naglowek: "Przyjeżdżamy też do miast wokół Katowic",
     miejscowosci: ["Chorzów", "Sosnowiec", "Tychy", "Mysłowice", "Dąbrowa Górnicza", "Siemianowice Śląskie", "Mikołów", "Jaworzno"],
@@ -129,11 +129,11 @@ export const wroclaw: PodstronaMiasta = {
   slug: "wroclaw",
   nazwa: "Wrocław",
   wojewodztwo: "województwo dolnośląskie",
-  tytul: "Sprzątanie po zgonie, zalaniu i pożarze Wrocław i okolice",
+  tytul: "Sprzątanie po zgonie, zalaniu i pożarze we Wrocławiu",
   opis:
-    "Pogotowie Sanitarne: sprzątanie po zgonie, zalaniu, pożarze i z ubezpieczenia. Wrocław, Oleśnica, Oława, Trzebnica. Tel. 508 924 141.",
-  h1: "Sprzątanie po zgonie, zalaniu i pożarze we Wrocławiu",
-  wstep: "Pogotowie Sanitarne przyjeżdża do mieszkań, domów i lokali we Wrocławiu i okolicy.",
+    "Pogotowie Sanitarne we Wrocławiu, Oleśnicy i Oławie. Sprzątanie mieszkań, domów i lokali po zgonie, zalaniu, pożarze i z ubezpieczenia. Tel. 508 924 141.",
+  h1: "Pogotowie Sanitarne we Wrocławiu",
+  wstep: "Sprzątamy mieszkania, domy i lokale po zgonie, zalaniu i pożarze, także z ubezpieczenia. Przyjeżdżamy też do miejscowości pod Wrocławiem.",
   okolice: {
     naglowek: "Miejscowości wokół Wrocławia",
     miejscowosci: ["Oleśnica", "Oława", "Trzebnica", "Siechnice", "Długołęka", "Kąty Wrocławskie", "Brzeg Dolny", "Sobótka"],
@@ -183,11 +183,11 @@ export const zakopane: PodstronaMiasta = {
   slug: "zakopane",
   nazwa: "Zakopane",
   wojewodztwo: "województwo małopolskie",
-  tytul: "Sprzątanie po zgonie, zalaniu i pożarze Zakopane i Podhale",
+  tytul: "Sprzątanie po zgonie, zalaniu i pożarze w Zakopanem",
   opis:
-    "Pogotowie Sanitarne: sprzątanie po zgonie, zalaniu, pożarze i z ubezpieczenia w Zakopanem, Nowym Targu i na Podhalu. Tel. 508 924 141.",
-  h1: "Sprzątanie po zgonie, zalaniu i pożarze w Zakopanem",
-  wstep: "Pogotowie Sanitarne przyjeżdża do domów, apartamentów i pensjonatów w Zakopanem i na całym Podhalu.",
+    "Domy, apartamenty i pensjonaty w Zakopanem i na Podhalu: sprzątanie po zgonie, zalaniu, pożarze i z ubezpieczenia. Pogotowie Sanitarne, tel. 508 924 141.",
+  h1: "Pogotowie Sanitarne w Zakopanem",
+  wstep: "Sprzątamy domy, apartamenty i pensjonaty po zgonie, zalaniu i pożarze, także z ubezpieczenia. Przyjeżdżamy na całe Podhale.",
   okolice: {
     naglowek: "Dojeżdżamy na całe Podhale",
     miejscowosci: ["Kościelisko", "Poronin", "Bukowina Tatrzańska", "Białka Tatrzańska", "Biały Dunajec", "Czarny Dunajec", "Nowy Targ", "Rabka-Zdrój"],

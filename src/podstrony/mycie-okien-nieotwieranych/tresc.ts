@@ -29,11 +29,7 @@ export const wiecej: TrescUslugi = {
 export const miasta: TrescMiast = {
   naglowek: "Mycie okien z zewnątrz w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
   tlo: "zielen",
-  teksty: [
-    "Myjemy przeszklenia klatek, biur i sklepów, także w Zabrzu, Tarnowskich Górach i Rudzie Śląskiej.",
-    "Przy ruchliwej ulicy trzeba zająć kawałek chodnika, więc podaj dokładny adres. Jeździmy też do Tychów i Sosnowca.",
-    "Szklaną ścianę biurowca najpierw oglądamy na zdjęciach, potem planujemy dojazd. Przyjeżdżamy też do Siechnic i Długołęki.",
-    "W pensjonacie umyjemy przed sezonem duże okna z widokiem na góry. Dojeżdżamy też do Białki Tatrzańskiej i Rabki-Zdroju.",
-  ],
+  akapit:
+    "Przeszklenia klatek, biur, sklepów i pensjonatów myjemy w [Gliwicach](/gliwice), [Katowicach](/katowice), [Wrocławiu](/wroclaw) i [Zakopanem](/zakopane), a także w miejscowościach obok. Przy ruchliwej ulicy trzeba zająć kawałek chodnika, więc podaj dokładny adres.",
   dalej: "Okna są w innym mieście? Zadzwoń i podaj adres, bierzemy też zlecenia [z dalszych miejsc](/cala-polska).",
 };

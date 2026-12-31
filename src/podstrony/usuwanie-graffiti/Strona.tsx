@@ -144,7 +144,7 @@ export function UsuwanieGraffiti() {
           </div>
           <div className="lg:col-span-8">
             <h2 id="wysoko-h2" className="naglowek-sekcji">
-              {bezSierot("Napis pod oknem na piętrze? Mamy podnośnik")}
+              {bezSierot("Usuwanie graffiti na wysokości")}
             </h2>
             <div className={`linki-tekst ${s.proza} mt-5 max-w-[640px] text-lg text-tekst-2 lg:mt-6`}>
               <p>

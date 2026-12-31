@@ -72,7 +72,7 @@ export function KontaktStrona() {
             </div>
 
             <p className="max-w-[500px] text-lg text-na-zielonym lg:self-end">
-              Sprzątamy po zgonie, zalaniu i&nbsp;pożarze, także z&nbsp;ubezpieczenia. Przyjeżdżamy do Gliwic,
+              Dzwoń w&nbsp;sprawie sprzątania po zgonie, zalaniu, pożarze albo z&nbsp;ubezpieczenia. Przyjeżdżamy do Gliwic,
               Katowic, Wrocławia, Zakopanego i&nbsp;okolic.
             </p>
           </div>

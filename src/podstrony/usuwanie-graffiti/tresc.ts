@@ -26,11 +26,7 @@ export const miasta: TrescMiast = {
   naglowek: "Usuwanie graffiti w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
   tlo: "jasne",
   bezGory: true,
-  teksty: [
-    "Czyścimy elewacje bloków, kamienic i sklepów, także w Bytomiu, Zabrzu i Rudzie Śląskiej.",
-    "W przejściach i na parterach napisy lubią wracać, więc sfotografuj też sąsiednie ściany. Jeździmy do Chorzowa i Sosnowca.",
-    "Zanim zlecisz czyszczenie kamienicy, sprawdź, czy jest w rejestrze zabytków. Zlecenia bierzemy też w Oławie i Trzebnicy.",
-    "Na drewnianej elewacji zadzwoń jak najszybciej, bo farba wchodzi w słoje. Dojeżdżamy do Nowego Targu i Rabki-Zdroju.",
-  ],
+  akapit:
+    "Elewacje bloków, kamienic i sklepów czyścimy w [Gliwicach](/gliwice), [Katowicach](/katowice), [Wrocławiu](/wroclaw) i [Zakopanem](/zakopane) oraz w sąsiednich miastach. W przejściach i na parterach napisy lubią wracać, więc sfotografuj też ściany obok.",
   dalej: "Napis jest na budynku w innym mieście? Wyślij zdjęcia, jeździmy [po całej Polsce](/cala-polska).",
 };

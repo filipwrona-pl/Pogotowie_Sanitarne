@@ -87,7 +87,7 @@ export function SpecjalistyczneDoczyszczanie() {
             </h1>
             <p className="mt-4 max-w-[30em] sm:text-lg text-tekst-2 sm:mt-5 xl:text-[22px] xl:leading-normal">
               {bezSierot(
-                "Specjalistyczne doczyszczanie to praca przy mocno zabrudzonych powierzchniach, z którymi zwykłe sprzątanie sobie nie radzi.",
+                "Doczyszczamy fugi, płytki, drewniane podłogi, kabiny prysznicowe i zatłuszczone kuchnie, gdy zwykłe mycie już nie pomaga.",
               )}
             </p>
             <KontaktHero ciemne className="mt-6 lg:mt-8" />
@@ -144,7 +144,7 @@ export function SpecjalistyczneDoczyszczanie() {
           </div>
           <div className="col-span-12 mt-8 grid gap-4 sm:mt-12 lg:col-span-12 lg:grid-cols-2 lg:gap-16">
             <h2 id="podloga-h2" className="naglowek-sekcji">
-              {bezSierot("Brud zszedł, a stara farba została")}
+              {bezSierot("Drewniana podłoga przed doczyszczaniem i po nim")}
             </h2>
             <div className={`linki-tekst space-y-4 text-lg text-tekst-2`}>
               <p>

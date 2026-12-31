@@ -100,7 +100,7 @@ export function WywozOdpadow() {
               </p>
             </div>
             <div className={s.umowa}>
-              <h3 className="text-[22px] leading-tight lg:text-[28px]">{bezSierot("Umowa w Gliwicach drugi rok z rzędu")}</h3>
+              <h3 className="text-[22px] leading-tight lg:text-[28px]">{bezSierot("Wywóz gabarytów w Gliwicach na podstawie umowy")}</h3>
               <p className="mt-2 max-w-[620px] text-lg text-na-zielonym">
                 {bezSierot("Na jej podstawie wywozimy gabaryty i opróżniamy lokale. Najnowszą podpisaliśmy w grudniu 2026 roku.")}
               </p>

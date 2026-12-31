@@ -22,9 +22,9 @@ export const uslugiDdd: Podstrona = {
         usluga: "deratyzacja",
       },
       {
-        pytanie: "Czy można zamówić kilka usług DDD naraz?",
+        pytanie: "Co najpierw: dezynsekcja, sprzątanie czy dezynfekcja?",
         odpowiedz:
-          "Tak, powiedz o wszystkim w jednej rozmowie. Szkodników pozbywamy się na początku, potem sprzątamy, a dezynfekcję robimy na końcu.",
+          "Szkodników pozbywamy się na początku, potem sprzątamy, a dezynfekcję robimy na końcu. O wszystkim powiedz w jednej rozmowie.",
       },
       {
         pytanie: "Czy ozonowanie wystarczy na pluskwy albo myszy?",

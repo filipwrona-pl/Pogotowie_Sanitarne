@@ -7,19 +7,19 @@ import s from "./style.module.css";
 const STANY = [
   {
     nazwa: "Kilka godzin",
-    zakres: "Zwykle jedno miejsce, najczęściej łóżko",
+    zakres: "Po kilku godzinach zwykle jedno miejsce",
     opis: "Zabieramy zabrudzoną pościel i materac, sprzątamy i dezynfekujemy to, co było obok. Jeśli nic się nie zabrudziło, często wystarczy zwykłe sprzątanie i nie musisz nas wzywać.",
     telefon: "w którym pokoju to się stało i czy coś zostało zabrudzone.",
   },
   {
     nazwa: "Kilka dni",
-    zakres: "Zwykle cały pokój",
+    zakres: "Po kilku dniach zwykle cały pokój",
     opis: "Zapach czuć już w przedpokoju, a materac i podłoga mogą być zniszczone. Wynosimy to, czego nie da się doczyścić, dezynfekujemy pokój i usuwamy zapach.",
     telefon: "jak duży jest pokój, jaka jest w nim podłoga i czy było ciepło. W cieple zapach pojawia się szybciej.",
   },
   {
     nazwa: "Dłużej",
-    zakres: "Zwykle kilka pomieszczeń",
+    zakres: "Po dłuższym czasie zwykle kilka pomieszczeń",
     opis: "Zapach wchodzi w tapety, zasłony i meble w całym mieszkaniu. Często trzeba zdjąć część podłogi, zdezynfekować więcej niż jeden pokój i wywieźć część wyposażenia.",
     telefon: "ile jest pokojów, które to piętro, czy jest winda i czy zapach czuć na klatce schodowej.",
   },

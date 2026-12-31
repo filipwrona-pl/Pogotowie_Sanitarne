@@ -64,7 +64,7 @@ export function ZabezpieczeniePrzedPtactwem() {
         <div className="wrap grid gap-6 pt-5 sm:pt-6 xl:grid-cols-[minmax(0,1fr)_540px] xl:gap-16">
           <p className="max-w-[34em] sm:text-lg leading-relaxed text-tekst-2 lg:text-[22px]">
             {bezSierot(
-              "Zabezpieczenie przed gołębiami zaczynamy od czyszczenia. Usuwamy odchody, dezynfekujemy, a potem zakładamy siatkę na balkon albo kolce na parapet i gzyms.",
+              "Usuwamy odchody gołębi i dezynfekujemy, a potem zakładamy siatkę na balkon albo kolce na parapet i gzyms.",
             )}
           </p>
           <div>
@@ -232,7 +232,7 @@ export function ZabezpieczeniePrzedPtactwem() {
         <div className={s.gniazdoGora}>
           <div>
             <h2 id="gniazdo-h2" className="naglowek-sekcji">
-              Widzisz gniazdo? Najpierw zadzwoń
+              Co wolno zrobić z&nbsp;gniazdem gołębia
             </h2>
             <p className="mt-4 max-w-[36em] text-lg text-tekst-2">
               {bezSierot("Gołąb miejski jest pod częściową ochroną, a jego gniazdo może być zajęte o każdej porze roku.")}

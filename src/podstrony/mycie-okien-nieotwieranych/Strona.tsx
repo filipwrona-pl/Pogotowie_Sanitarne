@@ -93,11 +93,11 @@ export function MycieOkienNieotwieranych() {
         />
         <div className={s.obok}>
           <h2 id="jedna-strona" className="naglowek-sekcji">
-            {bezSierot("Od środka umyjesz tylko jedną stronę")}
+            {bezSierot("Dlaczego takie okno trzeba umyć z zewnątrz")}
           </h2>
           <div className="mt-6 space-y-5 text-lg text-tekst-2 lg:mt-8 lg:max-w-[480px]">
             <p>
-              {bezSierot("Po drugiej zostają kurz, pyłki i zacieki po deszczu. Żeby je zmyć, trzeba stanąć przed szybą od ulicy.")}
+              {bezSierot("Od środka umyjesz tylko jedną stronę szyby. Na drugiej zostają kurz, pyłki i zacieki po deszczu. Żeby je zmyć, trzeba stanąć przed szybą od ulicy.")}
             </p>
             <p>
               {bezSierot("Nie wychylaj się przez okno obok i nie wchodź na parapet. Zdjęcia z ziemi wystarczą, żeby zacząć rozmowę.")}
@@ -115,7 +115,7 @@ export function MycieOkienNieotwieranych() {
       >
           <div>
             <h2 id="z-ziemi" className="naglowek-sekcji">
-              {bezSierot("Czasem wystarczy długi kij i woda")}
+              {bezSierot("Mycie okien kijem z ziemi: przed i po")}
             </h2>
             <p className="mt-5 max-w-[34em] text-lg text-tekst-2">
               {bezSierot("Tę przeszkloną klatkę schodową myliśmy z ziemi. Szczotka na teleskopowym kiju sięga aż do górnych szyb. Na zdjęciach widok od środka przez brudną i przez umytą szybę.")}

@@ -3,7 +3,7 @@ import { opinia, type TrescMiast, type TrescUslugi } from "../CzesciGrup";
 export const opiniaNaStart = opinia("Wojtek", "Katowice");
 
 export const wiecej: TrescUslugi = {
-  naglowek: "Mieszkanie, piwnica, garaż: co robimy po pożarze",
+  naglowek: "Jak sprzątamy mieszkanie, piwnicę i garaż po pożarze",
   tlo: "jasne",
   uklad: "kolumny",
   czesci: [
@@ -20,7 +20,7 @@ export const wiecej: TrescUslugi = {
       "Dym z piwnicy idzie klatką do góry i osiada w mieszkaniach nad nią. Powiedz, co się paliło. Opony, farby i tworzywa zostawiają tłusty osad, który czyści się dłużej niż popiół z drewna.",
     ],
     [
-      "Woda po gaszeniu",
+      "Woda po gaszeniu pożaru",
       "Po akcji straży na podłodze stoi woda z popiołem i z każdą godziną wchodzi głębiej w panele i strop. Zbieramy ją razem z resztkami i myjemy podłogę, tak jak przy [sprzątaniu po zalaniu](/sprzatanie-po-zalaniu). Jeśli zmieszała się ze ściekami, potrzebna jest też [dezynfekcja](/dezynfekcja).",
     ],
     [
@@ -29,7 +29,7 @@ export const wiecej: TrescUslugi = {
     ],
     [
       "Co zostaje do remontu",
-      "My sprzątamy, usuwamy sadzę i zapach. Tynkowanie, malowanie i naprawę instalacji robi później ekipa remontowa, która wchodzi już do czystych pomieszczeń.",
+      "Pogotowie Sanitarne sprząta, usuwa sadzę i zapach. Tynkowanie, malowanie i naprawę instalacji robi później ekipa remontowa, która wchodzi już do czystych pomieszczeń.",
     ],
   ],
 };

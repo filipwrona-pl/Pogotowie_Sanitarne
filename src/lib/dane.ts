@@ -333,16 +333,6 @@ export const pytaniaONas: Pytanie[] = [
     usluga: "zabezpieczenie-przed-ptactwem",
   },
   {
-    pytanie: "Czy odśnieżacie dachy?",
-    odpowiedz:
-      "Tak, zimą odśnieżamy dachy budynków. Na stronie głównej, w Realizacjach, zobaczysz lądowisko na dachu przed odśnieżaniem i po nim.",
-  },
-  {
-    pytanie: "Czy pracujecie w szkołach?",
-    odpowiedz: "Tak. W liceum usuwaliśmy martwe ptaki, a potem dezynfekowaliśmy i sprzątaliśmy pomieszczenia.",
-    usluga: "dezynfekcja",
-  },
-  {
     pytanie: "Gdzie zobaczę efekty waszej pracy?",
     odpowiedz: "Na stronie głównej, w Realizacjach. Są tam trzy zlecenia ze zdjęciami przed i po.",
   },

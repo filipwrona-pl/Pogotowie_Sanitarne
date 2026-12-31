@@ -103,7 +103,7 @@ export const ubezpieczenieMieszkania: Artykul = {
     },
     {
       id: "kiedy-sprzatac",
-      tytul: "Kiedy zadzwonić po firmę",
+      tytul: "Kiedy zadzwonić po firmę sprzątającą",
       bloki: [
         { typ: "tekst", tekst: "Możesz zadzwonić jeszcze przed oględzinami. Powiedz, że szkoda jest zgłoszona i czego chce ubezpieczyciel, a ustalimy zakres [sprzątania z ubezpieczenia](/sprzatanie-z-ubezpieczenia). Po zalaniu nie zwlekaj, bo pleśń może pojawić się już po 1 lub 2 dniach. Sprawdź, [kiedy samo wietrzenie nie wystarczy](/blog/zalane-mieszkanie-wietrzyc-czy-osuszac)." },
       ],

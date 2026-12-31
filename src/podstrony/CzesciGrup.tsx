@@ -279,32 +279,37 @@ const MIASTA = [
 
 export type TrescMiast = {
   naglowek: string;
-  teksty: [string, string, string, string];
+  // Teksty o każdym mieście (kolejność MIASTA) albo jeden wspólny akapit z linkami.
+  teksty?: [string, string, string, string];
+  akapit?: string;
   dalej: string;
   tlo?: Tlo;
 } & Odstepy;
 
 // Cztery kluczowe miasta z okolicami w jednym rzędzie. Teksty w kolejności MIASTA.
 // Na telefonie nazwy miast w nagłówku są mniejsze i stoją pod nazwą usługi.
-export function MiastaGrupy({ naglowek, teksty, dalej, tlo = "jasne", className = "", ...o }: TrescMiast & { className?: string }) {
+export function MiastaGrupy({ naglowek, teksty, akapit, dalej, tlo = "jasne", className = "", ...o }: TrescMiast & { className?: string }) {
   return (
     <Rama id="miasta-h2" tlo={tlo} className={`${LINKI} ${className}`} {...o}>
       <h2 id="miasta-h2" className="naglowek-sekcji max-w-[17em]">
         <DwieCzesci tekst={naglowek.replace(" w Gliwicach", "|w Gliwicach")} />
       </h2>
-      <ul className="mt-6 grid grid-cols-2 gap-x-4 sm:gap-x-10 lg:mt-10 lg:grid-cols-4 lg:gap-x-8">
-        {MIASTA.map(([nazwa, slug], i) => (
-          <li key={slug} className="border-t border-linia-2 pt-2 pb-4 sm:pt-3 sm:pb-5">
-            <h3 className="text-[22px] leading-tight">
-              <Link href={`/${slug}`} className="group inline-flex min-h-11 items-center text-zielony-ciemny">
-                <span className="podkreslenie">{nazwa}</span>
-              </Link>
-            </h3>
-            <p className="text-tekst-2 max-sm:text-sm">{bezSierot(teksty[i])}</p>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-2 text-tekst-2 lg:mt-4">{zeZnacznikami(dalej)}</p>
+      {akapit && <p className="mt-5 max-w-[720px] text-lg text-tekst-2 lg:mt-8">{zeZnacznikami(akapit)}</p>}
+      {teksty && (
+        <ul className="mt-6 grid grid-cols-2 gap-x-4 sm:gap-x-10 lg:mt-10 lg:grid-cols-4 lg:gap-x-8">
+          {MIASTA.map(([nazwa, slug], i) => (
+            <li key={slug} className="border-t border-linia-2 pt-2 pb-4 sm:pt-3 sm:pb-5">
+              <h3 className="text-[22px] leading-tight">
+                <Link href={`/${slug}`} className="group inline-flex min-h-11 items-center text-zielony-ciemny">
+                  <span className="podkreslenie">{nazwa}</span>
+                </Link>
+              </h3>
+              <p className="text-tekst-2 max-sm:text-sm">{bezSierot(teksty[i])}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className={akapit ? "mt-4 max-w-[720px] text-lg text-tekst-2" : "mt-2 text-tekst-2 lg:mt-4"}>{zeZnacznikami(dalej)}</p>
     </Rama>
   );
 }

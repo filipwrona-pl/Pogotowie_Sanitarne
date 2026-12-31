@@ -67,7 +67,7 @@ export function Hero() {
             </span>{" "}
             <span className="mt-4 block text-[18px] leading-snug tracking-normal text-czern/80 max-sm:text-white [word-spacing:normal] sm:text-[22px]">
               <span className="block animate-opadanie" style={opoznienie(220)}>
-                Gliwice, Katowice, Wrocław i&nbsp;Zakopane
+                Pogotowie Sanitarne przyjeżdża do&nbsp;Gliwic, Katowic, Wrocławia i&nbsp;Zakopanego
               </span>
             </span>
           </h1>

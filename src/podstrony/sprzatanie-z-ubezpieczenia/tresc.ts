@@ -28,7 +28,7 @@ export const wiecej: TrescUslugi = {
       "Woda na podłodze niszczy dalej, a umowy zwykle wymagają, żebyś ograniczał straty. Zrób zdjęcia, zakręć zawór i zbierz tyle, ile możesz bezpiecznie. O resztę zapytaj ubezpieczyciela jeszcze tego samego dnia.",
     ],
     [
-      "Od czego zależy cena",
+      "Cena sprzątania z ubezpieczenia",
       "Od powierzchni, zabrudzenia i ilości rzeczy do wywiezienia. Po zalaniu pytamy też, skąd wzięła się woda, a po pożarze, czy dym wszedł do szafek i na klatkę.",
     ],
   ],

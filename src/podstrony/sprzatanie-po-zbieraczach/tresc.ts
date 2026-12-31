@@ -29,11 +29,7 @@ export const wiecej: TrescUslugi = {
 export const miasta: TrescMiast = {
   naglowek: "Sprzątanie po zbieraczach w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
   tlo: "jasne",
-  teksty: [
-    "Lokale opróżniamy tu także na podstawie umowy. Dojeżdżamy do Zabrza, Rybnika i Pyskowic.",
-    "W bloku bez windy powiedz od razu, które to piętro. Sprzątamy też w Sosnowcu, Mysłowicach i Tychach.",
-    "Mieszkanie w kamienicy ma często wysokie pokoje i pełny strych. Przyjeżdżamy też do Oleśnicy, Siechnic i Trzebnicy.",
-    "Po latach zbierania pełna bywa też szopa i poddasze. Jeździmy do Kościeliska, Poronina i Czarnego Dunajca.",
-  ],
+  akapit:
+    "Zagracone mieszkania opróżniamy i sprzątamy w [Gliwicach](/gliwice), [Katowicach](/katowice), [Wrocławiu](/wroclaw) i [Zakopanem](/zakopane) oraz w okolicznych miejscowościach. W bloku bez windy powiedz od razu, które to piętro, a w domu policz też szopę i poddasze.",
   dalej: "Zagracone mieszkanie jest gdzie indziej? Zapytaj, dojeżdżamy [w różne części Polski](/cala-polska).",
 };

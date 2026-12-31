@@ -3,7 +3,7 @@ import { opinia, type TrescMiast, type TrescOpinii, type TrescUslugi } from "../
 export const opiniaNaStart = opinia("Agnieszka", "Jastrzębie-Zdrój");
 
 export const opinie: TrescOpinii = {
-  naglowek: "Opinie o zwalczaniu szkodników",
+  naglowek: "Opinie po dezynsekcji",
   tlo: "zielen",
   uklad: "szeroki",
   duza: opinia("Jola", "Bytom"),
@@ -38,7 +38,7 @@ export const miasta: TrescMiast = {
   naglowek: "Dezynsekcja w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
   tlo: "zielen",
   teksty: [
-    "Pluskwy, prusaki i pchły zwalczamy też w Zabrzu, Knurowie i Bytomiu. Z Bytomia mamy opinię Joli o dezynsekcji.",
+    "Pluskwy, prusaki i pchły zwalczamy też w Zabrzu i Knurowie. W Bytomiu robiliśmy już dezynsekcję.",
     "W wieżowcu zapytaj sąsiadów z pionu, czy też mają owady. Przyjeżdżamy do Sosnowca, Chorzowa i Dąbrowy Górniczej.",
     "Wynajmujesz pokój albo mieszkanie? Powiedz o owadach właścicielowi od razu. Jeździmy też do Oleśnicy i Długołęki.",
     "Pluskwy przyjeżdżają czasem w bagażu gości, dlatego w pensjonacie sprawdź też sąsiednie pokoje. Dojeżdżamy do Kościeliska i Białego Dunajca.",

@@ -11,7 +11,7 @@ export function OpinieKaruzela() {
     <div data-karuzela>
       {/* Na telefonie zwykły nagłówek, na większych ekranach duży napis przesuwany przy przewijaniu. */}
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-[28px] leading-tight md:sr-only">Opinie klientów z Fixly</h3>
+        <h2 className="text-[28px] leading-tight md:sr-only">Opinie o&nbsp;Pogotowiu Sanitarnym</h2>
         <button
           type="button"
           data-pauza
@@ -32,7 +32,7 @@ export function OpinieKaruzela() {
               {[0, 1, 2].map((i) => (
                 <span key={i} className="flex items-center">
                   <span
-                    data-napis="Opinie klientów z Fixly"
+                    data-napis="Opinie o Pogotowiu Sanitarnym"
                     className="font-display text-[88px] leading-[1.15] tracking-[-0.02em] whitespace-nowrap before:content-[attr(data-napis)] lg:text-[120px]"
                   />
                   <Star className="mx-10 size-12 shrink-0 fill-zielony-ciemny text-zielony-ciemny" />
@@ -45,7 +45,7 @@ export function OpinieKaruzela() {
 
       {/* Karty mają wspólne rzędy (subgrid): ocena, treść i podpis zaczynają się na tej samej wysokości. */}
       <Karuzela
-        aria-label="Opinie klientów z Fixly"
+        aria-label="Opinie o Pogotowiu Sanitarnym"
         className="relative left-1/2 mt-6 grid w-screen -translate-x-1/2 auto-cols-max grid-flow-col grid-rows-[auto_1fr_auto] gap-x-3 sm:mt-10 sm:gap-x-5 overflow-x-auto px-5 pb-2 focus-visible:-outline-offset-3 [scrollbar-width:none] md:px-[max(32px,calc((100vw-1240px)/2+32px))] [&::-webkit-scrollbar]:hidden"
       >
         {opinie.filter((o) => o !== opiniaGlowna).map((o) => (

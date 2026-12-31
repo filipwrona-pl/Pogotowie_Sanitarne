@@ -12,7 +12,7 @@ export const dostawca = {
   logo: `${ADRES}/icon.png`,
   telephone: "+48508924141",
   email: firma.email,
-  image: `${ADRES}/opengraph-image.jpg`,
+  image: `${ADRES}/pogotowie-sanitarne.jpg`,
   sameAs: [firma.fixlyUrl],
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",

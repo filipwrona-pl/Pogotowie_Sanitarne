@@ -3,7 +3,7 @@ import type { Podstrona } from "../typy";
 export const sprzatanieSpecjalistyczne: Podstrona = {
   slug: "sprzatanie-specjalistyczne",
   nazwa: "Sprzątanie specjalistyczne",
-  tytul: "Sprzątanie specjalistyczne po zgonie, zalaniu i pożarze",
+  tytul: "Sprzątanie specjalistyczne mieszkań | Pogotowie Sanitarne",
   opis: "Sprzątanie po zgonie, zalaniu, pożarze, z ubezpieczenia i po zbieraczach. Gliwice, Katowice, Wrocław, Zakopane i okolice. Tel. 508 924 141.",
   h1: "Sprzątanie specjalistyczne",
   hasla: [

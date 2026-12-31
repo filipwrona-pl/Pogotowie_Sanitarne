@@ -47,11 +47,11 @@ export function SprzataniePoZalaniu() {
         <div className="wrap grid gap-10 py-11 sm:py-20 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-20 lg:py-28">
           <div>
             <h2 id="zakres-h2" className="naglowek-sekcji">
-              Co robimy po zalaniu
+              Jak sprzątamy po&nbsp;zalaniu
             </h2>
             <p className="mt-6 max-w-[34ch] text-[22px] leading-[1.45] sm:text-[28px] sm:leading-[1.4]">
               {bezSierot(
-                "Zbieramy wodę, myjemy podłogi i ściany, a potem je dezynfekujemy. Zniszczone meble i rzeczy wynosimy i wywozimy.",
+                "Pogotowie Sanitarne zbiera wodę, myje podłogi i ściany, a potem je dezynfekuje. Zniszczone meble i rzeczy wynosimy i wywozimy.",
               )}
             </p>
             <div className={`mt-8 grid max-w-[620px] gap-4 border-t border-linia-2 pt-6 text-tekst-2 linki-tekst ${s.linki}`}>
@@ -141,7 +141,7 @@ export function SprzataniePoZalaniu() {
         <div className="rounded-2xl wyspa-czern py-11 sm:py-20 lg:py-24">
           <div className="wrap">
             <h2 id="rozmowa-h2" className="naglowek-sekcji">
-              Co powiedzieć przez telefon
+              Co powiedzieć, gdy dzwonisz po&nbsp;zalaniu
             </h2>
             <blockquote className={s.rozmowa}>
               <p>

@@ -86,7 +86,7 @@ export function SprzataniePoPozarze() {
             </div>
           </div>
           <div className={styl.pasmo}>
-            <h3 className="text-[22px] leading-tight lg:text-[28px]">Klatka schodowa</h3>
+            <h3 className="text-[22px] leading-tight lg:text-[28px]">Klatka schodowa po&nbsp;pożarze</h3>
             <p className="mt-2 max-w-[600px] text-lg text-tekst-2">
               {bezSierot("Dym wychodzi przez otwarte drzwi i brudzi sufit nad schodami. O sprzątanie części wspólnej pytaj zarządcę budynku.")}
             </p>

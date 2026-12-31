@@ -5,9 +5,9 @@ import { pytaniaBlog } from "@/lib/dane";
 import { ADRES, okruszkiDane, pytaniaDane, witryna } from "@/lib/daneStrukturalne";
 import { metadaneStrony } from "@/lib/metadane";
 
-const tytul = "Blog: poradnik po zgonie, zalaniu i pożarze";
+const tytul = "Blog Pogotowia Sanitarnego: porady przed sprzątaniem";
 const opis =
-  "Co zrobić po zgonie, zalaniu i pożarze i jak zgłosić szkodę z ubezpieczenia. Pomagamy w Gliwicach, Katowicach, Wrocławiu, Zakopanem i okolicach.";
+  "Co zrobić po śmierci bliskiej osoby, zalaniu lub pożarze i jak zgłosić szkodę z ubezpieczenia. Gliwice, Katowice, Wrocław, Zakopane i okolice.";
 
 export const metadata = metadaneStrony("/blog", tytul, opis);
 

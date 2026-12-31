@@ -3,7 +3,7 @@ import type { Podstrona } from "../typy";
 export const sprzataniePoZalaniu: Podstrona = {
   slug: "sprzatanie-po-zalaniu",
   nazwa: "Sprzątanie po zalaniu",
-  tytul: "Sprzątanie po zalaniu mieszkania i piwnicy, dezynfekcja",
+  tytul: "Sprzątanie po zalaniu i dezynfekcja | Pogotowie Sanitarne",
   opis: "Sprzątanie po zalaniu mieszkania i piwnicy, dezynfekcja po ściekach. Gliwice, Katowice, Wrocław, Zakopane i okolice. Pogotowie Sanitarne, tel. 508 924 141.",
   h1: "Sprzątanie po zalaniu mieszkania i piwnicy",
   hasla: [

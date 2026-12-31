@@ -20,7 +20,7 @@ export const wiecej: TrescUslugi = {
       "Brudna woda zostawia bakterie w fugach, pod listwami i za szafkami. Dlatego [dezynfekcja](/dezynfekcja) obejmuje podłogę, dół ścian i meble, które zostają w środku.",
     ],
     [
-      "Muł po ulewie i powodzi",
+      "Sprzątanie po powodzi i ulewie",
       "W garażach i na parterach zostaje błoto. Gdy wyschnie, twardnieje i trudniej je zebrać, więc zadzwoń, jak tylko woda opadnie. Zabieramy też [zniszczone meble](/wywoz-odpadow) i sprzęty.",
     ],
     [

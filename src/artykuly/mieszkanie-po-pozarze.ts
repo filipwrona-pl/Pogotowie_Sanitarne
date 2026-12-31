@@ -86,7 +86,7 @@ export const mieszkaniePoPozarze: Artykul = {
     },
     {
       id: "kiedy-po-firme",
-      tytul: "Kiedy zadzwonić po firmę",
+      tytul: "Kiedy wezwać firmę do sprzątania po pożarze",
       bloki: [
         { typ: "tekst", tekst: "Mały osad w kuchni po przypalonym garnku usuniesz samodzielnie. Zadzwoń, gdy sadza jest w kilku pokojach, spaliły się meble lub plastik albo zapach wraca po umyciu ścian. Przy [sprzątaniu po pożarze](/sprzatanie-po-pozarze) usuwamy sadzę i zapach, a zniszczone rzeczy możemy wywieźć." },
       ],

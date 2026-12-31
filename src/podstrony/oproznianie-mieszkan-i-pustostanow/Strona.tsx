@@ -83,7 +83,7 @@ export function OproznianieMieszkanIPustostanow() {
                 {bezSierot(p.h1)}
               </h1>
               <p className="mt-4 max-w-[520px] sm:text-lg text-na-zielonym sm:mt-6 xl:text-[22px] xl:leading-normal">
-                Opróżnianie mieszkań to u&nbsp;nas wyniesienie rzeczy, wywóz i&nbsp;sprzątanie. Pomagamy
+                Wynosimy i&nbsp;wywozimy rzeczy, a&nbsp;potem sprzątamy. Pomagamy
                 też, gdy trzeba zlikwidować mieszkanie po zmarłym.
               </p>
               <KontaktHero ciemne className="mt-5 sm:mt-8" />
@@ -188,7 +188,7 @@ export function OproznianieMieszkanIPustostanow() {
         <div className="rounded-2xl wyspa-zielen py-11 sm:py-20 lg:py-28">
           <div className="wrap">
             <h2 id="zarzadcy-h2" className="naglowek-sekcji">
-              Lokale komunalne i&nbsp;pustostany
+              Opróżnianie lokali komunalnych i&nbsp;pustostanów
             </h2>
             <p className="mt-6 max-w-[1000px] font-display text-[22px] leading-[1.35] font-extrabold tracking-tight text-zielony-ciemny sm:text-[28px] lg:mt-8 lg:text-[36px] lg:leading-[1.25]">
               W&nbsp;Gliwicach opróżniamy lokale i&nbsp;wywozimy gabaryty na podstawie umowy. Ostatnią

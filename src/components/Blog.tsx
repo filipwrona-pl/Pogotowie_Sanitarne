@@ -23,10 +23,10 @@ export function Blog() {
             <div>
               <Okruszki nazwa="Blog" className="mb-2 text-na-zielonym sm:mb-4" />
               <h1 id="h1" className="text-[40px] leading-[1.03] sm:text-[52px] xl:text-[64px]">
-                Poradnik: co&nbsp;robić po&nbsp;zgonie, zalaniu i&nbsp;pożarze
+                Poradnik: co&nbsp;zrobić, zanim zaczniesz sprzątać
               </h1>
               <p className="mt-4 max-w-[500px] sm:text-lg text-na-zielonym sm:mt-5">
-                Kogo wezwać, czego nie ruszać, kiedy wystarczy wietrzenie i&nbsp;jak zgłosić szkodę
+                Po&nbsp;śmierci bliskiej osoby, zalaniu i&nbsp;pożarze: kogo wezwać, czego nie ruszać i&nbsp;jak zgłosić szkodę
                 ubezpieczycielowi.
               </p>
               <div data-hero-kontakt className="mt-6 sm:mt-8">

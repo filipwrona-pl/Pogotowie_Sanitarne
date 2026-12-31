@@ -19,7 +19,7 @@ export function GliwiceLokale() {
         <div className="wrap pt-11 sm:pt-20 lg:pt-24">
           <div className="grid gap-5 lg:grid-cols-2 lg:gap-16">
             <h2 id="lokale-h2" className="naglowek-sekcji">
-              Opróżniamy gliwickie lokale komunalne
+              Opróżnianie mieszkań i&nbsp;lokali w&nbsp;Gliwicach
             </h2>
             <div className="max-w-[520px] space-y-4 text-lg">
               <p>
@@ -109,7 +109,7 @@ export function KatowiceOpinie() {
     >
       <div className="mt-10 grid gap-5 rounded-xl border border-linia-czarna p-6 sm:p-8 lg:mt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 lg:p-10">
         <h3 className="text-[22px] leading-tight lg:text-[36px]">
-          Rok pracy w&nbsp;katowickich budynkach komunalnych
+          Dezynfekcja budynków komunalnych w&nbsp;Katowicach
         </h3>
         <p className="text-lg text-na-czarnym">
           Umowę na dezynfekcję podpisaliśmy w&nbsp;listopadzie 2024 roku. Obejmowała prace po zgonie i&nbsp;po zalaniu
@@ -141,7 +141,7 @@ export function WroclawNajem() {
       <div className="overflow-clip rounded-2xl bg-zielony-ciemny text-white lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,34%)]">
         <div className="px-5 py-14 sm:px-8 sm:py-20 lg:pr-16 lg:pl-[max(32px,calc((100vw-1240px)/2+16px))]">
           <h2 id="najem-h2" className="naglowek-sekcji">
-            Szkoda w&nbsp;wynajmowanym mieszkaniu
+            Zalane mieszkanie na wynajem: co robi najemca, a&nbsp;co właściciel
           </h2>
           <dl className="mt-8 lg:mt-12">
             {role.map(([kto, co]) => (
@@ -219,7 +219,7 @@ export function ZakopaneDom() {
               />
             </div>
             <div className="flex flex-col items-start justify-center gap-4 p-6 sm:p-8 lg:p-12">
-              <h3 className="text-[28px] leading-tight lg:text-[44px]">Zimą odśnieżamy dachy</h3>
+              <h3 className="text-[28px] leading-tight lg:text-[44px]">Odśnieżanie dachów w&nbsp;Zakopanem</h3>
               <p className="max-w-[460px] text-lg text-na-zielonym">
                 Zrzucamy śnieg, usuwamy sople i&nbsp;nawisy. Zadzwoń, gdy na dachu domu lub pensjonatu leży go za
                 dużo.

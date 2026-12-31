@@ -3,7 +3,7 @@ import type { Podstrona } from "../typy";
 export const sprzataniePoZbieraczach: Podstrona = {
   slug: "sprzatanie-po-zbieraczach",
   nazwa: "Sprzątanie po zbieraczach",
-  tytul: "Sprzątanie po zbieraczach i opróżnianie mieszkań",
+  tytul: "Sprzątanie mieszkań po zbieraczach | Pogotowie Sanitarne",
   opis: "Sprzątanie mieszkań po zbieraczach i zaniedbanych, wywóz rzeczy, usuwanie zapachu. Gliwice, Katowice, Wrocław, Zakopane. Tel. 508 924 141.",
   h1: "Sprzątanie mieszkań po zbieraczach",
   hasla: [

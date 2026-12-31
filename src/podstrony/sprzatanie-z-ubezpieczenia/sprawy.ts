@@ -89,7 +89,7 @@ export const sprawy: Sprawa[] = [
     ],
     polisa: {
       pytanie: "Czy polisa pokryje sprzątanie po zgonie?",
-      tekst: "Wiele umów o nim nie wspomina. Jeśli Twoja go nie obejmuje, nie ma na co czekać i można sprzątać.",
+      tekst: "Wiele umów o nim nie wspomina. Szukaj w ogólnych warunkach (OWU) słów „dezynfekcja” i „sprzątanie”, także w części o pomocy domowej (assistance). Jeśli Twoja umowa go nie obejmuje, nie ma na co czekać i można sprzątać.",
     },
     link: { href: "/sprzatanie-po-zgonie", nazwa: "Jak sprzątamy po zgonie" },
   },

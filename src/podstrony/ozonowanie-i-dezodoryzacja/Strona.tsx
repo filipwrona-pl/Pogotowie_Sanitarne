@@ -149,7 +149,7 @@ export function OzonowanieIDezodoryzacja() {
         <div className="rounded-2xl bg-czern py-11 text-white sm:py-20 lg:py-24">
           <div className="wrap">
             <h2 id="nierob-h2" className="naglowek-sekcji">
-              Te sposoby zwykle zawodzą
+              Co nie usunie zapachu z&nbsp;mieszkania
             </h2>
             <ul className="mt-8 grid gap-8 md:grid-cols-3 lg:mt-14 lg:gap-12">
               {nieRob.map((x) => (

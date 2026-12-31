@@ -3,7 +3,7 @@ import type { Podstrona } from "../typy";
 export const dezynfekcja: Podstrona = {
   slug: "dezynfekcja",
   nazwa: "Dezynfekcja",
-  tytul: "Dezynfekcja mieszkań i budynków po zgonie i zalaniu",
+  tytul: "Dezynfekcja mieszkań i budynków | Pogotowie Sanitarne",
   opis: "Dezynfekcja mieszkań i budynków po zgonie, ściekach i chorobie domownika. Gliwice, Katowice, Wrocław, Zakopane i okolice. Tel. 508 924 141.",
   h1: "Dezynfekcja mieszkań i budynków",
   hasla: [

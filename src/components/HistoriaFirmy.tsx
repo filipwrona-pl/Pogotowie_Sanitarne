@@ -158,10 +158,7 @@ export function HistoriaFirmy() {
             Zajmujemy się głównie sprzątaniem <Odnosnik href="/sprzatanie-po-zgonie">po zgonie</Odnosnik>,{" "}
             <Odnosnik href="/sprzatanie-po-zalaniu">po zalaniu</Odnosnik> i&nbsp;
             <Odnosnik href="/sprzatanie-po-pozarze">po pożarze</Odnosnik>, także przy{" "}
-            <Odnosnik href="/sprzatanie-z-ubezpieczenia">szkodach z&nbsp;ubezpieczenia</Odnosnik>. Przyjeżdżamy do{" "}
-            <Odnosnik href="/gliwice">Gliwic</Odnosnik>, <Odnosnik href="/katowice">Katowic</Odnosnik>,{" "}
-            <Odnosnik href="/wroclaw">Wrocławia</Odnosnik> i&nbsp;<Odnosnik href="/zakopane">Zakopanego</Odnosnik> oraz do
-            pobliskich miejscowości.
+            <Odnosnik href="/sprzatanie-z-ubezpieczenia">szkodach z&nbsp;ubezpieczenia</Odnosnik>.
           </p>
           {rozdzialy.map((r) => (
             <div key={r.tytul} className="rozdzial">

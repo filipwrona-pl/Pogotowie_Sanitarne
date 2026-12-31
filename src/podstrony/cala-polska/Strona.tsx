@@ -1,17 +1,14 @@
-import { DwieCzesci } from "@/components/DwieCzesci";
 import Link from "next/link";
-import Image from "@/components/Zdjecie";
 import { KontaktHero } from "@/components/KontaktHero";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { firma } from "@/lib/dane";
 import { bezSierot } from "@/lib/tekst";
-import ciagnik from "@/zdjecia/ciagnik-na-lawecie.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { Cytat, MiastaGrupy, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, WiecejOUsludze } from "../CzesciGrup";
 import { calaPolska as p } from "./dane";
 import { MapaOpinii } from "./MapaOpinii";
 import { miejsca, wojewodztwa } from "./miejsca";
-import { cytat, miasta, wiecej } from "./tresc";
+import { miasta, wiecej } from "./tresc";
 import s from "./style.module.css";
 
 const rozmowa = [
@@ -38,7 +35,7 @@ export function CalaPolska() {
           miejsca={miejsca}
           zrodlo={
             <p className="mt-8 border-t border-white/20 pt-4 text-[14px] text-na-zielonym">
-              Opinie wystawili klienci na Fixly, przepisujemy je bez poprawek.{" "}
+              Odległości liczymy w&nbsp;linii prostej, w&nbsp;przybliżeniu. Opinie wystawili klienci na Fixly, przepisujemy je bez poprawek.{" "}
               <a
                 href={firma.fixlyUrl}
                 target="_blank"
@@ -58,7 +55,7 @@ export function CalaPolska() {
             {bezSierot(p.h1)}
           </h1>
           <p className="mt-4 max-w-[480px] sm:text-lg text-na-zielonym sm:mt-6">
-            {bezSierot("Podaj miejscowość, ustalimy termin. Na mapie są miasta, z których klienci wystawili nam opinie.")}
+            {bezSierot("Zgłosisz nam sprzątanie po zgonie, zalaniu, pożarze i z ubezpieczenia z każdego województwa. Podaj miejscowość, ustalimy termin. Na mapie są miasta, z których klienci wystawili nam opinie.")}
           </p>
           <KontaktHero ciemne className="mt-5 sm:mt-8" />
         </MapaOpinii>
@@ -115,39 +112,8 @@ export function CalaPolska() {
               ))}
             </div>
             <p className="mt-8 max-w-[640px] text-na-czarnym sm:text-lg [&_a]:font-semibold [&_a]:text-white [&_a]:underline [&_a]:underline-offset-4">
-              {zeZnacznikami("W śląskim najczęściej pracujemy w Gliwicach i okolicach oraz w [Katowicach](/katowice).")}
+              {zeZnacznikami("W śląskim najczęściej pracujemy w Gliwicach i okolicach oraz w [Katowicach](/katowice). O mniejsze zlecenia, takie jak [dezynsekcja](/dezynsekcja), [deratyzacja](/deratyzacja) czy [wywóz odpadów](/wywoz-odpadow), zapytaj przez telefon. Od razu powiemy, czy przyjedziemy.")}
             </p>
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="sprawy-h2" className="jasna py-11 sm:py-20 lg:py-28">
-        <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
-          <div className="linki-tekst">
-            <h2 id="sprawy-h2" className="naglowek-sekcji">
-              <DwieCzesci tekst="Z czym przyjedziemy|do każdego województwa" />
-            </h2>
-            <p className="mt-6 text-[22px] leading-normal lg:mt-10 xl:text-[28px] xl:leading-[1.45]">
-              {zeZnacznikami(
-                "W całej Polsce pomagamy rodzinom, które potrzebują [sprzątania po zgonie](/sprzatanie-po-zgonie), i właścicielom mieszkań [po zalaniu](/sprzatanie-po-zalaniu) albo [po pożarze](/sprzatanie-po-pozarze). Jeśli szkodę zgłaszasz z polisy, przeczytaj najpierw o [sprzątaniu z ubezpieczenia](/sprzatanie-z-ubezpieczenia).",
-              )}
-            </p>
-            <p className="mt-6 max-w-[600px] text-lg text-tekst-2">
-              {zeZnacznikami(
-                "Przy mniejszych zleceniach, takich jak [dezynsekcja](/dezynsekcja), [deratyzacja](/deratyzacja) czy [wywóz odpadów](/wywoz-odpadow), zadzwoń i zapytaj o swoją okolicę. Od razu powiemy, czy przyjedziemy.",
-              )}
-            </p>
-            <Cytat o={cytat} className="mt-8 max-w-[600px]" />
-          </div>
-          <div className="zdjecie-zoom relative overflow-hidden rounded-xl max-lg:aspect-[4/3] lg:min-h-[460px]">
-            <Image
-              src={ciagnik}
-              alt="Zielony ciągnik z ładowaczem na przyczepie, gotowy do drogi"
-              fill
-              sizes="(min-width: 1280px) 574px, (min-width: 1024px) 51vw, (min-width: 768px) 94vw, 95vw"
-              placeholder="blur"
-              className="object-cover object-[50%_60%]"
-            />
           </div>
         </div>
       </section>

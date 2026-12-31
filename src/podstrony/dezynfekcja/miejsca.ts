@@ -23,7 +23,7 @@ export const miejsca: Miejsce[] = [
     y: 156,
     podpis: "gora",
     brzeg: "lewy",
-    opis: "Naciska go każdy gość i każdy kurier, a przy myciu klatki prawie nikt o nim nie pamięta.",
+    opis: "Naciska go każdy gość i kurier, a przy myciu klatki łatwo go pominąć.",
   },
   {
     id: "swiatlo",

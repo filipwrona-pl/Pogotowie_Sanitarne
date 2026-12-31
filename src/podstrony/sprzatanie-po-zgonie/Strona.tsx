@@ -41,7 +41,7 @@ export function SprzataniePoZgonie() {
 
       <section aria-labelledby="zakres-h2" className="jasna wrap py-11 sm:py-20 lg:py-28">
         <h2 id="zakres-h2" className="naglowek-sekcji">
-          Co robimy po&nbsp;zgonie
+          Jak sprzątamy po&nbsp;zmarłych
         </h2>
         <dl className="mt-6 border-b border-linia-2 lg:mt-12">
           {zakres.map(([nazwa, tekst]) => (
@@ -110,7 +110,7 @@ export function SprzataniePoZgonie() {
               </p>
               <p>
                 {bezSierot(
-                  "Do naszego przyjazdu nie szoruj podłogi i nie używaj odświeżaczy. Woda wciera zabrudzenie głębiej, a odświeżacz tylko na chwilę przykrywa zapach.",
+                  "Do przyjazdu Pogotowia Sanitarnego nie szoruj podłogi i nie używaj odświeżaczy. Woda wciera zabrudzenie głębiej, a odświeżacz tylko na chwilę przykrywa zapach.",
                 )}
               </p>
               <p>

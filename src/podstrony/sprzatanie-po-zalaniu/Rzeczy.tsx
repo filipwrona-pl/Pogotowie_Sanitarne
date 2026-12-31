@@ -15,7 +15,7 @@ const WYRZUCIC = [
   ["Meble z płyty wiórowej", "Puchną i tracą sztywność."],
   ["Nasiąknięty materac", "W środku długo zostaje mokry."],
   ["Kartony i papier", "Szybko łapią pleśń."],
-  ["Płyty gipsowe i wełna", "Piją wodę jak gąbka."],
+  ["Płyty gipsowe i wełna", "Chłoną wodę i długo schną."],
   ["Jedzenie, które zamokło", "Nawet jeśli wygląda dobrze."],
 ];
 

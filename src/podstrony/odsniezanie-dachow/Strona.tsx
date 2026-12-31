@@ -144,7 +144,7 @@ export function OdsniezanieDachow() {
       <section aria-labelledby="telefon-h2" className="jasna pt-11 sm:pt-20 lg:pt-28 pb-11 sm:pb-20 lg:pb-28">
         <div className="wrap">
           <h2 id="telefon-h2" className="naglowek-sekcji">
-            {bezSierot("Co powiedzieć przez telefon")}
+            {bezSierot("Co powiedzieć, gdy dzwonisz w sprawie dachu")}
           </h2>
           <p className={s.rozmowa}>
             {"„Mam "}

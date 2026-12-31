@@ -35,7 +35,7 @@ export function StronaMiasta({
         "@type": "WebPage",
         "@id": `${url}#strona`,
         url,
-        name: m.h1,
+        name: m.tytul,
         description: m.opis,
         inLanguage: "pl-PL",
         isPartOf: witryna,
@@ -45,7 +45,7 @@ export function StronaMiasta({
       {
         "@type": "Service",
         "@id": `${url}#usluga`,
-        name: m.h1,
+        name: m.tytul,
         description: m.opis,
         url,
         serviceType: ["Sprzątanie po zgonie", "Sprzątanie po zalaniu", "Sprzątanie po pożarze", "Sprzątanie z ubezpieczenia"],

@@ -38,11 +38,7 @@ export const miasta: TrescMiast = {
   naglowek: "Doczyszczanie w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
   tlo: "jasne",
   bezGory: true,
-  teksty: [
-    "Doczyszczamy mieszkania, domy i lokale, także w Mikołowie, Knurowie i Tarnowskich Górach.",
-    "Przed myciem podłogi w bloku zapytamy o piętro i windę. Jeździmy też do Chorzowa i Siemianowic Śląskich.",
-    "Stare deski i płytki w kamienicach czyści się ostrożniej niż nowe. Dojeżdżamy do Długołęki i Kątów Wrocławskich.",
-    "Pensjonat najlepiej doczyścić między sezonami, gdy pokoje są wolne. Przyjeżdżamy też do Białki Tatrzańskiej i Nowego Targu.",
-  ],
+  akapit:
+    "Dojeżdżamy do mieszkań, domów i lokali w [Gliwicach](/gliwice), [Katowicach](/katowice), [Wrocławiu](/wroclaw), [Zakopanem](/zakopane) i okolicy. Stare deski i płytki w kamienicach czyści się ostrożniej niż nowe, a pensjonat najlepiej doczyścić między sezonami.",
   dalej: "O doczyszczanie możesz zapytać [z każdego miejsca w Polsce](/cala-polska).",
 };

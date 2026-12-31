@@ -31,7 +31,7 @@ export const miasta: TrescMiast = {
   tlo: "czern",
   teksty: [
     "Zabezpieczamy balkony, strychy i elewacje, także w Zabrzu, Bytomiu i Pyskowicach.",
-    "Stąd jest opinia Józka z góry strony. Dojeżdżamy do Sosnowca, Chorzowa i Mikołowa.",
+    "Czyściliśmy tu balkon po gołębiach i zakładaliśmy siatkę. Dojeżdżamy do Sosnowca, Chorzowa i Mikołowa.",
     "Na kamienicach gołębie siadają głównie na gzymsach i nad oknami. Przyjeżdżamy też do Oławy i Kątów Wrocławskich.",
     "Miejsce na kolce i siatkę wybieramy z myślą o śniegu, który zsuwa się z dachu. Jeździmy też do Nowego Targu i Poronina.",
   ],

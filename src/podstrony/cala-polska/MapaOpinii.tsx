@@ -175,7 +175,7 @@ export function MapaOpinii({
                 <span className={s.kilometry}>
                   <span className="liczby">{m.km}</span> km
                 </span>
-                <span className="mt-1 block text-na-zielonym sm:mt-2">{m.skad} w&nbsp;linii prostej, w&nbsp;przybliżeniu</span>
+                <span className="mt-1 block text-na-zielonym sm:mt-2">{m.skad}</span>
               </p>
               <div>
                 <blockquote

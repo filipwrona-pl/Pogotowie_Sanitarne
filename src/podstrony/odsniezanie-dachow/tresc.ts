@@ -3,7 +3,7 @@ import { opinia, type TrescMiast, type TrescUslugi } from "../CzesciGrup";
 export const opiniaNaStart = opinia("Ewa", "Chorzów");
 
 export const wiecej: TrescUslugi = {
-  naglowek: "Dachy, sople i nawisy, którymi się zajmujemy",
+  naglowek: "Odśnieżanie dachów płaskich, hal i sklepów",
   tlo: "zielen",
   uklad: "kolumny",
   czesci: [
@@ -30,11 +30,7 @@ export const miasta: TrescMiast = {
   naglowek: "Odśnieżanie dachów w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
   tlo: "jasne",
   bezGory: true,
-  teksty: [
-    "Odśnieżamy hale, bloki i domy, także w Pyskowicach, Zabrzu i Knurowie.",
-    "Przy sklepie ustal z nami porę, w której pod ścianą nie ma klientów. Jeździmy też do Dąbrowy Górniczej i Mysłowic.",
-    "Mokry śnieg po odwilży waży najwięcej, nawet gdy warstwa jest cienka. Przyjeżdżamy też do Oleśnicy i Brzegu Dolnego.",
-    "Śniegu przybywa tu tygodniami, więc zadzwoń, zanim warstwa urośnie. Dojeżdżamy do Kościeliska, Poronina i Bukowiny Tatrzańskiej.",
-  ],
+  akapit:
+    "Zimą odśnieżamy hale, sklepy, bloki i domy w [Gliwicach](/gliwice), [Katowicach](/katowice), [Wrocławiu](/wroclaw), [Zakopanem](/zakopane) i okolicy. Przy sklepie ustal z nami porę, w której pod ścianą nie ma klientów. Na Podhalu śniegu przybywa tygodniami, więc zadzwoń, zanim warstwa urośnie.",
   dalej: "Dach do odśnieżenia jest w innym mieście? Zadzwoń, przyjmujemy zlecenia [w całej Polsce](/cala-polska).",
 };

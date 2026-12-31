@@ -29,11 +29,7 @@ export const wiecej: TrescUslugi = {
 export const miasta: TrescMiast = {
   naglowek: "Czyszczenie rynien w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
   tlo: "zielen",
-  teksty: [
-    "Czyścimy rynny na domach, blokach i halach, także w Knurowie, Mikołowie i Rybniku.",
-    "Przy bloku sprawdź, gdzie pod ścianą może stanąć podnośnik. Jeździmy też do Jaworzna i Siemianowic Śląskich.",
-    "Do rynien od podwórka kamienicy trudno podjechać, więc przyślij zdjęcie. Przyjeżdżamy też do Trzebnicy i Sobótki.",
-    "Tu liście trzeba wybrać wcześniej, zanim w rynnie zrobi się lód. Dojeżdżamy do Kościeliska i Bukowiny Tatrzańskiej.",
-  ],
+  akapit:
+    "Rynny czyścimy na domach, blokach i halach w [Gliwicach](/gliwice), [Katowicach](/katowice), [Wrocławiu](/wroclaw), [Zakopanem](/zakopane) i pobliskich miejscowościach. Do rynien od podwórka kamienicy trudno podjechać, więc przyślij zdjęcie. W górach liście trzeba wybrać wcześniej, zanim w rynnie zrobi się lód.",
   dalej: "Budynek stoi w innym mieście? Zadzwoń, wyjeżdżamy też [poza te okolice](/cala-polska).",
 };

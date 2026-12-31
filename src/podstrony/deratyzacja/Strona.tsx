@@ -110,7 +110,7 @@ export function Deratyzacja() {
           />
           <div className="px-5 py-10 sm:px-10 sm:py-14 lg:py-20 lg:pr-[max(32px,calc((100vw-1240px)/2+16px))] lg:pl-14">
             <h2 id="opieka-h2" className="naglowek-sekcji">
-              {bezSierot("Stała kontrola dla wspólnot i firm")}
+              {bezSierot("Stacje deratyzacyjne: stała kontrola dla wspólnot i firm")}
             </h2>
             <p className="mt-5 text-lg text-tekst-2">
               {bezSierot(

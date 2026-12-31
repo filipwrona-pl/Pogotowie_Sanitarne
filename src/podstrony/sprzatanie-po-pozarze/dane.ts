@@ -3,7 +3,7 @@ import type { Podstrona } from "../typy";
 export const sprzataniePoPozarze: Podstrona = {
   slug: "sprzatanie-po-pozarze",
   nazwa: "Sprzątanie po pożarze",
-  tytul: "Sprzątanie po pożarze mieszkania, usuwanie sadzy i zapachu",
+  tytul: "Sprzątanie po pożarze, usuwanie sadzy | Pogotowie Sanitarne",
   opis: "Sprzątanie po pożarze: usuwanie sadzy, zapachu i spalonych rzeczy. Gliwice, Katowice, Wrocław, Zakopane i okolice. Pogotowie Sanitarne, tel. 508 924 141.",
   h1: "Sprzątanie po pożarze i usuwanie sadzy",
   hasla: [

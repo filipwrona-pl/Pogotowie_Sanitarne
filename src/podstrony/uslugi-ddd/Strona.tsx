@@ -89,7 +89,7 @@ export function UslugiDdd() {
           </div>
           <div className={`px-5 py-12 sm:px-8 sm:py-16 lg:py-24 lg:pr-[max(32px,calc((100vw-1240px)/2+16px))] lg:pl-16 ${s.linki}`}>
             <h2 id="zapach-h2" className="naglowek-sekcji">
-              {bezSierot("Na zapach jest ozonowanie")}
+              {bezSierot("Ozonowanie, gdy zostaje zapach")}
             </h2>
             <p className="mt-5 text-lg lg:mt-8 lg:text-[22px] lg:leading-normal">
               {zeZnacznikami(

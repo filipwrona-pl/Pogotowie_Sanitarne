@@ -43,7 +43,7 @@ export const miasta: TrescMiast = {
   tlo: "jasne",
   teksty: [
     "Deratyzację robimy w domach, piwnicach i firmach, także w Tarnowskich Górach, Pyskowicach i Rudzie Śląskiej.",
-    "Stąd jest opinia Anety z pierwszego ekranu. Przyjeżdżamy też do Mysłowic, Tychów i Siemianowic Śląskich.",
+    "Robiliśmy tu już deratyzację. Przyjeżdżamy też do Mysłowic, Tychów i Siemianowic Śląskich.",
     "W starych kamienicach szczury wchodzą często z piwnic i podwórek. Jeździmy też do Kątów Wrocławskich i Sobótki.",
     "Dom, który stał pusty, sprawdź po powrocie od strychu po piwnicę. Dojeżdżamy do Rabki-Zdroju i Czarnego Dunajca.",
   ],

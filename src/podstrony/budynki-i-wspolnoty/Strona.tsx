@@ -129,7 +129,7 @@ export function BudynkiIWspolnoty() {
           <div className="wrap grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-16">
         <div>
           <h2 id="podrzucone-h2" className="naglowek-sekcji">
-            {bezSierot("Ktoś podrzucił śmieci pod wiatę?")}
+            {bezSierot("Śmieci przy wiacie: przed i po")}
           </h2>
           <p className={"mt-5 text-lg text-na-czarnym lg:mt-6 [&_a]:font-semibold [&_a]:text-white [&_a]:underline [&_a]:underline-offset-4"}>
             {zeZnacznikami(
@@ -182,7 +182,7 @@ export function BudynkiIWspolnoty() {
 
       <MiastaGrupy
         tlo="zielen"
-        naglowek="Przyjeżdżamy do budynków w Gliwicach, Katowicach, Wrocławiu i Zakopanem"
+        naglowek="Usługi dla wspólnot w Gliwicach, Katowicach, Wrocławiu i Zakopanem"
         teksty={[
           "Czyścimy rynny, odśnieżamy dachy i usuwamy graffiti. Pracujemy też w Zabrzu, Bytomiu i Rybniku.",
           "Zakładamy siatki i kolce na gołębie, również w Chorzowie, Dąbrowie Górniczej i Mikołowie.",

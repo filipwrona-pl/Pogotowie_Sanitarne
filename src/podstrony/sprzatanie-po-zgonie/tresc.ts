@@ -3,7 +3,7 @@ import { opinia, type TrescMiast, type TrescOpinii } from "../CzesciGrup";
 export const opiniaNaStart = opinia("Kasia", "Warszawa");
 
 export const opinie: TrescOpinii = {
-  naglowek: "Co piszą o nas klienci",
+  naglowek: "Opinie po sprzątaniu w Katowicach",
   tlo: "czern",
   uklad: "obok",
   duza: opinia("Wojtek", "Katowice"),

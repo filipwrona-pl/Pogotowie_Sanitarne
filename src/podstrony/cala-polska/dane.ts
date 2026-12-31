@@ -3,10 +3,10 @@ import type { Podstrona } from "../typy";
 export const calaPolska: Podstrona = {
   slug: "cala-polska",
   nazwa: "Cała Polska",
-  tytul: "Sprzątanie po zgonie, zalaniu i pożarze, cała Polska",
+  tytul: "Sprzątanie po zgonie, zalaniu i pożarze w całej Polsce",
   opis:
-    "Sprzątanie po zgonie, zalaniu, pożarze i z ubezpieczenia w całej Polsce: Gliwice, Katowice, Wrocław, Zakopane i okolice. Tel. 508 924 141.",
-  h1: "Sprzątanie po zgonie, zalaniu i pożarze w całej Polsce",
+    "Pogotowie Sanitarne przyjeżdża na zlecenia w całej Polsce. Sprzątanie po zgonie, zalaniu, pożarze i z ubezpieczenia. Tel. 508 924 141.",
+  h1: "Pogotowie Sanitarne w całej Polsce",
   hasla: ["Sprzątanie po zgonie", "Sprzątanie po zalaniu", "Sprzątanie po pożarze", "Sprzątanie z ubezpieczenia"],
   pytania: {
     naglowek: "Pytania o zlecenia z daleka",

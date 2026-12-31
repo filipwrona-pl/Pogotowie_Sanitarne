@@ -62,7 +62,7 @@ const USLUGI = grupyUslug.find((g) => g.slug === p.slug)?.uslugi ?? [];
 export function SprzatanieSpecjalistyczne() {
   return (
     <>
-      <section aria-labelledby="h1" data-bez-pojaw className={`hero-foto hero-foto-jasne [--pod-zdjeciem:418px] mt-3 sm:mt-0 ${s.hero}`}>
+      <section aria-labelledby="h1" data-bez-pojaw className={`hero-foto hero-foto-jasne [--pod-zdjeciem:442px] mt-3 sm:mt-0 ${s.hero}`}>
         <div className={s.tekst}>
           <Okruszki nazwa={p.nazwa} />
           <h1 id="h1" className="mt-1 text-[clamp(36px,10.3vw,46px)] leading-[1.04] sm:mt-2 sm:text-[52px] lg:text-[44px] xl:text-[64px]">
@@ -70,7 +70,7 @@ export function SprzatanieSpecjalistyczne() {
           </h1>
           <p className="mt-4 max-w-[560px] sm:text-lg text-tekst-2">
             {bezSierot(
-              "Sprzątamy po zgonie, zalaniu i pożarze, także z ubezpieczenia. Przyjeżdżamy do Gliwic, Katowic, Wrocławia, Zakopanego i okolic.",
+              "Pogotowie Sanitarne sprząta po zgonie, zalaniu i pożarze, także z ubezpieczenia. Dojeżdżamy do Gliwic, Katowic, Wrocławia i Zakopanego.",
             )}
           </p>
           <KontaktHero className="mt-6" />
@@ -128,7 +128,7 @@ export function SprzatanieSpecjalistyczne() {
       />
 
       <OpinieGrupy
-        naglowek="Co piszą klienci po sprzątaniu"
+        naglowek="Opinie po sprzątaniu i dezynfekcji"
         duza={opinia("Wojtek", "Katowice")}
         male={[opinia("Kasia", "Warszawa")]}
       />

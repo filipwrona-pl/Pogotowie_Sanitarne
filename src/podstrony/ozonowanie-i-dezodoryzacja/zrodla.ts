@@ -35,7 +35,7 @@ export const zrodla: Zrodlo[] = [
     link: { napis: "Sprzątanie po zalaniu", href: "/sprzatanie-po-zalaniu" },
   },
   {
-    nazwa: "Po zmarłym",
+    nazwa: "Zapach po zmarłym",
     gdzie: "W materacu, tapicerce i podłodze, jeśli wsiąkły w nie płyny.",
     najpierw: "Usunąć zabrudzone rzeczy, posprzątać i zdezynfekować pokój. Nie rób tego samodzielnie.",
     ozon: "Po sprzątaniu i dezynfekcji, jeśli zapach przeszedł na inne rzeczy i pokoje.",

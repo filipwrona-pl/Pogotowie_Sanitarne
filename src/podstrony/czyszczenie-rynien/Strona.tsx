@@ -66,7 +66,7 @@ export function CzyszczenieRynien() {
                 {bezSierot(p.h1)}
               </h1>
               <p className="mt-4 max-w-[520px] sm:text-lg text-tekst-2 sm:mt-6 xl:text-[22px] xl:leading-normal">
-                {bezSierot("Czyszczenie rynien zaczynamy od wybrania liści, potem udrażniamy rurę. Do wyższych budynków przyjeżdżamy z podnośnikiem.")}
+                {bezSierot("Wybieramy z rynien liście i udrażniamy rury. Do wyższych budynków przyjeżdżamy z podnośnikiem.")}
               </p>
               <KontaktHero className="mt-5 sm:mt-8" />
               <OpiniaHero o={opiniaNaStart} className="mt-5 border-t border-linia-2 pt-5 sm:mt-6 sm:pt-6" />
@@ -87,7 +87,7 @@ export function CzyszczenieRynien() {
           <div className="overflow-clip rounded-2xl bg-zielony-ciemny text-white [--obwodka:#fff]">
             <Zator objawy={OBJAWY}>
               <h2 id="zator-h2" className="naglowek-sekcji">
-                Gdzie się zapchało?
+                Gdzie zapchała się rynna?
               </h2>
               <p className="mt-3 text-na-zielonym sm:mt-5 sm:text-lg">Wybierz, co widzisz przy swojej rynnie.</p>
             </Zator>
@@ -196,7 +196,7 @@ export function CzyszczenieRynien() {
                 </p>
               </div>
               <div className={s.cena}>
-                <h3 className="text-[22px] leading-[1.2]">Od czego zależy cena</h3>
+                <h3 className="text-[22px] leading-[1.2]">Od czego zależy cena czyszczenia rynien</h3>
                 <ul>
                   {CENA.map((c) => (
                     <li key={c}>{bezSierot(c)}</li>

@@ -32,7 +32,7 @@ export const smiercWMieszkaniu: Artykul = {
       tytul: "Kogo wezwać",
       kiedy: "Od razu",
       bloki: [
-        { typ: "tekst", tekst: "**Nie masz pewności, czy ta osoba żyje? Dzwoń od razu pod 112.** Dyspozytor powie, co robić do przyjazdu karetki." },
+        { typ: "tekst", tekst: "Pod numerem **112** dyspozytor powie, co robić do przyjazdu karetki." },
         { typ: "tekst", tekst: "Jeśli bliski długo chorował i śmierci się spodziewano, w godzinach pracy przychodni zadzwoń do jego lekarza rodzinnego. Wieczorem, w nocy i w święta dzwoń do nocnej i świątecznej opieki zdrowotnej. Zapytaj, kto przyjedzie i kto wystawi kartę zgonu, bo zależy to od miejscowości." },
         { typ: "tekst", tekst: "Gdy śmierć była nagła, przyczyna jest niejasna albo od zgonu minęło więcej czasu, zadzwoń pod 112. Przyjedzie policja, a o dalszych krokach może zdecydować prokurator." },
       ],
