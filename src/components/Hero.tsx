@@ -67,7 +67,7 @@ export function Hero() {
             </span>{" "}
             <span className="mt-4 block text-[18px] leading-snug tracking-normal text-czern/80 max-sm:text-white [word-spacing:normal] sm:text-[22px]">
               <span className="block animate-opadanie" style={opoznienie(220)}>
-                Pogotowie Sanitarne przyjeżdża do&nbsp;Gliwic, Katowic, Wrocławia i&nbsp;Zakopanego
+                Pogotowie Sanitarne działa w&nbsp;Gliwicach, Katowicach, Wrocławiu, Zakopanem i&nbsp;całej Polsce
               </span>
             </span>
           </h1>
