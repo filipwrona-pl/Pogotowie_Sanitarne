@@ -1,11 +1,14 @@
 import { DurableObject } from "cloudflare:workers";
 import strona from "../.open-next/worker.js";
 import { zabezpiecz } from "./naglowki.mjs";
+import { podgladLinku } from "./podglad-linku.mjs";
 import { przekieruj } from "./stare-adresy.mjs";
 
 const worker = {
   async fetch(zadanie, env, ctx) {
-    return przekieruj(zadanie) ?? zabezpiecz(zadanie, await strona.fetch(zadanie, env, ctx));
+    const przekierowanie = przekieruj(zadanie);
+    if (przekierowanie) return przekierowanie;
+    return podgladLinku(zadanie, zabezpiecz(zadanie, await strona.fetch(zadanie, env, ctx)));
   },
 };
 
