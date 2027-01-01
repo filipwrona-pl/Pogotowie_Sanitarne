@@ -1,4 +1,4 @@
-import { opinia, type TrescMiast, type TrescOpinii, type TrescUslugi } from "../CzesciGrup";
+import { opinia, type TrescMiast, type TrescOpinii, type TrescPrac, type TrescUslugi } from "../CzesciGrup";
 
 export const opiniaNaStart = opinia("Aneta", "Katowice");
 
@@ -10,30 +10,44 @@ export const opinie: TrescOpinii = {
   male: [],
 };
 
+export const prace: TrescPrac = {
+  naglowek: "Gdzie zwalczamy myszy i szczury",
+  tlo: "zielen",
+  uklad: "kolumny",
+  prace: [
+    { nazwa: "Zwalczanie myszy", opis: "W mieszkaniach, domach i na strychach." },
+    { nazwa: "Zwalczanie szczurów", opis: "W piwnicach, na podwórkach i w firmach." },
+    { nazwa: "Deratyzacja mieszkań", opis: "W domach i w blokach." },
+    { nazwa: "Deratyzacja piwnic", opis: "Także w komórkach lokatorskich." },
+    { nazwa: "Deratyzacja budynków", opis: "Od piwnicy po strych." },
+    { nazwa: "Deratyzacja wspólnot mieszkaniowych", opis: "Jedno zlecenie na wszystkie klatki." },
+    { nazwa: "Deratyzacja obiektów przemysłowych", opis: "Hale, magazyny i lokale użytkowe." },
+    { nazwa: "Zwalczanie gryzoni na terenach zewnętrznych", opis: "Przy śmietnikach i wokół budynków." },
+    { nazwa: "Monitoring obecności gryzoni", opis: "Regularnie sprawdzamy, czy nie wróciły." },
+    { nazwa: "Kontrola stacji deratyzacyjnych", opis: "Także tych, które już u Was stoją." },
+  ],
+};
+
 export const wiecej: TrescUslugi = {
   naglowek: "Zwalczanie myszy i szczurów w domu, bloku i firmie",
   tlo: "zielen",
   uklad: "wiersze",
   czesci: [
     [
-      "Myszy w domu",
-      "Najczęściej wchodzą jesienią, gdy robi się zimno, a na polach kończy się jedzenie. Rozstawiamy karmniki tam, gdzie chodzą, i mówimy, które szpary warto zamknąć.",
+      "Szczury i myszy to problem sanitarny",
+      "Niszczą instalacje, wyposażenie i żywność. Mogą też przenosić drobnoustroje chorobotwórcze.",
     ],
     [
-      "Szczury w piwnicy bloku",
-      "Przyciągają je śmietnik, zsyp i resztki jedzenia w komórkach. Deratyzację całej piwnicy zleca wspólnota lub administracja, a lokatorzy powinni wcześniej zabrać z komórek jedzenie i karmę.",
+      "Metoda dobrana do budynku",
+      "Sposób zwalczania gryzoni zależy od obiektu, skali problemu i warunków na miejscu.",
     ],
     [
-      "Gryzonie wokół budynku",
-      "Szczury kopią nory przy śmietnikach, kompostownikach i skarpach. Zajmujemy się też takim terenem. Trutka leży wtedy w zamkniętych karmnikach, a nie luzem na ziemi.",
-    ],
-    [
-      "Magazyn, hala i sklep",
-      "Sprawdzamy stacje deratyzacyjne przy wejściach, w środku i na zewnątrz. Powiedz, czy trzymacie żywność i o której najlepiej przyjechać, żeby nie przerywać pracy.",
+      "Żeby gryzonie nie wróciły",
+      "Pokazujemy miejsca, którymi mogą wchodzić, i mówimy, jak je zabezpieczyć.",
     ],
     [
       "Sprzątanie po gryzoniach",
-      "Odchody i gniazda trzeba zebrać, a miejsce [zdezynfekować](/dezynfekcja). Możemy zrobić to na strychu, w garażu i w piwnicy, a pogryzione rzeczy [wywieźć](/wywoz-odpadow). W tej samej rozmowie zgłosisz też [zalaną piwnicę](/sprzatanie-po-zalaniu), mieszkanie [po zgonie](/sprzatanie-po-zgonie) i [po pożarze](/sprzatanie-po-pozarze), także ze szkodą [z ubezpieczenia](/sprzatanie-z-ubezpieczenia).",
+      "Zbieramy odchody i gniazda, a miejsce [dezynfekujemy](/dezynfekcja). Sprzątamy też [po zalaniu](/sprzatanie-po-zalaniu), [po zgonie](/sprzatanie-po-zgonie) i [po pożarze](/sprzatanie-po-pozarze).",
     ],
   ],
 };
@@ -42,10 +56,10 @@ export const miasta: TrescMiast = {
   naglowek: "Deratyzacja w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
   tlo: "jasne",
   teksty: [
-    "Deratyzację robimy w domach, piwnicach i firmach, także w Tarnowskich Górach, Pyskowicach i Rudzie Śląskiej.",
+    "Przyjeżdżamy też do Tarnowskich Gór, Pyskowic i Rudy Śląskiej.",
     "Robiliśmy tu już deratyzację. Przyjeżdżamy też do Mysłowic, Tychów i Siemianowic Śląskich.",
-    "W starych kamienicach szczury wchodzą często z piwnic i podwórek. Jeździmy też do Kątów Wrocławskich i Sobótki.",
-    "Dom, który stał pusty, sprawdź po powrocie od strychu po piwnicę. Dojeżdżamy do Rabki-Zdroju i Czarnego Dunajca.",
+    "Jeździmy też do Kątów Wrocławskich i Sobótki.",
+    "Dojeżdżamy też do Rabki-Zdroju i Czarnego Dunajca.",
   ],
-  dalej: "Masz kilka punktów w różnych miastach? Klientka z Piotrkowa Trybunalskiego zleciła nam już drugi. Pracujemy [w całej Polsce](/cala-polska).",
+  dalej: "Masz kilka punktów w różnych miastach? Pracujemy [w całej Polsce](/cala-polska).",
 };

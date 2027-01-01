@@ -5,9 +5,9 @@ import { bezSierot } from "@/lib/tekst";
 import elewacja from "@/zdjecia/elewacja-z-podnosnika.jpg";
 import podnosnik from "@/zdjecia/praca-z-podnosnika.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, PraceUslugi } from "../CzesciGrup";
 import { usuwanieGraffiti as p } from "./dane";
-import { miasta, opiniaNaStart, wiecej } from "./tresc";
+import { miasta, opiniaNaStart, prace } from "./tresc";
 import { Elewacja } from "./Elewacja";
 import { ListaMaterialow } from "./ListaMaterialow";
 import { NapisHero } from "./NapisHero";
@@ -67,7 +67,7 @@ export function UsuwanieGraffiti() {
       <section aria-labelledby="h1" data-bez-pojaw className="px-3 pt-3 sm:px-4 sm:pt-4">
         <div className={`hero-kolej ${s.hero}`}>
           <div className="wrap hero-rozpusc pt-3 sm:pt-7">
-            <Okruszki slug="usuwanie-graffiti" nazwa={p.nazwa} className="text-tekst-2" />
+            <Okruszki slug="usuwanie-graffiti" nazwa="Usuwanie graffiti" className="text-tekst-2" />
             <h1 id="h1" className="mt-1 text-[clamp(36px,10.3vw,46px)] leading-[1.06] sm:mt-2 sm:text-[52px] lg:text-[44px] xl:text-[64px] xl:leading-[1.03]">
               {bezSierot(p.h1)}
             </h1>
@@ -90,6 +90,8 @@ export function UsuwanieGraffiti() {
         </div>
       </section>
 
+      <PraceUslugi {...prace} />
+
       <section aria-labelledby="material-h2" className="px-3 pt-3 sm:px-4 sm:pt-4">
         <div className={`${s.ciemna} rounded-2xl bg-czern py-11 text-white sm:py-20`}>
           <div className="wrap">
@@ -109,26 +111,24 @@ export function UsuwanieGraffiti() {
           <div className="mt-6 grid gap-5 text-lg lg:mt-10 lg:grid-cols-12 lg:gap-x-8">
             <p className="text-[22px] leading-normal lg:col-span-6">
               {bezSierot(
-                "Najlepiej zadzwonić od razu, gdy zauważysz graffiti. Z czasem farba twardnieje i mocniej trzyma się ściany, a obok pierwszego podpisu często pojawia się następny.",
+                "Zadzwoń od razu, gdy zauważysz graffiti. Z czasem farba twardnieje i mocniej trzyma się ściany.",
               )}
             </p>
             <div className={`linki-tekst ${s.proza} grid gap-4 text-tekst-2 lg:col-span-5 lg:col-start-8`}>
               <p>
                 {bezSierot(
-                  "Nie testuj na elewacji kolejnych środków z marketu. Każdy z nich może rozmazać farbę albo odbarwić tynk, a wtedy oprócz napisu jest jeszcze plama.",
+                  "Nie testuj na elewacji środków z marketu, bo mogą rozmazać farbę albo odbarwić tynk.",
                 )}
               </p>
               <p>
                 {zeZnacznikami(
-                  "Jeśli ktoś już próbował zmyć napis, powiedz nam czym. Gdy oprócz napisu ściana ma inne zabrudzenia, zajrzyj do [specjalistycznego doczyszczania](/specjalistyczne-doczyszczanie).",
+                  "Jeśli ktoś już próbował zmyć napis, powiedz nam czym. Inne zabrudzenia usuwa [specjalistyczne doczyszczanie](/specjalistyczne-doczyszczanie).",
                 )}
               </p>
             </div>
           </div>
         </div>
       </section>
-
-      <WiecejOUsludze {...wiecej} />
 
       <section aria-labelledby="wysoko-h2" className="jasna py-11 sm:py-20 lg:py-28">
         <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-x-8">
@@ -149,7 +149,7 @@ export function UsuwanieGraffiti() {
             <div className={`linki-tekst ${s.proza} mt-5 max-w-[640px] text-lg text-tekst-2 lg:mt-6`}>
               <p>
                 {bezSierot(
-                  "Do wyższych części elewacji używamy własnego podnośnika koszowego. Powiedz, czy pod ścianą jest chodnik, trawnik czy parking i czy da się tam wjechać.",
+                  "Do wyższych części elewacji używamy własnego podnośnika koszowego. Powiedz, czy da się podjechać pod ścianę.",
                 )}
               </p>
             </div>
@@ -176,7 +176,7 @@ export function UsuwanieGraffiti() {
               </h2>
               <p className={`linki-tekst ${s.proza} text-lg text-na-zielonym lg:col-span-5`}>
                 {zeZnacznikami(
-                  "Wyślij je na [biuro@pogotowiesanitarne.pl](mailto:biuro@pogotowiesanitarne.pl) z adresem budynku i numerem telefonu. Możesz też najpierw zadzwonić.",
+                  "Wyślij je na [biuro@pogotowiesanitarne.pl](mailto:biuro@pogotowiesanitarne.pl) z adresem budynku i numerem telefonu.",
                 )}
               </p>
             </div>
@@ -204,7 +204,7 @@ export function UsuwanieGraffiti() {
               <div className={`linki-tekst ${s.proza} grid gap-3 text-lg text-tekst-2`}>
                 <p>
                   {bezSierot(
-                    "Budynek jest w rejestrze zabytków? Prace przy nim wymagają pozwolenia wojewódzkiego konserwatora zabytków (art. 36 ustawy o ochronie zabytków). Wniosek składa właściciel albo ktoś inny, kto ma prawo do budynku.",
+                    "Prace przy budynku z rejestru zabytków wymagają pozwolenia wojewódzkiego konserwatora zabytków (art. 36 ustawy o ochronie zabytków). Wniosek składa właściciel.",
                   )}
                 </p>
                 <p>{bezSierot("Zapytaj konserwatora także wtedy, gdy kamienica stoi na starym mieście i nie znasz jej statusu.")}</p>
@@ -215,14 +215,14 @@ export function UsuwanieGraffiti() {
               <div className={`linki-tekst ${s.proza} grid gap-3 text-lg text-tekst-2`}>
                 <p>
                   {bezSierot(
-                    "Zrób zdjęcia, zapisz datę i zgłoś sprawę, zanim zaczniemy czyścić. Zniszczenie cudzej ściany ściga się na wniosek pokrzywdzonego (art. 288 kodeksu karnego, a przy mniejszej szkodzie art. 124 kodeksu wykroczeń).",
+                    "Zrób zdjęcia i zgłoś sprawę, zanim zaczniemy czyścić. Zniszczenie cudzej ściany ściga się na wniosek pokrzywdzonego (art. 288 kodeksu karnego, a przy mniejszej szkodzie art. 124 kodeksu wykroczeń).",
                   )}
                 </p>
               </div>
             </div>
             <p className={`linki-tekst ${s.proza} border-t border-linia-2 pt-6 text-lg lg:pt-10 lg:text-[22px] lg:leading-normal`}>
               {zeZnacznikami(
-                "Zarządzasz budynkiem? Pod tym samym numerem zgłosisz też sprzątanie [po zgonie](/sprzatanie-po-zgonie), [po zalaniu](/sprzatanie-po-zalaniu), [po pożarze](/sprzatanie-po-pozarze) i [z ubezpieczenia](/sprzatanie-z-ubezpieczenia).",
+                "Zarządcom budynków pomagamy też [po zgonie](/sprzatanie-po-zgonie), [po zalaniu](/sprzatanie-po-zalaniu) i [po pożarze](/sprzatanie-po-pozarze).",
               )}
             </p>
           </div>

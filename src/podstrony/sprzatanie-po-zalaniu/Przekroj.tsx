@@ -150,7 +150,6 @@ export function Przekroj() {
               {(
                 [
                   ["Co zamknąć", x.zamknij],
-                  ["Kogo zawiadomić", x.zawiadom],
                   ["Co my robimy", x.my],
                 ] as const
               ).map(([co, tekst]) => (

@@ -1,11 +1,10 @@
 import { Fragment } from "react";
 
-// Zdanie z linkami do czterech głównych usług i czterech miast.
+// Zdanie z linkami do głównych usług i czterech miast.
 const uslugi = [
   ["po zgonie", "/sprzatanie-po-zgonie"],
   ["po zalaniu", "/sprzatanie-po-zalaniu"],
   ["po pożarze", "/sprzatanie-po-pozarze"],
-  ["z ubezpieczenia", "/sprzatanie-z-ubezpieczenia"],
 ];
 const miasta = [
   ["Gliwic", "/gliwice"],

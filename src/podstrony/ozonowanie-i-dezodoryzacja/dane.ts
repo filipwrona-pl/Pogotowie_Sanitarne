@@ -2,7 +2,7 @@ import type { Podstrona } from "../typy";
 
 export const ozonowanieIDezodoryzacja: Podstrona = {
   slug: "ozonowanie-i-dezodoryzacja",
-  nazwa: "Ozonowanie i dezodoryzacja",
+  nazwa: "Ozonowanie i likwidacja zapachów",
   tytul: "Ozonowanie mieszkania i usuwanie zapachów z pomieszczeń",
   opis: "Ozonowanie mieszkań i usuwanie zapachu dymu, zwierząt i stęchlizny. Gliwice, Katowice, Wrocław, Zakopane i okolice. Tel. 508 924 141.",
   h1: "Ozonowanie mieszkania i usuwanie zapachów",
@@ -10,8 +10,8 @@ export const ozonowanieIDezodoryzacja: Podstrona = {
     "Ozonowanie mieszkań",
     "Ozonowanie pomieszczeń",
     "Ozonowanie budynków",
-    "Dezodoryzacja pomieszczeń",
     "Likwidacja nieprzyjemnych zapachów",
+    "Dezodoryzacja pomieszczeń",
   ],
   pytania: {
     naglowek: "Pytania o ozonowanie i zapachy",
@@ -19,33 +19,27 @@ export const ozonowanieIDezodoryzacja: Podstrona = {
       {
         pytanie: "Ile kosztuje ozonowanie mieszkania?",
         odpowiedz:
-          "To zależy od metrażu, rodzaju zapachu i tego, ile trzeba posprzątać przed zabiegiem. Zadzwoń i opisz mieszkanie, wtedy powiemy, od czego zacząć.",
+          "To zależy od metrażu, rodzaju zapachu i tego, ile trzeba przedtem posprzątać. Zadzwoń i opisz mieszkanie.",
       },
       {
         pytanie: "Czy ozonowanie działa na zapach papierosów?",
-        odpowiedz:
-          "Pomaga, jeśli wcześniej umyto ściany i sufit z żółtego osadu, a tkaniny wyprano lub wyniesiono. Sam zabieg nie usunie osadu, więc zapach szybko by wrócił.",
+        odpowiedz: "Pomaga, jeśli wcześniej umyto ściany i sufit z żółtego osadu, a tkaniny wyprano lub wyniesiono.",
         usluga: "specjalistyczne-doczyszczanie",
       },
       {
         pytanie: "Czy ozon usuwa pleśń ze ściany?",
         odpowiedz:
-          "Nie licz na to. Pleśń i wilgoć zostają w tynku, dlatego trzeba zacząć od przyczyny zawilgocenia. Ozonowanie ma sens dopiero w suchym pomieszczeniu i dotyczy samego zapachu.",
+          "Nie licz na to. Pleśń i wilgoć zostają w tynku, dlatego trzeba zacząć od przyczyny zawilgocenia.",
       },
       {
         pytanie: "Jak pachnie ozon i czy trzeba się go bać?",
         odpowiedz:
-          "Ma ostry zapach, który wiele osób kojarzy z powietrzem po burzy. Jeśli czujesz go po powrocie, wyjdź i wietrz dalej. Nie polegaj tylko na nosie, bo brak zapachu nie oznacza, że ozonu już nie ma.",
-      },
-      {
-        pytanie: "Czy ozon może uszkodzić meble i sprzęt?",
-        odpowiedz:
-          "W dużym stężeniu szkodzi gumie, osłonom przewodów, tkaninom i niektórym barwnikom. Przed zabiegiem powiedz nam o obrazach, antykach i innych delikatnych rzeczach.",
+          "Ostro, podobnie do powietrza po burzy. Jeśli czujesz go po powrocie, wyjdź i wietrz dalej. Brak zapachu nie oznacza jednak, że ozonu już nie ma.",
       },
       {
         pytanie: "Czy można ozonować tylko jeden pokój?",
         odpowiedz:
-          "Tak, jeśli da się go szczelnie zamknąć. Na czas zabiegu i tak trzeba wyjść z całego mieszkania, bo ozon przechodzi szczelinami do innych pokoi.",
+          "Tak, jeśli da się go szczelnie zamknąć. Na czas zabiegu i tak trzeba wyjść z całego mieszkania, bo ozon przechodzi szczelinami.",
       },
     ],
   },

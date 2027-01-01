@@ -6,10 +6,10 @@ import { Suwak } from "@/components/Suwak";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, PraceUslugi } from "../CzesciGrup";
 import { DachHero } from "./DachHero";
 import { odsniezanieDachow as p } from "./dane";
-import { miasta, opiniaNaStart, wiecej } from "./tresc";
+import { miasta, opiniaNaStart, prace } from "./tresc";
 import ladowiskoPo from "./ladowisko-po.jpg";
 import ladowiskoPrzed from "./ladowisko-przed.jpg";
 import { Okap } from "./Okap";
@@ -21,7 +21,7 @@ const podOkapem = [
   ["Odgrodź przejście", "Wystarczy taśma albo barierka, byle dalej od ściany niż krawędź dachu."],
   ["Przestaw auta i rowery", "Także te przy bocznej ścianie, jeśli śnieg może się na nie zsunąć."],
   ["Wskaż inne wejście", "Gdy sople wiszą nad drzwiami, powieś kartkę z informacją, którędy wejść."],
-  ["Zostaw sople nam", "Strącane kijem z dołu lub z okna lecą w stronę tego, kto je strąca, a razem z lodem łatwo urwać rynnę."],
+  ["Zostaw sople nam", "Strącane kijem z dołu lecą na tego, kto je strąca."],
 ] as const;
 
 export function OdsniezanieDachow() {
@@ -49,6 +49,8 @@ export function OdsniezanieDachow() {
         </div>
       </section>
 
+      <PraceUslugi {...prace} className="pt-3 sm:pt-4" />
+
       <section aria-labelledby="ladowisko-h2" className="jasna py-11 sm:py-20 lg:py-28">
         <div className="wrap grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16">
           <Suwak
@@ -71,7 +73,7 @@ export function OdsniezanieDachow() {
             </p>
             <p>
               {bezSierot(
-                "Na zwykłym dachu płaskim zdejmujemy ciężar, a na skośnym pilnujemy, żeby śnieg nie zsunął się na ludzi. Pracujemy na obiektach przemysłowych i usługowych.",
+                "Tak samo odśnieżamy dachy hal, magazynów i sklepów.",
               )}
             </p>
             <figure className="mt-2">
@@ -139,8 +141,6 @@ export function OdsniezanieDachow() {
         </div>
       </section>
 
-      <WiecejOUsludze {...wiecej} />
-
       <section aria-labelledby="telefon-h2" className="jasna pt-11 sm:pt-20 lg:pt-28 pb-11 sm:pb-20 lg:pb-28">
         <div className="wrap">
           <h2 id="telefon-h2" className="naglowek-sekcji">
@@ -162,14 +162,14 @@ export function OdsniezanieDachow() {
             {".”"}
           </p>
           <p className="mt-6 max-w-[640px] text-lg text-tekst-2">
-            {bezSierot("Z tych kilku zdań wiemy, jaki sprzęt zabrać, i możemy przygotować wycenę. Jeśli którejś liczby nie znasz, zadzwoń mimo to.")}
+            {bezSierot("To wystarczy, żeby przygotować wycenę. Jeśli którejś liczby nie znasz, zadzwoń mimo to.")}
           </p>
           <div className={`linki-tekst ${s.dopiski}`}>
             <div>
               <h3 className="text-[22px] leading-tight">{bezSierot("Kto odpowiada za odśnieżanie dachu")}</h3>
               <p className="mt-3">
                 {bezSierot(
-                  "Właściciel lub zarządca. Zgodnie z art. 61 Prawa budowlanego ma zadbać o bezpieczne użytkowanie budynku, także przy intensywnych opadach.",
+                  "Właściciel lub zarządca (art. 61 Prawa budowlanego).",
                 )}
               </p>
             </div>
@@ -177,7 +177,7 @@ export function OdsniezanieDachow() {
               <h3 className="text-[22px] leading-tight">{bezSierot("Gdy śnieg już narobił szkód")}</h3>
               <p className="mt-3">
                 {zeZnacznikami(
-                  "Pomagamy w [sprzątaniu po zalaniu](/sprzatanie-po-zalaniu) i [sprzątaniu z ubezpieczenia](/sprzatanie-z-ubezpieczenia). Przez cały rok zajmujemy się też [sprzątaniem po zgonie](/sprzatanie-po-zgonie) i [po pożarze](/sprzatanie-po-pozarze).",
+                  "Pomagamy w [sprzątaniu po zalaniu](/sprzatanie-po-zalaniu). Sprzątamy też [po zgonie](/sprzatanie-po-zgonie) i [po pożarze](/sprzatanie-po-pozarze).",
                 )}
               </p>
             </div>

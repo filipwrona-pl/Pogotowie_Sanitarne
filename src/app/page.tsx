@@ -10,7 +10,7 @@ import { Kontakt } from "@/components/Kontakt";
 import { grupyUslug, pytania } from "@/lib/dane";
 import { ADRES, firmaPelna, obszarFirmy, pytaniaDane, witryna } from "@/lib/daneStrukturalne";
 
-// Cztery główne usługi jako osobne pozycje w danych strukturalnych.
+// Główne usługi jako osobne pozycje w danych strukturalnych.
 const glowneUslugi = grupyUslug
   .flatMap((g) => g.uslugi)
   .filter((u) =>
@@ -18,7 +18,6 @@ const glowneUslugi = grupyUslug
       "sprzatanie-po-zgonie",
       "sprzatanie-po-zalaniu",
       "sprzatanie-po-pozarze",
-      "sprzatanie-z-ubezpieczenia",
     ].includes(u.slug),
   );
 

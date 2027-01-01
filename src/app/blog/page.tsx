@@ -7,7 +7,7 @@ import { metadaneStrony } from "@/lib/metadane";
 
 const tytul = "Blog Pogotowia Sanitarnego: porady przed sprzątaniem";
 const opis =
-  "Co zrobić po śmierci bliskiej osoby, zalaniu lub pożarze i jak zgłosić szkodę z ubezpieczenia. Gliwice, Katowice, Wrocław, Zakopane i okolice.";
+  "Co zrobić po śmierci bliskiej osoby, zalaniu lub pożarze: kogo wezwać i czego nie ruszać. Gliwice, Katowice, Wrocław, Zakopane i okolice.";
 
 export const metadata = metadaneStrony("/blog", tytul, opis);
 

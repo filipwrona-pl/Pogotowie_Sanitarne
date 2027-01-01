@@ -54,7 +54,7 @@ export function Dowod() {
             />
           </ZdjecieNagle>
           <div>
-            <Opowiesc tekst="Przyjeżdżamy z własnym sprzętem: opryskiwaczami i środkami do dezynfekcji. Gdy trzeba pracować wysoko, bierzemy podnośnik." />
+            <Opowiesc tekst="Metody i środki dobieramy do rodzaju i skali zanieczyszczenia. Mamy specjalistyczny sprzęt i preparaty, a kilka usług połączymy w jednym zleceniu." />
           </div>
         </div>
 

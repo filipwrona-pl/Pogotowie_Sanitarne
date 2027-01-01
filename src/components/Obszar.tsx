@@ -7,7 +7,7 @@ import { naStart } from "@/lib/wybor";
 import { MapaRozciagnieta } from "./MapaRozciagnieta";
 
 // Mapa na całą górę sekcji, cały dół to karty lokalizacji.
-// Bez słowa „oddział”: biura nie przyjmują klientów, to firma przyjeżdża.
+// Bez słowa „oddział”: to firma przyjeżdża do klienta.
 
 const wybor = naStart("karta:");
 

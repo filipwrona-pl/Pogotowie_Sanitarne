@@ -1,7 +1,6 @@
 import { sprzataniePoZgonie } from "./sprzatanie-po-zgonie/dane";
 import { sprzataniePoZalaniu } from "./sprzatanie-po-zalaniu/dane";
 import { sprzataniePoPozarze } from "./sprzatanie-po-pozarze/dane";
-import { sprzatanieZUbezpieczenia } from "./sprzatanie-z-ubezpieczenia/dane";
 import { sprzataniePoZbieraczach } from "./sprzatanie-po-zbieraczach/dane";
 import { specjalistyczneDoczyszczanie } from "./specjalistyczne-doczyszczanie/dane";
 import { dezynfekcja } from "./dezynfekcja/dane";
@@ -25,7 +24,6 @@ export const podstrony = [
   sprzataniePoZgonie,
   sprzataniePoZalaniu,
   sprzataniePoPozarze,
-  sprzatanieZUbezpieczenia,
   sprzataniePoZbieraczach,
   specjalistyczneDoczyszczanie,
   dezynfekcja,

@@ -1,21 +1,23 @@
-import { JednoOtwarte } from "@/components/klient/JednoOtwarte";
-import { Zwijany } from "@/components/Zwijane";
 import { Fragment, type ReactNode } from "react";
 import Image from "@/components/Zdjecie";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { KontaktHero } from "@/components/KontaktHero";
 import { auta } from "@/lib/auta";
-import { grupyUslug, miasta } from "@/lib/dane";
+import { miasta } from "@/lib/dane";
 import { podstronyMiast, type PodstronaMiasta } from "@/lib/podstronyMiast";
 import { bezSierot } from "@/lib/tekst";
-import { LINKI_ZIELONE as LINKI, OkoliceMiasta, OpiniaHero, OpinieGrupy } from "@/podstrony/CzesciGrup";
+import { OkoliceMiasta, OpiniaHero, OpinieGrupy, PraceUslugi, type TrescPrac } from "@/podstrony/CzesciGrup";
 import { trescMiast, uslugiMiasta } from "@/podstrony/miasta";
-import { zeZnacznikami } from "./artykuly/Czesci";
 import { Kontakt } from "./Kontakt";
 import { ListaPytan } from "./Pytania";
 
-const nazwyUslug = new Map(grupyUslug.flatMap((g) => g.uslugi.map((u) => [u.slug, u.nazwa] as const)));
+// Ta sama treść, w każdym mieście inaczej ułożona.
+const UKLADY: Record<string, Pick<TrescPrac, "uklad" | "tlo">> = {
+  gliwice: { uklad: "obok" },
+  katowice: { uklad: "kolumny" },
+  wroclaw: { uklad: "obok" },
+  zakopane: { uklad: "wiersze" },
+};
 
 function Wstep({ tekst }: { tekst: string }) {
   return (
@@ -30,20 +32,17 @@ function Wstep({ tekst }: { tekst: string }) {
 
 // Wspólny szkielet podstron miast. `children` to sekcja, którą ma tylko dane miasto.
 // `rysunek` to symbol miasta na pierwszym ekranie: wysoki stoi obok tekstu, szeroki (`panorama`) pod nim.
-// `uslugi` zastępuje sekcję czterech głównych usług, gdy miasto ma jej własny układ.
 // `dzielnice` to własna sekcja miasta o dojeździe.
 export function MiastoStrona({
   m,
   rysunek,
   panorama = false,
-  uslugi,
   dzielnice,
   children,
 }: {
   m: PodstronaMiasta;
   rysunek: ReactNode;
   panorama?: boolean;
-  uslugi?: ReactNode;
   dzielnice: ReactNode;
   children: ReactNode;
 }) {
@@ -52,7 +51,7 @@ export function MiastoStrona({
   );
   const auto = auta[m.slug];
   const tresc = trescMiast[m.slug];
-  const czteryUslugi = uslugiMiasta(m.slug);
+  const ukladUslug = UKLADY[m.slug];
   const opinia = (
     <OpiniaHero o={tresc.start} ciemne className="mt-4 max-w-[500px] border-t border-white/20 pt-5 sm:mt-6 sm:pt-6" />
   );
@@ -104,48 +103,23 @@ export function MiastoStrona({
         </div>
       </section>
 
-      {uslugi ?? (
-        <section aria-labelledby="uslugi-h2" className="jasna py-11 sm:py-20 lg:py-28">
-          <div className="wrap">
-            <h2 id="uslugi-h2" className="naglowek-sekcji max-w-[820px]">
-              {bezSierot(czteryUslugi.naglowek)}
-            </h2>
-            <div className="mt-8 grid gap-5 sm:gap-10 lg:mt-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-              <div className="zdjecie-zoom relative overflow-hidden rounded-xl max-lg:aspect-[16/10] lg:min-h-[460px]">
-                <Image
-                  src={auto.zdjecie}
-                  alt="Auto Pogotowia Sanitarnego"
-                  fill
-                  sizes="(min-width: 1280px) 572px, (min-width: 1024px) 72vw, 95vw"
-                  placeholder="blur"
-                  className="object-cover"
-                  style={{ objectPosition: m.slug === "wroclaw" ? "0 50%" : auto.kadr }}
-                />
-              </div>
-              <JednoOtwarte start="0" tag="ul" className="zwijane grid gap-x-10 sm:grid-cols-2 lg:gap-y-6">
-                {czteryUslugi.lista.map(({ nazwa, href, opis }, i) => (
-                  <li key={href} className="border-t border-linia-2 py-5 lg:pb-0">
-                    <Zwijany
-                      nr={i}
-                      className="text-[22px] leading-tight"
-                      tytul={
-                        <a href={href} className="group inline-flex items-center gap-2 text-zielony-ciemny sm:min-h-11">
-                          <span>
-                            <span className="podkreslenie">{bezSierot(nazwa)}</span>
-                          </span>
-                          <ArrowRight aria-hidden="true" className="strzalka size-5 shrink-0 max-sm:hidden" />
-                        </a>
-                      }
-                    >
-                      <p className={`mt-2 text-tekst-2 sm:text-lg ${LINKI}`}>{zeZnacznikami(opis)}</p>
-                    </Zwijany>
-                  </li>
-                ))}
-              </JednoOtwarte>
-            </div>
+      <PraceUslugi
+        {...uslugiMiasta(m.slug)}
+        {...ukladUslug}
+        zdjecie={
+          <div className={`zdjecie-zoom relative overflow-hidden rounded-xl ${ukladUslug.uklad === "obok" ? "aspect-[16/10] lg:aspect-square" : "aspect-[16/10] lg:aspect-[3/1]"}`}>
+            <Image
+              src={auto.zdjecie}
+              alt="Auto Pogotowia Sanitarnego"
+              fill
+              sizes={ukladUslug.uklad === "obok" ? "(min-width: 1280px) 860px, (min-width: 1024px) 75vw, 100vw" : "(min-width: 1280px) 1208px, 100vw"}
+              placeholder="blur"
+              className="object-cover"
+              style={{ objectPosition: m.slug === "wroclaw" ? "0 50%" : auto.kadr }}
+            />
           </div>
-        </section>
-      )}
+        }
+      />
 
       {tresc.opinie ? <OpinieGrupy {...tresc.opinie} className="pb-3 sm:pb-4" /> : null}
 
@@ -155,50 +129,29 @@ export function MiastoStrona({
 
       {tresc.okolice ? <OkoliceMiasta {...tresc.okolice} bezDolu /> : null}
 
-      <section aria-labelledby="inne-h2" className="jasna py-11 sm:py-20 lg:py-28">
-        <div className="wrap">
-          <div className="grid gap-6 sm:gap-10 lg:grid-cols-2 lg:gap-16">
-            <div className="max-w-[500px] space-y-3 sm:space-y-4 sm:text-lg text-tekst-2">
-              <h2 id="inne-h2" className="naglowek-sekcji mb-5 text-czern sm:mb-6">
-                {bezSierot(m.inne.naglowek)}
-              </h2>
-              <p>{bezSierot(m.okolice.tekst)}</p>
-              {m.okolice.biuro ? <p>{bezSierot(m.okolice.biuro)}</p> : null}
-              <p>
-                Pracujemy też tutaj:{" "}
-                {inneMiasta.map((x, i) => (
-                  <Fragment key={x.slug}>
-                    {i ? " " : ""}
-                    <span className="whitespace-nowrap">
-                      <a
-                        href={`/${x.slug}`}
-                        className="inline-block py-2 font-semibold whitespace-nowrap text-zielony-ciemny underline decoration-1 underline-offset-4 hover:decoration-2"
-                      >
-                        {x.nazwa}
-                      </a>
-                      {i < inneMiasta.length - 1 ? "," : "."}
-                    </span>
-                  </Fragment>
-                ))}
-              </p>
-            </div>
-            <div>
-              <ul className="max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-4 max-sm:leading-tight sm:text-[22px]">
-                {m.inne.slugi.map((s) => (
-                  <li key={s} className="border-t border-linia-2 py-2 max-sm:py-1 sm:last:border-b">
-                    <a
-                      href={`/${s}`}
-                      className="group inline-flex min-h-11 items-center font-semibold text-zielony-ciemny"
-                    >
-                      <span className="podkreslenie">{nazwyUslug.get(s)}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+      <div className={`wrap grid gap-3 pt-6 pb-11 text-tekst-2 sm:pb-20 sm:text-lg lg:grid-cols-2 lg:gap-16 lg:pb-28 ${tresc.okolice ? "" : "sm:pt-12"}`}>
+        <div className="space-y-2">
+          <p>{bezSierot(m.okolice.tekst)}</p>
+          {m.okolice.biuro ? <p>{bezSierot(m.okolice.biuro)}</p> : null}
         </div>
-      </section>
+        <p>
+          Pracujemy też tutaj:{" "}
+          {inneMiasta.map((x, i) => (
+            <Fragment key={x.slug}>
+              {i ? " " : ""}
+              <span className="whitespace-nowrap">
+                <a
+                  href={`/${x.slug}`}
+                  className="inline-block py-2 font-semibold whitespace-nowrap text-zielony-ciemny underline decoration-1 underline-offset-4 hover:decoration-2 lg:py-0"
+                >
+                  {x.nazwa}
+                </a>
+                {i < inneMiasta.length - 1 ? "," : "."}
+              </span>
+            </Fragment>
+          ))}
+        </p>
+      </div>
 
       <section aria-labelledby="pytania-h2" className="wrap">
         <div className="border-t border-linia-2 py-11 sm:py-20 lg:py-28">

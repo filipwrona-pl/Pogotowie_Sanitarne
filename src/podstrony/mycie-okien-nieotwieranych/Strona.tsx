@@ -6,10 +6,10 @@ import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import wiezowiec from "@/zdjecia/mycie-elewacji-wiezowca.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, PraceUslugi } from "../CzesciGrup";
 import { ZdjecieEtap } from "../ZdjecieEtap";
 import { mycieOkienNieotwieranych as p } from "./dane";
-import { miasta, opiniaNaStart, wiecej } from "./tresc";
+import { miasta, opiniaNaStart, prace } from "./tresc";
 import { Podnosnik } from "./Podnosnik";
 import kij from "./mycie-z-ziemi.jpg";
 import klatka from "./przeszklona-klatka.jpg";
@@ -21,19 +21,19 @@ import { WyborOkna } from "./WyborOkna";
 const CENA = [
   {
     co: "Liczba i wielkość szyb",
-    opis: "Policz osobno szyby stałe i te, które się otwierają. Na wielu klatkach schodowych otworzysz najwyżej małe skrzydło z boku.",
+    opis: "Policz osobno szyby stałe i te, które się otwierają.",
   },
   {
     co: "Wysokość i dojazd",
-    opis: "Witrynę myje się z chodnika. Do szyb na trzecim piętrze musi podjechać podnośnik, a on potrzebuje twardego miejsca pod ścianą.",
+    opis: "Podnośnik potrzebuje twardego miejsca pod ścianą.",
   },
   {
     co: "To, co jest na szkle",
-    opis: "Kurz i zacieki schodzą łatwo. Zaprawa albo farba po remoncie zajmują więcej czasu, bo szyby nie można przy tym porysować.",
+    opis: "Kurz i zacieki schodzą łatwo. Zaprawa albo farba po remoncie zajmują więcej czasu.",
   },
   {
     co: "Adres",
-    opis: "Zależy od niego dojazd i to, czy trzeba zająć chodnik. Przy kilku budynkach podaj wszystkie adresy naraz.",
+    opis: "Zależy od niego dojazd i to, czy trzeba zająć chodnik.",
   },
 ];
 
@@ -71,17 +71,17 @@ export function MycieOkienNieotwieranych() {
         </div>
       </section>
 
+      <PraceUslugi {...prace} className="pt-3 sm:pt-4" />
+
       <section aria-labelledby="ktore-okno" className="jasna wrap py-16 sm:py-20 lg:py-28">
         <h2 id="ktore-okno" className="naglowek-sekcji">
           Którego okna nie da się otworzyć?
         </h2>
         <p className="mt-4 mb-7 max-w-[620px] text-lg text-tekst-2 lg:mb-9">
-          {bezSierot("Wybierz podobne. Pokażemy, skąd można się do niego dostać i co sfotografować, zanim zadzwonisz.")}
+          {bezSierot("Wybierz podobne. Pokażemy, skąd można się do niego dostać i co sfotografować.")}
         </p>
         <WyborOkna />
       </section>
-
-      <WiecejOUsludze {...wiecej} />
 
       <section aria-labelledby="jedna-strona" className={`jasna pt-11 sm:pt-20 lg:pt-28 ${s.zZdjeciem}`}>
         <Image
@@ -97,13 +97,13 @@ export function MycieOkienNieotwieranych() {
           </h2>
           <div className="mt-6 space-y-5 text-lg text-tekst-2 lg:mt-8 lg:max-w-[480px]">
             <p>
-              {bezSierot("Od środka umyjesz tylko jedną stronę szyby. Na drugiej zostają kurz, pyłki i zacieki po deszczu. Żeby je zmyć, trzeba stanąć przed szybą od ulicy.")}
+              {bezSierot("Od środka umyjesz tylko jedną stronę szyby. Na drugiej zostają kurz, pyłki i zacieki po deszczu.")}
             </p>
             <p>
-              {bezSierot("Nie wychylaj się przez okno obok i nie wchodź na parapet. Zdjęcia z ziemi wystarczą, żeby zacząć rozmowę.")}
+              {bezSierot("Nie wychylaj się przez okno obok i nie wchodź na parapet. Do wyceny wystarczą zdjęcia z ziemi.")}
             </p>
             <p>
-              {bezSierot("Termin zależy trochę od pogody. Przy silnym wietrze podnośnik nie może pracować, a w pełnym słońcu woda zasycha na szkle i zostawia smugi.")}
+              {bezSierot("Termin zależy od pogody, bo przy silnym wietrze podnośnik nie może pracować.")}
             </p>
           </div>
         </div>
@@ -118,7 +118,7 @@ export function MycieOkienNieotwieranych() {
               {bezSierot("Mycie okien kijem z ziemi: przed i po")}
             </h2>
             <p className="mt-5 max-w-[34em] text-lg text-tekst-2">
-              {bezSierot("Tę przeszkloną klatkę schodową myliśmy z ziemi. Szczotka na teleskopowym kiju sięga aż do górnych szyb. Na zdjęciach widok od środka przez brudną i przez umytą szybę.")}
+              {bezSierot("Tę klatkę schodową myliśmy z ziemi szczotką na teleskopowym kiju. Zdjęcia pokazują widok przez brudną i przez umytą szybę.")}
             </p>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:gap-5">
@@ -146,7 +146,7 @@ export function MycieOkienNieotwieranych() {
                 {bezSierot("Co jeszcze zrobimy z podnośnika")}
               </h2>
               <p className="text-lg text-na-czarnym">
-                {bezSierot("Dojazd i ustawienie auta zajmują czas przy każdej wizycie. Powiedz od razu o wszystkim, co widać na elewacji, a ustalimy, co da się zrobić za jednym przyjazdem.")}
+                {bezSierot("Powiedz od razu o wszystkim, co widać na elewacji. Ustalimy, co da się zrobić za jednym przyjazdem.")}
               </p>
             </div>
             <Podnosnik />
@@ -171,7 +171,7 @@ export function MycieOkienNieotwieranych() {
             </JednoOtwarte>
             <p className={`linki-tekst border-t border-linia-2 pt-5 text-tekst-2 lg:pt-6`}>
               {zeZnacznikami(
-                "Szyby są czarne od sadzy? Zacznij od strony o [sprzątaniu po pożarze](/sprzatanie-po-pozarze). Pomagamy też [po zalaniu](/sprzatanie-po-zalaniu), [po zgonie](/sprzatanie-po-zgonie) i przy [szkodach z ubezpieczenia](/sprzatanie-z-ubezpieczenia).",
+                "Sprzątamy też [po pożarze](/sprzatanie-po-pozarze), [po zalaniu](/sprzatanie-po-zalaniu) i [po zgonie](/sprzatanie-po-zgonie).",
               )}
             </p>
           </div>

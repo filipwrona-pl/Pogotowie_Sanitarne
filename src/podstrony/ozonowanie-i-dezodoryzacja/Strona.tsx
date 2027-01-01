@@ -6,9 +6,9 @@ import { Zwijany } from "@/components/Zwijane";
 import { bezSierot } from "@/lib/tekst";
 import salon from "@/zdjecia/dezynfekcja-mieszkania.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { WiecejOUsludze } from "../CzesciGrup";
+import { PraceUslugi, WiecejOUsludze } from "../CzesciGrup";
 import { ozonowanieIDezodoryzacja as p } from "./dane";
-import { wiecej } from "./tresc";
+import { prace, wiecej } from "./tresc";
 import { zrodla } from "./zrodla";
 import s from "./style.module.css";
 
@@ -16,15 +16,15 @@ const dzien = [
   {
     kiedy: "Przed zabiegiem",
     tekst:
-      "Wynieś rośliny i zabierz zwierzęta, jedzenie, leki i dokumenty. Powiedz nam o obrazach i przedmiotach z gumy, bo ozon może je uszkodzić.",
+      "Zabierz zwierzęta, rośliny, jedzenie i leki. Powiedz nam o obrazach i przedmiotach z gumy, bo ozon może je uszkodzić.",
   },
   {
     kiedy: "W trakcie",
-    tekst: "Okna i drzwi są zamknięte, a w środku nie ma nikogo. Nie wchodź nawet na chwilę. Ile to potrwa, ustalamy dla konkretnego mieszkania.",
+    tekst: "Okna i drzwi są zamknięte, a w środku nie ma nikogo. Nie wchodź nawet na chwilę.",
   },
   {
     kiedy: "Po zabiegu",
-    tekst: "Otwieramy okna i wietrzymy wszystkie pokoje. Powiemy Ci, kiedy możesz wrócić. Dopiero wtedy wnosisz rośliny i wpuszczasz zwierzęta.",
+    tekst: "Wietrzymy wszystkie pokoje i mówimy, kiedy możesz wrócić. Dopiero wtedy wpuść zwierzęta.",
   },
 ];
 
@@ -32,15 +32,15 @@ const nieRob = [
   {
     co: "Domowy ozonator bez wietrzenia",
     dlaczego:
-      "Ozon podrażnia gardło i płuca, a u chorych na astmę może nasilić objawy. Nie włączaj urządzenia, gdy w domu są ludzie albo zwierzęta.",
+      "Ozon podrażnia płuca i może nasilić astmę. Nie włączaj urządzenia, gdy w domu są ludzie albo zwierzęta.",
   },
   {
     co: "Zamalowanie ściany",
-    dlaczego: "Osad z papierosów i sadza zostają pod farbą, a zapach z czasem przez nią przechodzi. Ścianę trzeba najpierw umyć.",
+    dlaczego: "Zapach z czasem przechodzi przez farbę. Ścianę trzeba najpierw umyć.",
   },
   {
     co: "Odświeżacz powietrza",
-    dlaczego: "Dokłada drugi zapach, a pierwszy dalej siedzi w wykładzinie albo kanapie.",
+    dlaczego: "Dokłada drugi zapach, a pierwszy zostaje w wykładzinie albo kanapie.",
   },
 ];
 
@@ -51,7 +51,7 @@ export function OzonowanieIDezodoryzacja() {
         <div className="relative overflow-clip rounded-2xl">
           <div className={`wrap hero-foto hero-foto-jasne [--foto-bok:20px] [--pod-zdjeciem:512px] ${s.hero}`}>
             <div className="pt-2 pb-8 sm:pt-8 lg:py-12">
-              <Okruszki slug="ozonowanie-i-dezodoryzacja" nazwa={p.nazwa} className="text-sm text-tekst-2 sm:text-base" />
+              <Okruszki slug="ozonowanie-i-dezodoryzacja" nazwa="Ozonowanie i dezodoryzacja" className="text-sm text-tekst-2 sm:text-base" />
               <h1
                 id="h1"
                 className="mt-1 text-[clamp(36px,10.3vw,46px)] leading-[1.06] sm:mt-3 sm:text-[52px] lg:text-[44px] xl:text-[64px] xl:leading-[1.03]"
@@ -77,6 +77,8 @@ export function OzonowanieIDezodoryzacja() {
         </div>
       </section>
 
+      <PraceUslugi {...prace} />
+
       <section aria-labelledby="kolejnosc-h2" className="jasna wrap grid gap-6 py-11 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:py-28">
         <div>
           <h2 id="kolejnosc-h2" className="naglowek-sekcji">
@@ -86,17 +88,17 @@ export function OzonowanieIDezodoryzacja() {
         <div className={`linki-tekst grid gap-5 text-lg`}>
           <p>
             {bezSierot(
-              "Ozon reaguje z zapachem w powietrzu i na powierzchniach, do których dotrze. Nie wejdzie do środka materaca ani pod panele. Jeśli tam zostanie źródło, zapach wróci.",
+              "Ozon nie wejdzie do środka materaca ani pod panele. Jeśli tam zostanie źródło, zapach wróci.",
             )}
           </p>
           <p>
             {zeZnacznikami(
-              "Dezodoryzacja to całe usuwanie zapachu: szukanie źródła, mycie, wyniesienie nasiąkniętych rzeczy i na końcu ozon. W mieszkaniu [po zbieraczu](/sprzatanie-po-zbieraczach) większość zapachu znika razem z rzeczami i ozonować już nie trzeba.",
+              "W mieszkaniu [po zbieraczu](/sprzatanie-po-zbieraczach) większość zapachu znika razem z rzeczami i czasem ozonować już nie trzeba.",
             )}
           </p>
           <p>
             {bezSierot(
-              "Zakres sprzątania i cena zależą od metrażu, od tego, co się w mieszkaniu wydarzyło, i od tego, jak długo już czuć zapach.",
+              "Cena zależy od metrażu, źródła zapachu i zakresu sprzątania.",
             )}
           </p>
         </div>

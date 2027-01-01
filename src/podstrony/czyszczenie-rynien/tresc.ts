@@ -1,28 +1,16 @@
-import { opinia, type TrescMiast, type TrescUslugi } from "../CzesciGrup";
+import { opinia, type TrescMiast, type TrescPrac } from "../CzesciGrup";
 
 export const opiniaNaStart = opinia("Ewa", "Chorzów");
 
-export const wiecej: TrescUslugi = {
+export const prace: TrescPrac = {
   naglowek: "Czyszczenie rynien w domu i udrażnianie rur",
   tlo: "jasne",
   uklad: "wiersze",
-  czesci: [
-    [
-      "Rynny w domu jednorodzinnym",
-      "Powiedz, ile dom ma pięter i czy pod okapem zmieści się podnośnik. Z kosza możemy też [umyć okna z zewnątrz](/mycie-okien-nieotwieranych). Po czyszczeniu popatrz przy najbliższym deszczu, czy woda leci rurą do samego dołu.",
-    ],
-    [
-      "Udrażnianie rur spustowych",
-      "Zator najczęściej siedzi w kolanku albo tuż przy ziemi. Przepychamy go sprężyną, bez kucia ściany. Jeśli rura wchodzi pod ziemię, powiedz, dokąd odprowadza wodę.",
-    ],
-    [
-      "Rynny zapchane przez ptaki",
-      "Gołębie znoszą do rynien gałązki i pióra. Po wyczyszczeniu możemy założyć [kolce wzdłuż krawędzi](/zabezpieczenie-przed-ptactwem), żeby przestały tam siadać.",
-    ],
-    [
-      "Czym grozi pełna rynna",
-      "Woda spływa po elewacji, moczy tynk i wsiąka przy fundamencie. Zimą zamarza, a ciężar lodu wygina haki i może oberwać całą rynnę. Sople nad chodnikiem zgłoś od razu, usuwamy je przy [odśnieżaniu dachów](/odsniezanie-dachow).",
-    ],
+  prace: [
+    { nazwa: "Czyszczenie i udrażnianie rynien", opis: "Wybieramy liście, mech i piasek z całej długości rynny, w domach, blokach i halach." },
+    { nazwa: "Udrażnianie rur spustowych", opis: "Zator w kolanku albo przy ziemi przepychamy sprężyną, bez kucia ściany." },
+    { nazwa: "Rynny zapchane przez ptaki", opis: "Po wyczyszczeniu możemy założyć [kolce wzdłuż krawędzi](/zabezpieczenie-przed-ptactwem)." },
+    { nazwa: "Praca z podnośnika", opis: "Sięgamy do wyższych rynien. Z kosza możemy też [umyć okna z zewnątrz](/mycie-okien-nieotwieranych)." },
   ],
 };
 
@@ -30,6 +18,6 @@ export const miasta: TrescMiast = {
   naglowek: "Czyszczenie rynien w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
   tlo: "zielen",
   akapit:
-    "Rynny czyścimy na domach, blokach i halach w [Gliwicach](/gliwice), [Katowicach](/katowice), [Wrocławiu](/wroclaw), [Zakopanem](/zakopane) i pobliskich miejscowościach. Do rynien od podwórka kamienicy trudno podjechać, więc przyślij zdjęcie. W górach liście trzeba wybrać wcześniej, zanim w rynnie zrobi się lód.",
-  dalej: "Budynek stoi w innym mieście? Zadzwoń, wyjeżdżamy też [poza te okolice](/cala-polska).",
+    "Dojeżdżamy do [Gliwic](/gliwice), [Katowic](/katowice), [Wrocławia](/wroclaw), [Zakopanego](/zakopane) i pobliskich miejscowości. W górach liście trzeba wybrać wcześniej, zanim w rynnie zrobi się lód.",
+  dalej: "Wyjeżdżamy też [poza te okolice](/cala-polska).",
 };

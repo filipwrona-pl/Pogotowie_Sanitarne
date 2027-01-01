@@ -6,11 +6,11 @@ const miejsca = [
   ["Mieszkania", "Meble, sprzęty, dywany i zawartość szafek. Możesz zostawić sobie wybrane rzeczy, a resztę wyniesiemy."],
   ["Piwnice", "Uprzedź nas o wąskich schodach i niskim suficie. Duży regał trzeba czasem rozkręcić, zanim wyjdzie na górę."],
   ["Strychy", "Zapytamy, czy wchodzi się tam po schodach, czy po drabinie. Od tego zależy, co da się znieść w całości."],
-  ["Garaże", "Rowery, regały i stoły warsztatowe. Farby, opony i akumulatory wymień osobno, bo nie są zwykłymi gabarytami."],
+  ["Garaże", "Rowery, regały i stoły warsztatowe. Farby, opony i akumulatory też zabierzemy, tylko powiedz o nich wcześniej."],
   ["Komórki lokatorskie", "Podaj numer komórki i sprawdź, czy klucz pasuje. W długim korytarzu łatwo pomylić drzwi."],
   ["Pomieszczenia gospodarcze", "Szopa, stara pralnia albo schowek pod schodami. Powiedz, jak daleko stamtąd do drogi."],
   ["Pustostany", "Zapytamy, kto ma klucze i czy w środku jest światło. Upewnij się wcześniej, że nikt tam nie nocuje."],
-  ["Budynki przed remontem", "Wynosimy wyposażenie, zanim wejdzie ekipa: szafki, łóżka, stare sprzęty. Gruzu nie wywozimy."],
+  ["Budynki przed remontem", "Wynosimy wyposażenie, zanim wejdzie ekipa: szafki, łóżka, stare sprzęty. Gruz też zabieramy."],
 ];
 
 export function Miejsca() {

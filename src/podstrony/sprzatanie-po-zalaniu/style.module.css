@@ -21,10 +21,6 @@
     aspect-ratio: auto;
   }
 }
-.linki strong {
-  font-weight: 600;
-  color: var(--color-czern);
-}
 
 /* Przekrój budynku */
 .wyspa {
@@ -260,102 +256,8 @@
   }
 }
 
-/* Lista rzeczy */
-.przelacznik {
-  display: inline-flex;
-  padding: 4px;
-  border: 1px solid var(--color-linia-2);
-  border-radius: 8px;
-}
-.przelacznik button {
-  min-height: 46px;
-  padding-inline: 20px;
-  border-radius: 5px;
-  font-weight: 600;
-  transition:
-    background-color 250ms var(--ease-miekki),
-    color 250ms var(--ease-miekki);
-}
-.przelacznik button[aria-pressed="true"] {
-  background: var(--color-zielony-ciemny);
-  color: #fff;
-}
-.rzecz {
-  display: grid;
-  gap: 2px 24px;
-  padding-block: 12px;
-  border-bottom: 1px solid var(--color-linia-2);
-}
-.rzeczNazwa {
-  font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-}
-.rzeczNazwa > span {
-  background: linear-gradient(currentColor, currentColor) 0 58% / 0% 3px no-repeat;
-  transition:
-    background-size 450ms var(--ease-miekki),
-    color 300ms var(--ease-miekki);
-}
-.rzecz[data-jest] .rzeczNazwa > span {
-  background-size: 100% 3px;
-  color: var(--color-tekst-3);
-}
-@media (min-width: 640px) {
-  .rzecz {
-    grid-template-columns: minmax(0, 1fr) 200px;
-    align-items: center;
-    padding-block: 14px;
-  }
-  .rzeczNazwa {
-    font-size: 44px;
-  }
-}
-
-/* Wzór rozmowy */
-.rozmowa {
-  margin-top: 24px;
-  font-size: 28px;
-  line-height: 1.4;
-  letter-spacing: -0.015em;
-}
-.rozmowa p {
-  text-wrap: wrap;
-}
-.rozmowa b {
-  font-weight: 600;
-  color: var(--color-zielony-ciemny);
-  text-decoration: underline;
-  text-decoration-color: var(--color-zielony-ciemny);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.16em;
-}
-@media (min-width: 640px) {
-  .rozmowa {
-    margin-top: 32px;
-    font-size: 44px;
-    line-height: 1.36;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  .rzeczNazwa > span,
   .opis[data-jest] {
     transition: none;
-  }
-}
-
-/* Na telefonie nazwa i rada stoją w jednym wierszu. */
-@media (max-width: 639px) {
-  .rzecz {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    column-gap: 16px;
-    padding-block: 10px;
-  }
-  .rzeczNazwa {
-    font-size: 18px;
-    letter-spacing: -0.01em;
   }
 }

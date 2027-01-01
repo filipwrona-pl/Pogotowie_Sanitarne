@@ -4,11 +4,12 @@ import Image from "@/components/Zdjecie";
 import { KontaktHero } from "@/components/KontaktHero";
 import { Suwak } from "@/components/Suwak";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
-import { realizacje } from "@/lib/dane";
+import parapetPo from "@/zdjecia/parapet-odchody-po.jpg";
+import parapetPrzed from "@/zdjecia/parapet-odchody-przed.jpg";
 import { bezSierot } from "@/lib/tekst";
 import montaz from "@/zdjecia/montaz-siatki-na-balkonie.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, PraceUslugi } from "../CzesciGrup";
 import balkonPo from "./balkon-po.jpg";
 import balkonPrzed from "./balkon-przed.jpg";
 import kolce from "./kolce-na-gzymsie.jpg";
@@ -19,12 +20,17 @@ import strychPo from "./strych-po.jpg";
 import strychPrzed from "./strych-przed.jpg";
 import { ZdjecieEtap } from "../ZdjecieEtap";
 import { zabezpieczeniePrzedPtactwem as p } from "./dane";
-import { miasta, opiniaNaStart, wiecej } from "./tresc";
+import { miasta, opiniaNaStart, prace } from "./tresc";
 import { Elewacja } from "./Elewacja";
 import { Stoi } from "./Golab";
 import s from "./style.module.css";
 
-const parapet = realizacje.find((r) => r.usluga === p.slug);
+const parapet = {
+  przed: parapetPrzed,
+  po: parapetPo,
+  altPrzed: "Parapet pokryty ptasimi odchodami",
+  altPo: "Czysty parapet z kolcami przeciw gołębiom",
+};
 
 const NASZE = [
   { src: montaz, alt: "Pracownik w bluzie Pogotowia Sanitarnego mocuje siatkę do balustrady balkonu", podpis: "Montaż siatki na balkonie" },
@@ -47,7 +53,7 @@ const GNIAZDA = [
   ["Są w nim pisklęta", "Nie wolno ruszać gniazda ani odcinać do niego drogi. Wracamy, gdy młode odlecą."],
   [
     "To gniazdo innego ptaka",
-    "Z budynku można je zwykle usunąć tylko od 16 października do końca lutego. W innym terminie potrzebna jest zgoda regionalnej dyrekcji ochrony środowiska.",
+    "Zwykle można je usunąć tylko od 16 października do końca lutego. Poza tym terminem potrzebna jest zgoda regionalnej dyrekcji ochrony środowiska.",
   ],
 ];
 
@@ -74,7 +80,9 @@ export function ZabezpieczeniePrzedPtactwem() {
         </div>
       </section>
 
-      <section aria-labelledby="miejsca-h2" className="px-3 sm:px-4">
+      <PraceUslugi {...prace} />
+
+      <section aria-labelledby="miejsca-h2" className="px-3 pt-3 sm:px-4 sm:pt-4">
         <div className="overflow-clip rounded-2xl bg-zielony-ciemny [--obwodka:#fff]">
           <div className={`wrap ${s.budynek}`}>
             <div className={s.budynekNaglowek}>
@@ -110,7 +118,7 @@ export function ZabezpieczeniePrzedPtactwem() {
           <div className="col-span-2 mt-4 lg:col-span-4 lg:mt-0 lg:pl-6">
             <p className="text-lg leading-relaxed text-tekst-2">
               {bezSierot(
-                "Pod warstwą odchodów niszczą się płytki i fugi, a zapach wchodzi do mieszkania. Dlatego przy sprzątaniu po gołębiach najpierw zbieramy wszystko z podłogi i balustrady, potem myjemy i dezynfekujemy.",
+                "Najpierw zbieramy odchody z podłogi i balustrady, potem myjemy i dezynfekujemy.",
               )}
             </p>
           </div>
@@ -127,7 +135,7 @@ export function ZabezpieczeniePrzedPtactwem() {
                 </h2>
                 <p className="mt-5 text-lg leading-relaxed text-tekst-2">
                   {bezSierot(
-                    "Nie zamiataj ich na sucho. Wyschnięte odchody kruszą się pod miotłą i pylą. Z pyłem wdychasz bakterie i grzyby, które w nich są. Domowy odkurzacz rozdmucha go po mieszkaniu.",
+                    "Nie zamiataj ich na sucho i nie odkurzaj, bo z pyłem wdychasz bakterie i grzyby.",
                   )}
                 </p>
               </div>
@@ -149,32 +157,30 @@ export function ZabezpieczeniePrzedPtactwem() {
 
       <section aria-labelledby="kolce-h2" className="jasna wrap py-11 sm:py-24 lg:py-28">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-10">
-          {parapet && (
-            <div className="lg:col-span-7">
-              <Suwak
-                przed={parapet.przed}
-                po={parapet.po}
-                altPrzed={parapet.altPrzed}
-                altPo={parapet.altPo}
-                tytul="parapet z odchodami i parapet z kolcami"
-                ramka="aspect-[4/3]"
-                kadrPo="object-[50%_80%]"
-                rozmiary="(min-width: 1280px) 676px, (min-width: 1024px) 55vw, 95vw"
-              />
-            </div>
-          )}
+          <div className="lg:col-span-7">
+            <Suwak
+              przed={parapet.przed}
+              po={parapet.po}
+              altPrzed={parapet.altPrzed}
+              altPo={parapet.altPo}
+              tytul="parapet z odchodami i parapet z kolcami"
+              ramka="aspect-[4/3]"
+              kadrPo="object-[50%_80%]"
+              rozmiary="(min-width: 1280px) 676px, (min-width: 1024px) 55vw, 95vw"
+            />
+          </div>
           <div className="lg:order-first lg:col-span-5 lg:pr-8">
             <h2 id="kolce-h2" className="naglowek-sekcji">
               {bezSierot("Kolce i siatki zakładamy też wysoko")}
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-tekst-2">
               {bezSierot(
-                "Na tym zdjęciu wystarczyło umyć parapet i założyć kolce. Wysokie okna, gzymsy i osiatkowanie budynku robimy z własnego podnośnika koszowego. Cena zależy od piętra, długości balkonu lub gzymsu i od tego, czy jest tam gniazdo.",
+                "Wysokie okna i gzymsy zabezpieczamy z własnego podnośnika koszowego. Cena zależy od piętra i długości balkonu lub gzymsu.",
               )}
             </p>
             <p className={`mt-4 text-lg leading-relaxed text-tekst-2 linki-tekst`}>
               {zeZnacznikami(
-                "W tym samym budynku pomożemy też [po zgonie lokatora](/sprzatanie-po-zgonie), [zalaniu piwnicy](/sprzatanie-po-zalaniu) czy [pożarze mieszkania](/sprzatanie-po-pozarze), także przy [szkodzie z polisy](/sprzatanie-z-ubezpieczenia).",
+                "W tym samym budynku pomożemy też [po zgonie lokatora](/sprzatanie-po-zgonie), [zalaniu piwnicy](/sprzatanie-po-zalaniu) czy [pożarze mieszkania](/sprzatanie-po-pozarze).",
               )}
             </p>
           </div>
@@ -203,7 +209,7 @@ export function ZabezpieczeniePrzedPtactwem() {
           <div>
             <h3 className="text-[28px] leading-tight lg:text-[36px]">{bezSierot("Sprzątamy też strychy po gołębiach")}</h3>
             <p className="mt-4 text-lg text-tekst-2">
-              {bezSierot("Odchody leżą na deskach i na wszystkim, co ktoś zostawił. Najpierw wynosimy zabrudzone rzeczy, potem czyścimy podłogę.")}
+              {bezSierot("Najpierw wynosimy zabrudzone rzeczy, potem czyścimy podłogę.")}
             </p>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:gap-5">
@@ -225,8 +231,6 @@ export function ZabezpieczeniePrzedPtactwem() {
           </div>
         </div>
       </section>
-
-      <WiecejOUsludze {...wiecej} />
 
       <section aria-labelledby="gniazdo-h2" className="jasna wrap py-11 sm:py-20 lg:py-28">
         <div className={s.gniazdoGora}>

@@ -5,7 +5,7 @@ import { grupyUslug } from "@/lib/dane";
 import { bezSierot } from "@/lib/tekst";
 import wiezowiec from "@/zdjecia/wiezowiec-z-gory.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { Cytat, MiastaGrupy, OpiniaHero, opinia, OpisyUslug } from "../CzesciGrup";
+import { Cytat, MiastaGrupy, OpiniaHero, opinia, PraceUslugi, type TrescPrac } from "../CzesciGrup";
 import { ZdjecieEtap } from "../ZdjecieEtap";
 import { budynkiIWspolnoty as p } from "./dane";
 import { Kamienica } from "./Kamienica";
@@ -27,28 +27,18 @@ const MAIL = `mailto:biuro@pogotowiesanitarne.pl?subject=${encodeURIComponent("Z
   `${KOLUMNY.join(" / ")}\n\n1. \n2. \n3. \n\nTermin, do którego czekają Państwo na ofertę: \nTelefon do osoby, która zna budynki: \n`,
 )}`;
 
-const OPISY: [string, string][] = [
-  [
-    "zabezpieczenie-przed-ptactwem",
-    "Usuwamy odchody gołębi, dezynfekujemy miejsce i zakładamy siatki na balkony, wnęki i podwórka albo kolce na parapety i gzymsy. Sprzątamy też strychy, na których ptaki mieszkały latami.",
+const PRACE: TrescPrac = {
+  naglowek: "Pięć usług dla budynków",
+  tlo: "jasne",
+  uklad: "wiersze",
+  prace: [
+    { nazwa: "Zabezpieczanie budynków przed gołębiami", opis: "Usuwamy odchody, zakładamy siatki i kolce.", slug: "zabezpieczenie-przed-ptactwem" },
+    { nazwa: "Czyszczenie i udrażnianie rynien", opis: "Wybieramy liście i piasek, udrażniamy rury spustowe.", slug: "czyszczenie-rynien" },
+    { nazwa: "Specjalistyczne mycie okien nieotwieranych", opis: "Myjemy okna klatek z zewnątrz, z ziemi albo z podnośnika.", slug: "mycie-okien-nieotwieranych" },
+    { nazwa: "Odśnieżanie dachów", opis: "Bloki, hale i sklepy. Usuwamy też sople i nawisy.", slug: "odsniezanie-dachow" },
+    { nazwa: "Usuwanie graffiti z elewacji budynków", opis: "Czyścimy tynk, cegłę i kamień.", slug: "usuwanie-graffiti" },
   ],
-  [
-    "czyszczenie-rynien",
-    "Wybieramy liście, piasek i gałązki, a zapchane rury spustowe udrażniamy. Do wyższych rynien dojeżdżamy podnośnikiem koszowym.",
-  ],
-  [
-    "mycie-okien-nieotwieranych",
-    "Myjemy z zewnątrz okna klatek schodowych, witryny, fasady i świetliki. Niższe szyby myjemy kijem z ziemi, wyższe z podnośnika.",
-  ],
-  [
-    "odsniezanie-dachow",
-    "Zdejmujemy śnieg z dachów bloków, hal i sklepów, usuwamy sople i nawisy nad wejściami i chodnikiem. Odśnieżaliśmy też lądowisko dla śmigłowców.",
-  ],
-  [
-    "usuwanie-graffiti",
-    "Czyścimy z farby tynk, cegłę i kamień. Sposób dobieramy do ściany, dlatego na początek wyślij zdjęcie z bliska i drugie, na którym widać całą elewację.",
-  ],
-];
+};
 
 export function BudynkiIWspolnoty() {
   return (
@@ -64,7 +54,7 @@ export function BudynkiIWspolnoty() {
                   {bezSierot(p.h1)}
                 </h1>
                 <p className="mt-4 max-w-[540px] sm:text-lg text-na-zielonym sm:mt-6">
-                  {bezSierot("Pracujemy dla wspólnot mieszkaniowych, administracji i właścicieli kamienic: od rynien i śniegu na dachu po\u00a0gołębie i graffiti.")}
+                  {bezSierot("Pracujemy dla wspólnot mieszkaniowych, administracji i właścicieli kamienic. Czyścimy rynny, odśnieżamy dachy, usuwamy graffiti i\u00a0ślady po gołębiach.")}
                 </p>
                 <KontaktHero ciemne className="mt-5 sm:mt-6" />
                 <OpiniaHero o={opinia("Józek", "Katowice")} ciemne className="mt-4 border-t border-white/20 pt-5" />
@@ -76,12 +66,7 @@ export function BudynkiIWspolnoty() {
         </div>
       </section>
 
-      <OpisyUslug
-        naglowek="Pięć usług dla budynków"
-        wstep="Zlecenia przyjmujemy od wspólnot i spółdzielni mieszkaniowych, administracji, zarządców i właścicieli kamienic."
-        opisy={OPISY}
-        uklad="wiersze"
-      />
+      <PraceUslugi {...PRACE} />
 
       <section aria-labelledby="lista-h2" className="jasna wrap py-16 sm:py-20 lg:py-28">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
@@ -89,7 +74,7 @@ export function BudynkiIWspolnoty() {
             {bezSierot("Masz kilka budynków? Wyślij jedną listę")}
           </h2>
           <p className="text-lg text-tekst-2">
-            {bezSierot("Wystarczy tabela albo zwykły mail. Dołącz po dwa zdjęcia: cały budynek z ulicy i miejsce, o które chodzi.")}
+            {bezSierot("Wystarczy tabela albo zwykły mail i po dwa zdjęcia każdego budynku.")}
           </p>
         </div>
         <table className={s.tabela}>
@@ -133,7 +118,7 @@ export function BudynkiIWspolnoty() {
           </h2>
           <p className={"mt-5 text-lg text-na-czarnym lg:mt-6 [&_a]:font-semibold [&_a]:text-white [&_a]:underline [&_a]:underline-offset-4"}>
             {zeZnacznikami(
-              "Na zdjęciach jest trawnik obok osiedlowej wiaty, zanim przyjechaliśmy i po naszym sprzątaniu. Więcej takich miejsc pokazujemy na stronie o [wywozie odpadów](/wywoz-odpadow).",
+              "Więcej takich miejsc pokazujemy na stronie o [wywozie odpadów](/wywoz-odpadow).",
             )}
           </p>
         </div>
@@ -173,7 +158,7 @@ export function BudynkiIWspolnoty() {
           </p>
           <p className="mt-6 text-lg text-tekst-2">
             {zeZnacznikami(
-              "Dla wspólnot mieszkaniowych i zarządców robimy też sprzątanie [po\u00a0zgonie](/sprzatanie-po-zgonie), [po\u00a0zalaniu](/sprzatanie-po-zalaniu) i [po\u00a0pożarze](/sprzatanie-po-pozarze). Jeśli szkodę obejmuje polisa budynku, przeczytaj o [sprzątaniu z ubezpieczenia](/sprzatanie-z-ubezpieczenia). Gdy w piwnicy są myszy albo szczury, robimy [deratyzację](/deratyzacja).",
+              "Dla wspólnot i zarządców sprzątamy też [po zgonie](/sprzatanie-po-zgonie), [po zalaniu](/sprzatanie-po-zalaniu) i [po pożarze](/sprzatanie-po-pozarze) oraz robimy [deratyzację](/deratyzacja).",
             )}
           </p>
           <Cytat o={opinia("Ewa", "Chorzów")} className="mt-8" />
@@ -186,10 +171,10 @@ export function BudynkiIWspolnoty() {
         teksty={[
           "Czyścimy rynny, odśnieżamy dachy i usuwamy graffiti. Pracujemy też w Zabrzu, Bytomiu i Rybniku.",
           "Zakładamy siatki i kolce na gołębie, również w Chorzowie, Dąbrowie Górniczej i Mikołowie.",
-          "Myjemy okna klatek i witryny oraz czyścimy elewacje, także w Oleśnicy, Oławie i Brzegu Dolnym.",
+          "Myjemy nieotwierane okna i usuwamy graffiti z elewacji, także w Oleśnicy, Oławie i Brzegu Dolnym.",
           "Zimą zdejmujemy śnieg i sople, także w Poroninie, Czarnym Dunajcu i Rabce-Zdroju.",
         ]}
-        dalej="Zarządzasz budynkami w kilku miastach? Zapytaj o jeden wspólny zakres, pracujemy w [całej Polsce](/cala-polska)."
+        dalej="Pracujemy w [całej Polsce](/cala-polska)."
       />
 
       <PytaniaPodstrony p={p} linia={false} />

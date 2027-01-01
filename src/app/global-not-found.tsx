@@ -14,10 +14,9 @@ export const metadata: Metadata = {
 };
 
 const uslugi = [
-  ["Sprzątanie po zgonie", "/sprzatanie-po-zgonie"],
-  ["Sprzątanie po zalaniu", "/sprzatanie-po-zalaniu"],
-  ["Sprzątanie po pożarze", "/sprzatanie-po-pozarze"],
-  ["Sprzątanie z\u00a0ubezpieczenia", "/sprzatanie-z-ubezpieczenia"],
+  ["Sprzątanie po zgonach", "/sprzatanie-po-zgonie"],
+  ["Sprzątanie po zalaniach", "/sprzatanie-po-zalaniu"],
+  ["Sprzątanie po pożarach", "/sprzatanie-po-pozarze"],
 ] as const;
 
 export default function NieMaStrony() {

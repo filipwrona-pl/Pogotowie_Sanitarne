@@ -136,7 +136,7 @@ export const sytuacje: Sytuacja[] = [
     miejsca: ["podloga", "klamka", "wlacznik", "parapet", "bateria"],
     start: "Zaczynamy od miejsca, w którym leżała zmarła osoba",
     tekst: "Usuwamy to, co nasiąkło, myjemy pokój i dezynfekujemy go. Na końcu zostają klamki, włączniki i łazienka.",
-    link: { href: "/sprzatanie-po-zgonie", nazwa: "Sprzątanie po zgonie" },
+    link: { href: "/sprzatanie-po-zgonie", nazwa: "Sprzątanie po zgonach" },
   },
   {
     id: "scieki",
@@ -144,7 +144,7 @@ export const sytuacje: Sytuacja[] = [
     miejsca: ["listwa", "podloga", "bateria", "spluczka"],
     start: "Zaczynamy od zebrania wody i szlamu",
     tekst: "Potem wynosimy nasiąknięte rzeczy i myjemy podłogę oraz dół ścian. Dezynfekcja jest ostatnia.",
-    link: { href: "/sprzatanie-po-zalaniu", nazwa: "Sprzątanie po zalaniu" },
+    link: { href: "/sprzatanie-po-zalaniu", nazwa: "Sprzątanie po zalaniach" },
   },
   {
     id: "choroba",

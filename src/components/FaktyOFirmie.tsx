@@ -1,17 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { firma } from "@/lib/dane";
-import { bezSierot } from "@/lib/tekst";
 
 const LINK = "underline decoration-1 underline-offset-4 hover:decoration-2 max-sm:inline-block max-sm:py-2";
-
-const USLUGI = [
-  ["sprzatanie-po-zgonie", "Sprzątanie po zgonie"],
-  ["sprzatanie-po-zalaniu", "po zalaniu"],
-  ["sprzatanie-po-pozarze", "po pożarze"],
-  ["sprzatanie-z-ubezpieczenia", "z ubezpieczenia"],
-  ["uslugi-ddd", "usługi DDD"],
-];
 
 const MIASTA = [
   ["gliwice", "Gliwice"],
@@ -54,7 +45,6 @@ const FAKTY: { nazwa: string; tresc: ReactNode }[] = [
       </a>
     ),
   },
-  { nazwa: "Co robimy", tresc: <Linki lista={USLUGI} /> },
   {
     nazwa: "Gdzie pracujemy",
     tresc: (
@@ -66,7 +56,6 @@ const FAKTY: { nazwa: string; tresc: ReactNode }[] = [
       </>
     ),
   },
-  { nazwa: "Dla kogo", tresc: bezSierot("Rodziny, właściciele mieszkań, wspólnoty i instytucje") },
 ];
 
 const dzien = new Intl.DateTimeFormat("pl-PL", { dateStyle: "long", timeZone: "UTC" }).format(new Date(firma.faktyZDnia));
@@ -79,12 +68,7 @@ export function FaktyOFirmie() {
           <h2 id="fakty-h2" className="naglowek-sekcji">
             Fakty o&nbsp;firmie
           </h2>
-          <p className="mt-4 max-w-[820px] text-[22px] leading-snug text-pretty lg:mt-6 lg:text-[28px]">
-            {bezSierot(
-              "Pogotowie Sanitarne to firma z Gliwic, która sprząta po zgonach, zalaniach i pożarach.",
-            )}
-          </p>
-          <dl className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-x-12">
+          <dl className="mt-8 grid gap-x-10 sm:grid-cols-2 lg:mt-14 xl:grid-cols-4">
             {FAKTY.map((f) => (
               <div key={f.nazwa} className="border-t border-linia-2 py-4 sm:py-6 lg:py-8">
                 <dt className="font-semibold text-zielony-ciemny">{f.nazwa}</dt>

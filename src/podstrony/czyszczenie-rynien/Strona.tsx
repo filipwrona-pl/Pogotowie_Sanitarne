@@ -3,10 +3,10 @@ import { KontaktHero } from "@/components/KontaktHero";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, PraceUslugi } from "../CzesciGrup";
 import { Bloki } from "./Bloki";
 import { czyszczenieRynien as p } from "./dane";
-import { miasta, opiniaNaStart, wiecej } from "./tresc";
+import { miasta, opiniaNaStart, prace } from "./tresc";
 import { Rura } from "./Rura";
 import { RynnaGora } from "./RynnaGora";
 import s from "./style.module.css";
@@ -61,7 +61,7 @@ export function CzyszczenieRynien() {
           <Rura className={s.ruraPierwsza} />
           <div className={`wrap ${s.miejsceNaRure} ${s.pierwszy} hero-kolej`}>
             <div className="hero-rozpusc">
-              <Okruszki slug="czyszczenie-rynien" nazwa={p.nazwa} className="text-tekst-2" />
+              <Okruszki slug="czyszczenie-rynien" nazwa="Czyszczenie rynien" className="text-tekst-2" />
               <h1 id="h1" className="mt-1 text-[clamp(36px,10.3vw,46px)] leading-[1.06] sm:mt-3 sm:text-[52px] lg:text-[44px] xl:text-[64px] xl:leading-[1.03]">
                 {bezSierot(p.h1)}
               </h1>
@@ -81,6 +81,11 @@ export function CzyszczenieRynien() {
             />
           </div>
         </section>
+
+        <div className="relative">
+          <Rura />
+          <PraceUslugi {...prace} className={`${s.miejsceNaRure}`} />
+        </div>
 
         <section aria-labelledby="zator-h2" className="relative px-3 sm:px-4">
           <Rura className={s.naCiemnym} />
@@ -111,7 +116,7 @@ export function CzyszczenieRynien() {
               </h2>
               <div>
                 <p className="text-lg text-tekst-2">
-                  {bezSierot("Mokre liście zbijają się w ciężką warstwę i zasłaniają wylot. Gdy rynny długo nikt nie czyścił, wyrasta w niej mech. Przy udrażnianiu rynien wybieramy jedno i drugie, a zapchaną rurę przepychamy sprężyną.")}
+                  {bezSierot("Mokre liście zasłaniają wylot, a w dawno nieczyszczonej rynnie wyrasta mech. Woda spływa wtedy po elewacji i wsiąka przy fundamencie.")}
                 </p>
               </div>
             </div>
@@ -123,11 +128,6 @@ export function CzyszczenieRynien() {
             </div>
           </div>
         </section>
-
-        <div className="relative">
-          <Rura />
-          <WiecejOUsludze {...wiecej} className={`pb-3 sm:pb-4 ${s.miejsceNaRure}`} />
-        </div>
 
         <section aria-labelledby="rok-h2" className="relative px-3 sm:px-4">
           <Rura className={s.naCiemnym} />
@@ -160,14 +160,14 @@ export function CzyszczenieRynien() {
                     <h3 className="text-[28px] leading-[1.1] sm:text-[44px]">Po zimie</h3>
                     <p className="mt-2 font-semibold text-tlo">marzec i kwiecień</p>
                     <p className="mt-3 max-w-[420px] text-na-czarnym sm:text-lg">
-                      {bezSierot("W rynnie zostają piasek, gałązki i resztki, które zniósł topniejący śnieg.")}
+                      {bezSierot("W rynnie zostają piasek i gałązki, które zniósł topniejący śnieg.")}
                     </p>
                   </div>
                   <div>
                     <h3 className="text-[28px] leading-[1.1] sm:text-[44px]">Po liściach</h3>
                     <p className="mt-2 font-semibold text-tlo">listopad i początek grudnia</p>
                     <p className="mt-3 max-w-[420px] text-na-czarnym sm:text-lg">
-                      {bezSierot("Poczekaj, aż drzewa obok będą gołe. Inaczej rynna zapełni się drugi raz.")}
+                      {bezSierot("Poczekaj, aż drzewa obok będą gołe.")}
                     </p>
                   </div>
                 </div>
@@ -191,7 +191,7 @@ export function CzyszczenieRynien() {
                 </p>
                 <p>
                   {zeZnacznikami(
-                    "Administracjom pomagamy też po [zgonie w lokalu](/sprzatanie-po-zgonie) i po [pożarze](/sprzatanie-po-pozarze). Jeśli woda z rynny zalała mieszkanie, zrób zdjęcia i zapytaj nas o [sprzątanie z ubezpieczenia](/sprzatanie-z-ubezpieczenia).",
+                    "Administracjom pomagamy też po [zgonie w lokalu](/sprzatanie-po-zgonie), [zalaniu](/sprzatanie-po-zalaniu) i [pożarze](/sprzatanie-po-pozarze).",
                   )}
                 </p>
               </div>

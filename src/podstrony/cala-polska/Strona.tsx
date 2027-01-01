@@ -4,11 +4,11 @@ import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { firma } from "@/lib/dane";
 import { bezSierot } from "@/lib/tekst";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { MiastaGrupy, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, PraceUslugi } from "../CzesciGrup";
 import { calaPolska as p } from "./dane";
 import { MapaOpinii } from "./MapaOpinii";
 import { miejsca, wojewodztwa } from "./miejsca";
-import { miasta, wiecej } from "./tresc";
+import { miasta, prace } from "./tresc";
 import s from "./style.module.css";
 
 const rozmowa = [
@@ -17,10 +17,6 @@ const rozmowa = [
     "Podaj miejscowość i powiedz, co się stało. Ustalimy termin.",
   ],
   ["Klucze ma sąsiadka.", "Daj nam jej numer. Umówimy się z nią na otwarcie drzwi."],
-  [
-    "Nie wiem, jak to teraz wygląda.",
-    "Jeśli można już bezpiecznie wejść, poproś ją o kilka zdjęć i opowiedz nam, co na nich widać.",
-  ],
   [
     "A jeśli na miejscu okaże się, że trzeba zrobić więcej?",
     "Najpierw zadzwonimy do Ciebie. Zakres zmienimy dopiero za Twoją zgodą.",
@@ -55,11 +51,13 @@ export function CalaPolska() {
             {bezSierot(p.h1)}
           </h1>
           <p className="mt-4 max-w-[480px] sm:text-lg text-na-zielonym sm:mt-6">
-            {bezSierot("Zgłosisz nam sprzątanie po zgonie, zalaniu, pożarze i z ubezpieczenia z każdego województwa. Podaj miejscowość, ustalimy termin. Na mapie są miasta, z których klienci wystawili nam opinie.")}
+            {bezSierot("Sprzątamy po zgonie, zalaniu i pożarze w każdym województwie. Na mapie są miasta, z których klienci wystawili nam opinie.")}
           </p>
           <KontaktHero ciemne className="mt-5 sm:mt-8" />
         </MapaOpinii>
       </section>
+
+      <PraceUslugi {...prace} />
 
       <section aria-labelledby="rozmowa-h2" className="jasna py-11 sm:py-20 lg:py-28">
         <div className="wrap">
@@ -67,7 +65,7 @@ export function CalaPolska() {
             {bezSierot("Mieszkasz daleko? Wystarczy telefon")}
           </h2>
           <p className="mt-5 max-w-[600px] text-lg text-tekst-2">
-            {bezSierot("Rodzina często mieszka w innym mieście niż bliski, który zmarł, albo niż zalane mieszkanie. Taka rozmowa może wyglądać tak:")}
+            {bezSierot("Taka rozmowa może wyglądać tak:")}
           </p>
           <dl className={`${s.rozmowa} mt-10 lg:mt-16`}>
             {rozmowa.map(([ty, my]) => (
@@ -86,8 +84,6 @@ export function CalaPolska() {
         </div>
       </section>
 
-      <WiecejOUsludze {...wiecej} className="pb-3 sm:pb-4" />
-
       <section aria-labelledby="kraj-h2" className="px-3 sm:px-4">
         <div className="rounded-2xl bg-czern py-11 text-white [--obwodka:#fff] sm:py-20 lg:py-24">
           <div className="wrap">
@@ -95,7 +91,7 @@ export function CalaPolska() {
               Przyjmujemy zlecenia z&nbsp;16 województw
             </h2>
             <p className="mt-4 max-w-[640px] text-lg text-na-czarnym sm:mt-6">
-              {bezSierot("Siedzibę mamy w Gliwicach, a oddziały we Wrocławiu i w Zakopanem. Zobacz, skąd jest najbliżej do Twojego województwa.")}
+              {bezSierot("Siedzibę mamy w Gliwicach, a oddziały we Wrocławiu i w Zakopanem.")}
             </p>
             <div className={s.kraj}>
               {wojewodztwa.map((w) => (
@@ -112,13 +108,13 @@ export function CalaPolska() {
               ))}
             </div>
             <p className="mt-8 max-w-[640px] text-na-czarnym sm:text-lg [&_a]:font-semibold [&_a]:text-white [&_a]:underline [&_a]:underline-offset-4">
-              {zeZnacznikami("W śląskim najczęściej pracujemy w Gliwicach i okolicach oraz w [Katowicach](/katowice). O mniejsze zlecenia, takie jak [dezynsekcja](/dezynsekcja), [deratyzacja](/deratyzacja) czy [wywóz odpadów](/wywoz-odpadow), zapytaj przez telefon. Od razu powiemy, czy przyjedziemy.")}
+              {zeZnacznikami("O [dezynsekcję](/dezynsekcja), [deratyzację](/deratyzacja) i [wywóz odpadów](/wywoz-odpadow) zapytaj przez telefon.")}
             </p>
           </div>
         </div>
       </section>
 
-      <MiastaGrupy {...miasta} />
+      <MiastaGrupy {...miasta} className="pt-3 sm:pt-4" />
 
       <PytaniaPodstrony p={p} linia={false} />
     </>

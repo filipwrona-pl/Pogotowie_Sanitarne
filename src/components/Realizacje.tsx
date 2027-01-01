@@ -11,12 +11,13 @@ import { naStart } from "@/lib/wybor";
 import { Suwak } from "./Suwak";
 
 // Ramka ma stałą szerokość i prawie całą wysokość okna, więc na wyższych ekranach zdjęcie jest mocniej
-// przycięte po bokach i potrzebuje szerszego pliku.
+// przycięte po bokach i potrzebuje szerszego pliku. Oryginały mają najwyżej 1600 px, więc szerokości są
+// z zapasem: przeglądarka zmniejsza plik w pełnej rozdzielczości tylko raz i zdjęcie zostaje ostre.
 const rozmiaryKadru = (zdjecie: StaticImageData) =>
   [
-    naKadr("(min-width: 2200px) 701px", zdjecie, 0.54),
-    naKadr("(min-width: 1800px) 701px", zdjecie, 0.74),
-    naKadr("(min-width: 1280px) 701px, 56vw", zdjecie, 0.9),
+    naKadr("(min-width: 2200px) 1200px", zdjecie, 0.6),
+    naKadr("(min-width: 1800px) 1200px", zdjecie, 0.83),
+    naKadr("(min-width: 1280px) 1200px, 90vw", zdjecie, 0.9),
   ].join(", ");
 
 // Na komputerze sekcja stoi przypięta (lista i opis aktywnej realizacji), a po prawej
@@ -59,7 +60,7 @@ function Lista() {
       <ul className="mt-10 hidden gap-8 md:grid md:grid-cols-3">
         {realizacje.map((r) => (
           <li key={r.tytul}>
-            <Suwak {...r} />
+            <Suwak {...r} ramka="aspect-[1/1]" jakosc={95} />
             <h3 className="mt-4 text-[22px]">{r.tytul}</h3>
             <p className="mt-1 text-na-czarnym">{r.opis}</p>
           </li>
@@ -82,9 +83,14 @@ function WyborNaTelefonie() {
             key={r.tytul}
             type="button"
             {...wybor.opcja(`${i}`)}
-            className="h-12 rounded-lg border px-1 font-display text-base font-extrabold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97] border-white/20 text-tlo not-aria-pressed:active:bg-white/10 aria-pressed:border-tlo aria-pressed:bg-tlo aria-pressed:text-czern"
+            className="h-12 rounded-lg border px-1 font-display text-base leading-tight font-extrabold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97] border-white/20 text-tlo not-aria-pressed:active:bg-white/10 aria-pressed:border-tlo aria-pressed:bg-tlo aria-pressed:text-czern"
           >
-            {r.krotko}
+            {/* Każde słowo w osobnej linijce, żeby przyciski wyglądały tak samo. */}
+            {r.krotko.split(" ").map((slowo) => (
+              <span key={slowo} className="block">
+                {slowo}{" "}
+              </span>
+            ))}
           </button>
         ))}
       </div>
@@ -99,7 +105,7 @@ function WyborNaTelefonie() {
           >
             {/* Poprzednie zdjęcie znika dopiero, gdy nowe je zakryje, więc nic nie prześwituje. */}
             <div className="opacity-0 transition-opacity delay-300 duration-0 group-data-jest:opacity-100 group-data-jest:delay-0 group-data-jest:duration-300 motion-reduce:transition-none">
-              <Suwak {...r} ramka="aspect-[4/5]" />
+              <Suwak {...r} ramka="aspect-[1/1]" jakosc={95} />
             </div>
             <div className="opacity-0 transition-opacity duration-100 group-data-jest:opacity-100 group-data-jest:delay-100 group-data-jest:duration-200 motion-reduce:transition-none">
               <h3 className="mt-4 text-[22px]">{r.tytul}</h3>
@@ -179,7 +185,7 @@ function Scena() {
       {/* Tor: przy 3 realizacjach razem ok. 1,8 ekranu przewijania. */}
       <ScenaRealizacji postoj={POSTOJ / DROGA} start={stan(0)} style={{ height: `calc(100svh + ${DROGA}svh)` }}>
         <div className="sticky top-0 h-svh pt-28 pb-8">
-          <div className="wrap grid h-full w-full grid-cols-[0.8fr_1.2fr] gap-2">
+          <div className="wrap grid h-full w-full grid-cols-[0.8fr_1.2fr] gap-2 xl:grid-cols-[380px_1fr]">
             {/* Karta po lewej: lista u góry, opis aktywnej realizacji na dole. */}
             <div className="flex min-h-0 flex-col rounded-xl bg-white/[0.05] p-8 [@media(max-height:859px)]:p-6">
               <ol className="space-y-0.5 border-b border-white/10 pb-6 [@media(max-height:859px)]:pb-3">
@@ -267,6 +273,7 @@ function Scena() {
                     alt={k.alt}
                     fill
                     sizes={rozmiaryKadru(k.zdjecie)}
+                    quality={95}
                     placeholder="blur"
                     className="object-cover"
                   />

@@ -5,7 +5,7 @@ import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { DwieCzesci } from "@/components/DwieCzesci";
 import { JednoOtwarte } from "@/components/klient/JednoOtwarte";
 import { Zwijany } from "@/components/Zwijane";
-import { firma, grupyUslug, opinie, opinieStarsze } from "@/lib/dane";
+import { firma, opinie, opinieStarsze } from "@/lib/dane";
 import { bezSierot } from "@/lib/tekst";
 
 // Części wspólne stron grup i usług: opisy usług, opinie, dłuższy tekst i miasta. Treść podaje każda strona osobno.
@@ -18,73 +18,10 @@ export function opinia(autor: string, miasto: string): Opinia {
   return o;
 }
 
-const nazwaUslugi = (slug: string) => grupyUslug.flatMap((g) => g.uslugi).find((u) => u.slug === slug)?.nazwa ?? slug;
-
 const LINKI = "[&_p_a]:font-semibold [&_p_a]:underline [&_p_a]:decoration-1 [&_p_a]:underline-offset-4 [&_p_a:hover]:decoration-2";
 
 export const LINKI_ZIELONE =
   "[&_a]:font-semibold [&_a]:text-zielony-ciemny [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-4 [&_a:hover]:decoration-2";
-
-type Opis = [slug: string, tekst: string];
-
-// Siatka po dwie usługi albo wiersze: nazwa po lewej, opis po prawej.
-export function OpisyUslug({
-  naglowek,
-  wstep,
-  opisy,
-  uklad = "siatka",
-}: {
-  naglowek: string;
-  wstep: string;
-  opisy: Opis[];
-  uklad?: "siatka" | "wiersze";
-}) {
-  const wiersze = uklad === "wiersze";
-  return (
-    <section aria-labelledby="uslugi-h2" className={`jasna wrap py-11 sm:py-20 lg:py-28 ${LINKI}`}>
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
-        <h2 id="uslugi-h2" className="naglowek-sekcji">
-          <DwieCzesci tekst={naglowek} />
-        </h2>
-        <p className="text-lg text-tekst-2">{zeZnacznikami(wstep)}</p>
-      </div>
-      <JednoOtwarte
-        start="0"
-        tag="ul"
-        className={`zwijane ${wiersze ? "mt-8 border-b border-linia-2 lg:mt-14" : "mt-8 grid gap-x-16 md:grid-cols-2 lg:mt-14"}`}
-      >
-        {opisy.map(([slug, tekst], i) => (
-          <li
-            key={slug}
-            className={`border-t border-linia-2 py-6 lg:py-8 ${wiersze ? "grid gap-3 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16" : ""}`}
-          >
-            <Zwijany
-              nr={i}
-              className="text-[22px] leading-tight lg:text-[28px]"
-              tytul={
-                <Link href={`/${slug}`} className="group inline-flex items-center gap-2 text-zielony-ciemny sm:min-h-11">
-                  <span className="podkreslenie">{bezSierot(nazwaUslugi(slug))}</span>
-                  <ArrowRight
-                    aria-hidden="true"
-                    className="size-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 max-sm:hidden lg:size-6"
-                  />
-                </Link>
-              }
-            >
-              <p className={`text-tekst-2 sm:text-lg ${wiersze ? "" : "mt-2 lg:mt-3"}`}>{zeZnacznikami(tekst)}</p>
-              <Link href={`/${slug}`} className="inline-flex min-h-11 items-center gap-2 font-semibold text-zielony-ciemny sm:hidden">
-                <span>
-                  Zobacz szczegóły<span className="sr-only">: {nazwaUslugi(slug)}</span>
-                </span>
-                <ArrowRight aria-hidden="true" className="size-5 shrink-0" />
-              </Link>
-            </Zwijany>
-          </li>
-        ))}
-      </JednoOtwarte>
-    </section>
-  );
-}
 
 const podpis = (o: Opinia) => `, ${o.miasto}. ${o.usluga}, ${o.data}`;
 
@@ -217,6 +154,56 @@ export type TrescUslugi = {
   tlo?: Tlo;
   uklad?: "kolumny" | "wiersze" | "obok";
 } & Odstepy;
+
+export type TrescPrac = {
+  naglowek: string;
+  wstep?: string;
+  prace: { nazwa: string; opis: string; slug?: string }[];
+  tlo?: Tlo;
+  uklad?: "kolumny" | "wiersze" | "obok";
+} & Odstepy;
+
+// Prace wchodzące w usługę: duża nazwa, jedno zdanie opisu i link, gdy praca ma własną podstronę.
+export function PraceUslugi({ naglowek, wstep, prace, tlo = "jasne", uklad = "kolumny", className = "", zdjecie, ...o }: TrescPrac & { className?: string; zdjecie?: ReactNode }) {
+  const obok = uklad === "obok";
+  const wiersze = uklad === "wiersze";
+  return (
+    <Rama id="prace-h2" tlo={tlo} className={`${LINKI} ${className}`} {...o}>
+      <div className={obok ? "grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20" : ""}>
+        <div>
+          <h2 id="prace-h2" className="naglowek-sekcji max-w-[17em]">
+            <DwieCzesci tekst={naglowek} />
+          </h2>
+          {wstep && <p className="mt-4 max-w-[34em] text-lg text-tekst-2 sm:mt-5">{zeZnacznikami(wstep)}</p>}
+          {zdjecie && <div className="mt-6 lg:mt-10">{zdjecie}</div>}
+        </div>
+        <ul className={`border-b border-linia-2 ${obok ? "" : "mt-6 lg:mt-10"} ${uklad === "kolumny" ? "grid gap-x-16 md:grid-cols-2 lg:gap-x-20" : ""}`}>
+          {prace.map(({ nazwa, opis, slug }) => (
+            <li
+              key={nazwa}
+              className={`border-t border-linia-2 py-3 sm:py-4 ${wiersze ? "lg:grid lg:grid-cols-[minmax(0,6fr)_minmax(0,6fr)] lg:items-baseline lg:gap-16" : ""}`}
+            >
+              <h3 className="text-[22px] leading-tight lg:text-[28px]">
+                {slug ? (
+                  <Link href={`/${slug}`} className="group flex items-center justify-between gap-4">
+                    <span className="podkreslenie">{bezSierot(nazwa)}</span>
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="size-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 lg:size-6"
+                    />
+                  </Link>
+                ) : (
+                  bezSierot(nazwa)
+                )}
+              </h3>
+              <p className={`mt-1 text-tekst-2 ${wiersze ? "lg:mt-0 lg:text-lg" : ""}`}>{zeZnacznikami(opis)}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Rama>
+  );
+}
 
 // Dłuższy opis usługi: dwie kolumny, wiersze z nazwą po lewej albo ciągły tekst obok nagłówka.
 export function WiecejOUsludze({ naglowek, czesci, tlo = "jasne", uklad = "kolumny", className = "", ...o }: TrescUslugi & { className?: string }) {

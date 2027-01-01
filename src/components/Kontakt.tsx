@@ -79,7 +79,7 @@ export function Kontakt({ sytuacja }: { sytuacja?: string }) {
 
           <div className="border-t border-linia-czarna pt-6 sm:pt-10 lg:col-span-2">
             <p className="text-lg font-semibold text-tlo">
-              Biura nie przyjmują wizyt, przyjeżdżamy do klienta.
+              Przyjeżdżamy do Ciebie, a sprawy biurowe załatwisz przez telefon lub e-mail.
             </p>
             <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-5 sm:mt-6 sm:grid-cols-3 sm:gap-6">
               {firma.biura.map((b) => (

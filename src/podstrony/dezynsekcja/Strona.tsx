@@ -5,11 +5,11 @@ import { KontaktHero } from "@/components/KontaktHero";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { MiastaGrupy, OpiniaHero, OpinieGrupy, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, OpinieGrupy, PraceUslugi, WiecejOUsludze } from "../CzesciGrup";
 import { Atlas } from "./Atlas";
 import { owady } from "./gatunki";
 import { dezynsekcja as p } from "./dane";
-import { miasta, opinie, opiniaNaStart, wiecej } from "./tresc";
+import { miasta, opiniaNaStart, opinie, prace, wiecej } from "./tresc";
 import { Pion } from "./Pion";
 import { Podzialka } from "./Podzialka";
 import opryskiwacz from "./opryskiwacz.jpg";
@@ -19,17 +19,17 @@ import s from "./style.module.css";
 const pokoje = [
   {
     nazwa: "Sypialnia",
-    zrob: "Pościel i ubrania zamknij w workach, zanim wyniesiesz je do prania. Odsuń łóżko od ściany i opróżnij miejsce pod nim.",
+    zrob: "Pościel i ubrania zamknij w workach. Odsuń łóżko od ściany.",
     zostaw: "Materac i meble zostaw w tym pokoju.",
   },
   {
     nazwa: "Kuchnia",
-    zrob: "Schowaj jedzenie, naczynia i karmę. Opróżnij szafkę pod zlewem, wynieś śmieci i zrób dojście za lodówkę.",
+    zrob: "Schowaj jedzenie i naczynia. Opróżnij szafkę pod zlewem.",
     zostaw: "Nie rozkładaj własnych trutek.",
   },
   {
     nazwa: "Podłogi",
-    zrob: "Zbierz rzeczy z podłogi i odkurz ją razem z dywanami i listwami. Worek z odkurzacza od razu wyrzuć na zewnątrz.",
+    zrob: "Odkurz podłogę, dywany i listwy. Worek od razu wyrzuć na zewnątrz.",
     zostaw: "Po zabiegu zapytaj nas, kiedy można myć podłogę.",
   },
 ];
@@ -40,7 +40,7 @@ export function Dezynsekcja() {
       <section aria-labelledby="h1" data-bez-pojaw className="wrap pt-2 pb-11 sm:pt-6 sm:pb-14 lg:pt-10 lg:pb-20">
         <div className="hero-kolej grid items-center gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12">
           <div className="hero-rozpusc">
-            <Okruszki slug="dezynsekcja" nazwa={p.nazwa} />
+            <Okruszki slug="dezynsekcja" nazwa="Dezynsekcja" />
             <h1 id="h1" className="mt-3 text-[clamp(36px,10.3vw,46px)] leading-[1.04] sm:text-[52px] lg:text-[44px] xl:text-[64px]">
               {bezSierot(p.h1)}
             </h1>
@@ -63,13 +63,15 @@ export function Dezynsekcja() {
         </div>
       </section>
 
+      <PraceUslugi {...prace} />
+
       <section aria-labelledby="atlas-h2" className="jasna wrap pt-6 pb-20 lg:pb-28">
         <div className="mb-8 lg:mb-10 lg:flex lg:items-end lg:justify-between lg:gap-12">
           <h2 id="atlas-h2" className="naglowek-sekcji">
             Jakiego owada widzisz w&nbsp;domu?
           </h2>
           <p className="mt-3 max-w-[440px] text-lg text-tekst-2 lg:mt-0">
-            {bezSierot("Wybierz owada najbardziej podobnego do Twojego. Jeśli żaden nie pasuje, opisz go nam przez telefon.")}
+            {bezSierot("Żaden nie pasuje? Opisz go nam przez telefon.")}
           </p>
         </div>
         <Atlas />
@@ -93,7 +95,7 @@ export function Dezynsekcja() {
         </JednoOtwarte>
         <p className="mt-6 max-w-[760px] text-lg text-tekst-2">
           {bezSierot(
-            "Resztę podamy przez telefon, bo przygotowanie zależy od owada i metody. Powiedz też, czy w domu są małe dzieci, kobieta w ciąży, ktoś z astmą albo zwierzęta, także rybki.",
+            "Resztę podamy przez telefon. Powiedz nam, czy w domu są małe dzieci, kobieta w ciąży, ktoś z astmą albo zwierzęta, także rybki.",
           )}
         </p>
       </section>
@@ -107,7 +109,7 @@ export function Dezynsekcja() {
               </h2>
               <p className="mt-5 text-lg">
                 {bezSierot(
-                  "Idą wzdłuż rur i przez szpary w ścianach i stropach. Powiedz o nich administracji i sąsiadom obok, nad Tobą i pod Tobą. Jeśli zabieg obejmie tylko jedno mieszkanie, owady mogą wrócić z sąsiedniego.",
+                  "Idą wzdłuż rur i przez szpary w stropach. Powiedz o nich administracji i sąsiadom, bo po zabiegu w jednym mieszkaniu mogą wrócić.",
                 )}
               </p>
             </div>
@@ -134,17 +136,12 @@ export function Dezynsekcja() {
             <div className={`mt-6 space-y-4 text-lg linki-tekst`}>
               <p>
                 {bezSierot(
-                  "Możemy wrócić i sprawdzić, czy owady się nie pojawiły. Mieszkania, pomieszczenia gospodarcze i całe budynki obejmujemy też stałym monitoringiem, żeby zauważyć je wcześnie.",
+                  "Możemy wrócić i sprawdzić, czy owady się nie pojawiły. Mieszkania i całe budynki obejmujemy też stałym monitoringiem.",
                 )}
               </p>
               <p>
                 {zeZnacznikami(
-                  "Masz w domu myszy albo szczury? Zobacz [deratyzację](/deratyzacja).",
-                )}
-              </p>
-              <p>
-                {zeZnacznikami(
-                  "Zlecasz sprzątanie [po zgonie](/sprzatanie-po-zgonie), [po zalaniu](/sprzatanie-po-zalaniu), [po pożarze](/sprzatanie-po-pozarze) albo [z\u00a0ubezpieczenia](/sprzatanie-z-ubezpieczenia) i widzisz tam owady? Powiedz o tym w tej samej rozmowie.",
+                  "Pod tym samym numerem zlecisz sprzątanie [po zgonie](/sprzatanie-po-zgonie), [po zalaniu](/sprzatanie-po-zalaniu) i [po pożarze](/sprzatanie-po-pozarze).",
                 )}
               </p>
             </div>

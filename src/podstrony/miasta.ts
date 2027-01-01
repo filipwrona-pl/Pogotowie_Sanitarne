@@ -1,6 +1,8 @@
-import { opinia, type Opinia, type TrescOkolic, type TrescOpinii } from "./CzesciGrup";
+import { podstronyMiast } from "@/lib/podstronyMiast";
+import { grupyUslug } from "@/lib/dane";
+import { opinia, type Opinia, type TrescOkolic, type TrescOpinii, type TrescPrac } from "./CzesciGrup";
 
-// Opinie i opisy czterech głównych usług na podstronach miast. Podpis opinii zawsze pokazuje, skąd ona jest.
+// Opinie i opisy głównych usług na podstronach miast. Podpis opinii zawsze pokazuje, skąd ona jest.
 // Katowice mają opinie we własnej sekcji, Zakopane własną listę miejscowości.
 type TrescMiasta = {
   start: Opinia;
@@ -22,30 +24,26 @@ export const trescMiast: Record<string, TrescMiasta> = {
     okolice: {
       naglowek: "Sprzątanie w okolicach Gliwic",
       miejsca: [
-        ["Zabrze i Ruda Śląska", "Sprzątamy mieszkania w blokach i familokach. Powiedz, czy budynkiem zarządza gmina, spółdzielnia czy wspólnota."],
+        ["Zabrze i Ruda Śląska", "Sprzątamy mieszkania w blokach i familokach."],
         ["Bytom i Tarnowskie Góry", "W Bytomiu [zwalczaliśmy owady](/dezynsekcja). Sprzątamy tam też mieszkania po zmarłych i zalane piwnice."],
         ["Pyskowice i Knurów", "Oprócz sprzątania [opróżniamy](/oproznianie-mieszkan-i-pustostanow) tam mieszkania, piwnice i garaże. Stare [meble wywozimy](/wywoz-odpadow)."],
-        ["Rybnik i Mikołów", "Przy większym domu wyślij nam zdjęcia mailem. Łatwiej wtedy ustalić, ile osób i jakie auto przyjedzie."],
+        ["Rybnik i Mikołów", "Przy większym domu wyślij nam zdjęcia mailem."],
       ],
     },
     uslugi: {
-      naglowek: "Sprzątanie specjalistyczne w Gliwicach",
+      naglowek: "Sprzątanie specjalistyczne|i inne usługi w Gliwicach",
       opisy: [
         [
           "Sprzątanie po zgonie w Gliwicach",
-          "Zadzwoń, gdy służby zakończą pracę i można wejść do mieszkania. Powiedz, ile czasu minęło od śmierci i na którym piętrze to jest. Czyścimy i dezynfekujemy podłogę, ściany i meble, a materac i wykładzinę, których nie da się uratować, możemy zabrać. Więcej piszemy przy [sprzątaniu po zgonie](/sprzatanie-po-zgonie).",
+          "Czyścimy i dezynfekujemy pokój, a zniszczony materac i wykładzinę zabieramy.",
         ],
         [
           "Sprzątanie po zalaniu w Gliwicach",
-          "W domach zalewa zwykle piwnicę i garaż, w bloku mieszkanie pod awarią. Zbieramy wodę i błoto, wynosimy zniszczone rzeczy, myjemy i dezynfekujemy. Jeśli wybiły ścieki, powiedz o tym od razu. Zobacz, jak wygląda [sprzątanie po zalaniu](/sprzatanie-po-zalaniu).",
+          "Zbieramy wodę i błoto z mieszkań, piwnic i garaży, myjemy i dezynfekujemy.",
         ],
         [
           "Sprzątanie po pożarze w Gliwicach",
-          "Nie wycieraj sadzy mokrą szmatą, bo wetrzesz ją w ścianę. Zamknij drzwi do czystych pokoi i zadzwoń. [Po pożarze](/sprzatanie-po-pozarze) zbieramy sadzę, myjemy powierzchnie i usuwamy zapach spalenizny.",
-        ],
-        [
-          "Sprzątanie z ubezpieczenia w Gliwicach",
-          "Zanim cokolwiek wyrzucisz, zrób zdjęcia i zapytaj ubezpieczyciela, czy możesz zacząć porządki. Potem zadzwoń do nas z numerem szkody pod ręką. Resztę kroków opisujemy przy [sprzątaniu z ubezpieczenia](/sprzatanie-z-ubezpieczenia).",
+          "Zbieramy sadzę, myjemy ściany i usuwamy zapach spalenizny.",
         ],
       ],
     },
@@ -56,29 +54,25 @@ export const trescMiast: Record<string, TrescMiasta> = {
       naglowek: "Sprzątanie w okolicach Katowic",
       miejsca: [
         ["Chorzów i Siemianowice Śląskie", "W Chorzowie pracowaliśmy na wysokości. Przyjeżdżamy tam także do mieszkań po zgonie i po zalaniu."],
-        ["Sosnowiec i Dąbrowa Górnicza", "Dzwonisz w sprawie wieżowca? Podaj piętro i powiedz, czy działa winda, bo od tego zależy wynoszenie mebli."],
-        ["Tychy i Mikołów", "Sprzątamy mieszkania na osiedlach i domy z zalaną piwnicą. Po pożarze usuwamy sadzę i zapach dymu."],
-        ["Mysłowice i Jaworzno", "Jeśli klucze ma ktoś z rodziny albo administrator, podaj nam jego numer. Nie musisz być na miejscu."],
+        ["Sosnowiec i Dąbrowa Górnicza", "W wieżowcu podaj piętro i powiedz, czy działa winda."],
+        ["Tychy i Mikołów", "Sprzątamy mieszkania na osiedlach i domy z zalaną piwnicą."],
+        ["Mysłowice i Jaworzno", "Nie musisz być na miejscu, wystarczy numer do osoby z kluczami."],
       ],
     },
     uslugi: {
-      naglowek: "Sprzątanie specjalistyczne w Katowicach",
+      naglowek: "Sprzątanie specjalistyczne|i inne usługi w Katowicach",
       opisy: [
         [
           "Sprzątanie po zgonie w Katowicach",
-          "W bloku zapach wychodzi na klatkę przez wentylację i szczelinę pod drzwiami. Najpierw usuwamy to, co go wydziela, potem dezynfekujemy pokój, a na końcu pozbywamy się reszty zapachu. Na podstawie rocznej umowy robiliśmy to także w budynkach komunalnych. Przeczytaj, [co obejmuje sprzątanie po zgonie](/sprzatanie-po-zgonie).",
+          "Dezynfekujemy pokój i usuwamy zapach, także w budynkach komunalnych.",
         ],
         [
           "Sprzątanie po zalaniu w Katowicach",
-          "Gdy woda przeszła przez kilka pięter, każdy lokator zgłasza swoje mieszkanie, a klatkę i korytarz piwnicy administrator. Umówcie się na wspólny termin i powiedzcie nam, ile miejsc trzeba [posprzątać po zalaniu](/sprzatanie-po-zalaniu).",
+          "Zbieramy wodę, myjemy i dezynfekujemy, także kilka mieszkań w pionie.",
         ],
         [
           "Sprzątanie po pożarze w Katowicach",
-          "Sadza osiada też w szafach, za meblami i w kratkach wentylacyjnych. Dlatego [po pożarze](/sprzatanie-po-pozarze) sprawdzamy całe mieszkanie, także pokoje, do których ogień nie dotarł.",
-        ],
-        [
-          "Sprzątanie z ubezpieczenia w Katowicach",
-          "Zapisz datę rozmowy z ubezpieczycielem, nazwisko pracownika i to, na co się zgodził. Z tą informacją łatwiej ustalić, co sprzątamy od razu, a co musi poczekać na oględziny. Zobacz, [od czego zacząć](/sprzatanie-z-ubezpieczenia).",
+          "Usuwamy sadzę także z szaf, zza mebli i z kratek wentylacyjnych.",
         ],
       ],
     },
@@ -96,30 +90,26 @@ export const trescMiast: Record<string, TrescMiasta> = {
     okolice: {
       naglowek: "Sprzątanie w okolicach Wrocławia",
       miejsca: [
-        ["Oleśnica i Długołęka", "Przyjeżdżamy do domów i mieszkań. Powiedz, czy przy budynku zmieści się auto dostawcze."],
-        ["Oława i Siechnice", "Po ulewie sprzątamy piwnice, garaże i partery. Zadzwoń, gdy woda przestanie napływać."],
-        ["Trzebnica i Brzeg Dolny", "Bliska osoba mieszkała sama w domu? Posprzątamy po zgonie, a potem możemy opróżnić budynek."],
-        ["Kąty Wrocławskie i Sobótka", "Po pożarze domu lub budynku gospodarczego poczekaj, aż straż pozwoli wejść, i zrób zdjęcia."],
+        ["Oleśnica i Długołęka", "Przyjeżdżamy do domów i mieszkań, także opróżnić je z rzeczy."],
+        ["Oława i Siechnice", "Po ulewie sprzątamy piwnice, garaże i partery."],
+        ["Trzebnica i Brzeg Dolny", "Sprzątamy domy po zgonie, a potem możemy je opróżnić."],
+        ["Kąty Wrocławskie i Sobótka", "Sprzątamy po pożarze domy i budynki gospodarcze."],
       ],
     },
     uslugi: {
-      naglowek: "Sprzątanie specjalistyczne we Wrocławiu",
+      naglowek: "Sprzątanie specjalistyczne|i inne usługi we Wrocławiu",
       opisy: [
         [
           "Sprzątanie po zgonie we Wrocławiu",
-          "Dzwoni do nas rodzina, właściciel albo administrator. Zapytamy, czy służby zakończyły już pracę i kto ma klucze. Zaczynamy od miejsca zdarzenia, a dokumenty, zdjęcia i pamiątki odkładamy na bok. Cały przebieg opisujemy na stronie [sprzątanie po zgonie](/sprzatanie-po-zgonie).",
+          "Sprzątamy i dezynfekujemy, a dokumenty i pamiątki odkładamy na bok.",
         ],
         [
           "Sprzątanie po zalaniu we Wrocławiu",
-          "W kamienicy woda wsiąka w stropy i wychodzi u sąsiada dopiero po kilku godzinach. Uprzedź go i zrób zdjęcia u siebie. [Po zalaniu](/sprzatanie-po-zalaniu) zbieramy wodę, wynosimy to, co nasiąkło, i dezynfekujemy pomieszczenia.",
+          "Zbieramy wodę, wynosimy mokre rzeczy i dezynfekujemy mieszkania oraz piwnice.",
         ],
         [
           "Sprzątanie po pożarze we Wrocławiu",
-          "Do lokalu wejdź dopiero za zgodą straży. Nie włączaj światła ani sprzętów, dopóki elektryk nie sprawdzi instalacji. My [usuwamy sadzę i zapach dymu](/sprzatanie-po-pozarze) z mieszkań, klatek i lokali usługowych.",
-        ],
-        [
-          "Sprzątanie z ubezpieczenia we Wrocławiu",
-          "Szkodę w ścianach i podłogach zgłasza zwykle właściciel, a w swoich rzeczach najemca. Ustalcie to przed naszym przyjazdem, żeby nikt nie wyrzucił czegoś, co ma obejrzeć rzeczoznawca. Pomoże Ci strona o [sprzątaniu z ubezpieczenia](/sprzatanie-z-ubezpieczenia).",
+          "Usuwamy sadzę i zapach dymu z mieszkań, klatek i lokali usługowych.",
         ],
       ],
     },
@@ -135,32 +125,55 @@ export const trescMiast: Record<string, TrescMiasta> = {
       uklad: "szeroki",
     },
     uslugi: {
-      naglowek: "Sprzątanie specjalistyczne|w Zakopanem i na Podhalu",
+      naglowek: "Sprzątanie specjalistyczne|i inne usługi w Zakopanem",
       opisy: [
         [
           "Sprzątanie po zgonie w Zakopanem",
-          "Gdy ktoś zmarł w pokoju na wynajem, zamknij go i nie wpuszczaj tam obsługi. [Po zgonie](/sprzatanie-po-zgonie) sprzątamy i dezynfekujemy pokój, a potem usuwamy zapach. Przez telefon ustalimy, o której godzinie najlepiej przyjechać.",
+          "Sprzątamy i dezynfekujemy domy, apartamenty i pokoje na wynajem.",
         ],
         [
           "Sprzątanie po zalaniu w Zakopanem",
-          "Zimą w nieogrzewanym domu pękają rury, a wiosną woda z topniejącego śniegu wchodzi do piwnic. Zbieramy ją, wynosimy mokre dywany i meble, sprzątamy i dezynfekujemy. Kolejne kroki opisujemy przy [sprzątaniu po zalaniu](/sprzatanie-po-zalaniu).",
+          "Zbieramy wodę, wynosimy mokre dywany i meble, także po pęknięciu rury zimą.",
         ],
         [
           "Sprzątanie po pożarze w Zakopanem",
-          "W drewnianym domu dym wchodzi w bale, boazerię i szczeliny między deskami. Nie myj ich wodą na własną rękę, bo sadza wsiąknie głębiej. Przeczytaj, co robimy [po pożarze](/sprzatanie-po-pozarze).",
-        ],
-        [
-          "Sprzątanie z ubezpieczenia w Zakopanem",
-          "Jeśli wynajmujesz dom turystom, sprawdź, czy polisa to obejmuje. Zapytaj też, czy ubezpieczyciel chce obejrzeć szkodę na miejscu, czy wystarczą zdjęcia. Dalej poprowadzi Cię strona o [sprzątaniu z ubezpieczenia](/sprzatanie-z-ubezpieczenia).",
+          "Usuwamy sadzę i zapach dymu. Drewnianych ścian nie myj przed nami wodą.",
         ],
       ],
     },
   },
 };
 
-const ADRESY = ["/sprzatanie-po-zgonie", "/sprzatanie-po-zalaniu", "/sprzatanie-po-pozarze", "/sprzatanie-z-ubezpieczenia"];
+const ADRESY = ["sprzatanie-po-zgonie", "sprzatanie-po-zalaniu", "sprzatanie-po-pozarze"];
 
-export const uslugiMiasta = (slug: string) => {
+// Jedno zdanie o każdej z pozostałych usług.
+const OPISY: Record<string, string> = {
+  "sprzatanie-po-zbieraczach": "Mieszkania zagracone i zaniedbane.",
+  "specjalistyczne-doczyszczanie": "Mocno zabrudzone mieszkania i lokale.",
+  dezynfekcja: "Po zgonie, po ściekach i po chorobie.",
+  dezynsekcja: "Pluskwy, prusaki, karaluchy, pchły, rybiki i mrówki.",
+  deratyzacja: "Myszy i szczury w domach, piwnicach i firmach.",
+  "ozonowanie-i-dezodoryzacja": "Zapach dymu, stęchlizny i zwierząt.",
+  "wywoz-odpadow": "Meble, materace i stare sprzęty.",
+  "oproznianie-mieszkan-i-pustostanow": "Mieszkania, piwnice, strychy i garaże.",
+  "zabezpieczenie-przed-ptactwem": "Siatki, kolce i sprzątanie po gołębiach.",
+  "czyszczenie-rynien": "Wybieramy liście i udrażniamy rury.",
+  "mycie-okien-nieotwieranych": "Z ziemi albo z podnośnika.",
+  "odsniezanie-dachow": "Usuwamy też sople i nawisy.",
+  "usuwanie-graffiti": "Z tynku, cegły, kamienia i szkła.",
+};
+
+const wszystkie = grupyUslug.flatMap((g) => g.uslugi);
+
+// Trzy główne usługi z nazwą miasta, a po nich pozostałe.
+export const uslugiMiasta = (slug: string): TrescPrac => {
   const { naglowek, opisy } = trescMiast[slug].uslugi;
-  return { naglowek, lista: opisy.map(([nazwa, opis], i) => ({ nazwa, opis, href: ADRESY[i] })) };
+  const inne = podstronyMiast.find((m) => m.slug === slug)?.inne.slugi ?? [];
+  return {
+    naglowek,
+    prace: [
+      ...opisy.map(([nazwa, opis], i) => ({ nazwa, opis, slug: ADRESY[i] })),
+      ...inne.flatMap((s) => wszystkie.filter((u) => u.slug === s).map((u) => ({ nazwa: u.nazwa, opis: OPISY[s], slug: s }))),
+    ],
+  };
 };

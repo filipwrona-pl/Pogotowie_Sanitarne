@@ -4,9 +4,9 @@ import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import wywrotka from "@/zdjecia/wywrotka-z-podniesiona-skrzynia.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, PraceUslugi, WiecejOUsludze } from "../CzesciGrup";
 import { sprzataniePoZbieraczach as p } from "./dane";
-import { miasta, opiniaNaStart, wiecej } from "./tresc";
+import { miasta, opiniaNaStart, prace, wiecej } from "./tresc";
 import { Pokoj } from "./Pokoj";
 import pokoj from "./pokoj-z-meblosciana.jpg";
 import { StosyHero } from "./StosyHero";
@@ -16,15 +16,15 @@ import { Ustalenia } from "./Ustalenia";
 const DODATKI = [
   {
     widac: "Owady w szafkach i łóżku",
-    robimy: "Dołączamy [dezynsekcję](/dezynsekcja). Powiedz o tym przed wynoszeniem, żeby nie roznieść ich po klatce.",
+    robimy: "Dołączamy [dezynsekcję](/dezynsekcja). Powiedz o nich, zanim zaczniemy wynosić.",
   },
   {
     widac: "Odchody i pogryzione kartony",
-    robimy: "To ślady myszy albo szczurów. Wtedy potrzebna jest też [deratyzacja](/deratyzacja).",
+    robimy: "To ślady myszy albo szczurów, potrzebna jest [deratyzacja](/deratyzacja).",
   },
   {
     widac: "Zapach, który został w ścianach",
-    robimy: "Gdy mycie nie wystarcza, robimy [ozonowanie](/ozonowanie-i-dezodoryzacja), ale dopiero po wyniesieniu rzeczy.",
+    robimy: "Gdy mycie nie wystarcza, robimy [ozonowanie](/ozonowanie-i-dezodoryzacja).",
   },
 ];
 
@@ -34,7 +34,7 @@ export function SprzataniePoZbieraczach() {
       <section aria-labelledby="h1" data-bez-pojaw className={`hero-kolej ${s.poczatek}`}>
         <div className="wrap hero-rozpusc relative z-1">
           <div className="hero-rozpusc lg:w-[44%] xl:w-[47%]">
-            <Okruszki slug="sprzatanie-po-zbieraczach" nazwa={p.nazwa} className="text-tekst-2" />
+            <Okruszki slug="sprzatanie-po-zbieraczach" nazwa="Sprzątanie po zbieraczach" className="text-tekst-2" />
             <h1 id="h1" className="mt-3 text-[clamp(36px,10.3vw,46px)] leading-[1.04] sm:text-[52px] lg:mt-5 lg:text-[44px] xl:text-[64px]">
               {bezSierot(p.h1)}
             </h1>
@@ -49,6 +49,8 @@ export function SprzataniePoZbieraczach() {
         </div>
         <StosyHero className={`max-sm:hidden! ${s.stosy}`} />
       </section>
+
+      <PraceUslugi {...prace} />
 
       <section aria-labelledby="pokoj-h2" className="px-3 sm:px-4">
         <div className={`${s.wyspa} overflow-clip rounded-2xl bg-zielony-ciemny pt-12 pb-10 text-white sm:pt-16 lg:pt-20 lg:pb-14`}>
@@ -108,7 +110,7 @@ export function SprzataniePoZbieraczach() {
           </dl>
           <p className="border-t border-linia-2 pt-5 text-tekst-2">
             {zeZnacznikami(
-              "Czasem dochodzi do tego coś jeszcze. Mamy osobne opisy sprzątania [po zgonie](/sprzatanie-po-zgonie), [po zalaniu](/sprzatanie-po-zalaniu) i [po pożarze](/sprzatanie-po-pozarze). Jeśli mieszkanie ma polisę, przeczytaj o [sprzątaniu z ubezpieczenia](/sprzatanie-z-ubezpieczenia).",
+              "Sprzątamy też [po zgonie](/sprzatanie-po-zgonie), [po zalaniu](/sprzatanie-po-zalaniu) i [po pożarze](/sprzatanie-po-pozarze).",
             )}
           </p>
         </div>
@@ -123,12 +125,12 @@ export function SprzataniePoZbieraczach() {
             <div className={`linki-tekst ${s.linki} mt-6 grid gap-5 text-[18px] sm:grid-cols-2 sm:gap-10 lg:mt-10 lg:gap-16`}>
               <p>
                 {bezSierot(
-                  "Jeśli ktoś mieszka wśród tych rzeczy, zaczynamy dopiero za jego zgodą. Może być przy pracy, sam wskazać, co zostaje, i zacząć od jednego pokoju.",
+                  "Jeśli ktoś mieszka wśród tych rzeczy, zaczynamy dopiero za jego zgodą. Może być przy pracy i wskazać, co zostaje.",
                 )}
               </p>
               <p>
                 {bezSierot(
-                  "Dotyczy to też zleceń od rodziny i administratora. Gdy ta osoba potrzebuje wsparcia, zawiadom ośrodek pomocy społecznej. Przy zagrożeniu życia dzwoń pod 112.",
+                  "Gdy ta osoba potrzebuje wsparcia, zawiadom ośrodek pomocy społecznej. Przy zagrożeniu życia dzwoń pod 112.",
                 )}
               </p>
             </div>

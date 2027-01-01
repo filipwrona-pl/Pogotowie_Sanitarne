@@ -9,16 +9,16 @@ export const lewyBrzeg: Brzeg = {
     {
       osiedla: "Stare Miasto, Krzyki, Huby, Gajowice",
       tekst:
-        "Gdy pęknie rura w kamienicy, sprzątamy [po zalaniu](/sprzatanie-po-zalaniu) mieszkanie i piwnicę. Rzeczy po lokatorach [wynosimy i wywozimy](/oproznianie-mieszkan-i-pustostanow).",
+        "Sprzątamy [po zalaniu](/sprzatanie-po-zalaniu) mieszkania i piwnice. Rzeczy po lokatorach [wynosimy i wywozimy](/oproznianie-mieszkan-i-pustostanow).",
     },
     {
       osiedla: "Nowy Dwór, Gądów, Popowice, Gaj",
       tekst:
-        "W blokach sprzątamy mieszkania [po zgonie](/sprzatanie-po-zgonie) i usuwamy zapach, który czuć na klatce. Zwalczamy też [pluskwy i karaluchy](/dezynsekcja).",
+        "Sprzątamy mieszkania [po zgonie](/sprzatanie-po-zgonie). Zwalczamy też [pluskwy i karaluchy](/dezynsekcja).",
     },
     {
       osiedla: "Leśnica, Oporów, Ołtaszyn, Klecina",
-      tekst: "W domach z ogrodem zwalczamy [myszy i szczury](/deratyzacja), a po awarii sprzątamy zalane garaże i kotłownie.",
+      tekst: "Zwalczamy [myszy i szczury](/deratyzacja), sprzątamy też zalane garaże i kotłownie.",
     },
   ],
 };
@@ -34,12 +34,12 @@ export const prawyBrzeg: Brzeg = {
     {
       osiedla: "Różanka, Polanka, Psie Pole, Zakrzów",
       tekst:
-        "Dym z jednego mieszkania wchodzi do sąsiednich. [Po pożarze](/sprzatanie-po-pozarze) usuwamy sadzę także tam, gdzie ognia nie było.",
+        "[Po pożarze](/sprzatanie-po-pozarze) usuwamy sadzę także z sąsiednich mieszkań.",
     },
     {
       osiedla: "Biskupin, Sępolno, Karłowice, Pawłowice",
       tekst:
-        "Opróżniamy i sprzątamy domy [po zbieraczach](/sprzatanie-po-zbieraczach). Masz polisę? Sprawdź, jak zacząć [sprzątanie z ubezpieczenia](/sprzatanie-z-ubezpieczenia).",
+        "Opróżniamy i sprzątamy domy [po zbieraczach](/sprzatanie-po-zbieraczach). Wywozimy też [stare meble](/wywoz-odpadow).",
     },
   ],
 };

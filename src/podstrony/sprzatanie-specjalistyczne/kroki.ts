@@ -1,5 +1,5 @@
 // Znaki, które człowiek zaznacza, i usługi ułożone w kolejności prac.
-export type Znak = "polisa" | "zgon" | "woda" | "rzeczy" | "pozar" | "brud";
+export type Znak = "zgon" | "woda" | "rzeczy" | "pozar" | "brud";
 
 type Krok = {
   znak: Znak;
@@ -11,18 +11,6 @@ type Krok = {
 
 // Kolejność tablicy to kolejność prac w mieszkaniu.
 export const KROKI: Krok[] = [
-  {
-    znak: "polisa",
-    slug: "sprzatanie-z-ubezpieczenia",
-    przycisk: "Mieszkanie ma polisę",
-    kiedy: "Gdy szkoda idzie z polisy",
-    dlaczego: (jest) => {
-      if (jest("woda")) return "Zrób zdjęcia i zgłoś szkodę. Wody nie musisz zostawiać do oględzin, zbierz ją zaraz po zdjęciach.";
-      if (!jest("zgon") && !jest("pozar") && (jest("rzeczy") || jest("brud")))
-        return "Zapytaj ubezpieczyciela, czy polisa w ogóle obejmuje takie sprzątanie.";
-      return "Zrób zdjęcia, zgłoś szkodę i zaczekaj, aż ubezpieczyciel pozwoli sprzątać.";
-    },
-  },
   {
     znak: "zgon",
     slug: "sprzatanie-po-zgonie",
@@ -65,12 +53,12 @@ export const KROKI: Krok[] = [
     znak: "brud",
     slug: "specjalistyczne-doczyszczanie",
     przycisk: "Brud nie schodzi",
-    kiedy: "Podłogi, płytki, fugi i łazienki",
+    kiedy: "Mocno zabrudzone mieszkania i lokale",
     dlaczego: (jest) =>
-      KROKI.some((k) => k.znak !== "brud" && k.znak !== "polisa" && jest(k.znak))
+      KROKI.some((k) => k.znak !== "brud" && jest(k.znak))
         ? "Podłogi, płytki i fugi zostawiamy na koniec, żeby nie zabrudziły się drugi raz."
         : "Doczyszczamy podłogi, płytki i fugi, z którymi nie radzi sobie zwykłe mycie.",
   },
 ];
 
-export const PRZYKLAD: Znak[] = ["polisa", "woda", "pozar"];
+export const PRZYKLAD: Znak[] = ["woda", "pozar"];

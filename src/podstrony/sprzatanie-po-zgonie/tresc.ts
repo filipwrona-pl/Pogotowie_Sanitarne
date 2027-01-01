@@ -1,4 +1,4 @@
-import { opinia, type TrescMiast, type TrescOpinii } from "../CzesciGrup";
+import { opinia, type TrescMiast, type TrescOpinii, type TrescPrac } from "../CzesciGrup";
 
 export const opiniaNaStart = opinia("Kasia", "Warszawa");
 
@@ -10,36 +10,28 @@ export const opinie: TrescOpinii = {
   male: [opinia("Agnieszka", "Katowice")],
 };
 
-export const zakres: [naglowek: string, tekst: string][] = [
-  [
-    "Sprzątanie miejsca, w którym leżał zmarły",
-    "Myjemy podłogę, ściany i meble. Czego nie da się doczyścić, pakujemy jeszcze w pokoju i wynosimy, żeby nie roznieść niczego po klatce schodowej.",
+export const prace: TrescPrac = {
+  naglowek: "Jak sprzątamy po zmarłych",
+  wstep: "Pracujemy dyskretnie i z szacunkiem dla rodziny.",
+  tlo: "jasne",
+  uklad: "wiersze",
+  prace: [
+    { nazwa: "Sprzątanie po zgonach", opis: "Myjemy podłogę, ściany i meble. To, czego nie da się doczyścić, pakujemy i wynosimy." },
+    { nazwa: "Sprzątanie po samobójstwach", opis: "Nie musisz niczego tłumaczyć ani być przy sprzątaniu. Bezpłatny numer wsparcia: [800 70 2222](tel:800702222)." },
+    { nazwa: "Czyszczenie mieszkań po zgonach", opis: "Usuwamy krew i inne zanieczyszczenia biologiczne, także spod mebli i listew." },
+    { nazwa: "Dezynfekcja pomieszczeń po zgonach", opis: "Umyte powierzchnie dezynfekujemy, żeby można było znowu bezpiecznie korzystać z mieszkania.", slug: "dezynfekcja" },
+    { nazwa: "Usuwanie zapachów po zgonach", opis: "Zapach po zmarłym usuwamy na końcu, między innymi ozonowaniem.", slug: "ozonowanie-i-dezodoryzacja" },
+    { nazwa: "Opróżnianie mieszkań po zgonach", opis: "Opróżniamy mieszkanie po zmarłym, także piwnicę i garaż, a [stare meble wywozimy](/wywoz-odpadow).", slug: "oproznianie-mieszkan-i-pustostanow" },
   ],
-  [
-    "Dezynfekcja mieszkania po zgonie",
-    "Krew i wydzieliny mogą przenosić choroby, nawet gdy plama dawno wyschła. Umyte powierzchnie [dezynfekujemy](/dezynfekcja) w odzieży ochronnej, a przesiąknięte panele i wykładziny wcześniej zdejmujemy.",
-  ],
-  [
-    "Usuwanie zapachu po zmarłym",
-    "Samo wietrzenie zwykle nie wystarcza. Wynosimy to, co nasiąkło, i sprawdzamy sąsiednie pokoje. Jeśli nadal coś czuć, robimy [ozonowanie](/ozonowanie-i-dezodoryzacja).",
-  ],
-  [
-    "Opróżnianie mieszkania po zmarłym",
-    "Wynajmowany albo komunalny lokal trzeba często zwrócić pusty. Możemy [opróżnić mieszkanie](/oproznianie-mieszkan-i-pustostanow), piwnicę i garaż, a [meble wywieźć](/wywoz-odpadow).",
-  ],
-  [
-    "Sprzątanie po samobójstwie",
-    "Wchodzimy, gdy policja lub prokurator zwolni mieszkanie. Nie musisz tam wracać ani niczego tłumaczyć. Jeśli potrzebujesz rozmowy, zadzwoń pod bezpłatny numer wsparcia [800 70 2222](tel:800702222).",
-  ],
-];
+};
 
 export const miasta: TrescMiast = {
   naglowek: "Sprzątanie po zgonie w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
   tlo: "jasne",
   teksty: [
-    "Sprzątamy po zmarłych w blokach i w domach, w mieście i w okolicy.",
-    "Dezynfekowaliśmy tu po zgonach mieszkania w budynkach komunalnych.",
-    "Mieszkasz w innym mieście niż zmarły? Przez telefon ustalimy, kto nas wpuści.",
+    "Sprzątamy w blokach i domach, w mieście i w okolicy.",
+    "Dezynfekowaliśmy tu po zgonach mieszkania komunalne.",
+    "Mieszkasz daleko? Ustalimy przez telefon, kto nas wpuści.",
     "Sprzątamy w domach, pensjonatach i mieszkaniach na wynajem.",
   ],
   dalej: "Przyjeżdżamy też do [innych części Polski](/cala-polska).",

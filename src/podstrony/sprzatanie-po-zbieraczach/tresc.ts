@@ -1,6 +1,19 @@
-import { opinia, type TrescMiast, type TrescUslugi } from "../CzesciGrup";
+import { opinia, type TrescMiast, type TrescPrac, type TrescUslugi } from "../CzesciGrup";
 
 export const opiniaNaStart = opinia("Wojtek", "Katowice");
+
+export const prace: TrescPrac = {
+  naglowek: "Co robimy w mieszkaniu po zbieraczu",
+  tlo: "jasne",
+  uklad: "wiersze",
+  prace: [
+    { nazwa: "Sprzątanie mieszkań po zbieraczach", opis: "Wynosimy nagromadzone rzeczy i odpady, potem myjemy pokoje." },
+    { nazwa: "Sprzątanie mieszkań zaniedbanych", opis: "Gruntownie czyścimy i dezynfekujemy pomieszczenia po wieloletnich zaniedbaniach." },
+    { nazwa: "Opróżnianie mieszkań po zbieraczach", opis: "Opróżniamy też piwnicę, balkon i garaż.", slug: "oproznianie-mieszkan-i-pustostanow" },
+    { nazwa: "Opróżnianie mieszkań zaniedbanych", opis: "Stare meble i sprzęty wywozimy.", slug: "wywoz-odpadow" },
+    { nazwa: "Neutralizacja zapachów w pomieszczeniach zaniedbanych", opis: "Zapach, który zostaje po umyciu, usuwamy ozonowaniem.", slug: "ozonowanie-i-dezodoryzacja" },
+  ],
+};
 
 export const wiecej: TrescUslugi = {
   naglowek: "Sprzątanie mieszkań|zaniedbanych i zagraconych",
@@ -8,20 +21,20 @@ export const wiecej: TrescUslugi = {
   uklad: "obok",
   czesci: [
     [
-      "Zagracone mieszkanie po zmarłym",
-      "Po śmierci bliskiej osoby rodzina często pierwszy raz widzi, ile rzeczy zostało. Możemy zacząć od jednego pokoju i odkładać wszystko, co wygląda na ważne. Jeśli ktoś zmarł w tym mieszkaniu, powiedz o tym na początku, bo zaczynamy wtedy od [sprzątania po zgonie](/sprzatanie-po-zgonie).",
+      "Opróżnianie mieszkania po zbieraczu",
+      "Dokumenty, pieniądze i pamiątki odkładamy. Resztę wynosimy i wywozimy.",
     ],
     [
-      "Zaniedbane mieszkanie po lokatorze",
-      "Najemca zostawił śmieci, stare meble i brud? Wynosimy wszystko, myjemy kuchnię, łazienkę i podłogi, a najtrudniejsze miejsca [doczyszczamy](/specjalistyczne-doczyszczanie). Zanim zadzwonisz, upewnij się, że umowa najmu się skończyła, a rzeczy w środku nie są już jego.",
+      "Gruntowne czyszczenie i dezynfekcja",
+      "Gdy pokoje są puste, czyścimy je i [dezynfekujemy](/dezynfekcja). Najtrudniejsze miejsca [doczyszczamy](/specjalistyczne-doczyszczanie).",
     ],
     [
-      "Zapach w zaniedbanych pomieszczeniach",
-      "Zwykle pochodzi z zepsutego jedzenia, odchodów zwierząt i wilgotnych tkanin, więc w większej części znika razem z nimi. Potem myjemy ściany i podłogi, a gdy były tam odchody, robimy też [dezynfekcję](/dezynfekcja).",
+      "Neutralizacja nieprzyjemnych zapachów",
+      "Duża część zapachu znika razem z odpadami i wilgotnymi tkaninami.",
     ],
     [
-      "Pełna piwnica, balkon i garaż",
-      "Zbieranie często wychodzi poza mieszkanie. Te miejsca też opróżniamy, a [stare meble wywozimy](/wywoz-odpadow). Policz je od razu, bo od nich zależy, ile czasu potrzebujemy.",
+      "Zakres dobrany do mieszkania",
+      "Zależy od stopnia zanieczyszczenia i stanu pomieszczeń. Jeśli ktoś w nim zmarł, zaczynamy od [sprzątania po zgonie](/sprzatanie-po-zgonie).",
     ],
   ],
 };
@@ -30,6 +43,6 @@ export const miasta: TrescMiast = {
   naglowek: "Sprzątanie po zbieraczach w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
   tlo: "jasne",
   akapit:
-    "Zagracone mieszkania opróżniamy i sprzątamy w [Gliwicach](/gliwice), [Katowicach](/katowice), [Wrocławiu](/wroclaw) i [Zakopanem](/zakopane) oraz w okolicznych miejscowościach. W bloku bez windy powiedz od razu, które to piętro, a w domu policz też szopę i poddasze.",
-  dalej: "Zagracone mieszkanie jest gdzie indziej? Zapytaj, dojeżdżamy [w różne części Polski](/cala-polska).",
+    "Przyjeżdżamy do [Gliwic](/gliwice), [Katowic](/katowice), [Wrocławia](/wroclaw), [Zakopanego](/zakopane) i okolicznych miejscowości. Powiedz od razu, które to piętro i czy jest winda.",
+  dalej: "Dojeżdżamy też [w inne części Polski](/cala-polska).",
 };

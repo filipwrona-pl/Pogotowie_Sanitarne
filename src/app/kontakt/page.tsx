@@ -6,7 +6,7 @@ import { metadaneStrony } from "@/lib/metadane";
 
 const tytul = "Pogotowie Sanitarne: kontakt i telefon 508 924 141";
 const opis =
-  "Pogotowie Sanitarne: tel. 508 924 141, codziennie 8–20. Sprzątanie po zgonie, zalaniu, pożarze i z ubezpieczenia. Gliwice, Katowice, Wrocław, Zakopane.";
+  "Pogotowie Sanitarne: tel. 508 924 141, codziennie 8–20. Sprzątanie po zgonie, zalaniu i pożarze. Gliwice, Katowice, Wrocław, Zakopane i okolice.";
 
 export const metadata = metadaneStrony("/kontakt", tytul, opis);
 

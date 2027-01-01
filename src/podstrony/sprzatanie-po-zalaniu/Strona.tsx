@@ -1,4 +1,6 @@
 import Image from "@/components/Zdjecie";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { KontaktHero } from "@/components/KontaktHero";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
@@ -7,12 +9,11 @@ import { Okruszki, PytaniaPodstrony } from "../Czesci";
 import { MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
 import { ZdjecieEtap } from "../ZdjecieEtap";
 import { sprzataniePoZalaniu as p } from "./dane";
-import { miasta, opiniaNaStart, wiecej } from "./tresc";
-import mul from "./mul-na-podlodze.jpg";
-import piwnicaPo from "./piwnica-po.jpg";
-import piwnicaPrzed from "./piwnica-przed.jpg";
+import { miasta, opiniaNaStart, prace, wiecej } from "./tresc";
+import pokoj from "./zalany-pokoj.jpg";
+import piwnicaPo from "@/zdjecia/zalana-piwnica-po.jpg";
+import piwnicaPrzed from "@/zdjecia/zalana-piwnica-przed.jpg";
 import { Przekroj } from "./Przekroj";
-import { Rzeczy } from "./Rzeczy";
 import s from "./style.module.css";
 
 export function SprzataniePoZalaniu() {
@@ -44,38 +45,44 @@ export function SprzataniePoZalaniu() {
 
       <section aria-labelledby="zakres-h2" className="px-3 sm:px-4">
         <div className="rounded-2xl wyspa-zielen">
-        <div className="wrap grid gap-10 py-11 sm:py-20 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-20 lg:py-28">
+        <div className="wrap grid gap-10 py-11 sm:py-20 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start lg:gap-20 lg:py-28">
           <div>
             <h2 id="zakres-h2" className="naglowek-sekcji">
               Jak sprzątamy po&nbsp;zalaniu
             </h2>
-            <p className="mt-6 max-w-[34ch] text-[22px] leading-[1.45] sm:text-[28px] sm:leading-[1.4]">
-              {bezSierot(
-                "Pogotowie Sanitarne zbiera wodę, myje podłogi i ściany, a potem je dezynfekuje. Zniszczone meble i rzeczy wynosimy i wywozimy.",
-              )}
+            <p className="mt-4 max-w-[34em] text-lg text-tekst-2 sm:mt-5">
+              {bezSierot("Wszystkie te prace możesz zlecić Pogotowiu Sanitarnemu w jednej rozmowie.")}
             </p>
-            <div className={`mt-8 grid max-w-[620px] gap-4 border-t border-linia-2 pt-6 text-tekst-2 linki-tekst ${s.linki}`}>
-              <p>
-                {zeZnacznikami(
-                  "**Zanim wejdziesz do środka:** jeśli woda sięga kontaktów albo kabli, zostań na zewnątrz, dopóki prąd nie jest odcięty. Gdy ktoś jest ranny albo czuć gaz, wyjdź i zadzwoń pod 112.",
-                )}
-              </p>
-              <p>
-                {zeZnacznikami(
-                  "Nie wiesz, czy wystarczy otworzyć okna? Zrób [krótki test w naszym poradniku](/blog/zalane-mieszkanie-wietrzyc-czy-osuszac).",
-                )}
-              </p>
-            </div>
+            <ul className="mt-6 border-b border-linia-2 lg:mt-10">
+              {prace.map(({ nazwa, opis, slug }) => (
+                <li key={nazwa} className="border-t border-linia-2 py-3 sm:py-4">
+                  <h3 className="text-[22px] leading-tight lg:text-[28px]">
+                    {slug ? (
+                      <Link href={`/${slug}`} className="group flex items-center justify-between gap-4">
+                        <span className="podkreslenie">{bezSierot(nazwa)}</span>
+                        <ArrowRight
+                          aria-hidden="true"
+                          className="size-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 lg:size-6"
+                        />
+                      </Link>
+                    ) : (
+                      bezSierot(nazwa)
+                    )}
+                  </h3>
+                  <p className="mt-1 text-tekst-2">{bezSierot(opis)}</p>
+                </li>
+              ))}
+            </ul>
           </div>
           <figure>
             <Image
-              src={mul}
-              alt="Płytki pokryte mułem i resztkami wody, w progu mokra wycieraczka"
+              src={pokoj}
+              alt="Zalany pokój: brązowa woda stoi na całej podłodze, przy drzwiach komoda, ławka i wiadro"
               placeholder="blur"
               sizes="(min-width: 1024px) 411px, 91vw"
-              className="aspect-[5/4] w-full rounded-xl object-cover object-[50%_42%] sm:aspect-[4/3] lg:aspect-[4/5]"
+              className="aspect-[5/4] w-full rounded-xl object-cover object-[50%_22%] sm:aspect-[4/3] lg:aspect-[3/4]"
             />
-            <figcaption className="mt-3 text-tekst-2">Muł na podłodze, zanim zaczniemy sprzątać</figcaption>
+            <figcaption className="mt-3 text-tekst-2">Zalany pokój przed sprzątaniem</figcaption>
           </figure>
         </div>
         </div>
@@ -87,7 +94,7 @@ export function SprzataniePoZalaniu() {
             {bezSierot("Piwnica przed sprzątaniem i po nim")}
           </h2>
           <p className="max-w-[34em] text-lg text-tekst-2">
-            {bezSierot("To ta sama piwnica. Wynieśliśmy lodówkę, kartony i mokre rzeczy, a z podłogi zebraliśmy wodę.")}
+            {bezSierot("Wynieśliśmy lodówkę, kartony i mokre rzeczy, a z podłogi zebraliśmy wodę.")}
           </p>
         </div>
         <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-12">
@@ -115,52 +122,17 @@ export function SprzataniePoZalaniu() {
               {bezSierot("Co zrobić, gdy woda zalewa mieszkanie?")}
             </h2>
             <p className="mt-4 max-w-[46ch] text-[18px] text-na-zielonym">
-              {bezSierot("Najpierw ustal, skąd leci. Wybierz źródło, a zobaczysz, którędy woda idzie przez budynek i co zrobić, zanim przyjedziemy.")}
+              {bezSierot("Wybierz, skąd leci woda, a zobaczysz, co zamknąć, zanim przyjedziemy.")}
             </p>
             <Przekroj />
+            <p className="linki-tekst max-w-[680px] pb-12 text-na-zielonym sm:pb-16 [&_a]:text-white! [&_strong]:text-white">
+              {zeZnacznikami(
+                "**Woda sięga kontaktów albo kabli?** Nie wchodź, dopóki prąd nie jest odcięty. Gdy ktoś jest ranny albo czuć gaz, dzwoń pod 112. Nie wiesz, czy wystarczy wietrzyć? Zrób [krótki test](/blog/zalane-mieszkanie-wietrzyc-czy-osuszac).",
+              )}
+            </p>
             <noscript>
               <style>{`.${s.opis}{grid-area:auto!important;visibility:visible!important;opacity:1!important}`}</style>
             </noscript>
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="rzeczy-h2" className="jasna wrap py-11 sm:py-20 lg:py-28">
-        <h2 id="rzeczy-h2" className="naglowek-sekcji">
-          {bezSierot("Co da się uratować po zalaniu?")}
-        </h2>
-        <Rzeczy />
-        <p className={`mt-10 max-w-[620px] text-tekst-2 linki-tekst ${s.linki}`}>
-          {zeZnacznikami(
-            "Ścieki niosą bakterie, dlatego miękkich rzeczy po nich zwykle się nie ratuje. Zanim cokolwiek wyrzucisz, zrób zdjęcia. Przydadzą się, gdy szkoda idzie [z ubezpieczenia](/sprzatanie-z-ubezpieczenia).",
-          )}
-        </p>
-      </section>
-
-      <section aria-labelledby="rozmowa-h2" className="px-3 sm:px-4">
-        <div className="rounded-2xl wyspa-czern py-11 sm:py-20 lg:py-24">
-          <div className="wrap">
-            <h2 id="rozmowa-h2" className="naglowek-sekcji">
-              Co powiedzieć, gdy dzwonisz po&nbsp;zalaniu
-            </h2>
-            <blockquote className={s.rozmowa}>
-              <p>
-                „Zalało nam <b>piwnicę w&nbsp;Zabrzu</b>. Woda poszła <b>z&nbsp;kanalizacji</b>, stoi <b>od&nbsp;rana</b>{" "}
-                i&nbsp;sięga <b>kostek</b>. Prąd jest <b>wyłączony</b>. W&nbsp;środku są <b>kartony i&nbsp;stara szafa</b>.”
-              </p>
-            </blockquote>
-            <div className={`mt-10 grid gap-5 text-tekst-2 sm:grid-cols-2 sm:gap-12 lg:mt-14 lg:ml-auto lg:max-w-[860px] linki-tekst ${s.linki}`}>
-              <p>
-                {bezSierot(
-                  "Podmień podkreślone słowa na swoje. Tyle wystarczy, żebyśmy wiedzieli, z czym przyjechać, i mogli porozmawiać o cenie.",
-                )}
-              </p>
-              <p>
-                {zeZnacznikami(
-                  "Pod tym samym numerem zgłosisz też sprzątanie [po pożarze](/sprzatanie-po-pozarze) i [po zgonie](/sprzatanie-po-zgonie).",
-                )}
-              </p>
-            </div>
           </div>
         </div>
       </section>

@@ -4,7 +4,6 @@ export type Zrodlo = {
   nazwa: string;
   droga: string;
   zamknij: string;
-  zawiadom: string;
   my: string;
   punkt: [x: number, y: number];
   // Podpisy od 2. piętra do piwnicy; wyróżniony jest indeks „twoje”.
@@ -19,9 +18,8 @@ export const zrodla: Zrodlo[] = [
   {
     id: "dach",
     nazwa: "Dach",
-    droga: "Woda płynie po stropie i wychodzi czasem kilka metrów od dziury.",
-    zamknij: "Nie ma tu zaworu. Podstaw wiadro i wyłącz bezpieczniki od mokrego pokoju. Na dach nie wchodź.",
-    zawiadom: "W bloku zarządcę, bo dach jest wspólny. W domu dekarza.",
+    droga: "Woda może wyjść kilka metrów od dziury.",
+    zamknij: "Bezpieczniki od mokrego pokoju. Na dach nie wchodź.",
     my: "Zbieramy wodę, myjemy podłogi i wynosimy to, co zamokło.",
     punkt: [330, 86],
     pietra: ["Twoje mieszkanie", "Sąsiad z dołu", "Parter", "Piwnica"],
@@ -39,10 +37,9 @@ export const zrodla: Zrodlo[] = [
   {
     id: "rura",
     nazwa: "Rura lub pralka",
-    droga: "Woda rozlewa się po całej podłodze, a potem schodzi przez strop i wzdłuż rur.",
-    zamknij: "Zawór przy pralce albo pod umywalką. Jeśli nadal cieknie, główny zawór przy wodomierzu.",
-    zawiadom: "Sąsiada z dołu. Gdy pękł pion, także zarządcę.",
-    my: "Zbieramy wodę z podłogi i spod mebli, sprzątamy i dezynfekujemy. Rurę naprawia hydraulik.",
+    droga: "Woda schodzi przez strop i wzdłuż rur.",
+    zamknij: "Zawór przy pralce albo główny przy wodomierzu.",
+    my: "Zbieramy wodę, sprzątamy i dezynfekujemy. Rurę naprawia hydraulik.",
     punkt: [212, 408],
     pietra: ["Sąsiad z góry", "Twoje mieszkanie", "Sąsiad z dołu", "Piwnica"],
     twoje: 1,
@@ -62,10 +59,9 @@ export const zrodla: Zrodlo[] = [
   {
     id: "sasiad",
     nazwa: "Sąsiad z góry",
-    droga: "Woda idzie po stropie do najniższego miejsca. Często wychodzi przy lampie.",
-    zamknij: "Bezpieczniki od światła i kontaktów w zalanym pokoju. Zawór jest u sąsiada.",
-    zawiadom: "Sąsiada. Gdy nie otwiera, zarządcę, który może zamknąć wodę w pionie.",
-    my: "Sprzątamy u Ciebie, a jeśli sąsiad chce, to u niego też.",
+    droga: "Woda często wychodzi przy lampie.",
+    zamknij: "Bezpieczniki w zalanym pokoju. Zawór jest u sąsiada albo w pionie.",
+    my: "Sprzątamy u Ciebie, a w razie potrzeby także u sąsiada.",
     punkt: [232, 262],
     pietra: ["Sąsiad z góry", "Twoje mieszkanie", "Parter", "Piwnica"],
     twoje: 1,
@@ -83,10 +79,9 @@ export const zrodla: Zrodlo[] = [
   {
     id: "kanalizacja",
     nazwa: "Kanalizacja",
-    droga: "Po ulewie albo przez zator ścieki cofają się rurą i wychodzą najniższą kratką.",
-    zamknij: "Niczego nie spuszczaj i nie włączaj pralki. Prąd w piwnicy wyłącz tylko wtedy, gdy skrzynka jest w suchym miejscu.",
-    zawiadom: "W bloku zarządcę, w domu pogotowie wodociągowe pod numerem 994.",
-    my: "Zbieramy ścieki, szorujemy i dezynfekujemy posadzkę oraz ściany. Nasiąknięte rzeczy wywozimy.",
+    droga: "Ścieki cofają się rurą i wychodzą najniższą kratką.",
+    zamknij: "Nie spuszczaj wody. Prąd wyłącz tylko wtedy, gdy skrzynka jest w suchym miejscu.",
+    my: "Zbieramy ścieki, myjemy i dezynfekujemy, a zniszczone rzeczy wywozimy.",
     punkt: [895, 650],
     pietra: ["2. piętro", "1. piętro", "Parter", "Twoja piwnica"],
     twoje: 3,

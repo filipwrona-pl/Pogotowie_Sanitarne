@@ -11,8 +11,8 @@ export const SZERSZE = "(min-width: 768px)";
 
 // Jakość AVIF, która wygląda tak samo jak WebP o jakości z atrybutu quality. Telefon ma 3 piksele
 // na punkt, więc przy tej samej rozdzielczości wystarcza niższa.
-const JAKOSC_AVIF: Record<string, number> = { "70": 61, "85": 71 };
-const JAKOSC_TELEFON: Record<string, number> = { "70": 50, "85": 54 };
+const JAKOSC_AVIF: Record<string, number> = { "70": 61, "85": 71, "95": 84 };
+const JAKOSC_TELEFON: Record<string, number> = { "70": 50, "85": 54, "95": 72 };
 
 // Najmniejsza i największa szerokość w pikselach, o którą przeglądarka może poprosić przy danym sizes
 // w oknie od okno[0] do okno[1] punktów: telefony do 3 pikseli na punkt, szersze ekrany do 2.

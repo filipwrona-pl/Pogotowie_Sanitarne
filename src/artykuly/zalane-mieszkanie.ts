@@ -13,10 +13,10 @@ export const zalaneMieszkanie: Artykul = {
     "Wietrzenie wystarczy, gdy woda była czysta, szybko ją zebrano i nie weszła pod podłogę ani w ściany. W innych przypadkach potrzebne są osuszacze, a po ściekach także dezynfekcja.",
   temat: "Po zalaniu",
   usluga: {
-    nazwa: "Sprzątanie po zalaniu",
+    nazwa: "Sprzątanie po zalaniach",
     slug: "sprzatanie-po-zalaniu",
     opis: "Usuwamy wodę, sprzątamy i dezynfekujemy mieszkanie albo piwnicę. Zniszczone meble możemy wywieźć.",
-    lokalnie: "[Po zalaniu](/sprzatanie-po-zalaniu) przyjeżdżamy do [Gliwic](/gliwice), [Katowic](/katowice), [Wrocławia](/wroclaw), [Zakopanego](/zakopane) i okolic. Sprzątamy też [po pożarze](/sprzatanie-po-pozarze), [po zgonie](/sprzatanie-po-zgonie) i przy [szkodach z ubezpieczenia](/sprzatanie-z-ubezpieczenia).",
+    lokalnie: "[Po zalaniu](/sprzatanie-po-zalaniu) przyjeżdżamy do [Gliwic](/gliwice), [Katowic](/katowice), [Wrocławia](/wroclaw), [Zakopanego](/zakopane) i okolic. Sprzątamy też [po pożarze](/sprzatanie-po-pozarze) i [po zgonie](/sprzatanie-po-zgonie).",
   },
   sytuacja: "Zalało mieszkanie lub piwnicę",
   podTelefonem: "Usuwanie wody, sprzątanie i dezynfekcja.",
@@ -31,8 +31,8 @@ export const zalaneMieszkanie: Artykul = {
       id: "prad-i-woda",
       tytul: "Najpierw prąd i zawór",
       bloki: [
-        { typ: "tekst", tekst: "**Nie wchodź do wody, która sięga gniazdek albo przedłużaczy.** Wyłącz bezpieczniki, ale tylko wtedy, gdy skrzynka jest w suchym miejscu. Jeśli nie da się do niej dojść, zadzwoń do administracji budynku lub pogotowia energetycznego pod 991." },
-        { typ: "tekst", tekst: "Potem zakręć główny zawór i powiadom sąsiadów z dołu. Zrób zdjęcia, zanim zaczniesz zbierać wodę. Przydadzą się przy zgłaszaniu szkody." },
+        { typ: "tekst", tekst: "**Nie wchodź do wody, która sięga gniazdek albo przedłużaczy.** Wyłącz bezpieczniki, jeśli skrzynka jest w suchym miejscu. Jeśli nie, zadzwoń do pogotowia energetycznego pod 991." },
+        { typ: "tekst", tekst: "Potem zakręć główny zawór, powiadom sąsiadów z dołu i zrób zdjęcia do zgłoszenia szkody." },
       ],
     },
     {
@@ -42,7 +42,7 @@ export const zalaneMieszkanie: Artykul = {
         { typ: "karty", karty: [
           { tytul: "Z rury lub wężyka", tekst: "Jest czysta. Jeśli zbierzesz ją od razu, często wystarczy wietrzenie." },
           { tytul: "Z pralki albo zmywarki", tekst: "Zawiera już brud i detergent. Po zebraniu umyj podłogę." },
-          { tytul: "Z kanalizacji lub powodzi", tekst: "Niesie bakterie. Załóż kalosze, gumowe rękawice, fartuch i maseczkę, a dzieci i zwierzęta zabierz do innego pokoju. Podłogę najpierw umyj, potem zdezynfekuj. Zalaną kuchenkę lub piec gazowy musi sprawdzić gazownik. Dywany, materace i karton, które nią nasiąkły, zwykle nadają się tylko do wyrzucenia." },
+          { tytul: "Z kanalizacji lub powodzi", tekst: "Niesie bakterie. Załóż kalosze, gumowe rękawice i maseczkę, a dzieci i zwierzęta zabierz do innego pokoju. Podłogę umyj, potem zdezynfekuj. Zalaną kuchenkę lub piec gazowy musi sprawdzić gazownik. Nasiąknięte dywany i materace zwykle trzeba wyrzucić." },
         ] },
       ],
     },
@@ -56,14 +56,14 @@ export const zalaneMieszkanie: Artykul = {
           "Ściany są suche tuż nad listwami.",
           "Meble nie stały w wodzie.",
         ] },
-        { typ: "tekst", tekst: "Odsuń meble od ścian, zdejmij listwy i otwieraj okna na oścież kilka razy dziennie. Zimą wietrz krótko i nie wyłączaj ogrzewania, bo wychłodzone ściany schną wolniej. W deszczowy dzień otwarte okno niewiele da." },
+        { typ: "tekst", tekst: "Odsuń meble, zdejmij listwy i otwieraj okna na oścież kilka razy dziennie. Zimą wietrz krótko i nie wyłączaj ogrzewania." },
       ],
     },
     {
       id: "kiedy-osuszac",
       tytul: "Kiedy potrzebny jest osuszacz",
       bloki: [
-        { typ: "tekst", tekst: "Podnieś jeden panel przy ścianie albo zajrzyj pod listwę. Mokra pianka lub krople pod spodem oznaczają, że podłoga sama nie wyschnie." },
+        { typ: "tekst", tekst: "Podnieś jeden panel przy ścianie albo zajrzyj pod listwę. Jeśli pod spodem jest mokro, podłoga sama nie wyschnie." },
         { typ: "lista", punkty: [
           "Woda stała kilka godzin albo dłużej.",
           "Panele się wybrzuszają, a deski skrzypią.",
@@ -71,34 +71,32 @@ export const zalaneMieszkanie: Artykul = {
           "Mokra jest piwnica albo inne miejsce bez okna.",
           "Po kilku dniach nadal czuć stęchliznę.",
         ] },
-        { typ: "tekst", tekst: "Osuszacz zabiera wodę z powietrza, a mur oddaje kolejną porcję. Dlatego okna mają być wtedy zamknięte. Trwa to zwykle od kilku dni do kilku tygodni, zależnie od grubości ścian i tego, ile wody w nie weszło." },
+        { typ: "tekst", tekst: "Gdy pracuje osuszacz, okna mają być zamknięte. Trwa to zwykle od kilku dni do kilku tygodni." },
       ],
     },
     {
       id: "czy-juz-sucho",
       tytul: "Jak sprawdzić, czy już wyschło",
       bloki: [
-        { typ: "tekst", tekst: "Dłoń nie wystarczy, bo ściana schnie od zewnątrz. Wilgotność mierzy się miernikiem, w kilku miejscach i na różnej wysokości, a wynik porównuje się z suchą ścianą w innym pokoju." },
-        { typ: "tekst", tekst: "Nie maluj i nie układaj podłogi, dopóki pomiary się nie wyrównają. Zamknięta pod farbą albo panelami wilgoć wyjdzie później jako pleśń." },
+        { typ: "tekst", tekst: "Ściana schnie od zewnątrz, więc dłoń nie wystarczy. Wilgotność mierzy się w kilku miejscach i porównuje z suchą ścianą w innym pokoju." },
+        { typ: "tekst", tekst: "Nie maluj i nie układaj podłogi, dopóki pomiary się nie wyrównają. Wylewka schnie zwykle kilka tygodni, a zamknięta pod panelami wilgoć wyjdzie później jako pleśń." },
       ],
     },
     {
       id: "przed-wyrzuceniem",
       tytul: "Zanim wyrzucisz zniszczone rzeczy",
       bloki: [
-        { typ: "tekst", tekst: "Ubezpieczyciel może chcieć je zobaczyć. Sfotografuj każdą z osobna i zapytaj, czy możesz je wynieść. Zobacz też, [co zrobić przed sprzątaniem](/blog/ubezpieczenie-mieszkania-co-zrobic-przed-sprzataniem)." },
-        { typ: "tekst", tekst: "Jeśli wody jest dużo albo wybiła kanalizacja, zadzwoń. Przy [sprzątaniu po zalaniu](/sprzatanie-po-zalaniu) usuwamy wodę, sprzątamy, robimy [dezynfekcję](/dezynfekcja) i wywozimy to, czego nie da się uratować." },
+        { typ: "tekst", tekst: "Sfotografuj każdą rzecz i zapytaj ubezpieczyciela, czy możesz je wynieść." },
+        { typ: "tekst", tekst: "Jeśli wody jest dużo albo wybiła kanalizacja, zadzwoń. Przy [sprzątaniu po zalaniu](/sprzatanie-po-zalaniu) zbieramy wodę, sprzątamy, robimy [dezynfekcję](/dezynfekcja) i wywozimy zniszczone rzeczy." },
       ],
     },
   ],
   tytulPytan: "Pytania o zalane mieszkanie",
   pytania: [
-    { pytanie: "Czy podkręcić ogrzewanie, żeby szybciej wyschło?", odpowiedz: "Utrzymuj normalną temperaturę pokojową. Samo ciepło bez wietrzenia lub osuszacza tylko podnosi wilgotność powietrza, a zbyt szybkie suszenie może wypaczyć drewno." },
-    { pytanie: "Czy panele po zalaniu da się uratować?", odpowiedz: "Czasem tak, jeśli zdejmiesz je tego samego dnia i wysuszysz na płasko. Najpierw zrób zdjęcia i zapytaj ubezpieczyciela. Gdy krawędzie już spuchły, panele nie wrócą do poprzedniego kształtu i trzeba je wymienić." },
+    { pytanie: "Czy panele po zalaniu da się uratować?", odpowiedz: "Czasem tak, jeśli zdejmiesz je tego samego dnia i wysuszysz na płasko. Gdy krawędzie spuchły, trzeba je wymienić." },
     { pytanie: "Co zrobić z meblami, które stały w wodzie?", odpowiedz: "Podłóż pod nogi klocki, opróżnij szafki i odsuń je od ściany. Lite drewno zwykle da się wysuszyć, a płyta wiórowa pęcznieje i traci nośność." },
     { pytanie: "Woda kapie z sufitu. Co zrobić najpierw?", odpowiedz: "Wyłącz prąd w tym pokoju, podstaw wiadro i zawiadom sąsiada z góry oraz administrację. Nie stawaj pod sufitem, który się wybrzusza, bo może spaść." },
-    { pytanie: "Po jakim czasie od zalania pojawia się pleśń?", odpowiedz: "W wilgotnym i ciepłym miejscu może zacząć rosnąć już po 1 lub 2 dniach. Najpierw za meblami, pod panelami i za listwami, dlatego tam zajrzyj na początku." },
+    { pytanie: "Po jakim czasie od zalania pojawia się pleśń?", odpowiedz: "W wilgotnym i ciepłym miejscu już po 1 lub 2 dniach, najpierw za meblami, pod panelami i za listwami." },
     { pytanie: "Kiedy można znowu włączyć prąd?", odpowiedz: "Gdy gniazdka i puszki są suche, a instalację obejrzał elektryk. Jeśli po włączeniu wybija bezpiecznik, wyłącz go i nie próbuj dalej." },
-    { pytanie: "Ile schnie wylewka pod podłogą?", odpowiedz: "Zwykle kilka tygodni, a gruba jeszcze dłużej. Nową podłogę układaj dopiero po pomiarze wilgotności, bo z wierzchu wylewka wygląda na suchą znacznie wcześniej." },
   ],
 };

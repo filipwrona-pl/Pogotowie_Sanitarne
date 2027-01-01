@@ -6,14 +6,18 @@ export const uslugiDdd: Podstrona = {
   tytul: "Usługi DDD: dezynfekcja, dezynsekcja, deratyzacja",
   opis: "Dezynfekcja, dezynsekcja, deratyzacja i ozonowanie mieszkań i budynków. Gliwice, Katowice, Wrocław, Zakopane i okolice. Tel. 508 924 141.",
   h1: "Usługi DDD dla mieszkań i budynków",
-  hasla: ["Dezynfekcja", "Dezynsekcja", "Deratyzacja", "Ozonowanie i dezodoryzacja"],
+  hasla: [
+    "Dezynfekcja mieszkań i budynków",
+    "Dezynsekcja i zwalczanie owadów",
+    "Deratyzacja i zwalczanie gryzoni",
+    "Ozonowanie i likwidacja zapachów",
+  ],
   pytania: {
     naglowek: "Pytania o usługi DDD",
     lista: [
       {
         pytanie: "Co oznacza skrót DDD?",
-        odpowiedz:
-          "To pierwsze litery trzech słów: dezynfekcja, dezynsekcja i deratyzacja. Firma DDD zajmuje się więc bakteriami i wirusami, owadami oraz gryzoniami.",
+        odpowiedz: "To pierwsze litery trzech słów: dezynfekcja, dezynsekcja i deratyzacja.",
       },
       {
         pytanie: "Znalazłem w domu odchody. To owady czy gryzonie?",
@@ -23,8 +27,7 @@ export const uslugiDdd: Podstrona = {
       },
       {
         pytanie: "Co najpierw: dezynsekcja, sprzątanie czy dezynfekcja?",
-        odpowiedz:
-          "Szkodników pozbywamy się na początku, potem sprzątamy, a dezynfekcję robimy na końcu. O wszystkim powiedz w jednej rozmowie.",
+        odpowiedz: "Najpierw pozbywamy się szkodników, potem sprzątamy, a na końcu dezynfekujemy.",
       },
       {
         pytanie: "Czy ozonowanie wystarczy na pluskwy albo myszy?",
@@ -34,8 +37,7 @@ export const uslugiDdd: Podstrona = {
       },
       {
         pytanie: "Od czego zależy cena usług DDD?",
-        odpowiedz:
-          "Od metrażu, od tego, z czym walczymy, i od liczby potrzebnych zabiegów. Zapytamy o to przez telefon i powiemy, co wpłynie na koszt.",
+        odpowiedz: "Od metrażu, rodzaju szkodnika lub zabrudzenia i liczby zabiegów. Zapytamy o to przez telefon.",
       },
     ],
   },

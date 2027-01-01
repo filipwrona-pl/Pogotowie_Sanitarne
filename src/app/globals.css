@@ -2521,7 +2521,7 @@ html[data-tlo-ciemne] .wyspa-szklo {
   margin-top: 0;
 }
 .art-kolumna section > p,
-.art-kolumna section > ul:not(.rozmowa) {
+.art-kolumna section > ul {
   max-width: 600px;
 }
 @media (min-width: 1024px) {
@@ -2894,45 +2894,12 @@ html[data-tlo-ciemne] .wyspa-szklo {
   }
 }
 
-/* Artykuł o ubezpieczeniu: lista zdjęć i pytania na rozmowę */
-.ujecia {
-  display: grid;
-  gap: 18px;
-}
-.blog-tresc .ujecia p {
-  margin-top: 4px;
-}
-.blog-tresc .rozmowa {
-  display: grid;
-  gap: 10px;
-  margin-top: 28px;
-  padding: 0;
-  list-style: none;
-}
-.blog-tresc .rozmowa > li {
-  margin-top: 0;
-  width: fit-content;
-  padding: 14px 20px;
-  border-radius: 16px 16px 16px 4px;
-  background: #fff;
-  color: var(--color-czern);
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.35;
-}
-@media (min-width: 1024px) {
-  .blog-tresc .rozmowa > li {
-    padding: 16px 24px;
-    font-size: 18px;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .woda-poziom {
     transition: none;
   }
 }
-.sadza-rzeczy .blog-tresc > p,
-.blog-tresc .ujecia-po > p {
+.sadza-rzeczy .blog-tresc > p {
   margin-top: 28px;
 }
 

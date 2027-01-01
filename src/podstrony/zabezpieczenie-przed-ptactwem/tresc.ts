@@ -1,28 +1,19 @@
-import { opinia, type TrescMiast, type TrescUslugi } from "../CzesciGrup";
+import { opinia, type TrescMiast, type TrescPrac } from "../CzesciGrup";
 
 export const opiniaNaStart = opinia("Józek", "Katowice");
 
-export const wiecej: TrescUslugi = {
+export const prace: TrescPrac = {
   naglowek: "Siatki na balkon, kolce i sprzątanie po gołębiach",
-  tlo: "zielen",
+  tlo: "czern",
   uklad: "kolumny",
-  czesci: [
-    [
-      "Montaż siatki na balkon",
-      "Siatka zakrywa całe otwarcie balkonu, więc gołąb nie ma którędy wlecieć, a z ulicy prawie jej nie widać. We wspólnocie zapytaj wcześniej, czy regulamin określa jej kolor.",
-    ],
-    [
-      "Montaż kolców na gołębie",
-      "Kolce pasują na wąskie miejsca: parapety, gzymsy, attyki i szyldy. Ptak nie może tam wygodnie usiąść. Długość policz w metrach, od krawędzi do krawędzi. Przy okazji możemy zrobić [czyszczenie rynien](/czyszczenie-rynien), jeśli ptaki naniosły tam gałązek.",
-    ],
-    [
-      "Osiatkowanie budynku",
-      "Wnęki, świetliki i podwórka kamienic osłaniamy większą siatką. Mocuje się ją do elewacji, czyli części wspólnej, dlatego takie [prace w budynku](/budynki-i-wspolnoty) zleca zwykle zarządca.",
-    ],
-    [
-      "Czyszczenie z odchodów gołębi",
-      "Możesz zamówić samo sprzątanie, bez montażu. Zbieramy odchody i pióra z balkonu, parapetu albo strychu, myjemy i robimy [dezynfekcję](/dezynfekcja).",
-    ],
+  prace: [
+    { nazwa: "Montaż siatek przeciw gołębiom", opis: "Na balkonach, oknach strychu i we wnękach. Z ulicy siatki prawie nie widać." },
+    { nazwa: "Montaż kolców przeciw gołębiom", opis: "Na parapetach, gzymsach i szyldach. Ptak nie może tam wygodnie usiąść." },
+    { nazwa: "Osiatkowanie balkonów", opis: "Siatka zamyka całe otwarcie balkonu. We wspólnocie zapytaj wcześniej o jej kolor." },
+    { nazwa: "Osiatkowanie budynków", opis: "Wnęki, świetliki i podwórka kamienic. Takie [prace w budynku](/budynki-i-wspolnoty) zleca zwykle zarządca." },
+    { nazwa: "Kolcowanie budynków przeciw gołębiom", opis: "Gzymsy i attyki na całej długości. Przy okazji możemy [wyczyścić rynny](/czyszczenie-rynien)." },
+    { nazwa: "Czyszczenie powierzchni z odchodów gołębi", opis: "Zbieramy odchody i pióra, myjemy i robimy [dezynfekcję](/dezynfekcja)." },
+    { nazwa: "Sprzątanie po gołębiach", opis: "Balkony, parapety i strychy. Możesz zamówić samo sprzątanie, bez montażu." },
   ],
 };
 
@@ -32,8 +23,8 @@ export const miasta: TrescMiast = {
   teksty: [
     "Zabezpieczamy balkony, strychy i elewacje, także w Zabrzu, Bytomiu i Pyskowicach.",
     "Czyściliśmy tu balkon po gołębiach i zakładaliśmy siatkę. Dojeżdżamy do Sosnowca, Chorzowa i Mikołowa.",
-    "Na kamienicach gołębie siadają głównie na gzymsach i nad oknami. Przyjeżdżamy też do Oławy i Kątów Wrocławskich.",
-    "Miejsce na kolce i siatkę wybieramy z myślą o śniegu, który zsuwa się z dachu. Jeździmy też do Nowego Targu i Poronina.",
+    "Zabezpieczamy gzymsy kamienic i okna. Przyjeżdżamy też do Oławy i Kątów Wrocławskich.",
+    "Przy montażu bierzemy pod uwagę śnieg zsuwający się z dachu. Jeździmy też do Nowego Targu i Poronina.",
   ],
-  dalej: "Gołębie siedzą na budynku w innym mieście? Zadzwoń, montujemy siatki i kolce [w całej Polsce](/cala-polska).",
+  dalej: "Siatki i kolce montujemy [w całej Polsce](/cala-polska).",
 };

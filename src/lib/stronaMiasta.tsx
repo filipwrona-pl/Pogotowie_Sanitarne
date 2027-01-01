@@ -6,7 +6,7 @@ import { ADRES, dostawca, kanal, katalog, okruszkiDane, pytaniaDane, witryna } f
 import { metadaneStrony } from "./metadane";
 import type { PodstronaMiasta } from "./podstronyMiast";
 
-const GLOWNE = ["sprzatanie-po-zgonie", "sprzatanie-po-zalaniu", "sprzatanie-po-pozarze", "sprzatanie-z-ubezpieczenia"];
+const GLOWNE = ["sprzatanie-po-zgonie", "sprzatanie-po-zalaniu", "sprzatanie-po-pozarze"];
 
 export const metadaneMiasta = (m: PodstronaMiasta) => metadaneStrony(`/${m.slug}`, m.tytul, m.opis);
 
@@ -14,14 +14,12 @@ export function StronaMiasta({
   m,
   rysunek,
   panorama,
-  uslugi,
   dzielnice,
   children,
 }: {
   m: PodstronaMiasta;
   rysunek: ReactNode;
   panorama?: boolean;
-  uslugi?: ReactNode;
   dzielnice: ReactNode;
   children: ReactNode;
 }) {
@@ -48,7 +46,7 @@ export function StronaMiasta({
         name: m.tytul,
         description: m.opis,
         url,
-        serviceType: ["Sprzątanie po zgonie", "Sprzątanie po zalaniu", "Sprzątanie po pożarze", "Sprzątanie z ubezpieczenia"],
+        serviceType: ["Sprzątanie po zgonie", "Sprzątanie po zalaniu", "Sprzątanie po pożarze"],
         availableChannel: kanal(url),
         provider: dostawca,
         areaServed: [
@@ -64,7 +62,7 @@ export function StronaMiasta({
 
   return (
     <Oprawa sciezka={`/${m.slug}`} dane={dane}>
-      <MiastoStrona m={m} rysunek={rysunek} panorama={panorama} uslugi={uslugi} dzielnice={dzielnice}>
+      <MiastoStrona m={m} rysunek={rysunek} panorama={panorama} dzielnice={dzielnice}>
         {children}
       </MiastoStrona>
     </Oprawa>

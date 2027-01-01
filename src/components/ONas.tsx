@@ -55,8 +55,7 @@ export function ONas() {
                 Pracujemy dla rodzin i&nbsp;dla instytucji
               </h2>
               <p className="text-lg text-na-zielonym lg:self-end">
-                Dzwonią do nas rodziny, właściciele mieszkań i&nbsp;wspólnoty. Instytucje zamawiają u&nbsp;nas
-                takie prace:
+                Instytucje zamawiają u&nbsp;nas takie prace:
               </p>
             </div>
             <Zleceniodawcy />

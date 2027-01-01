@@ -1,36 +1,17 @@
-import { opinia, type TrescMiast, type TrescUslugi } from "../CzesciGrup";
+import { opinia, type TrescMiast, type TrescPrac } from "../CzesciGrup";
 
 export const opiniaNaStart = opinia("Agnieszka", "Katowice");
 
-export const wiecej: TrescUslugi = {
+export const prace: TrescPrac = {
   naglowek: "Kiedy zamówić specjalistyczne doczyszczanie",
   tlo: "czern",
-  uklad: "kolumny",
-  czesci: [
-    [
-      "Przed sprzedażą albo wynajmem",
-      "Kupujący zaglądają do łazienki i kuchni. Ciemne fugi, kamień na kabinie i tłusty okap widać od razu. Najlepiej umówić się, gdy mieszkanie jest już puste. Jeśli jest zagracone, zacznij od [sprzątania po zbieraczach](/sprzatanie-po-zbieraczach).",
-    ],
-    [
-      "Doczyszczanie łazienki",
-      "Do każdej powierzchni dobieramy inny środek, bo ten, który usuwa kamień ze szkła, może uszkodzić fugę albo marmur. Sczerniały silikon najczęściej trzeba wymienić.",
-    ],
-    [
-      "Kuchnia z wieloletnim tłuszczem",
-      "Najwięcej zbiera się go nad kuchenką, na górze szafek i w kratce okapu. Opróżnij szafki, zanim przyjedziemy, i powiedz, czy fronty są lakierowane, foliowane czy drewniane.",
-    ],
-    [
-      "Doczyszczanie podłogi po latach",
-      "Pod meblami i dywanami zostają inne ślady niż na środku pokoju. Dlatego przed myciem odsuwamy to, co się da, i czyścimy całą powierzchnię, a nie samą plamę.",
-    ],
-    [
-      "Po wyniesieniu mebli",
-      "Po [opróżnieniu mieszkania](/oproznianie-mieszkan-i-pustostanow) widać brud, który latami zasłaniały szafy. Zajmujemy się wtedy listwami, drzwiami, włącznikami i ścianami.",
-    ],
-    [
-      "Gdy zostaje zapach",
-      "Dym z papierosów i tłuszcz z kuchni czuć jeszcze po umyciu. Gdy powierzchnie są już czyste, pomaga [ozonowanie](/ozonowanie-i-dezodoryzacja).",
-    ],
+  uklad: "obok",
+  prace: [
+    { nazwa: "Specjalistyczne doczyszczanie", opis: "Usuwamy brud, który wsiąkł, zasechł albo zbierał się latami." },
+    { nazwa: "Mocno zabrudzone mieszkania, domy i piwnice", opis: "Jeśli mieszkanie jest też zagracone, zacznij od [sprzątania po zbieraczach](/sprzatanie-po-zbieraczach)." },
+    { nazwa: "Przed sprzedażą albo wynajmem", opis: "Najlepiej umówić się, gdy lokal jest już pusty." },
+    { nazwa: "Po wyniesieniu mebli", opis: "Po [opróżnieniu mieszkania](/oproznianie-mieszkan-i-pustostanow) czyścimy podłogi, drzwi i ściany, które zasłaniały szafy." },
+    { nazwa: "Dezynfekcja i usuwanie zapachu", opis: "Czyste powierzchnie możemy [zdezynfekować](/dezynfekcja), a zapach papierosów usunąć [ozonowaniem](/ozonowanie-i-dezodoryzacja)." },
   ],
 };
 
@@ -39,6 +20,6 @@ export const miasta: TrescMiast = {
   tlo: "jasne",
   bezGory: true,
   akapit:
-    "Dojeżdżamy do mieszkań, domów i lokali w [Gliwicach](/gliwice), [Katowicach](/katowice), [Wrocławiu](/wroclaw), [Zakopanem](/zakopane) i okolicy. Stare deski i płytki w kamienicach czyści się ostrożniej niż nowe, a pensjonat najlepiej doczyścić między sezonami.",
+    "Dojeżdżamy do [Gliwic](/gliwice), [Katowic](/katowice), [Wrocławia](/wroclaw), [Zakopanego](/zakopane) i okolicznych miejscowości.",
   dalej: "O doczyszczanie możesz zapytać [z każdego miejsca w Polsce](/cala-polska).",
 };

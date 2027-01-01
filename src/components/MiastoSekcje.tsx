@@ -1,5 +1,4 @@
 import Image from "@/components/Zdjecie";
-import Link from "next/link";
 import { bezSierot } from "@/lib/tekst";
 import { opinia, OpinieGrupy } from "@/podstrony/CzesciGrup";
 import ciagnik from "@/zdjecia/ciagnik-na-lawecie.jpg";
@@ -123,15 +122,15 @@ export function KatowiceOpinie() {
 const role = [
   [
     "Najemca",
-    "Zakręć wodę, zrób zdjęcia i od razu zawiadom właściciela. Zniszczone rzeczy zostaw do oględzin. Swoje zgłoś ze swojej polisy, jeśli ją masz.",
+    "Zakręć wodę, zrób zdjęcia i zawiadom właściciela. Zniszczone rzeczy zostaw do oględzin.",
   ],
   [
     "Właściciel",
-    "Zgłoś szkodę w mieszkaniu i zapytaj, czy można już sprzątać. Potem zadzwoń do nas. Ustal z najemcą, kto otworzy drzwi.",
+    "Zgłoś szkodę i zapytaj, czy można już sprzątać. Potem zadzwoń do nas.",
   ],
   [
     "Administrator",
-    "Sprawdź mieszkania obok i pod spodem oraz piwnicę. Jeśli ucierpiała klatka albo korytarz, sprzątanie tej części zleca wspólnota.",
+    "Sprawdź sąsiednie mieszkania i piwnicę. Sprzątanie klatki zleca wspólnota.",
   ],
 ] as const;
 
@@ -154,13 +153,6 @@ export function WroclawNajem() {
               </div>
             ))}
           </dl>
-          <p className="border-t border-white/20 pt-6 text-lg">
-            Nie wiesz, co zgłosić i&nbsp;w&nbsp;jakiej kolejności? Przeczytaj{" "}
-            <Link href="/blog/ubezpieczenie-mieszkania-co-zrobic-przed-sprzataniem" className={LINK}>
-              co zrobić przed sprzątaniem
-            </Link>
-            .
-          </p>
         </div>
         <div className="relative max-lg:aspect-[4/3] max-sm:aspect-[3/2]">
           <Image
@@ -178,9 +170,9 @@ export function WroclawNajem() {
 }
 
 const kroki = [
-  ["Zakręć wodę", "Poproś sąsiada albo administratora o zamknięcie głównego zaworu. Prąd niech wyłączy tylko wtedy, gdy przy rozdzielni jest sucho."],
-  ["Poproś o zdjęcia", "Najlepiej każdego pokoju, zanim ktoś zacznie sprzątać. Przydadzą się ubezpieczycielowi i nam do wyceny."],
-  ["Zadzwoń do nas", "Powiedz, co widać na zdjęciach, kto ma klucze i czy pod dom da się podjechać."],
+  ["Zakręć wodę", "Poproś sąsiada albo administratora o zamknięcie głównego zaworu."],
+  ["Poproś o zdjęcia", "Każdego pokoju, zanim ktoś zacznie sprzątać. Przydadzą się też ubezpieczycielowi."],
+  ["Zadzwoń do nas", "Powiedz, co widać na zdjęciach i kto ma klucze."],
 ] as const;
 
 export function ZakopaneDom() {

@@ -47,6 +47,9 @@
     grid-template-columns: 1fr 1fr;
     column-gap: 32px;
   }
+  .uslugi li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 @media (min-width: 768px) {
   .hero {

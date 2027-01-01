@@ -4,29 +4,23 @@ import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import zamglawiacz from "@/zdjecia/dezynfekcja-zamglawiaczem.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { MiastaGrupy, OpiniaHero, OpinieGrupy, opinia, OpisyUslug } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, OpinieGrupy, opinia, PraceUslugi, type TrescPrac } from "../CzesciGrup";
 import { uslugiDdd as p } from "./dane";
 import s from "./style.module.css";
 import { Wybierak } from "./Wybierak";
 
-const OPISY: [string, string][] = [
-  [
-    "dezynfekcja",
-    "Niszczy bakterie i wirusy na podłogach, ścianach i sprzętach. Dezynfekujemy mieszkania po zgonie, po zalaniu ściekami i po chorobie domownika, a w budynkach także pomieszczenia wspólne.",
+const PRACE: TrescPrac = {
+  naglowek: "Co obejmują usługi DDD i ozonowanie",
+  wstep: "Pracujemy w mieszkaniach, domach, firmach i całych budynkach.",
+  tlo: "jasne",
+  uklad: "obok",
+  prace: [
+    { nazwa: "Dezynfekcja mieszkań i budynków", opis: "Po zgonie, zalaniu i chorobie, także na klatkach schodowych.", slug: "dezynfekcja" },
+    { nazwa: "Dezynsekcja i zwalczanie owadów", opis: "Pluskwy, prusaki, karaluchy, pchły, rybiki i mrówki.", slug: "dezynsekcja" },
+    { nazwa: "Deratyzacja i zwalczanie gryzoni", opis: "Myszy i szczury. Kontrolujemy też stacje deratyzacyjne.", slug: "deratyzacja" },
+    { nazwa: "Ozonowanie i likwidacja zapachów", opis: "Zapach dymu, wilgoci i zwierząt, gdy źródło jest już sprzątnięte.", slug: "ozonowanie-i-dezodoryzacja" },
   ],
-  [
-    "dezynsekcja",
-    "Zwalczamy pluskwy, prusaki, karaluchy, pchły, rybiki i mrówki. Zabieg dobieramy do gatunku, więc przed przyjazdem zapytamy, gdzie widać owady i od kiedy. Przy pluskwach nie przenoś rzeczy do innego pokoju.",
-  ],
-  [
-    "deratyzacja",
-    "Pozbywamy się myszy i szczurów z domów, piwnic, firm i budynków wspólnot. Sprawdzamy, którędy wchodzą i gdzie zostawiają ślady. Możemy też przejąć kontrolę stacji deratyzacyjnych, które już stoją w budynku.",
-  ],
-  [
-    "ozonowanie-i-dezodoryzacja",
-    "Usuwa zapach dymu, wilgoci, zwierząt i rozkładu. Zaczynamy od znalezienia i sprzątnięcia źródła. Podczas ozonowania w pomieszczeniu nie może być ludzi, zwierząt ani roślin.",
-  ],
-];
+};
 
 export function UslugiDdd() {
   return (
@@ -63,11 +57,7 @@ export function UslugiDdd() {
         </div>
       </section>
 
-      <OpisyUslug
-        naglowek="Co obejmują usługi DDD i ozonowanie"
-        wstep="Pracujemy w mieszkaniach, domach i firmach, a dla wspólnot i zarządców w całych budynkach."
-        opisy={OPISY}
-      />
+      <PraceUslugi {...PRACE} />
 
       <OpinieGrupy
         naglowek="Opinie|po dezynsekcji, deratyzacji i dezynfekcji"
@@ -93,13 +83,13 @@ export function UslugiDdd() {
             </h2>
             <p className="mt-5 text-lg lg:mt-8 lg:text-[22px] lg:leading-normal">
               {zeZnacznikami(
-                "Szkodników już nie ma, mieszkanie jest umyte, a nadal w nim czuć? Wtedy przydaje się [ozonowanie i dezodoryzacja](/ozonowanie-i-dezodoryzacja). Zabieg działa dopiero wtedy, gdy usuniemy źródło zapachu.",
+                "Mieszkanie jest umyte, a nadal w nim czuć? Wtedy przydaje się [ozonowanie i dezodoryzacja](/ozonowanie-i-dezodoryzacja).",
               )}
             </p>
             <h3 className="mt-8 border-t border-linia-2 pt-6 text-[22px] leading-tight lg:text-[28px]">Gdy trzeba też posprzątać</h3>
             <p className="mt-3 text-lg text-tekst-2">
               {zeZnacznikami(
-                "Dezynfekcja jest częścią [sprzątania po zgonie](/sprzatanie-po-zgonie) i [sprzątania po zalaniu](/sprzatanie-po-zalaniu), a ozonowanie pomaga przy [sprzątaniu po pożarze](/sprzatanie-po-pozarze). Jeśli zgłaszasz szkodę z polisy, zacznij od [sprzątania z ubezpieczenia](/sprzatanie-z-ubezpieczenia).",
+                "Zajmujemy się też [sprzątaniem po zgonie](/sprzatanie-po-zgonie), [po zalaniu](/sprzatanie-po-zalaniu) i [po pożarze](/sprzatanie-po-pozarze).",
               )}
             </p>
           </div>
@@ -114,7 +104,7 @@ export function UslugiDdd() {
           "Pozbywamy się pluskiew, prusaków i gryzoni, także w Siechnicach, Długołęce i Kątach Wrocławskich.",
           "Prowadzisz pensjonat? Powiedz, kiedy przyjeżdżają goście. Dojeżdżamy też do Bukowiny i Białki Tatrzańskiej.",
         ]}
-        dalej="O dezynfekcję, dezynsekcję lub deratyzację w innym mieście też możesz zapytać, pracujemy w [całej Polsce](/cala-polska)."
+        dalej="Pracujemy w [całej Polsce](/cala-polska)."
       />
 
       <PytaniaPodstrony p={p} />

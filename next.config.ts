@@ -53,7 +53,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
-    qualities: [70, 85],
+    qualities: [70, 85, 95],
     // Gęste szerokości, żeby przeglądarka nie musiała brać pliku dużo większego niż miejsce na zdjęcie.
     imageSizes: [64, 128, 192, 256, 320, 384, 480],
     deviceSizes: [640, 750, 828, 1080, 1200, 1440, 1920, 2560],

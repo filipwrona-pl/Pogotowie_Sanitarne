@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(ADRES),
   title: "Sprzątanie po zgonie, zalaniu i pożarze | Pogotowie Sanitarne",
   description:
-    "Pogotowie Sanitarne: sprzątanie po zgonie, zalaniu i pożarze, także z ubezpieczenia. Gliwice, Katowice, Wrocław, Zakopane i okolice. Tel. 508 924 141.",
+    "Pogotowie Sanitarne: sprzątanie po zgonie, zalaniu i pożarze, dezynfekcja. Gliwice, Katowice, Wrocław, Zakopane i okolice. Tel. 508 924 141.",
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

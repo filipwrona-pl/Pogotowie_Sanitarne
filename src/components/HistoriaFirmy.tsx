@@ -5,7 +5,8 @@ import { naMiejsce } from "@/lib/naKadr";
 import { Okruszki } from "@/podstrony/Czesci";
 import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
 import { firma } from "@/lib/dane";
-import auto from "@/zdjecia/auto-dostawcze.jpg";
+import { PraceUslugi, type TrescPrac } from "@/podstrony/CzesciGrup";
+import { bezSierot } from "@/lib/tekst";
 import ciagnik from "@/zdjecia/ciagnik-na-lawecie.jpg";
 import ekipa from "@/zdjecia/ekipa-przy-aucie.jpg";
 import elewacja from "@/zdjecia/praca-z-podnosnika.jpg";
@@ -13,6 +14,7 @@ import korytarz from "@/zdjecia/pracownik-z-opryskiwaczem.jpg";
 import podnosnik from "@/zdjecia/podnosnik-przy-bloku.jpg";
 import siatka from "@/zdjecia/montaz-siatki-na-balkonie.jpg";
 import szkolenie from "@/zdjecia/hero-szkolenie.jpg";
+import { DwieCzesci } from "./DwieCzesci";
 import { Opowiesc } from "./Opowiesc";
 import { ZdjecieNagle } from "./ZdjecieNagle";
 
@@ -29,13 +31,6 @@ type Rozdzial = {
 };
 
 const wszystkie: Rozdzial[] = [
-  {
-    tytul: "2009",
-    tekst: "Firma działa od sierpnia 2009 roku. Dziś sprzątamy, dezynfekujemy, zwalczamy szkodniki i zabezpieczamy budynki przed gołębiami.",
-    src: auto,
-    alt: "Auto dostawcze firmy z rysunkiem szczura w masce",
-    kat: 3,
-  },
   {
     tytul: "Szkolenia",
     tekst: "Dezynfekcji uczymy się na szkoleniach, w kombinezonach i\u00a0z\u00a0zamgławiaczem w rękach.",
@@ -72,6 +67,19 @@ const wszystkie: Rozdzial[] = [
     kadr: "50% 60%",
   },
 ];
+
+const PRACE: TrescPrac = {
+  naglowek: "W czym pomagamy",
+  uklad: "kolumny",
+  prace: [
+    { nazwa: "Sprzątanie po zgonach", opis: "Sprzątamy, dezynfekujemy i usuwamy zapach.", slug: "sprzatanie-po-zgonie" },
+    { nazwa: "Sprzątanie po zalaniach", opis: "Zbieramy wodę i muł, myjemy i dezynfekujemy.", slug: "sprzatanie-po-zalaniu" },
+    { nazwa: "Sprzątanie po pożarach", opis: "Usuwamy sadzę i zapach spalenizny.", slug: "sprzatanie-po-pozarze" },
+    { nazwa: "Dezynfekcja, dezynsekcja, deratyzacja", opis: "W mieszkaniach, firmach i całych budynkach.", slug: "uslugi-ddd" },
+    { nazwa: "Opróżnianie mieszkań i nieruchomości", opis: "Także piwnice, strychy, garaże i pustostany.", slug: "oproznianie-mieszkan-i-pustostanow" },
+    { nazwa: "Budynki i wspólnoty", opis: "Gołębie, rynny, okna, śnieg i graffiti.", slug: "budynki-i-wspolnoty" },
+  ],
+};
 
 const rozdzialy = wszystkie.filter((r) => !r.szkic);
 
@@ -150,16 +158,44 @@ export function HistoriaFirmy() {
 
       <section aria-labelledby="historia-h2" className="overflow-x-clip py-12 sm:py-20 lg:py-28">
         <div className="wrap">
-          <h2 id="historia-h2" className="naglowek-sekcji">
-            Nasza firma <br />
-            od {firma.odRoku}&nbsp;roku do&nbsp;dziś
+          <h2 id="historia-h2" className="naglowek-sekcji max-w-[900px]">
+            <DwieCzesci tekst="Profesjonalne usługi sanitarne|i specjalistyczne sprzątanie od 2009 roku" />
           </h2>
-          <p className="mt-4 mb-7 max-w-[720px] text-lg text-pretty text-tekst-2 sm:mb-10 lg:mt-6 lg:mb-16">
-            Zajmujemy się głównie sprzątaniem <Odnosnik href="/sprzatanie-po-zgonie">po zgonie</Odnosnik>,{" "}
-            <Odnosnik href="/sprzatanie-po-zalaniu">po zalaniu</Odnosnik> i&nbsp;
-            <Odnosnik href="/sprzatanie-po-pozarze">po pożarze</Odnosnik>, także przy{" "}
-            <Odnosnik href="/sprzatanie-z-ubezpieczenia">szkodach z&nbsp;ubezpieczenia</Odnosnik>.
-          </p>
+          <div className="mt-6 grid gap-4 text-lg text-pretty text-tekst-2 lg:mt-10 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-6">
+            <p>
+              {bezSierot(
+                "Pogotowie Sanitarne Bartłomiej Wójcik to firma z Gliwic, specjalizująca się w kompleksowych usługach sanitarnych, porządkowych oraz utrzymaniu nieruchomości.",
+              )}
+            </p>
+            <p>
+              {bezSierot(
+                "Od 2009 roku rozwijamy działalność, oferując rozwiązania dostosowane do potrzeb klientów indywidualnych, wspólnot mieszkaniowych, zarządców nieruchomości oraz instytucji publicznych.",
+              )}
+            </p>
+            <p>
+              Specjalizujemy się w&nbsp;realizacji wymagających zleceń, w&nbsp;szczególności w&nbsp;
+              <Odnosnik href="/oproznianie-mieszkan-i-pustostanow">opróżnianiu</Odnosnik> i&nbsp;
+              <Odnosnik href="/sprzatanie-po-zbieraczach">sprzątaniu zaniedbanych lokali</Odnosnik>,{" "}
+              <Odnosnik href="/wywoz-odpadow">usuwaniu odpadów</Odnosnik>,{" "}
+              <Odnosnik href="/dezynfekcja">dezynfekcji</Odnosnik> oraz{" "}
+              <Odnosnik href="/uslugi-ddd">zwalczaniu szkodników</Odnosnik>.
+            </p>
+            <p>
+              {bezSierot(
+                "Naszym celem jest kompleksowa obsługa powierzonych nieruchomości, z naciskiem na bezpieczeństwo, sprawną organizację prac oraz rzetelne wykonanie usług.",
+              )}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <PraceUslugi {...PRACE} bezGory />
+
+      <section aria-labelledby="sprzet-h2" className="jasna overflow-x-clip py-12 sm:py-20 lg:py-28">
+        <div className="wrap">
+          <h2 id="sprzet-h2" className="naglowek-sekcji mb-9 sm:mb-12 lg:mb-20">
+            Nasz sprzęt i&nbsp;umowy
+          </h2>
           {rozdzialy.map((r) => (
             <div key={r.tytul} className="rozdzial">
               <h3 className="rozdzial-tytul text-zielony-ciemny">{r.tytul}</h3>

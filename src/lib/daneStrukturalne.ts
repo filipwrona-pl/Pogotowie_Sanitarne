@@ -78,7 +78,7 @@ export const firmaPelna = {
   ...dostawca,
   legalName: "Pogotowie Sanitarne Bartłomiej Wójcik",
   description:
-    "Sprzątanie po zgonie, zalaniu i pożarze, także z ubezpieczenia. Dezynfekcja, dezynsekcja, deratyzacja i usługi dla budynków. Gliwice, Katowice, Wrocław, Zakopane z okolicami i cała Polska.",
+    "Sprzątanie po zgonie, zalaniu i pożarze. Dezynfekcja, dezynsekcja, deratyzacja i usługi dla budynków. Gliwice, Katowice, Wrocław, Zakopane z okolicami i cała Polska.",
   foundingDate: String(firma.odRoku),
   taxID: firma.nip.replaceAll(" ", ""),
   areaServed: obszarFirmy,

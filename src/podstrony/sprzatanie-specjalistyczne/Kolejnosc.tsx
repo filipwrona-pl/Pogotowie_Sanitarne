@@ -8,7 +8,7 @@ import { useWejscie } from "@/lib/uzyjWejscia";
 import { KROKI, PRZYKLAD, type Znak } from "./kroki";
 import s from "./style.module.css";
 
-const PRZYCISKI: Znak[] = ["zgon", "woda", "pozar", "rzeczy", "brud", "polisa"];
+const PRZYCISKI: Znak[] = ["zgon", "woda", "pozar", "rzeczy", "brud"];
 const LAGODNIE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 const slowo = (i: number, ile: number) => {
@@ -76,7 +76,7 @@ export function Kolejnosc({ nazwy, children }: { nazwy: Record<string, string>; 
 
   return (
     <div ref={ref} data-bez-pojaw>
-      <div role="group" aria-label="Co się stało" className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:mt-10 xl:grid-cols-6">
+      <div role="group" aria-label="Co się stało" className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:mt-10 xl:grid-cols-5">
         {PRZYCISKI.map((z) => (
           <button key={z} type="button" aria-pressed={jest(z)} onClick={() => przelacz(z)} className={s.znak}>
             <span className={s.pole} aria-hidden="true">
@@ -89,7 +89,7 @@ export function Kolejnosc({ nazwy, children }: { nazwy: Record<string, string>; 
       <div className="mt-3 flex min-h-11 items-center justify-between gap-4 text-na-zielonym">
         <p>
           {przyklad
-            ? bezSierot("To przykład: pożar, woda z gaszenia i polisa. Kliknij, co stało się u Ciebie.")
+            ? bezSierot("To przykład: pożar i woda z gaszenia. Kliknij, co stało się u Ciebie.")
             : znaki.length
               ? "Możesz zaznaczyć kilka rzeczy."
               : "Zaznacz, co się stało, a ułożymy kolejność."}

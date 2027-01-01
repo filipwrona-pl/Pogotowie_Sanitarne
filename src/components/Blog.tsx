@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { artykuly, dataSlownie } from "@/artykuly";
 import { firma, pytaniaBlog } from "@/lib/dane";
 import { Okruszki } from "@/podstrony/Czesci";
+import { PraceUslugi, type TrescPrac } from "@/podstrony/CzesciGrup";
 import { bezSierot } from "@/lib/tekst";
 import pickup from "@/zdjecia/auto-firmowe-pickup.jpg";
 import { Kontakt } from "./Kontakt";
@@ -11,6 +12,16 @@ import { ListaArtykulow } from "./ListaArtykulow";
 import { OcenaFixly } from "./OcenaFixly";
 import { PrzyciskOdslon } from "./PrzyciskOdslon";
 import { ListaPytan } from "./Pytania";
+
+const PRACE: TrescPrac = {
+  naglowek: "Możemy też posprzątać za Ciebie",
+  uklad: "wiersze",
+  prace: [
+    { nazwa: "Sprzątanie po zgonach", opis: "Sprzątamy i dezynfekujemy pokój, usuwamy zapach.", slug: "sprzatanie-po-zgonie" },
+    { nazwa: "Sprzątanie po zalaniach", opis: "Zbieramy wodę, myjemy i dezynfekujemy.", slug: "sprzatanie-po-zalaniu" },
+    { nazwa: "Sprzątanie po pożarach", opis: "Usuwamy sadzę i wywozimy spalone rzeczy.", slug: "sprzatanie-po-pozarze" },
+  ],
+};
 
 export function Blog() {
   const najnowszy = artykuly[0];
@@ -26,8 +37,7 @@ export function Blog() {
                 Poradnik: co&nbsp;zrobić, zanim zaczniesz sprzątać
               </h1>
               <p className="mt-4 max-w-[500px] sm:text-lg text-na-zielonym sm:mt-5">
-                Po&nbsp;śmierci bliskiej osoby, zalaniu i&nbsp;pożarze: kogo wezwać, czego nie ruszać i&nbsp;jak zgłosić szkodę
-                ubezpieczycielowi.
+                Po&nbsp;śmierci bliskiej osoby, zalaniu i&nbsp;pożarze: kogo wezwać i&nbsp;czego nie ruszać przed sprzątaniem.
               </p>
               <div data-hero-kontakt className="mt-6 sm:mt-8">
                 <PrzyciskOdslon href={firma.telefonHref} className="w-full sm:w-auto">
@@ -80,8 +90,10 @@ export function Blog() {
         </div>
       </section>
 
+      <PraceUslugi {...PRACE} />
+
       <section aria-labelledby="pytania-h2" className="jasna wrap">
-        <div className="grid pb-14 sm:pb-20 lg:pb-28 gap-8 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+        <div className="grid gap-8 py-14 sm:py-20 lg:py-28 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <h2 id="pytania-h2" className="naglowek-sekcji">
             Krótkie odpowiedzi
           </h2>

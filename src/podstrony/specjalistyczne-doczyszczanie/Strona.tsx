@@ -3,22 +3,19 @@ import { KontaktHero } from "@/components/KontaktHero";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { ZdjecieEtap } from "../ZdjecieEtap";
-import { MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, PraceUslugi } from "../CzesciGrup";
 import { specjalistyczneDoczyszczanie as p } from "./dane";
-import { miasta, opiniaNaStart, wiecej } from "./tresc";
-import lazienka from "./lazienka-po-doczyszczeniu.jpg";
+import { miasta, opiniaNaStart, prace } from "./tresc";
+import sprzet from "@/zdjecia/sprzet-na-zleceniu.jpg";
 import { Kadry } from "./Kadry";
 import { Pasy, type Material } from "./Pasy";
-import podlogaPo from "./podloga-po.jpg";
-import podlogaPrzed from "./podloga-przed.jpg";
 import { Deski, DeskiBrud, Kabina, KabinaBrud, Kuchnia, KuchniaBrud, Plytki, PlytkiBrud, Sciana, ScianaBrud } from "./rysunki";
 import s from "./style.module.css";
 
 const materialy: Material[] = [
   {
     nazwa: "Płytki i fugi",
-    zbiera: "Fuga jest porowata. Wsiąkają w nią tłuszcz i brudna woda, dlatego ciemnieje szybciej niż płytka.",
+    zbiera: "W fugę wsiąkają tłuszcz i brudna woda.",
     nieRob: "Nie lej octu ani odkamieniacza na fugę cementową. Kwas ją osłabia.",
     zapytamy: "Ile metrów ma podłoga albo ściana i czy fuga się kruszy.",
     gora: 0,
@@ -27,7 +24,7 @@ const materialy: Material[] = [
   },
   {
     nazwa: "Drewniana podłoga",
-    zbiera: "Brud wchodzi w szczeliny między deskami i w miejsca, w których lakier albo farba już się starły.",
+    zbiera: "Brud wchodzi między deski i tam, gdzie starł się lakier.",
     nieRob: "Nie zalewaj desek wodą i nie kładź mokrych szmat. Drewno od wody pęcznieje.",
     zapytamy: "Czy deski są lakierowane, olejowane czy malowane i czy stoją na nich meble.",
     gora: 0,
@@ -36,7 +33,7 @@ const materialy: Material[] = [
   },
   {
     nazwa: "Kabina i armatura",
-    zbiera: "Na szkle i bateriach osadza się kamień z wody, a do niego przykleja się mydło.",
+    zbiera: "Na szkle i bateriach osadza się kamień z mydłem.",
     nieRob: "Nie szoruj szkła i chromu proszkiem ani drucianą gąbką. Rysy już zostaną.",
     zapytamy: "Czy kabina jest szklana, czy z tworzywa i czy szkło jest już porysowane.",
     gora: 60,
@@ -45,7 +42,7 @@ const materialy: Material[] = [
   },
   {
     nazwa: "Kuchnia",
-    zbiera: "Tłuszcz z gotowania siada na okapie, frontach i płytkach. Z czasem twardnieje i łapie kurz.",
+    zbiera: "Tłuszcz siada na okapie, frontach i płytkach, a potem twardnieje.",
     nieRob: "Nie mieszaj środków. Wybielacz z chlorem i kwaśny odkamieniacz wydzielają trujący gaz.",
     zapytamy: "Które miejsca są najbardziej zatłuszczone i czy meble zostają w kuchni.",
     gora: 90,
@@ -54,8 +51,8 @@ const materialy: Material[] = [
   },
   {
     nazwa: "Ściany i drzwi",
-    zbiera: "Dym z papierosów, kurz i ślady rąk. Najwięcej jest ich przy klamkach i włącznikach.",
-    nieRob: "Nie zamalowuj żółtych i tłustych plam zwykłą farbą. Często wychodzą spod nowej warstwy.",
+    zbiera: "Dym z papierosów, kurz i ślady rąk.",
+    nieRob: "Nie zamalowuj żółtych i tłustych plam, bo często wychodzą spod farby.",
     zapytamy: "Jaka farba jest na ścianie i czy w mieszkaniu ktoś palił.",
     gora: 215,
     rysunek: <Sciana />,
@@ -64,8 +61,8 @@ const materialy: Material[] = [
 ];
 
 const zdjecia = [
-  ["Od progu", "Stań w drzwiach i obejmij podłogę razem ze ścianami. Widać wtedy, ile jest pracy."],
-  ["Z bliska", "Zapal światło i połóż obok plamy monetę. Od razu będzie wiadomo, jak duży jest ślad."],
+  ["Od progu", "Stań w drzwiach i obejmij podłogę razem ze ścianami."],
+  ["Z bliska", "Zapal światło i połóż obok plamy monetę dla porównania."],
 ];
 
 const granice = [
@@ -83,19 +80,19 @@ export function SpecjalistyczneDoczyszczanie() {
           <div className={s.tresc}>
             <Okruszki slug="specjalistyczne-doczyszczanie" nazwa="Doczyszczanie" className="text-tekst-2" />
             <h1 id="h1" className="mt-2 text-[clamp(36px,10.3vw,46px)] leading-[1.04] sm:mt-3 sm:text-[52px] lg:text-[44px] xl:text-[64px]">
-              Specjalistyczne <span className="block">doczyszczanie</span> podłóg i&nbsp;łazienek
+              Specjalistyczne <span className="block">doczyszczanie</span> mieszkań i&nbsp;lokali
             </h1>
             <p className="mt-4 max-w-[30em] sm:text-lg text-tekst-2 sm:mt-5 xl:text-[22px] xl:leading-normal">
               {bezSierot(
-                "Doczyszczamy fugi, płytki, drewniane podłogi, kabiny prysznicowe i zatłuszczone kuchnie, gdy zwykłe mycie już nie pomaga.",
+                "Czyścimy mocno zabrudzone mieszkania, domy, piwnice i lokale użytkowe. Metodę i środki dobieramy do rodzaju zabrudzenia.",
               )}
             </p>
             <KontaktHero ciemne className="mt-6 lg:mt-8" />
             <OpiniaHero o={opiniaNaStart} ciemne className="mt-5 max-w-[500px] border-t border-linia-2 pt-5 sm:mt-6 sm:pt-6" />
           </div>
           <Image
-            src={lazienka}
-            alt="Doczyszczona łazienka w starym mieszkaniu: kabina prysznicowa i lśniąca podłoga w kratę"
+            src={sprzet}
+            alt="Sprzęt i środki do sprzątania przygotowane na zleceniu"
             placeholder="blur"
             preload
             sizes="(min-width: 1920px) 47vw, (min-width: 1280px) 905px, (min-width: 1024px) 89vw, 97vw"
@@ -104,6 +101,8 @@ export function SpecjalistyczneDoczyszczanie() {
         </div>
       </section>
 
+      <PraceUslugi {...prace} className="pt-3 sm:pt-4" />
+
       <section aria-labelledby="materialy-h2" className="jasna py-11 sm:py-20 lg:py-28">
         <div className="wrap">
           <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-end lg:gap-16">
@@ -111,53 +110,11 @@ export function SpecjalistyczneDoczyszczanie() {
               Co trzeba doczyścić?
             </h2>
             <p className="text-lg text-tekst-2">
-              {bezSierot("Wybierz materiał. Zobaczysz, czego na nim nie robić i co powiedzieć nam przez telefon.")}
+              {bezSierot("Wybierz materiał i zobacz, czego na nim nie robić.")}
             </p>
           </div>
           <div className="mt-8 lg:mt-12">
             <Pasy materialy={materialy} />
-          </div>
-        </div>
-      </section>
-
-      <WiecejOUsludze {...wiecej} />
-
-      <section aria-labelledby="podloga-h2" className="jasna pt-11 sm:pt-20 lg:pt-28 pb-11 sm:pb-20 lg:pb-28">
-        <div className="wrap grid grid-cols-12 gap-x-3 sm:gap-x-4 lg:gap-x-8">
-          <div className="col-span-6 self-end max-sm:*:aspect-[4/5]! sm:col-span-5 lg:col-span-4">
-            <ZdjecieEtap
-              etap="przed"
-              src={podlogaPrzed}
-              kadr={podlogaPrzed.width / podlogaPrzed.height}
-              alt="Drewniana podłoga pokryta kurzem, gruzem i zaschniętym brudem"
-              sizes="(min-width: 1280px) 371px, (min-width: 1024px) 30vw, (min-width: 640px) 39vw, 46vw"
-            />
-          </div>
-          <div className="col-span-6 self-end max-sm:*:aspect-[4/5]! sm:col-span-7 lg:col-span-8 lg:col-start-5">
-            <ZdjecieEtap
-              etap="po"
-              src={podlogaPo}
-              kadr={podlogaPo.width / podlogaPo.height}
-              alt="Ta sama podłoga po umyciu: żółte deski odbijają światło z okien, widać przetarcia starej farby"
-              sizes="(min-width: 1280px) 774px, (min-width: 1024px) 63vw, (min-width: 640px) 55vw, 104vw"
-            />
-          </div>
-          <div className="col-span-12 mt-8 grid gap-4 sm:mt-12 lg:col-span-12 lg:grid-cols-2 lg:gap-16">
-            <h2 id="podloga-h2" className="naglowek-sekcji">
-              {bezSierot("Drewniana podłoga przed doczyszczaniem i po nim")}
-            </h2>
-            <div className={`linki-tekst space-y-4 text-lg text-tekst-2`}>
-              <p>
-                {bezSierot(
-                  "To ta sama drewniana podłoga. Po umyciu widać deski, ale też przetarcia i ubytki farby. Tego czyszczenie nie cofnie.",
-                )}
-              </p>
-              <p>
-                {zeZnacznikami(
-                  "Doczyszczanie bywa częścią większej pracy, na przykład [sprzątania po zgonie](/sprzatanie-po-zgonie), [po zalaniu](/sprzatanie-po-zalaniu) albo [po pożarze](/sprzatanie-po-pozarze). Jeśli masz polisę, przed myciem przeczytaj o [sprzątaniu z ubezpieczenia](/sprzatanie-z-ubezpieczenia).",
-                )}
-              </p>
-            </div>
           </div>
         </div>
       </section>
@@ -213,6 +170,11 @@ export function SpecjalistyczneDoczyszczanie() {
               ))}
             </tbody>
           </table>
+          <p className="linki-tekst mt-8 max-w-[720px] text-lg text-tekst-2 lg:mt-12">
+            {zeZnacznikami(
+              "Doczyszczamy też podczas [sprzątania po zgonie](/sprzatanie-po-zgonie), [po zalaniu](/sprzatanie-po-zalaniu) albo [po pożarze](/sprzatanie-po-pozarze).",
+            )}
+          </p>
         </div>
       </section>
 

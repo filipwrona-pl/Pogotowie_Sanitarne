@@ -4,12 +4,12 @@ import zamglawiacz from "@/zdjecia/dezynfekcja-zamglawiaczem.jpg";
 import sprzet from "@/zdjecia/sprzet-na-zleceniu.jpg";
 import gabaryty from "@/zdjecia/wywoz-gabarytow.jpg";
 import elewacja from "@/zdjecia/mycie-elewacji-wiezowca.jpg";
-import ladowiskoPrzed from "@/zdjecia/odsniezanie-ladowiska-przed.jpg";
-import ladowiskoPo from "@/zdjecia/odsniezanie-ladowiska-po.jpg";
-import parapetPrzed from "@/zdjecia/parapet-odchody-przed.jpg";
-import parapetPo from "@/zdjecia/parapet-odchody-po.jpg";
-import wiataPrzed from "@/zdjecia/wiata-meble-przed.jpg";
-import wiataPo from "@/zdjecia/wiata-meble-po.jpg";
+import piwnicaPrzed from "@/zdjecia/zalana-piwnica-przed.jpg";
+import piwnicaPo from "@/zdjecia/zalana-piwnica-po.jpg";
+import pokojPrzed from "@/zdjecia/zalany-pokoj-przed.jpg";
+import pokojPo from "@/zdjecia/zalany-pokoj-po.jpg";
+import meblePrzed from "@/zdjecia/ogrodzenie-meble-przed.jpg";
+import meblePo from "@/zdjecia/ogrodzenie-meble-po.jpg";
 
 export const firma = {
   nazwa: "Pogotowie Sanitarne",
@@ -57,11 +57,10 @@ export const grupyUslug: Grupa[] = [
     // Na telefonie zamgławiacz jest już tłem pierwszego ekranu.
     naTelefonie: { zdjecie: sprzet, alt: "Sprzęt do sprzątania i dezynfekcji" },
     uslugi: [
-      { nazwa: "Sprzątanie po zgonie", slug: "sprzatanie-po-zgonie", opis: "Sprzątanie, dezynfekcja i usunięcie zapachu" },
-      { nazwa: "Sprzątanie po zalaniu", slug: "sprzatanie-po-zalaniu", opis: "Usunięcie wody, sprzątanie i dezynfekcja" },
-      { nazwa: "Sprzątanie po pożarze", slug: "sprzatanie-po-pozarze", opis: "Sadza i zapach spalenizny" },
-      { nazwa: "Sprzątanie z ubezpieczenia", slug: "sprzatanie-z-ubezpieczenia", opis: "Po zgonie, zalaniu i pożarze" },
-      { nazwa: "Sprzątanie po zbieraczach", slug: "sprzatanie-po-zbieraczach", opis: "Mieszkania zagracone i zaniedbane" },
+      { nazwa: "Sprzątanie po zgonach", slug: "sprzatanie-po-zgonie", opis: "Sprzątanie, dezynfekcja i usunięcie zapachu" },
+      { nazwa: "Sprzątanie po zalaniach", slug: "sprzatanie-po-zalaniu", opis: "Usunięcie wody, sprzątanie i dezynfekcja" },
+      { nazwa: "Sprzątanie po pożarach", slug: "sprzatanie-po-pozarze", opis: "Sadza i zapach spalenizny" },
+      { nazwa: "Sprzątanie mieszkań po zbieraczach", slug: "sprzatanie-po-zbieraczach", opis: "Mieszkania zagracone i zaniedbane" },
       { nazwa: "Specjalistyczne doczyszczanie", slug: "specjalistyczne-doczyszczanie", opis: "Mocno zabrudzone powierzchnie" },
     ],
   },
@@ -73,10 +72,10 @@ export const grupyUslug: Grupa[] = [
     zdjecie: karmnik,
     alt: "Karmnik deratyzacyjny przy ścianie w piwnicy",
     uslugi: [
-      { nazwa: "Dezynfekcja", slug: "dezynfekcja", opis: "Mieszkania i całe budynki" },
-      { nazwa: "Dezynsekcja", slug: "dezynsekcja", opis: "Pluskwy, karaluchy, prusaki, pchły i mrówki" },
-      { nazwa: "Deratyzacja", slug: "deratyzacja", opis: "Myszy i szczury w domu i w firmie" },
-      { nazwa: "Ozonowanie i dezodoryzacja", slug: "ozonowanie-i-dezodoryzacja", opis: "Uporczywe zapachy w pomieszczeniach" },
+      { nazwa: "Dezynfekcja mieszkań i budynków", slug: "dezynfekcja", opis: "Mieszkania i całe budynki" },
+      { nazwa: "Dezynsekcja i zwalczanie owadów", slug: "dezynsekcja", opis: "Pluskwy, karaluchy, prusaki, pchły i mrówki" },
+      { nazwa: "Deratyzacja i zwalczanie gryzoni", slug: "deratyzacja", opis: "Myszy i szczury w domu i w firmie" },
+      { nazwa: "Ozonowanie i likwidacja zapachów", slug: "ozonowanie-i-dezodoryzacja", opis: "Uporczywe zapachy w pomieszczeniach" },
     ],
   },
   {
@@ -85,8 +84,8 @@ export const grupyUslug: Grupa[] = [
     zdjecie: gabaryty,
     alt: "Dwie osoby ładują skrzynię z meblami do busa",
     uslugi: [
-      { nazwa: "Wywóz odpadów", slug: "wywoz-odpadow", opis: "Stare meble i odpady wielkogabarytowe" },
-      { nazwa: "Opróżnianie mieszkań i pustostanów", slug: "oproznianie-mieszkan-i-pustostanow", opis: "Mieszkania, piwnice, strychy i garaże" },
+      { nazwa: "Wywóz odpadów wielkogabarytowych", slug: "wywoz-odpadow", opis: "Stare meble i odpady wielkogabarytowe" },
+      { nazwa: "Opróżnianie mieszkań i nieruchomości", slug: "oproznianie-mieszkan-i-pustostanow", opis: "Mieszkania, piwnice, strychy i garaże" },
     ],
   },
   {
@@ -96,11 +95,11 @@ export const grupyUslug: Grupa[] = [
     zdjecie: elewacja,
     alt: "Pracownicy na linach przy elewacji wieżowca",
     uslugi: [
-      { nazwa: "Zabezpieczenie przed gołębiami", slug: "zabezpieczenie-przed-ptactwem", opis: "Czyszczenie, siatki i kolce" },
-      { nazwa: "Czyszczenie rynien", slug: "czyszczenie-rynien", opis: "Czyszczenie i udrażnianie" },
-      { nazwa: "Mycie okien nieotwieranych", slug: "mycie-okien-nieotwieranych", opis: "Okna, których nie da się otworzyć" },
+      { nazwa: "Zabezpieczanie budynków przed gołębiami", slug: "zabezpieczenie-przed-ptactwem", opis: "Czyszczenie, siatki i kolce" },
+      { nazwa: "Czyszczenie i udrażnianie rynien", slug: "czyszczenie-rynien", opis: "Czyszczenie i udrażnianie" },
+      { nazwa: "Specjalistyczne mycie okien nieotwieranych", slug: "mycie-okien-nieotwieranych", opis: "Okna, których nie da się otworzyć" },
       { nazwa: "Odśnieżanie dachów", slug: "odsniezanie-dachow", opis: "Śnieg, sople i nawisy" },
-      { nazwa: "Usuwanie graffiti", slug: "usuwanie-graffiti", opis: "Z elewacji budynków" },
+      { nazwa: "Usuwanie graffiti z elewacji budynków", slug: "usuwanie-graffiti", opis: "Z elewacji budynków" },
     ],
   },
 ];
@@ -116,34 +115,34 @@ export const sytuacje = [
 
 export const realizacje = [
   {
-    tytul: "Odśnieżanie lądowiska",
-    krotko: "Lądowisko",
-    usluga: "odsniezanie-dachow",
-    opis: "Zebraliśmy śnieg z lądowiska dla śmigłowców na dachu budynku.",
-    przed: ladowiskoPrzed,
-    po: ladowiskoPo,
-    altPrzed: "Lądowisko dla śmigłowców na dachu budynku przykryte śniegiem",
-    altPo: "To samo lądowisko po odśnieżeniu, z widocznymi oznaczeniami",
+    tytul: "Zalany pokój",
+    krotko: "Zalany pokój",
+    usluga: "sprzatanie-po-zalaniu",
+    opis: "Zebraliśmy brudną wodę i umyliśmy płytki w całym pokoju.",
+    przed: pokojPrzed,
+    po: pokojPo,
+    altPrzed: "Pokój po zalaniu, brudna woda i osad na płytkach",
+    altPo: "Ten sam pokój z czystą podłogą z płytek",
   },
   {
-    tytul: "Parapet pod gołębiami",
-    krotko: "Parapet",
-    usluga: "zabezpieczenie-przed-ptactwem",
-    opis: "Usunęliśmy odchody, umyliśmy parapet i założyliśmy kolce przeciw gołębiom.",
-    przed: parapetPrzed,
-    po: parapetPo,
-    altPrzed: "Parapet pokryty ptasimi odchodami",
-    altPo: "Czysty parapet z kolcami przeciw gołębiom",
-  },
-  {
-    tytul: "Wiata pełna starych mebli",
-    krotko: "Wiata",
+    tytul: "Wywóz gabarytów",
+    krotko: "Wywóz gabarytów",
     usluga: "wywoz-odpadow",
-    opis: "Wywieźliśmy części kanapy, materac, fotel i worki ze śmieciami.",
-    przed: wiataPrzed,
-    po: wiataPo,
-    altPrzed: "Wiata śmietnikowa zawalona częściami kanapy, materacem i workami",
-    altPo: "Ta sama wiata śmietnikowa po wywiezieniu mebli i śmieci",
+    opis: "Wywieźliśmy płyty meblowe, drzwi i siedziska zalegające między blokami.",
+    przed: meblePrzed,
+    po: meblePo,
+    altPrzed: "Ogrodzone miejsce na odpady pełne płyt meblowych, drzwi i czerwonych siedzisk",
+    altPo: "To samo ogrodzone miejsce po wywozie, pusta kostka brukowa",
+  },
+  {
+    tytul: "Zalana piwnica",
+    krotko: "Zalana piwnica",
+    usluga: "sprzatanie-po-zalaniu",
+    opis: "Wynieśliśmy lodówkę, kartony i mokre rzeczy, a z podłogi zebraliśmy wodę.",
+    przed: piwnicaPrzed,
+    po: piwnicaPo,
+    altPrzed: "Zalana piwnica z lodówką, kartonami i workami na mokrej podłodze",
+    altPo: "Ta sama piwnica pusta, bez stojącej wody",
   },
 ];
 
@@ -187,7 +186,7 @@ const DO_POTWIERDZENIA = "Odpowiedź uzupełnimy po potwierdzeniu z firmą.";
 // Bez pytań o godziny, miasta i biuro: te informacje są już w innych sekcjach strony głównej.
 export const grupyPytan: { nazwa: string; pytania: Pytanie[] }[] = [
   {
-    nazwa: "Cena i ubezpieczenie",
+    nazwa: "Cena",
     pytania: [
       {
         pytanie: "Ile kosztuje sprzątanie po zgonie?",
@@ -199,12 +198,6 @@ export const grupyPytan: { nazwa: string; pytania: Pytanie[] }[] = [
         pytanie: "Co przygotować do wyceny?",
         odpowiedz:
           "Powiedz, co się stało, w jakiej miejscowości i jak duże jest pomieszczenie. Pomogą też zdjęcia.",
-      },
-      {
-        pytanie: "Czy robicie sprzątanie z ubezpieczenia?",
-        odpowiedz:
-          "Tak. Najpierw zrób zdjęcia i zapytaj ubezpieczyciela, czy można już sprzątać. Potem zadzwoń, a ustalimy zakres prac.",
-        usluga: "sprzatanie-z-ubezpieczenia",
       },
       { pytanie: "Jaki dokument dostanę po zleceniu?", odpowiedz: DO_POTWIERDZENIA, szkic: true },
     ],
@@ -246,7 +239,7 @@ export const grupyPytan: { nazwa: string; pytania: Pytanie[] }[] = [
       {
         pytanie: "Jakie owady i gryzonie zwalczacie?",
         odpowiedz:
-          "Pluskwy, karaluchy, prusaki, pchły, rybiki i mrówki, a z gryzoni myszy i szczury. Możemy też sprawdzać, czy szkodniki nie wracają.",
+          "Pluskwy, karaluchy, prusaki, pchły, rybiki i mrówki, a z gryzoni myszy i szczury. Przyjeżdżamy do mieszkań, domów, hoteli i magazynów. Możemy też sprawdzać, czy szkodniki nie wracają.",
         usluga: "dezynsekcja",
       },
       {
@@ -279,11 +272,7 @@ export const pytaniaKontakt: Pytanie[] = [
   {
     pytanie: "Co się dzieje po wysłaniu formularza?",
     odpowiedz:
-      "Zgłoszenie trafia do naszego biura, a my oddzwaniamy na podany numer. Dopytamy o szczegóły i wtedy podamy wycenę.",
-  },
-  {
-    pytanie: "Kiedy oddzwonicie, jeśli napiszę wieczorem?",
-    odpowiedz: "Po 20 już nie dzwonimy. Odezwiemy się następnego dnia po 8 rano.",
+      "Oddzwaniamy na podany numer, a jeśli napiszesz po 20, to następnego dnia po 8. Dopytamy o szczegóły i podamy wycenę.",
   },
   {
     pytanie: "Co wybrać, gdy nie wiem, jakiej usługi potrzebuję?",
@@ -293,17 +282,8 @@ export const pytaniaKontakt: Pytanie[] = [
   {
     pytanie: "A jeśli mojej miejscowości nie ma na liście?",
     odpowiedz:
-      "Wpisz ją w polu nad listą i wyślij zgłoszenie. Miasta na liście to tylko skrót, żeby było szybciej.",
+      "Wpisz ją w polu nad listą. Przyjmujemy zlecenia z całej Polski.",
     usluga: "cala-polska",
-  },
-  {
-    pytanie: "Czy muszę podawać adres e-mail?",
-    odpowiedz: "Nie. Wystarczy imię, nazwisko, telefon i miejscowość.",
-  },
-  {
-    pytanie: "Co napisać w e-mailu?",
-    odpowiedz:
-      "Opisz krótko, co się stało i gdzie, i dodaj numer telefonu. Pisz na biuro@pogotowiesanitarne.pl.",
   },
   {
     pytanie: "Do czego użyjecie moich danych?",
@@ -314,17 +294,12 @@ export const pytaniaKontakt: Pytanie[] = [
 // Pytania na podstronie „O nas”. Żadne nie powtarza się na innych stronach.
 export const pytaniaONas: Pytanie[] = [
   {
-    pytanie: "Skąd są opinie na stronie głównej?",
-    odpowiedz: "Z naszego profilu na Fixly. Przepisujemy je bez zmian, razem z literówkami.",
+    pytanie: "Czy pracujecie dyskretnie?",
+    odpowiedz: "Tak, przy każdym zleceniu. Pytamy tylko o to, co jest potrzebne do pracy.",
   },
   {
     pytanie: "Czy podpisujecie stałe umowy?",
     odpowiedz: "Tak. Na przykład umowa na dezynfekcję w budynkach komunalnych, którą podpisaliśmy w listopadzie 2024 roku, była na rok.",
-  },
-  {
-    pytanie: "Jaki sprzęt macie własny?",
-    odpowiedz:
-      "Między innymi podnośnik koszowy, wywrotkę i opryskiwacze. Na zlecenia jeździmy własnymi autami.",
   },
   {
     pytanie: "Czy pracujecie na wysokości?",
@@ -365,11 +340,5 @@ export const pytaniaBlog: Pytanie[] = [
     odpowiedz:
       "Nie. Ozon drażni drogi oddechowe, dlatego na czas zabiegu wychodzą ludzie i zwierzęta. Wraca się dopiero po dokładnym wywietrzeniu.",
     usluga: "sprzatanie-po-pozarze",
-  },
-  {
-    pytanie: "Czy polisa działa, gdy w mieszkaniu nikt nie mieszkał?",
-    odpowiedz:
-      "To zależy od umowy. Część polis ogranicza ochronę, gdy mieszkanie dłużej stoi puste. Szukaj w OWU zapisu o lokalu niezamieszkanym.",
-    usluga: "sprzatanie-z-ubezpieczenia",
   },
 ];

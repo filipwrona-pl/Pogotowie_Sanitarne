@@ -50,7 +50,7 @@ export const owady: Owad[] = [
     sylwetka: pluskwaSylwetka,
     alt: "Rysunek pluskwy z góry: owalne, płaskie ciało, sześć nóg i czteroczłonowe czułki",
     gdzie: "Szwy materaca, stelaż łóżka i szpary za zagłówkiem.",
-    poCzym: "Brązowa, płaska, bez skrzydeł. Na pościeli zostawia ciemne kropki.",
+    poCzym: "Brązowa, płaska, bez skrzydeł. Na pościeli zostawia ciemne kropki i ślady krwi, a przy łóżku jasne wylinki.",
     nieRob: "Nie przenoś się z pościelą do innego pokoju, bo pluskwy pójdą za Tobą.",
   },
   {

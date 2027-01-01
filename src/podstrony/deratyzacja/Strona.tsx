@@ -3,9 +3,9 @@ import { KontaktHero } from "@/components/KontaktHero";
 import { bezSierot } from "@/lib/tekst";
 import auto from "@/zdjecia/auto-dostawcze.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { MiastaGrupy, OpiniaHero, OpinieGrupy, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, OpinieGrupy, PraceUslugi, WiecejOUsludze } from "../CzesciGrup";
 import { deratyzacja as p } from "./dane";
-import { miasta, opinie, opiniaNaStart, wiecej } from "./tresc";
+import { miasta, opiniaNaStart, opinie, prace, wiecej } from "./tresc";
 import { Dom } from "./Dom";
 import karmnik from "./karmnik-przy-smietniku.jpg";
 import s from "./style.module.css";
@@ -13,19 +13,19 @@ import s from "./style.module.css";
 const SLADY = [
   {
     nazwa: "Nadgryzienia",
-    opis: "Opakowania z jedzeniem, drewno, kable. Nie dotykaj przegryzionego przewodu. Wyłącz bezpiecznik i wezwij elektryka.",
+    opis: "Opakowania, drewno, kable. Przegryzionego przewodu nie dotykaj, wyłącz bezpiecznik i wezwij elektryka.",
   },
   {
     nazwa: "Odchody",
-    opis: "Mysie są drobne jak ziarno ryżu, do 8 mm. Szczurze mają zwykle od 12 do 20 mm. Szukaj ich pod zlewem, za lodówką i wzdłuż ścian piwnicy.",
+    opis: "Mysie są drobne jak ziarno ryżu, do 8 mm. Szczurze mają zwykle od 12 do 20 mm.",
   },
   {
     nazwa: "Odgłosy",
-    opis: "Drapanie i chrobotanie w ścianie albo nad sufitem, najczęściej po zmroku, gdy w domu robi się cicho.",
+    opis: "Drapanie i chrobotanie w ścianie albo nad sufitem, najczęściej po zmroku.",
   },
   {
     nazwa: "Smugi",
-    opis: "Szczury chodzą stale tą samą drogą, przy ścianie. Zostaje po nich ciemny, tłusty ślad na tynku i rurach.",
+    opis: "Szczury chodzą stale tą samą drogą i zostawiają ciemny, tłusty ślad na tynku i rurach.",
   },
 ];
 
@@ -36,7 +36,7 @@ export function Deratyzacja() {
         <div className="rounded-2xl bg-czern text-white">
           <div className={`wrap hero-foto [--pod-zdjeciem:446px] ${s.hero}`}>
             <div className="lg:py-6">
-              <Okruszki slug="deratyzacja" nazwa={p.nazwa} className="text-na-czarnym [&_a]:text-white" />
+              <Okruszki slug="deratyzacja" nazwa="Deratyzacja" className="text-na-czarnym [&_a]:text-white" />
               <h1
                 id="h1"
                 className="mt-1 text-[clamp(36px,10.3vw,46px)] leading-[1.06] sm:mt-4 sm:text-[52px] lg:text-[44px] xl:text-[64px] xl:leading-[1.03]"
@@ -63,6 +63,8 @@ export function Deratyzacja() {
           </div>
         </div>
       </section>
+
+      <PraceUslugi {...prace} className="pt-3 sm:pt-4" />
 
       <section aria-labelledby="slady-h2" className="jasna py-11 sm:py-20 lg:py-28">
         <div className="wrap">
@@ -114,7 +116,7 @@ export function Deratyzacja() {
             </h2>
             <p className="mt-5 text-lg text-tekst-2">
               {bezSierot(
-                "W blokach, magazynach i halach rozstawiamy karmniki, potem je sprawdzamy i wymieniamy ich zawartość. Po śladach w środku widać, czy gryzonie nadal chodzą i w której części budynku. Możemy też przejąć kontrolę stacji deratyzacyjnych, które już u Was stoją.",
+                "Rozstawiamy karmniki, sprawdzamy je i wymieniamy ich zawartość. Po śladach w środku widać, w której części budynku są jeszcze gryzonie.",
               )}
             </p>
             <div className="mt-8 border-t border-linia-2 pt-8">
@@ -123,7 +125,7 @@ export function Deratyzacja() {
               </h3>
               <p className="mt-3 text-tekst-2">
                 {bezSierot(
-                  "W środku może być trutka, groźna także dla dzieci, psów i kotów. Pokaż dzieciom, jak wygląda karmnik. Jeśli dziecko połknęło trutkę, dzwoń pod 112, a ze zwierzęciem jedź od razu do weterynarza.",
+                  "W środku może być trutka, groźna dla dzieci, psów i kotów. Jeśli dziecko ją połknęło, dzwoń pod 112, a ze zwierzęciem jedź od razu do weterynarza.",
                 )}
               </p>
             </div>

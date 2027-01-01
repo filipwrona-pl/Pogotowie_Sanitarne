@@ -3,36 +3,36 @@ import type { Podstrona } from "../typy";
 export const specjalistyczneDoczyszczanie: Podstrona = {
   slug: "specjalistyczne-doczyszczanie",
   nazwa: "Specjalistyczne doczyszczanie",
-  tytul: "Specjalistyczne doczyszczanie podłóg, płytek i łazienek",
-  opis: "Doczyszczanie podłóg, fug, łazienek i kuchni z mocnego brudu. Gliwice, Katowice, Wrocław, Zakopane i okolice. Zadzwoń: tel. 508 924 141.",
-  h1: "Specjalistyczne doczyszczanie podłóg i łazienek",
-  hasla: ["Specjalistyczne doczyszczanie", "Doczyszczanie podłogi", "Doczyszczanie płytek i fug", "Doczyszczanie łazienki"],
+  tytul: "Specjalistyczne doczyszczanie mieszkań, piwnic i lokali",
+  opis: "Doczyszczanie mocno zabrudzonych mieszkań, domów, piwnic i lokali. Gliwice, Katowice, Wrocław, Zakopane i okolice. Zadzwoń: tel. 508 924 141.",
+  h1: "Specjalistyczne doczyszczanie mieszkań i lokali",
+  hasla: ["Specjalistyczne doczyszczanie"],
   pytania: {
     naglowek: "Pytania o doczyszczanie",
     lista: [
       {
         pytanie: "Czym różni się doczyszczanie od zwykłego sprzątania?",
         odpowiedz:
-          "Zwykłe sprzątanie usuwa świeży kurz i brud z wierzchu. Doczyszczanie dotyczy tego, co wsiąkło, zaschło albo narastało latami, więc na jedno miejsce trzeba więcej czasu.",
+          "Zwykłe sprzątanie usuwa świeży kurz i brud z wierzchu. Doczyszczanie dotyczy tego, co wsiąkło, zaschło albo narastało latami.",
       },
       {
-        pytanie: "Ile kosztuje doczyszczanie podłogi albo łazienki?",
-        odpowiedz:
-          "Cena zależy od powierzchni, materiału i rodzaju brudu. Podaj przez telefon metry i miejscowość, a powiemy, co jeszcze musimy wiedzieć do wyceny.",
+        pytanie: "Ile kosztuje specjalistyczne doczyszczanie?",
+        odpowiedz: "To zależy od metrażu, materiału i rodzaju brudu. Podaj je przez telefon, a ustalimy wycenę.",
       },
       {
         pytanie: "Czy czarne fugi da się doczyścić?",
         odpowiedz:
-          "Jeśli fuga jest twarda i tylko zabrudzona, zwykle warto spróbować. Gdy się kruszy albo ma dziury, czyszczenie jej nie naprawi.",
+          "Zwykle warto spróbować, jeśli fuga jest twarda. Gdy się kruszy albo ma dziury, trzeba ją wymienić.",
       },
       {
         pytanie: "Czy doczyszczacie mieszkania po remoncie?",
-        odpowiedz: "Zadzwoń i zapytaj. Powiedz, co zostało na podłodze, płytkach i oknach, a odpowiemy, czy weźmiemy takie zlecenie.",
+        odpowiedz:
+          "Zadzwoń i powiedz, co zostało na podłodze, płytkach i oknach. Od razu odpowiemy, czy weźmiemy takie zlecenie.",
       },
       {
         pytanie: "Jak przygotować pomieszczenie do doczyszczania?",
         odpowiedz:
-          "Zabierz dokumenty, pieniądze i drobne rzeczy. Jeśli w pokoju stoją meble, których już nie chcesz, powiedz o nich przez telefon.",
+          "Zabierz dokumenty, pieniądze i drobne rzeczy. Powiedz nam też o meblach, których chcesz się pozbyć.",
         usluga: "oproznianie-mieszkan-i-pustostanow",
       },
     ],

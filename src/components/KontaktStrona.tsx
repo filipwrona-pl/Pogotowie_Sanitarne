@@ -2,6 +2,7 @@ import Image from "@/components/Zdjecie";
 import { PrzyciskOdslon } from "@/components/PrzyciskOdslon";
 import { naMiejsce } from "@/lib/naKadr";
 import { Okruszki } from "@/podstrony/Czesci";
+import { PraceUslugi, type TrescPrac } from "@/podstrony/CzesciGrup";
 import { auta } from "@/lib/auta";
 import { firma, miasta, pytaniaKontakt } from "@/lib/dane";
 import { podstronyMiast } from "@/lib/podstronyMiast";
@@ -11,12 +12,18 @@ import { FiltrPlynu, Kopiuj } from "./Kopiuj";
 import { OcenaFixly } from "./OcenaFixly";
 import { ListaPytan } from "./Pytania";
 
-const glowneUslugi = [
-  ["Sprzątanie po zgonie", "/sprzatanie-po-zgonie"],
-  ["Sprzątanie po zalaniu", "/sprzatanie-po-zalaniu"],
-  ["Sprzątanie po pożarze", "/sprzatanie-po-pozarze"],
-  ["Sprzątanie z ubezpieczenia", "/sprzatanie-z-ubezpieczenia"],
-] as const;
+const PRACE: TrescPrac = {
+  naglowek: "W jakich sprawach dzwonić",
+  uklad: "kolumny",
+  prace: [
+    { nazwa: "Sprzątanie po zgonach", opis: "Przyda się wielkość pokoju i to, ile czasu minęło.", slug: "sprzatanie-po-zgonie" },
+    { nazwa: "Sprzątanie po zalaniach", opis: "Zapytamy, skąd jest woda i czy jeszcze stoi.", slug: "sprzatanie-po-zalaniu" },
+    { nazwa: "Sprzątanie po pożarach", opis: "Powiedz, w ilu pokojach jest sadza.", slug: "sprzatanie-po-pozarze" },
+    { nazwa: "Usługi DDD", opis: "Opisz owady lub gryzonie i miejsce, w którym je widzisz.", slug: "uslugi-ddd" },
+    { nazwa: "Opróżnianie mieszkań i nieruchomości", opis: "Podaj metraż, piętro i czy jest winda.", slug: "oproznianie-mieszkan-i-pustostanow" },
+    { nazwa: "Budynki i wspólnoty", opis: "Podaj adres budynku i liczbę pięter.", slug: "budynki-i-wspolnoty" },
+  ],
+};
 
 export function KontaktStrona() {
   return (
@@ -72,12 +79,14 @@ export function KontaktStrona() {
             </div>
 
             <p className="max-w-[500px] text-lg text-na-zielonym lg:self-end">
-              Dzwoń w&nbsp;sprawie sprzątania po zgonie, zalaniu, pożarze albo z&nbsp;ubezpieczenia. Przyjeżdżamy do Gliwic,
+              Dzwoń w&nbsp;sprawie sprzątania po zgonie, zalaniu i&nbsp;pożarze. Przyjeżdżamy do Gliwic,
               Katowic, Wrocławia, Zakopanego i&nbsp;okolic.
             </p>
           </div>
         </div>
       </section>
+
+      <PraceUslugi {...PRACE} />
 
       <Dzialy />
 
@@ -85,23 +94,10 @@ export function KontaktStrona() {
       <section aria-labelledby="dojazd-h2" className="px-3 sm:px-4">
         <div className="overflow-clip rounded-2xl bg-zielony-ciemny py-14 text-tlo sm:py-20 lg:py-24">
           <div className="wrap">
-            <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-16">
-              <div>
-                <h2 id="dojazd-h2" className="naglowek-sekcji">
-                  Dokąd przyjeżdżamy
-                </h2>
-                <p className="mt-4 text-lg text-na-zielonym">Siedziba: {firma.biura[0].ulica}, {firma.biura[0].miasto}. Biura nie przyjmują wizyt, przyjeżdżamy do klienta.</p>
-              </div>
-              <ul className="flex flex-wrap gap-x-6 lg:justify-end">
-                {glowneUslugi.map(([nazwa, href]) => (
-                  <li key={href}>
-                    <a href={href} className="group inline-flex min-h-11 items-center font-semibold text-na-zielonym">
-                      <span className="podkreslenie">{nazwa}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <h2 id="dojazd-h2" className="naglowek-sekcji">
+              Dokąd przyjeżdżamy
+            </h2>
+            <p className="mt-4 max-w-[620px] text-lg text-na-zielonym">Siedziba: {firma.biura[0].ulica}, {firma.biura[0].miasto}. Przyjeżdżamy do Ciebie, a sprawy biurowe załatwisz przez telefon lub e-mail.</p>
             <ul className="miasta mt-8 lg:mt-12">
               {miasta.map((m) => {
                 const okolice = podstronyMiast.find((x) => x.slug === m.slug)?.okolice.miejscowosci.slice(0, 3);
@@ -129,7 +125,7 @@ export function KontaktStrona() {
       {/* Nagłówek jedzie razem z ekranem, aż dojdzie do przycisku telefonu. */}
       <section aria-labelledby="przed-h2" className="py-14 sm:py-20 lg:py-28">
         <div>
-          <div className="wrap grid gap-10 lg:min-h-[770px] xl:min-h-[718px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
+          <div className="wrap grid gap-10 lg:min-h-[560px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
             <div className="flex flex-col items-start gap-6 lg:gap-10">
               <div className="flex-1">
                 <div className="lg:sticky lg:top-28">

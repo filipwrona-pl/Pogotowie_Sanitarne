@@ -1,4 +1,4 @@
-import { opinia, type TrescMiast, type TrescOpinii, type TrescUslugi } from "../CzesciGrup";
+import { opinia, type TrescMiast, type TrescOpinii, type TrescPrac, type TrescUslugi } from "../CzesciGrup";
 
 export const opiniaNaStart = opinia("Agnieszka", "Jastrzębie-Zdrój");
 
@@ -10,26 +10,38 @@ export const opinie: TrescOpinii = {
   male: [opinia("Bartłomiej", "Przemyśl")],
 };
 
+export const prace: TrescPrac = {
+  naglowek: "Jakie owady zwalczamy i gdzie",
+  tlo: "zielen",
+  uklad: "kolumny",
+  prace: [
+    { nazwa: "Usuwanie pluskiew", opis: "Z łóżek, mebli i szpar w podłodze." },
+    { nazwa: "Zwalczanie prusaków", opis: "Najczęściej w kuchni i łazience." },
+    { nazwa: "Zwalczanie karaluchów", opis: "W piwnicach, na parterach i przy rurach." },
+    { nazwa: "Zwalczanie pcheł", opis: "Także po zwierzętach domowych i dzikich kotach." },
+    { nazwa: "Zwalczanie rybików", opis: "W wilgotnych łazienkach i toaletach." },
+    { nazwa: "Zwalczanie mrówek", opis: "W domach i w blokach." },
+    { nazwa: "Dezynsekcja mieszkań", opis: "W domach, blokach i hotelach." },
+    { nazwa: "Dezynsekcja budynków", opis: "Całe piony i części wspólne." },
+    { nazwa: "Dezynsekcja pomieszczeń gospodarczych", opis: "Piwnice, komórki i garaże." },
+    { nazwa: "Zwalczanie szkodników w budynkach mieszkalnych", opis: "Na myszy i szczury robimy [deratyzację](/deratyzacja)." },
+    { nazwa: "Kontrola obecności szkodników", opis: "Sprawdzamy, czy i gdzie są." },
+    { nazwa: "Monitoring owadów", opis: "Stała kontrola, żeby zauważyć je wcześnie." },
+  ],
+};
+
 export const wiecej: TrescUslugi = {
-  naglowek: "Pluskwy, prusaki i pchły: od czego zacząć",
+  naglowek: "Odpluskwianie i zwalczanie innych owadów",
   tlo: "czern",
   uklad: "kolumny",
   czesci: [
     [
-      "Pluskwy w mieszkaniu",
-      "Oprócz ugryzień szukaj ciemnych kropek na materacu i listwach łóżka. Zadzwoń, zanim zaczniesz wynosić meble. Pluskwy siedzą też w listwach przypodłogowych, gniazdkach i za tapetą, więc sprawdza się cały pokój.",
+      "Odpluskwianie mieszkań, domów i hoteli",
+      "Sprawdzamy, jak bardzo pluskwy się rozeszły, dobieramy metodę i robimy zabieg specjalistycznymi preparatami.",
     ],
     [
       "Prusaki i karaluchy w bloku",
-      "Wchodzą wzdłuż rur albo przyjeżdżają ze sprzętem i kartonami. Zabieg w jednej kuchni pomaga na krótko, jeśli owady są w całym pionie, dlatego dezynsekcję budynku najlepiej zamówić przez [wspólnotę](/budynki-i-wspolnoty).",
-    ],
-    [
-      "Pchły w domu i w piwnicy",
-      "Do piwnic trafiają zwykle z dzikimi kotami, a do mieszkań na sierści psa lub kota. Zajmujemy się też komórkami, garażami i pomieszczeniami gospodarczymi.",
-    ],
-    [
-      "Rybiki i mrówki",
-      "Rybiki lubią wilgoć, więc oprócz zabiegu trzeba znaleźć jej źródło. Przy mrówkach liczy się miejsce, z którego wychodzą. Zrób zdjęcie ich ścieżki, przyda się w rozmowie.",
+      "Gdy owady są w całym pionie, zabieg w jednej kuchni pomaga na krótko. Lepiej zamówić dezynsekcję przez [wspólnotę](/budynki-i-wspolnoty).",
     ],
   ],
 };
@@ -38,10 +50,10 @@ export const miasta: TrescMiast = {
   naglowek: "Dezynsekcja w Gliwicach, Katowicach, Wrocławiu i Zakopanem",
   tlo: "zielen",
   teksty: [
-    "Pluskwy, prusaki i pchły zwalczamy też w Zabrzu i Knurowie. W Bytomiu robiliśmy już dezynsekcję.",
-    "W wieżowcu zapytaj sąsiadów z pionu, czy też mają owady. Przyjeżdżamy do Sosnowca, Chorzowa i Dąbrowy Górniczej.",
-    "Wynajmujesz pokój albo mieszkanie? Powiedz o owadach właścicielowi od razu. Jeździmy też do Oleśnicy i Długołęki.",
-    "Pluskwy przyjeżdżają czasem w bagażu gości, dlatego w pensjonacie sprawdź też sąsiednie pokoje. Dojeżdżamy do Kościeliska i Białego Dunajca.",
+    "Przyjeżdżamy też do Zabrza i Knurowa. W Bytomiu robiliśmy już dezynsekcję.",
+    "Przyjeżdżamy też do Sosnowca, Chorzowa i Dąbrowy Górniczej.",
+    "Także w wynajmowanych mieszkaniach. Jeździmy też do Oleśnicy i Długołęki.",
+    "Także w pensjonatach i hotelach. Dojeżdżamy do Kościeliska i Białego Dunajca.",
   ],
-  dalej: "Owady masz w innym mieście? Opinie o dezynsekcji mamy też z Przemyśla i Jastrzębia-Zdroju, bo jeździmy [po całej Polsce](/cala-polska).",
+  dalej: "Owady masz w innym mieście? Jeździmy [po całej Polsce](/cala-polska).",
 };

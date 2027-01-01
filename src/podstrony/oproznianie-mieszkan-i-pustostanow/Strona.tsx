@@ -7,12 +7,12 @@ import { firma } from "@/lib/dane";
 import { bezSierot } from "@/lib/tekst";
 import wywrotka from "@/zdjecia/auto-wywrotka.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, PraceUslugi, WiecejOUsludze } from "../CzesciGrup";
 import plandeka from "./auto-z-plandeka.jpg";
 import gabaryty from "./auto-z-gabarytami.jpg";
 import { ZdjecieEtap } from "../ZdjecieEtap";
 import { oproznianieMieszkanIPustostanow as p } from "./dane";
-import { miasta, opiniaNaStart, wiecej } from "./tresc";
+import { miasta, opiniaNaStart, prace, wiecej } from "./tresc";
 import korytarzPo from "./korytarz-po.jpg";
 import korytarzPrzed from "./korytarz-przed.jpg";
 import kuchniaPo from "./kuchnia-po.jpg";
@@ -56,15 +56,15 @@ const przed = [
   ],
   [
     "Dokumenty i pamiątki",
-    "Zajrzyj do szuflad, kieszeni ubrań i między książki. Odłóż umowy, akty, polisy, zdjęcia i biżuterię.",
+    "Zajrzyj do szuflad, kieszeni ubrań i między książki.",
   ],
   [
     "Klucze",
-    "Przygotuj klucze do mieszkania, piwnicy i bramy. Uprzedź sąsiadów albo administrację, że na klatce będzie ruch.",
+    "Przygotuj klucze do mieszkania, piwnicy i bramy. Uprzedź administrację.",
   ],
   [
     "Woda i liczniki",
-    "Zakręć wodę i zrób zdjęcie liczników. Prąd zostaw, żeby było światło, chyba że instalacja jest zalana albo uszkodzona.",
+    "Zakręć wodę i zrób zdjęcie liczników. Prąd zostaw, chyba że instalacja jest zalana albo uszkodzona.",
   ],
 ] as const;
 
@@ -104,6 +104,8 @@ export function OproznianieMieszkanIPustostanow() {
         </div>
       </section>
 
+      <PraceUslugi {...prace} className="pt-3 sm:pt-4" />
+
       <section aria-labelledby="zaladunek-h2" className="jasna overflow-x-clip py-11 sm:py-20 lg:py-28">
         <div className="wrap">
           <div className="lg:text-center">
@@ -126,7 +128,7 @@ export function OproznianieMieszkanIPustostanow() {
             {bezSierot("Mieszkanie, z którego wynieśliśmy rzeczy")}
           </h2>
           <p className="text-lg text-tekst-2">
-            {bezSierot("Drugie zdjęcie w każdej parze zrobiliśmy po wyniesieniu rzeczy, jeszcze przed myciem. Dopiero wtedy widać, ile brudu zasłaniały.")}
+            {bezSierot("Drugie zdjęcie w każdej parze zrobiliśmy po wyniesieniu rzeczy, jeszcze przed myciem.")}
           </p>
         </div>
         <JednoOtwarte start="0" tag="ul" className="zwijane mt-8 grid gap-8 lg:mt-12 lg:grid-cols-3 lg:gap-6">
@@ -163,7 +165,7 @@ export function OproznianieMieszkanIPustostanow() {
             />
             <p className={`text-lg ${LINKI}`}>
               {zeZnacznikami(
-                "Jeśli w mieszkaniu doszło do [zgonu](/sprzatanie-po-zgonie), [zalania](/sprzatanie-po-zalaniu) albo [pożaru](/sprzatanie-po-pozarze), powiedz o tym na początku, bo najpierw zajmiemy się sprzątaniem. Gdy szkodę zgłaszasz [z\u00a0ubezpieczenia](/sprzatanie-z-ubezpieczenia), zrób zdjęcia, zanim cokolwiek wyniesiesz.",
+                "Po [zgonie](/sprzatanie-po-zgonie), [zalaniu](/sprzatanie-po-zalaniu) i [pożarze](/sprzatanie-po-pozarze) zaczynamy od sprzątania.",
               )}
             </p>
           </div>

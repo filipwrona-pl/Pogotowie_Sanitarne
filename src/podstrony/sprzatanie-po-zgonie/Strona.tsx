@@ -4,9 +4,9 @@ import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
 import korytarz from "@/zdjecia/pracownik-w-jasnym-korytarzu.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
-import { MiastaGrupy, OpiniaHero, OpinieGrupy } from "../CzesciGrup";
+import { MiastaGrupy, OpiniaHero, OpinieGrupy, PraceUslugi } from "../CzesciGrup";
 import { sprzataniePoZgonie as p } from "./dane";
-import { miasta, opinie, opiniaNaStart, zakres } from "./tresc";
+import { miasta, opiniaNaStart, opinie, prace } from "./tresc";
 import { Drzwi } from "./Drzwi";
 import { PlanMieszkania } from "./PlanMieszkania";
 import { Polka } from "./Polka";
@@ -39,21 +39,7 @@ export function SprzataniePoZgonie() {
         </div>
       </section>
 
-      <section aria-labelledby="zakres-h2" className="jasna wrap py-11 sm:py-20 lg:py-28">
-        <h2 id="zakres-h2" className="naglowek-sekcji">
-          Jak sprzątamy po&nbsp;zmarłych
-        </h2>
-        <dl className="mt-6 border-b border-linia-2 lg:mt-12">
-          {zakres.map(([nazwa, tekst]) => (
-            <div key={nazwa} className="grid gap-2 border-t border-linia-2 py-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 lg:py-8">
-              <dt>
-                <h3 className="text-[22px] leading-tight lg:text-[28px]">{bezSierot(nazwa)}</h3>
-              </dt>
-              <dd className={`linki-tekst ${s.linki} text-tekst-2 sm:text-lg`}>{zeZnacznikami(tekst)}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      <PraceUslugi {...prace} />
 
       <section aria-labelledby="rzeczy-h2" className="px-3 sm:px-4">
         <div className="overflow-clip rounded-2xl bg-zielony-ciemny pt-14 pb-10 text-white sm:pt-20 lg:pt-24 lg:pb-14">
@@ -63,7 +49,7 @@ export function SprzataniePoZgonie() {
             </h2>
             <p className="mx-auto mt-5 max-w-[600px] text-lg text-na-zielonym lg:mt-6">
               {bezSierot(
-                "Zrób listę, zanim zaczniemy opróżniać mieszkanie. Możesz ją podać przez telefon, jeśli nie chcesz tam wchodzić. Pomyśl zwłaszcza o tych rzeczach:",
+                "Listę możesz podać przez telefon, jeśli nie chcesz tam wchodzić. Pomyśl zwłaszcza o tych rzeczach:",
               )}
             </p>
           </div>
@@ -76,11 +62,11 @@ export function SprzataniePoZgonie() {
           {bezSierot("Od czego zależy zakres i cena sprzątania po zgonie?")}
         </h2>
         <p className="mt-4 max-w-[640px] text-lg text-tekst-2 lg:mt-6">
-          {bezSierot("Najbardziej od tego, ile czasu minęło od śmierci. Wybierz odpowiedź, a na planie zobaczysz, jakiej części mieszkania zwykle to dotyczy.")}
+          {bezSierot("Najbardziej od tego, ile czasu minęło od śmierci. Wybierz odpowiedź i zobacz typową sytuację na planie.")}
         </p>
         <PlanMieszkania />
         <p className="mt-8 max-w-[640px] text-tekst-2 lg:mt-10">
-          {bezSierot("Na cenę wpływa też liczba pomieszczeń, ilość rzeczy do wywiezienia i dojazd. Plan pokazuje typową sytuację, a wycenę podamy po krótkiej rozmowie.")}
+          {bezSierot("Liczy się też metraż, ilość rzeczy do wywiezienia i dojazd. Wycenę podamy po krótkiej rozmowie.")}
         </p>
       </section>
 
@@ -105,22 +91,22 @@ export function SprzataniePoZgonie() {
             <div className={`linki-tekst ${s.linki} mt-6 max-w-[540px] space-y-4 lg:mt-8`}>
               <p>
                 {bezSierot(
-                  "Gdy służby zwolnią mieszkanie. Jeśli była policja albo prokurator, zaczniemy dopiero, gdy pozwolą wejść. Zadzwonić możesz wcześniej, żeby wszystko umówić.",
+                  "Gdy policja lub prokurator pozwolą wejść do mieszkania. Zadzwonić możesz wcześniej.",
                 )}
               </p>
               <p>
                 {bezSierot(
-                  "Do przyjazdu Pogotowia Sanitarnego nie szoruj podłogi i nie używaj odświeżaczy. Woda wciera zabrudzenie głębiej, a odświeżacz tylko na chwilę przykrywa zapach.",
+                  "Do przyjazdu Pogotowia Sanitarnego nie szoruj podłogi, bo woda wciera zabrudzenie głębiej.",
                 )}
               </p>
               <p>
                 {zeZnacznikami(
-                  "Mieszkanie było ubezpieczone? Zanim cokolwiek zniknie, zrób zdjęcia i przeczytaj o [sprzątaniu z ubezpieczenia](/sprzatanie-z-ubezpieczenia). Jeśli był tam też pożar albo woda, zobacz sprzątanie [po pożarze](/sprzatanie-po-pozarze) i [po zalaniu](/sprzatanie-po-zalaniu).",
+                  "Sprzątamy też [po pożarze](/sprzatanie-po-pozarze) i [po zalaniu](/sprzatanie-po-zalaniu).",
                 )}
               </p>
               <p>
                 {zeZnacznikami(
-                  "Kogo wezwać i jakie są formalności, sprawdzisz w poradniku [co zrobić po śmierci bliskiej osoby](/blog/co-zrobic-po-smierci-bliskiej-osoby-w-mieszkaniu).",
+                  "Formalności opisujemy w poradniku [co zrobić po śmierci bliskiej osoby](/blog/co-zrobic-po-smierci-bliskiej-osoby-w-mieszkaniu).",
                 )}
               </p>
             </div>

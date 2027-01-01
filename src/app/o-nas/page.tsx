@@ -6,7 +6,7 @@ import { metadaneStrony } from "@/lib/metadane";
 
 const tytul = "O nas: Pogotowie Sanitarne z Gliwic, firma od 2009 roku";
 const opis =
-  "Pogotowie Sanitarne z Gliwic, od 2009 roku. Sprzątanie po zgonie, zalaniu, pożarze i z ubezpieczenia, także Katowice, Wrocław i Zakopane. Tel. 508 924 141.";
+  "Pogotowie Sanitarne z Gliwic, od 2009 roku. Sprzątanie po zgonie, zalaniu i pożarze, dezynfekcja. Także Katowice, Wrocław i Zakopane. Tel. 508 924 141.";
 
 export const metadata = metadaneStrony("/o-nas", tytul, opis);
 

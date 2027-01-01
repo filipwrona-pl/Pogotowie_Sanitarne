@@ -29,7 +29,7 @@ export function WierszeUslug() {
           data-wybor={`wiersz:${i}`}
           data-najechanie="fokus"
           {...wybor.dla(`wiersz:${i}`)}
-          className="wiersz-uslug relative isolate border-t border-linia-2 py-3 md:grid md:py-7 md:grid-cols-[minmax(0,1fr)_200px] md:gap-x-8 md:gap-y-4 xl:grid-cols-[320px_minmax(0,1fr)_576px] xl:gap-x-7 lg:py-8 xl:py-7"
+          className="wiersz-uslug relative isolate border-t border-linia-2 py-3 md:grid md:py-7 md:grid-cols-[minmax(0,1fr)_200px] md:gap-x-8 md:gap-y-4 xl:grid-cols-[264px_minmax(0,1fr)_692px] xl:gap-x-6 lg:py-8 xl:py-7"
         >
           {/* Białe tło wskazanego wiersza, trochę szersze niż treść */}
           <span
@@ -89,7 +89,7 @@ export function WierszeUslug() {
             className="grid grid-rows-[0fr] transition-[grid-template-rows,visibility] duration-300 ease-[var(--ease-miekki)] motion-reduce:transition-none md:contents data-jest:grid-rows-[1fr] max-md:not-data-jest:invisible"
           >
             <div className="overflow-hidden md:contents">
-              <ul className="pt-2 md:pt-0 md:col-start-1 md:row-start-2 md:grid md:grid-flow-col md:grid-cols-2 md:content-start md:grid-rows-[repeat(3,auto)] md:gap-x-6 xl:col-start-3 xl:row-start-1 xl:-my-2 xl:grid-cols-[300px_252px]">
+              <ul className="pt-2 md:pt-0 md:col-start-1 md:row-start-2 md:grid md:grid-flow-col md:grid-cols-2 md:content-start md:grid-rows-[repeat(3,auto)] md:gap-x-6 xl:col-start-3 xl:row-start-1 xl:-my-2 xl:grid-cols-[356px_312px]">
                 {g.uslugi.map((u) => {
                   const [poczatek, ostatnie] = podzielNazwe(u.nazwa);
                   return (

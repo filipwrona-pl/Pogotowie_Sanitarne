@@ -19,7 +19,7 @@ export const zrodla: Zrodlo[] = [
     gdzie: "W sadzy, także tej za szafkami, w szufladach i kratkach wentylacyjnych.",
     najpierw: "Zebrać sadzę, wynieść spalone rzeczy i umyć całe pomieszczenie.",
     ozon: "Na samym końcu. Dopóki gdzieś leży sadza, spalenizna będzie wracać.",
-    link: { napis: "Sprzątanie po pożarze", href: "/sprzatanie-po-pozarze" },
+    link: { napis: "Sprzątanie po pożarach", href: "/sprzatanie-po-pozarze" },
   },
   {
     nazwa: "Zwierzęta",
@@ -32,14 +32,14 @@ export const zrodla: Zrodlo[] = [
     gdzie: "Pod panelami, w tynku, za meblami, czasem w samym odpływie.",
     najpierw: "Zatrzymać przeciek, usunąć wodę i zniszczone materiały. Po ściekach umyć i zdezynfekować podłogę.",
     ozon: "Dopiero w suchym pomieszczeniu. Ozon nie wysuszy ściany.",
-    link: { napis: "Sprzątanie po zalaniu", href: "/sprzatanie-po-zalaniu" },
+    link: { napis: "Sprzątanie po zalaniach", href: "/sprzatanie-po-zalaniu" },
   },
   {
     nazwa: "Zapach po zmarłym",
     gdzie: "W materacu, tapicerce i podłodze, jeśli wsiąkły w nie płyny.",
     najpierw: "Usunąć zabrudzone rzeczy, posprzątać i zdezynfekować pokój. Nie rób tego samodzielnie.",
     ozon: "Po sprzątaniu i dezynfekcji, jeśli zapach przeszedł na inne rzeczy i pokoje.",
-    link: { napis: "Sprzątanie po zgonie", href: "/sprzatanie-po-zgonie" },
+    link: { napis: "Sprzątanie po zgonach", href: "/sprzatanie-po-zgonie" },
   },
   {
     nazwa: "Stare meble i wykładziny",

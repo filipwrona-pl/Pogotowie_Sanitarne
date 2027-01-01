@@ -8,7 +8,7 @@ import teren from "@/zdjecia/mapa-teren.webp";
 // W spoczynku widać cały kraj. Miasto wskazuje stan „mapa:adres” elementu wyżej (lib/wybor.ts):
 // mapa łagodnie się do niego przybliża.
 // „Cała Polska”: granica świeci i wolno biegnie po niej światło.
-// Zwykłe kropki, bez pinezek: biura nie przyjmują klientów.
+// Zwykłe kropki, bez pinezek.
 //
 // Tło to prawdziwa rzeźba terenu, granice i rzeki (mapa-teren.webp).
 

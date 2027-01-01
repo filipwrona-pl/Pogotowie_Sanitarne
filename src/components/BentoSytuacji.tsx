@@ -3,36 +3,35 @@ import type { StaticImageData } from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { sytuacje } from "@/lib/dane";
-import zgon from "@/zdjecia/pracownik-w-jasnym-korytarzu.jpg";
-import zalanie from "@/zdjecia/osuszacz-w-piwnicy.jpg";
+import zgon from "@/zdjecia/pracownik-za-tasma.jpg";
+import zalanie from "@/zdjecia/pracownik-przy-zaluzjach.jpg";
 import pozar from "@/zdjecia/dezynfekcja-mieszkania.jpg";
 
-// Bento z czterema głównymi usługami (po zgonie, po zalaniu,
-// po pożarze, z ubezpieczenia). Pozostałe usługi są tylko w sekcji Usługi.
+// Bento z głównymi usługami (po zgonie, po zalaniu, po pożarze). Pozostałe usługi są tylko w sekcji Usługi.
 const glowne: Record<string, { usluga: string; opis: string; zdjecie: StaticImageData; kadr: string; sizes: string; miejsce: string }> = {
   zgon: {
-    usluga: "Sprzątanie po\u00a0zgonie",
+    usluga: "Sprzątanie po\u00a0zgonach",
     opis: "Zaczynamy od pokoju, w\u00a0którym leżała zmarła osoba.",
     zdjecie: zgon,
-    kadr: "object-[50%_38%]",
-    sizes: "(min-width: 1280px) 582px, (min-width: 1024px) 46vw, 91vw",
-    miejsce: "col-span-2 min-h-[300px] lg:row-span-2",
+    kadr: "object-[62%_50%]",
+    sizes: "(min-width: 1024px) 900px, (min-width: 768px) 92vw, 460px",
+    miejsce: "col-span-2 min-h-[300px] lg:min-h-[452px]",
   },
   woda: {
-    usluga: "Sprzątanie po\u00a0zalaniu",
+    usluga: "Sprzątanie po\u00a0zalaniach",
     opis: "Zbieramy też szlam po\u00a0wybiciu kanalizacji.",
     zdjecie: zalanie,
-    kadr: "object-center",
-    sizes: "(min-width: 1280px) 285px, (min-width: 1024px) 23vw, 48vw",
-    miejsce: "min-h-[230px] lg:min-h-[270px]",
+    kadr: "object-[71%_50%] sm:object-[58%_50%]",
+    sizes: "(min-width: 1024px) 690px, (min-width: 768px) 48vw, 470px",
+    miejsce: "min-h-[290px] sm:min-h-[230px] lg:min-h-[452px]",
   },
   ogien: {
-    usluga: "Sprzątanie po\u00a0pożarze",
+    usluga: "Sprzątanie po\u00a0pożarach",
     opis: "Sprzątamy też pokoje, do\u00a0których doszedł tylko dym.",
     zdjecie: pozar,
-    kadr: "object-[24%_50%]",
-    sizes: "(min-width: 1024px) 406px, (min-width: 768px) 45vw, 346px",
-    miejsce: "min-h-[230px] lg:min-h-[270px]",
+    kadr: "object-[36%_50%] sm:object-[24%_50%]",
+    sizes: "(min-width: 1024px) 680px, (min-width: 768px) 45vw, 440px",
+    miejsce: "min-h-[290px] sm:min-h-[230px] lg:min-h-[452px]",
   },
 };
 
@@ -97,25 +96,6 @@ export function BentoSytuacji() {
               </li>
             );
           })}
-        <li className="col-span-2 animate-opadanie lg:min-h-[170px]" style={opoznienie(3)}>
-          <Link
-            href="/sprzatanie-z-ubezpieczenia"
-            className={`${KAFEL} bg-zielony-ciemny transition-colors duration-500 hover:bg-[#005a25]`}
-          >
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <span className={`${TYTUL} text-[22px] lg:text-[28px]`}>Masz ubezpieczenie?</span>
-                <h3 className={`mt-2 ${USLUGA} text-base`}>
-                  Sprzątanie z&nbsp;ubezpieczenia
-                </h3>
-                <span className="mt-1 block text-base text-white/85">
-                  Zadzwoń i&nbsp;powiedz, co się stało i&nbsp;gdzie masz polisę.
-                </span>
-              </div>
-              <Strzalka className="border-white/40" />
-            </div>
-          </Link>
-        </li>
       </ul>
     </>
   );
