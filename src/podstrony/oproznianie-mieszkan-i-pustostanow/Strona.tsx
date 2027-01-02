@@ -19,6 +19,8 @@ import kuchniaPo from "./kuchnia-po.jpg";
 import kuchniaPrzed from "./kuchnia-przed.jpg";
 import lazienkaPo from "./lazienka-po.jpg";
 import lazienkaPrzed from "./lazienka-przed.jpg";
+import pokojPo from "./pokoj-po.jpg";
+import pokojPrzed from "./pokoj-przed.jpg";
 import { Miejsca } from "./Miejsca";
 import { Zaladunek } from "./Zaladunek";
 
@@ -31,21 +33,28 @@ const POKOJE = [
     przed: kuchniaPrzed,
     po: kuchniaPo,
     altPrzed: "Kuchnia zasypana workami i opakowaniami, otwarte szafki i pełne blaty",
-    altPo: "Ta sama kuchnia bez rzeczy, został zlew i szafka, a na płytkach brud",
+    altPo: "Ta sama kuchnia pusta, został zlew i szafka",
   },
   {
     nazwa: "Korytarz",
     przed: korytarzPrzed,
     po: korytarzPo,
     altPrzed: "Korytarz z ubraniami na wieszaku, szafką i workami na podłodze",
-    altPo: "Ten sam korytarz pusty, na płytkach widać ślady brudu",
+    altPo: "Ten sam korytarz pusty, z jasnymi płytkami na podłodze",
+  },
+  {
+    nazwa: "Pokój",
+    przed: pokojPrzed,
+    po: pokojPo,
+    altPrzed: "Pokój z meblościanką, fotelami, łóżkiem i telewizorem",
+    altPo: "Ten sam pokój pusty, z drewnianą podłogą",
   },
   {
     nazwa: "Łazienka",
     przed: lazienkaPrzed,
     po: lazienkaPo,
-    altPrzed: "Łazienka z pralką, na której leżą ubrania i papier",
-    altPo: "Ta sama łazienka po wyniesieniu pralki, przed myciem",
+    altPrzed: "Łazienka pełna kosmetyków, misek i prania, obok pralka",
+    altPo: "Ta sama łazienka po opróżnieniu, z czystą podłogą i kabiną prysznicową",
   },
 ];
 
@@ -125,19 +134,19 @@ export function OproznianieMieszkanIPustostanow() {
       <section aria-labelledby="pokoje-h2" className="jasna wrap pt-11 sm:pt-20 lg:pt-28 pb-11 sm:pb-20 lg:pb-28">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
           <h2 id="pokoje-h2" className="naglowek-sekcji">
-            {bezSierot("Mieszkanie, z którego wynieśliśmy rzeczy")}
+            {bezSierot("Mieszkania, z których wynieśliśmy rzeczy")}
           </h2>
           <p className="text-lg text-tekst-2">
-            {bezSierot("Drugie zdjęcie w każdej parze zrobiliśmy po wyniesieniu rzeczy, jeszcze przed myciem.")}
+            {bezSierot("Kuchnia, korytarz i pokój są z jednego mieszkania, a łazienka z innego.")}
           </p>
         </div>
-        <JednoOtwarte start="0" tag="ul" className="zwijane mt-8 grid gap-8 lg:mt-12 lg:grid-cols-3 lg:gap-6">
+        <JednoOtwarte start="0" tag="ul" className="zwijane mt-8 grid gap-8 lg:mt-12 lg:grid-cols-2 lg:gap-x-12 lg:gap-y-12">
           {POKOJE.map((r, i) => (
             <li key={r.nazwa}>
               <Zwijany nr={i} tytul={r.nazwa} className="mb-3 text-[22px] leading-tight">
-                <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-1 lg:gap-3">
-                  <ZdjecieEtap src={r.przed} alt={r.altPrzed} etap="przed" sizes="(min-width: 1240px) 380px, (min-width: 1024px) 32vw, 50vw" />
-                  <ZdjecieEtap src={r.po} alt={r.altPo} etap="po" napis="Po wyniesieniu" sizes="(min-width: 1240px) 380px, (min-width: 1024px) 32vw, 50vw" />
+                <div className="grid grid-cols-2 gap-3">
+                  <ZdjecieEtap src={r.przed} alt={r.altPrzed} etap="przed" sizes="(min-width: 1240px) 280px, (min-width: 1024px) 24vw, 50vw" />
+                  <ZdjecieEtap src={r.po} alt={r.altPo} etap="po" sizes="(min-width: 1240px) 280px, (min-width: 1024px) 24vw, 50vw" />
                 </div>
               </Zwijany>
             </li>

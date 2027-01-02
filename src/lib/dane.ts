@@ -1,5 +1,5 @@
 import type { StaticImageData } from "next/image";
-import karmnik from "@/zdjecia/karmnik-deratyzacja.jpg";
+import naklejki from "@/zdjecia/naklejki-karmnik.jpg";
 import zamglawiacz from "@/zdjecia/dezynfekcja-zamglawiaczem.jpg";
 import sprzet from "@/zdjecia/sprzet-na-zleceniu.jpg";
 import gabaryty from "@/zdjecia/wywoz-gabarytow.jpg";
@@ -69,8 +69,8 @@ export const grupyUslug: Grupa[] = [
     slug: "uslugi-ddd",
     krotkaNazwa: "Usługi DDD",
     krotko: "Owady, gryzonie, zapachy",
-    zdjecie: karmnik,
-    alt: "Karmnik deratyzacyjny przy ścianie w piwnicy",
+    zdjecie: naklejki,
+    alt: "Naklejki Pogotowia Sanitarnego z napisem „Nie dotykać, karmnik deratyzacyjny”",
     uslugi: [
       { nazwa: "Dezynfekcja mieszkań i budynków", slug: "dezynfekcja", opis: "Mieszkania i całe budynki" },
       { nazwa: "Dezynsekcja i zwalczanie owadów", slug: "dezynsekcja", opis: "Pluskwy, karaluchy, prusaki, pchły i mrówki" },

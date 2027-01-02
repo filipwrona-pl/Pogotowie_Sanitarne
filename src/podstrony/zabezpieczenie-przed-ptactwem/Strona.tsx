@@ -2,10 +2,8 @@ import { JednoOtwarte } from "@/components/klient/JednoOtwarte";
 import { Zwijany } from "@/components/Zwijane";
 import Image from "@/components/Zdjecie";
 import { KontaktHero } from "@/components/KontaktHero";
-import { Suwak } from "@/components/Suwak";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
-import parapetPo from "@/zdjecia/parapet-odchody-po.jpg";
-import parapetPrzed from "@/zdjecia/parapet-odchody-przed.jpg";
+import { naKadr } from "@/lib/naKadr";
 import { bezSierot } from "@/lib/tekst";
 import montaz from "@/zdjecia/montaz-siatki-na-balkonie.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
@@ -14,9 +12,14 @@ import balkonPo from "./balkon-po.jpg";
 import balkonPrzed from "./balkon-przed.jpg";
 import kolce from "./kolce-na-gzymsie.jpg";
 import kolceRynna from "./kolce-pod-rynna.jpg";
+import zadaszenie from "./kolce-nad-zadaszeniem.jpg";
+import podnosnik from "./kolce-z-podnosnika.jpg";
 import siatka from "./siatka-na-balkonie.jpg";
 import wneka from "./siatka-na-wnece-bloku.jpg";
+import strychBelki from "./strych-belki.jpg";
+import strychOdchody from "./strych-odchody.jpg";
 import strychPo from "./strych-po.jpg";
+import strychSlup from "./strych-po-slup.jpg";
 import strychPrzed from "./strych-przed.jpg";
 import { ZdjecieEtap } from "../ZdjecieEtap";
 import { zabezpieczeniePrzedPtactwem as p } from "./dane";
@@ -25,19 +28,19 @@ import { Elewacja } from "./Elewacja";
 import { Stoi } from "./Golab";
 import s from "./style.module.css";
 
-const parapet = {
-  przed: parapetPrzed,
-  po: parapetPo,
-  altPrzed: "Parapet pokryty ptasimi odchodami",
-  altPo: "Czysty parapet z kolcami przeciw gołębiom",
-};
-
 const NASZE = [
-  { src: montaz, alt: "Pracownik w bluzie Pogotowia Sanitarnego mocuje siatkę do balustrady balkonu", podpis: "Montaż siatki na balkonie" },
   { src: siatka, alt: "Balkon w bloku osłonięty siatką przeciw gołębiom, za nią osiedle zimą", podpis: "Siatka od balustrady po zadaszenie" },
   { src: wneka, alt: "Siatka rozpięta na wnęce bloku z oknami, od góry do daszku", podpis: "Wnęka bloku z oknami" },
   { src: kolce, alt: "Rząd kolców przeciw gołębiom na gzymsie ceglanej kamienicy", podpis: "Kolce na gzymsie kamienicy" },
   { src: kolceRynna, alt: "Dwa rzędy przezroczystych kolców pod rynną nad zadaszeniem", podpis: "Kolce pod rynną" },
+];
+
+const STRYCH = [
+  { src: strychPrzed, alt: "Strych z krzesłem, rowerem i kartonami pokrytymi odchodami gołębi", kadr: "" },
+  { src: strychOdchody, alt: "Gruba warstwa odchodów i piór na podłodze strychu", kadr: "" },
+  { src: strychBelki, alt: "Belki pod dachem pokryte odchodami gołębi", kadr: "" },
+  { src: strychPo, alt: "Strych z oczyszczoną podłogą z desek i opryskiwaczem pod ścianą", kadr: "object-[30%_60%]" },
+  { src: strychSlup, alt: "Ten sam strych od strony drewnianego słupa, podłoga bez odchodów", kadr: "object-[50%_70%]" },
 ];
 
 const RATUJ = [
@@ -61,22 +64,28 @@ export function ZabezpieczeniePrzedPtactwem() {
   return (
     <>
       <section aria-labelledby="h1" data-bez-pojaw className={s.hero}>
-        <div className="wrap">
-          <Okruszki slug="zabezpieczenie-przed-ptactwem" nazwa="Siatki i kolce na gołębie" className="text-tekst-2" />
-          <h1 id="h1" className="mt-1 text-[clamp(36px,10.3vw,46px)] leading-[1.06] sm:mt-3 sm:text-[52px] lg:text-[44px] xl:text-[64px] xl:leading-[1.03]">
-            Zabezpieczenie przed&nbsp;gołębiami
-          </h1>
-        </div>
-        <div className="wrap grid gap-6 pt-5 sm:pt-6 xl:grid-cols-[minmax(0,1fr)_540px] xl:gap-16">
-          <p className="max-w-[34em] sm:text-lg leading-relaxed text-tekst-2 lg:text-[22px]">
-            {bezSierot(
-              "Usuwamy odchody gołębi i dezynfekujemy, a potem zakładamy siatkę na balkon albo kolce na parapet i gzyms.",
-            )}
-          </p>
+        <div className={`wrap hero-foto hero-foto-jasne [--pod-zdjeciem:512px] ${s.heroUklad}`}>
           <div>
-            <KontaktHero />
+            <Okruszki slug="zabezpieczenie-przed-ptactwem" nazwa="Siatki i kolce na gołębie" className="text-tekst-2" />
+            <h1 id="h1" className="mt-1 text-[clamp(36px,10.3vw,46px)] leading-[1.06] sm:mt-3 sm:text-[52px] lg:text-[44px] xl:text-[64px] xl:leading-[1.03]">
+              Zabezpieczenie przed&nbsp;gołębiami
+            </h1>
+            <p className="mt-4 max-w-[500px] sm:mt-6 sm:text-lg text-tekst-2 xl:text-[22px] xl:leading-normal">
+              {bezSierot(
+                "Usuwamy odchody gołębi i dezynfekujemy, a potem zakładamy siatkę na balkon albo kolce na parapet i gzyms.",
+              )}
+            </p>
+            <KontaktHero className="mt-5 sm:mt-8" />
             <OpiniaHero o={opiniaNaStart} className="mt-5 border-t border-linia-2 pt-5 sm:mt-6 sm:pt-6" />
           </div>
+          <Image
+            src={montaz}
+            alt="Pracownik w bluzie Pogotowia Sanitarnego mocuje siatkę do balustrady balkonu"
+            placeholder="blur"
+            preload
+            sizes="(min-width: 1240px) 520px, (min-width: 1024px) 44vw, 95vw"
+            className={`hero-foto-obraz max-sm:object-[50%_26%]! ${s.heroZdjecie}`}
+          />
         </div>
       </section>
 
@@ -158,16 +167,22 @@ export function ZabezpieczeniePrzedPtactwem() {
       <section aria-labelledby="kolce-h2" className="jasna wrap py-11 sm:py-24 lg:py-28">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-10">
           <div className="lg:col-span-7">
-            <Suwak
-              przed={parapet.przed}
-              po={parapet.po}
-              altPrzed={parapet.altPrzed}
-              altPo={parapet.altPo}
-              tytul="parapet z odchodami i parapet z kolcami"
-              ramka="aspect-[4/3]"
-              kadrPo="object-[50%_80%]"
-              rozmiary="(min-width: 1280px) 676px, (min-width: 1024px) 55vw, 95vw"
-            />
+            <div className="grid grid-cols-2 gap-3 sm:gap-5">
+              <Image
+                src={podnosnik}
+                alt="Pracownicy w koszu podnośnika przy zadaszeniu balkonu na ostatnim piętrze"
+                placeholder="blur"
+                sizes={naKadr("(min-width: 1280px) 340px, (min-width: 1024px) 28vw, 47vw", podnosnik, 4 / 5)}
+                className="aspect-[4/5] w-full rounded-xl object-cover object-[35%_50%]"
+              />
+              <Image
+                src={zadaszenie}
+                alt="Zadaszenie balkonu z przezroczystymi kolcami przeciw gołębiom pod rynną"
+                placeholder="blur"
+                sizes={naKadr("(min-width: 1280px) 340px, (min-width: 1024px) 28vw, 47vw", zadaszenie, 4 / 5)}
+                className="aspect-[4/5] w-full rounded-xl object-cover object-right"
+              />
+            </div>
           </div>
           <div className="lg:order-first lg:col-span-5 lg:pr-8">
             <h2 id="kolce-h2" className="naglowek-sekcji">
@@ -175,7 +190,7 @@ export function ZabezpieczeniePrzedPtactwem() {
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-tekst-2">
               {bezSierot(
-                "Wysokie okna i gzymsy zabezpieczamy z własnego podnośnika koszowego. Cena zależy od piętra i długości balkonu lub gzymsu.",
+                "Wysokie okna i gzymsy zabezpieczamy z podnośnika koszowego. Cena zależy od piętra i długości balkonu lub gzymsu.",
               )}
             </p>
             <p className={`mt-4 text-lg leading-relaxed text-tekst-2 linki-tekst`}>
@@ -191,43 +206,38 @@ export function ZabezpieczeniePrzedPtactwem() {
         <h2 id="nasze-h2" className="naglowek-sekcji">
           {bezSierot("Siatki i kolce z naszych zleceń")}
         </h2>
-        <ul className="mt-8 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 lg:mt-12 lg:grid-cols-6 lg:gap-x-6 lg:gap-y-10">
-          {NASZE.map((z, i) => (
-            <li key={z.podpis} className={i < 2 ? "lg:col-span-3" : i === 4 ? "max-lg:col-span-2 lg:col-span-2" : "lg:col-span-2"}>
+        <ul className="mt-8 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 lg:mt-12 lg:grid-cols-4 lg:gap-x-6">
+          {NASZE.map((z) => (
+            <li key={z.podpis}>
               <Image
                 src={z.src}
                 alt={z.alt}
                 placeholder="blur"
-                sizes={`(min-width: 1240px) ${i < 2 ? "576px, (min-width: 1024px) 47vw" : "376px, (min-width: 1024px) 31vw"}, ${i === 4 ? "95vw" : "47vw"}`}
-                className={`w-full rounded-xl object-cover ${i === 4 ? "aspect-[2/1] lg:aspect-square" : i < 2 ? "aspect-square lg:aspect-[4/3]" : "aspect-square"}`}
+                sizes={naKadr("(min-width: 1240px) 280px, (min-width: 1024px) 24vw, 47vw", z.src, 4 / 5)}
+                className="aspect-[4/5] w-full rounded-xl object-cover"
               />
               <p className="mt-3 text-tekst-2">{bezSierot(z.podpis)}</p>
             </li>
           ))}
         </ul>
-        <div className="mt-8 grid gap-6 sm:mt-14 sm:gap-7 border-t border-linia-2 pt-10 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-center lg:gap-16 lg:pt-14">
-          <div>
-            <h3 className="text-[28px] leading-tight lg:text-[36px]">{bezSierot("Sprzątamy też strychy po gołębiach")}</h3>
-            <p className="mt-4 text-lg text-tekst-2">
-              {bezSierot("Najpierw wynosimy zabrudzone rzeczy, potem czyścimy podłogę.")}
-            </p>
-          </div>
-          <div className="grid grid-cols-2 gap-3 sm:gap-5">
-            <ZdjecieEtap
-              src={strychPrzed}
-              alt="Strych z krzesłem, rowerem i kartonami pokrytymi odchodami gołębi"
-              etap="przed"
-              napis="Przed sprzątaniem"
-              sizes="(min-width: 1240px) 360px, (min-width: 1024px) 30vw, 50vw"
-            />
-            <ZdjecieEtap
-              src={strychPo}
-              alt="Pusty strych z oczyszczoną podłogą z desek i opryskiwaczem pod ścianą"
-              etap="po"
-              napis="Po sprzątaniu"
-              sizes="(min-width: 1240px) 360px, (min-width: 1024px) 30vw, 50vw"
-              className="object-[30%_50%]"
-            />
+        <div className="mt-8 border-t border-linia-2 pt-10 sm:mt-14 lg:mt-20 lg:pt-14">
+          <h3 className="text-[28px] leading-tight lg:text-[36px]">{bezSierot("Sprzątamy też strychy po gołębiach")}</h3>
+          <p className="mt-4 text-lg text-tekst-2">
+            {bezSierot("Najpierw wynosimy zabrudzone rzeczy, potem czyścimy podłogę.")}
+          </p>
+          <div className="mt-6 grid grid-cols-6 gap-3 sm:gap-5 lg:mt-10 lg:gap-6">
+            {STRYCH.map((z, i) => (
+              <div key={z.alt} className={i < 3 ? "col-span-2" : "col-span-3"}>
+                <ZdjecieEtap
+                  src={z.src}
+                  alt={z.alt}
+                  etap={i < 3 ? "przed" : "po"}
+                  kadr={i < 3 ? 4 / 5 : 1}
+                  sizes={i < 3 ? "(min-width: 1240px) 380px, 32vw" : "(min-width: 1240px) 580px, 48vw"}
+                  className={z.kadr}
+                />
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -1,21 +1,21 @@
 import Image from "@/components/Zdjecie";
 import type { CSSProperties } from "react";
 import { Zakres } from "@/components/klient/Zakres";
-import wiataPo from "@/zdjecia/wiata-meble-po.jpg";
-import wiataPrzed from "@/zdjecia/wiata-meble-przed.jpg";
+import pojemnikiPo from "./pojemniki-po.jpg";
+import pojemnikiPrzed from "./pojemniki-przed.jpg";
 import s from "./style.module.css";
 
-const ROZMIARY = "(min-width: 1024px) 50vw, 100vw";
+const ROZMIARY = "(min-width: 1240px) 580px, (min-width: 1024px) 46vw, 100vw";
 
-// Start na 74%, żeby od razu było widać stertę mebli, a obok kawałek pustej wiaty.
-export function SuwakWiaty() {
+// Start na 62%, żeby od razu było widać stertę odpadów, a obok kawałek czystego przejścia.
+export function SuwakPojemnikow() {
   return (
-    <div data-zakres className={`suwak ${s.suwak}`} style={{ "--ile": 74 } as CSSProperties}>
-      <Image src={wiataPo} alt="Ta sama wiata po wywiezieniu mebli, pusta" fill sizes={ROZMIARY} preload placeholder="blur" className="object-cover" />
+    <div data-zakres className={`suwak ${s.suwak}`} style={{ "--ile": 62 } as CSSProperties}>
+      <Image src={pojemnikiPo} alt="To samo przejście między pojemnikami po wywozie, bez śmieci" fill sizes={ROZMIARY} preload placeholder="blur" className="object-cover" />
       <div className="absolute inset-0" style={{ clipPath: "inset(0 calc(100% - var(--ile) * 1%) 0 0)" }}>
         <Image
-          src={wiataPrzed}
-          alt="Wiata śmietnikowa zawalona starymi meblami: kanapa, szafka, materac i fotel biurowy"
+          src={pojemnikiPrzed}
+          alt="Kartony, deski i śmieci rozrzucone między pojemnikami na odpady przy bloku"
           fill
           sizes={ROZMIARY}
           preload
@@ -37,8 +37,8 @@ export function SuwakWiaty() {
       <Zakres
         min={0}
         max={100}
-        defaultValue={74}
-        aria-label="Porównanie przed i po: wiata śmietnikowa z meblami"
+        defaultValue={62}
+        aria-label="Porównanie przed i po: przejście między pojemnikami na odpady"
         opis="Zdjęcie przed: #%"
         className={s.zakres}
       />

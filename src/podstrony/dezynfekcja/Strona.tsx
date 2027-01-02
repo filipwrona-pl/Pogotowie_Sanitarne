@@ -2,7 +2,7 @@ import Image from "@/components/Zdjecie";
 import { KontaktHero } from "@/components/KontaktHero";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
 import { bezSierot } from "@/lib/tekst";
-import korytarz from "@/zdjecia/pracownik-z-opryskiwaczem.jpg";
+import korytarz from "./pracownik-w-pasazu.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
 import { MiastaGrupy, OpiniaHero, PraceUslugi, WiecejOUsludze } from "../CzesciGrup";
 import { dezynfekcja as p } from "./dane";
@@ -44,12 +44,12 @@ export function Dezynfekcja() {
             <div className={`hero-foto-obraz ${s.heroZdjecie}`}>
               <Image
                 src={korytarz}
-                alt="Pracownik w firmowej bluzie idzie długim korytarzem z opryskiwaczem w ręku"
+                alt="Pracownik w firmowej bluzie idzie jasnym pasażem z opryskiwaczem w ręku"
                 fill
                 preload
                 sizes="(min-width: 1500px) 38vw, (min-width: 1024px) 41vw, (min-width: 640px) 476px, 95vw"
                 placeholder="blur"
-                className="object-cover object-[52%_42%] max-sm:object-[52%_24%]"
+                className="object-cover object-[50%_30%] max-sm:object-[50%_32%]"
               />
             </div>
           </div>

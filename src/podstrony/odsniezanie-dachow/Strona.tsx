@@ -1,6 +1,5 @@
 import { JednoOtwarte } from "@/components/klient/JednoOtwarte";
 import { Zwijany } from "@/components/Zwijane";
-import Image from "@/components/Zdjecie";
 import { KontaktHero } from "@/components/KontaktHero";
 import { Suwak } from "@/components/Suwak";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
@@ -13,7 +12,6 @@ import { miasta, opiniaNaStart, prace } from "./tresc";
 import ladowiskoPo from "./ladowisko-po.jpg";
 import ladowiskoPrzed from "./ladowisko-przed.jpg";
 import { Okap } from "./Okap";
-import snieg from "./snieg-z-ladowiska.jpg";
 import s from "./style.module.css";
 import { WagaSniegu } from "./WagaSniegu";
 
@@ -64,28 +62,18 @@ export function OdsniezanieDachow() {
           />
           <div className="flex flex-col justify-center gap-5 text-lg text-tekst-2 max-lg:-order-1">
             <h2 id="ladowisko-h2" className="naglowek-sekcji text-czern">
-              {bezSierot("Odśnieżyliśmy lądowisko na dachu")}
+              {bezSierot("Odśnieżyliśmy lądowisko na dachu szpitala")}
             </h2>
             <p>
               {bezSierot(
-                "Służy śmigłowcom, a śnieg zasypał oznaczenia dla pilotów. Zebraliśmy go i znów je widać.",
+                "Śnieg zasypał oznaczenia niezbędne pilotom śmigłowców medycznych podczas lądowania. Usunęliśmy zalegającą warstwę, przywracając pełną widoczność i bezpieczeństwo.",
               )}
             </p>
             <p>
               {bezSierot(
-                "Tak samo odśnieżamy dachy hal, magazynów i sklepów.",
+                "Z taką samą starannością odśnieżamy dachy hal, magazynów i sklepów.",
               )}
             </p>
-            <figure className="mt-2">
-              <Image
-                src={snieg}
-                alt="Hałda śniegu zgarniętego na krawędź lądowiska, obok odsłonięte oznaczenia"
-                placeholder="blur"
-                sizes="(min-width: 1280px) 464px, (min-width: 1024px) 38vw, (min-width: 768px) 94vw, 95vw"
-                className="aspect-[3/2] w-full rounded-xl object-cover"
-              />
-              <figcaption className="mt-3 text-base">{bezSierot("W trakcie pracy: śnieg zgarnięty na krawędź lądowiska.")}</figcaption>
-            </figure>
           </div>
         </div>
       </section>

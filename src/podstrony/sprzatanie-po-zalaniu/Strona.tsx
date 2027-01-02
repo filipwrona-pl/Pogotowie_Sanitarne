@@ -10,6 +10,9 @@ import { MiastaGrupy, OpiniaHero, WiecejOUsludze } from "../CzesciGrup";
 import { ZdjecieEtap } from "../ZdjecieEtap";
 import { sprzataniePoZalaniu as p } from "./dane";
 import { miasta, opiniaNaStart, prace, wiecej } from "./tresc";
+import piwnicaPaleta from "./piwnica-paleta.jpg";
+import piwnicaSucha from "./piwnica-sucha.jpg";
+import piwnicaWoda from "./piwnica-woda.jpg";
 import pokoj from "./zalany-pokoj.jpg";
 import piwnicaPo from "@/zdjecia/zalana-piwnica-po.jpg";
 import piwnicaPrzed from "@/zdjecia/zalana-piwnica-przed.jpg";
@@ -33,8 +36,8 @@ export function SprzataniePoZalaniu() {
             <OpiniaHero o={opiniaNaStart} className="mt-5 max-w-[500px] border-t border-linia-2 pt-5 sm:mt-6 sm:pt-6" />
           </div>
           <Image
-            src={osuszacz}
-            alt="Żółto-czarny osuszacz powietrza stoi w betonowej piwnicy pod rurami"
+            src={pokoj}
+            alt="Zalany pokój: brązowa woda stoi na całej podłodze, przy drzwiach komoda, ławka i wiadro"
             placeholder="blur"
             preload
             sizes="(min-width: 1280px) 612px, (min-width: 1024px) 48vw, (min-width: 768px) 94vw, 95vw"
@@ -76,13 +79,13 @@ export function SprzataniePoZalaniu() {
           </div>
           <figure>
             <Image
-              src={pokoj}
-              alt="Zalany pokój: brązowa woda stoi na całej podłodze, przy drzwiach komoda, ławka i wiadro"
+              src={osuszacz}
+              alt="Żółto-czarny osuszacz powietrza stoi w betonowej piwnicy pod rurami"
               placeholder="blur"
               sizes="(min-width: 1024px) 411px, 91vw"
-              className="aspect-[5/4] w-full rounded-xl object-cover object-[50%_22%] sm:aspect-[4/3] lg:aspect-[3/4]"
+              className="aspect-[5/4] w-full rounded-xl object-cover sm:aspect-[4/3] lg:aspect-[3/4]"
             />
-            <figcaption className="mt-3 text-tekst-2">Zalany pokój przed sprzątaniem</figcaption>
+            <figcaption className="mt-3 text-tekst-2">Nasz osuszacz w piwnicy</figcaption>
           </figure>
         </div>
         </div>
@@ -94,7 +97,7 @@ export function SprzataniePoZalaniu() {
             {bezSierot("Piwnica przed sprzątaniem i po nim")}
           </h2>
           <p className="max-w-[34em] text-lg text-tekst-2">
-            {bezSierot("Wynieśliśmy lodówkę, kartony i mokre rzeczy, a z podłogi zebraliśmy wodę.")}
+            {bezSierot("Zebraliśmy wodę z podłogi, a lodówkę, kartony i mokre rzeczy wynieśliśmy.")}
           </p>
         </div>
         <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-12">
@@ -102,13 +105,38 @@ export function SprzataniePoZalaniu() {
             src={piwnicaPrzed}
             alt="Zalana piwnica z lodówką, kartonami i workami na mokrej podłodze"
             etap="przed"
+            jakosc={95}
             sizes="(min-width: 1240px) 580px, 50vw"
           />
           <ZdjecieEtap
             src={piwnicaPo}
             alt="Ta sama piwnica pusta, bez stojącej wody"
             etap="po"
+            jakosc={95}
             sizes="(min-width: 1240px) 580px, 50vw"
+          />
+        </div>
+        <div className="mt-3 grid grid-cols-3 gap-3 sm:mt-5 sm:gap-5">
+          <ZdjecieEtap
+            src={piwnicaPaleta}
+            alt="Inne miejsce w tej samej piwnicy, w brązowej wodzie leży drewniana paleta"
+            etap="przed"
+            jakosc={95}
+            sizes="(min-width: 1240px) 380px, 32vw"
+          />
+          <ZdjecieEtap
+            src={piwnicaWoda}
+            alt="Mętna woda na podłodze piwnicy przy kamiennej ścianie"
+            etap="przed"
+            jakosc={95}
+            sizes="(min-width: 1240px) 380px, 32vw"
+          />
+          <ZdjecieEtap
+            src={piwnicaSucha}
+            alt="Ta sama piwnica bez wody, widać betonową podłogę i ceglaną ścianę"
+            etap="po"
+            jakosc={95}
+            sizes="(min-width: 1240px) 380px, 32vw"
           />
         </div>
       </section>

@@ -36,6 +36,32 @@
   }
 }
 
+.heroUklad {
+  display: grid;
+  gap: 28px;
+}
+.heroZdjecie {
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+@media (min-width: 640px) {
+  .heroZdjecie {
+    aspect-ratio: 4 / 3;
+  }
+}
+@media (min-width: 1024px) {
+  .heroUklad {
+    grid-template-columns: minmax(0, 1fr) min(44%, 520px);
+    align-items: center;
+    gap: 56px;
+  }
+  .heroZdjecie {
+    aspect-ratio: 4 / 5;
+  }
+}
+
 /* Elewacja z miejscami do zabezpieczenia */
 .budynek {
   display: grid;

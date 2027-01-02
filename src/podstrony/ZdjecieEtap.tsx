@@ -15,6 +15,7 @@ export function ZdjecieEtap({
   napis = etap === "przed" ? "Przed" : "Po",
   sizes,
   kadr = 4 / 5,
+  jakosc,
   className = "",
 }: {
   src: StaticImageData;
@@ -23,11 +24,12 @@ export function ZdjecieEtap({
   napis?: string;
   sizes: string;
   kadr?: number;
+  jakosc?: number;
   className?: string;
 }) {
   return (
     <div className="relative overflow-hidden rounded-xl bg-tlo-2" style={{ aspectRatio: kadr }}>
-      <Image src={src} alt={alt} fill placeholder="blur" sizes={naKadr(sizes, src, kadr)} className={`object-cover ${className}`} />
+      <Image src={src} alt={alt} fill placeholder="blur" sizes={naKadr(sizes, src, kadr)} quality={jakosc} className={`object-cover ${className}`} />
       <span className={`absolute bottom-0 left-0 rounded-tr-xl px-3 py-1.5 text-sm font-semibold sm:px-4 sm:py-2 sm:text-base ${WYGLAD[etap]}`}>
         {napis}
       </span>

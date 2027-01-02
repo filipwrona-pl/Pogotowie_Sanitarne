@@ -3,6 +3,7 @@ import { Zwijany } from "@/components/Zwijane";
 import Image from "@/components/Zdjecie";
 import { KontaktHero } from "@/components/KontaktHero";
 import { zeZnacznikami } from "@/components/artykuly/Czesci";
+import { naKadr } from "@/lib/naKadr";
 import { bezSierot } from "@/lib/tekst";
 import wiezowiec from "@/zdjecia/mycie-elewacji-wiezowca.jpg";
 import { Okruszki, PytaniaPodstrony } from "../Czesci";
@@ -11,12 +12,19 @@ import { ZdjecieEtap } from "../ZdjecieEtap";
 import { mycieOkienNieotwieranych as p } from "./dane";
 import { miasta, opiniaNaStart, prace } from "./tresc";
 import { Podnosnik } from "./Podnosnik";
+import klatkaPoMyciu from "./klatka-po-myciu.jpg";
 import kij from "./mycie-z-ziemi.jpg";
+import podnosnik from "./podnosnik-przy-przeszkleniu.jpg";
 import klatka from "./przeszklona-klatka.jpg";
 import s from "./style.module.css";
 import szybaPo from "./szyba-po.jpg";
 import szybaPrzed from "./szyba-przed.jpg";
 import { WyborOkna } from "./WyborOkna";
+
+const Z_ZIEMI = [
+  { src: kij, alt: "Teleskopowy kij do mycia okien oparty o wysokie przeszklenie klatki schodowej" },
+  { src: klatkaPoMyciu, alt: "Przeszklenie tej samej klatki schodowej, w szybach odbija się niebo" },
+];
 
 const CENA = [
   {
@@ -59,8 +67,8 @@ export function MycieOkienNieotwieranych() {
           </div>
           <div className={`hero-foto-obraz ${s.zdjecieHero}`}>
             <Image
-              src={kij}
-              alt="Teleskopowy kij do mycia okien oparty o wysokie przeszklenie klatki schodowej, widok z ziemi"
+              src={podnosnik}
+              alt="Kosz podnośnika przy wysokim przeszkleniu klatki schodowej, widok z ziemi"
               fill
               preload
               placeholder="blur"
@@ -118,10 +126,20 @@ export function MycieOkienNieotwieranych() {
               {bezSierot("Mycie okien kijem z ziemi: przed i po")}
             </h2>
             <p className="mt-5 max-w-[34em] text-lg text-tekst-2">
-              {bezSierot("Tę klatkę schodową myliśmy z ziemi szczotką na teleskopowym kiju. Zdjęcia pokazują widok przez brudną i przez umytą szybę.")}
+              {bezSierot("Tę klatkę schodową myliśmy z ziemi szczotką na teleskopowym kiju. Niżej widok przez brudną i przez umytą szybę.")}
             </p>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:gap-5">
+            {Z_ZIEMI.map((z) => (
+              <Image
+                key={z.alt}
+                src={z.src}
+                alt={z.alt}
+                placeholder="blur"
+                sizes={naKadr("(min-width: 1240px) 310px, (min-width: 1024px) 27vw, 50vw", z.src, 4 / 5)}
+                className="aspect-[4/5] w-full rounded-xl object-cover"
+              />
+            ))}
             <ZdjecieEtap
               src={szybaPrzed}
               alt="Widok na blok przez zakurzoną szybę z zaciekami"

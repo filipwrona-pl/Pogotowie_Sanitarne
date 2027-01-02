@@ -20,7 +20,7 @@
 }
 @media (min-width: 1024px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, calc(min(46vw, 580px) + max(0px, (100vw - 1240px) / 2)));
     gap: 48px;
     min-height: min(800px, calc(100svh - 100px));
   }
@@ -31,13 +31,14 @@
     padding-left: max(16px, calc((100vw - 1240px) / 2 + 16px));
   }
   .heroSuwak {
-    min-height: 100%;
+    align-self: center;
+    margin-right: max(0px, calc((100vw - 1240px) / 2));
   }
 }
 
 .suwak {
   position: relative;
-  height: 100%;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 12px;
   background: var(--color-tlo-2);
@@ -67,11 +68,6 @@
   font-size: 20px;
   font-weight: 800;
   line-height: 1.2;
-}
-@media (max-width: 1023px) {
-  .suwak {
-    aspect-ratio: 4 / 5;
-  }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
   .suwak {

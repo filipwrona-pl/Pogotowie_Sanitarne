@@ -10,19 +10,26 @@ import altanaPo from "./altana-po.jpg";
 import altanaPrzed from "./altana-przed.jpg";
 import czesciPo from "./czesci-aut-po.jpg";
 import czesciPrzed from "./czesci-aut-przed.jpg";
-import pojemnikiPo from "./pojemniki-po.jpg";
-import pojemnikiPrzed from "./pojemniki-przed.jpg";
+import kamienicaPo from "./kamienica-po.jpg";
+import kamienicaPrzed from "./kamienica-przed.jpg";
 import kontener from "./kontener-z-oponami.jpg";
 import ogrodzeniePo from "@/zdjecia/ogrodzenie-meble-po.jpg";
 import ogrodzeniePrzed from "@/zdjecia/ogrodzenie-meble-przed.jpg";
 import { wywozOdpadow as p } from "./dane";
 import { miasta, opiniaNaStart, prace } from "./tresc";
 import { KlatkaSchodowa } from "./KlatkaSchodowa";
-import { SuwakWiaty } from "./SuwakWiaty";
+import { SuwakPojemnikow } from "./SuwakPojemnikow";
 import s from "./style.module.css";
 
 const LINKI =
   "[&_a]:font-semibold [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-4 [&_a:hover]:decoration-2";
+
+const POZOSTALE = [
+  { src: czesciPrzed, etap: "przed", alt: "Sterta zderzaków i części samochodowych przed blaszaną wiatą", className: "object-[60%_50%]" },
+  { src: czesciPo, etap: "po", alt: "Plac przed blaszaną wiatą po wywozie części samochodowych" },
+  { src: kamienicaPrzed, etap: "przed", alt: "Worki, kartony i sprzęty na chodniku przy ścianie kamienicy" },
+  { src: kamienicaPo, etap: "po", alt: "Pusty chodnik przy kamienicy po wywozie odpadów" },
+] as const;
 
 const cena = [
   [
@@ -58,7 +65,7 @@ export function WywozOdpadow() {
           <OpiniaHero o={opiniaNaStart} className="mt-5 border-t border-linia-2 pt-5 sm:mt-6 sm:pt-6" />
         </div>
         <div className={`${s.heroSuwak} max-sm:mt-5`}>
-          <SuwakWiaty />
+          <SuwakPojemnikow />
         </div>
       </section>
 
@@ -115,7 +122,7 @@ export function WywozOdpadow() {
             {bezSierot("Cztery miejsca przed wywozem i po nim")}
           </h2>
           <p className="text-lg text-tekst-2">
-            {bezSierot("Meble, kartony i części samochodowe, które leżały przy śmietnikach.")}
+            {bezSierot("Meble, kartony i części samochodowe, które leżały przy śmietnikach i na chodniku.")}
           </p>
         </div>
         <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-12 lg:grid-cols-3 lg:gap-6">
@@ -130,37 +137,22 @@ export function WywozOdpadow() {
               rozmiary="(min-width: 1240px) 770px, (min-width: 1024px) 64vw, 100vw"
             />
           </div>
-          <Suwak
-            przed={altanaPrzed}
-            po={altanaPo}
-            altPrzed="Blaszana wiata zawalona płytami, deskami i folią"
-            altPo="Ta sama blaszana wiata po wywozie, widać pojemniki i czystą kostkę"
-            tytul="blaszana wiata"
-            ramka="aspect-[4/5] lg:aspect-auto lg:h-full"
-            rozmiary="(min-width: 1240px) 385px, (min-width: 1024px) 32vw, 50vw"
-          />
-          <Suwak
-            przed={pojemnikiPrzed}
-            po={pojemnikiPo}
-            altPrzed="Kartony i śmieci rozrzucone między pojemnikami na szkło i papier"
-            altPo="To samo przejście między pojemnikami, już bez śmieci"
-            tytul="przejście między pojemnikami"
-            ramka="aspect-[4/5]"
-            rozmiary="(min-width: 1240px) 380px, (min-width: 1024px) 31vw, 47vw"
-          />
-          <ZdjecieEtap
-            src={czesciPrzed}
-            alt="Sterta zderzaków i części samochodowych przed blaszaną wiatą"
-            etap="przed"
-            sizes="(min-width: 1240px) 380px, (min-width: 1024px) 32vw, 50vw"
-            className="object-[60%_50%]"
-          />
-          <ZdjecieEtap
-            src={czesciPo}
-            alt="Plac przed blaszaną wiatą po wywozie części samochodowych"
-            etap="po"
-            sizes="(min-width: 1240px) 380px, (min-width: 1024px) 32vw, 50vw"
-          />
+          <div className="max-lg:col-span-2">
+            <Suwak
+              przed={altanaPrzed}
+              po={altanaPo}
+              altPrzed="Blaszana wiata zawalona płytami, deskami i folią"
+              altPo="Ta sama blaszana wiata po wywozie, widać pojemniki i czystą kostkę"
+              tytul="blaszana wiata"
+              ramka="aspect-[4/5] sm:max-lg:aspect-[3/2] lg:aspect-auto lg:h-full"
+              rozmiary="(min-width: 1240px) 385px, (min-width: 1024px) 32vw, 100vw"
+            />
+          </div>
+          <div className="col-span-2 grid grid-cols-2 gap-3 sm:gap-5 lg:col-span-3 lg:grid-cols-4 lg:gap-6">
+            {POZOSTALE.map((z) => (
+              <ZdjecieEtap key={z.alt} {...z} sizes="(min-width: 1240px) 280px, (min-width: 1024px) 24vw, 50vw" />
+            ))}
+          </div>
         </div>
       </section>
 
